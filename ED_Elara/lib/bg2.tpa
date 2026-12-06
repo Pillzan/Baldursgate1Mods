@@ -7,7 +7,7 @@
 //   ED#E2P.DLG  post dialogue       ED#E2J.DLG  joined dialogue (later tasks
 //   ED#E2D.BCS  dream script (empty)            append talks, quest, romance)
 //   ED#E2B.DLG  banters (registered here, created by a later task)
-//   ED#E2.BCS   override script (named here, created by a later task)
+//   ED#E2.BCS   override script: talk timer (bg2/baf/ED#E2.baf)
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -16,6 +16,10 @@ COMPILE ~ED_Elara/bg2/baf/ED#E2D.baf~
 
 // Order matters: ED#E2.d creates ED#E2J, which later files append to.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/ED#E2.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
+
+// Override script: schedules the friendship (and romance) talks.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/baf/ED#E2.baf~
 
 // -----------------------------------------------------------------------------
 // Voice: look up the column of %ed_bg2_voice% in CHARSND.2DA, which maps each
@@ -101,7 +105,7 @@ CREATE CRE ~ED#E2~
   WRITE_BYTE  0x241 255         // racial enemy: none
   WRITE_SHORT 0x242 60          // morale recovery time
   WRITE_LONG  0x244 0           // kit: none (true Paladin)
-  WRITE_ASCII 0x248 ~ED#E2~ #8     // override script (bg2/baf/ED#E2.baf, later task)
+  WRITE_ASCII 0x248 ~ED#E2~ #8     // override script (bg2/baf/ED#E2.baf)
   WRITE_ASCII 0x268 ~DPLAYER2~ #8  // default script (as vanilla BG2 NPCs)
   WRITE_BYTE  0x270 128         // EA: NEUTRAL
   WRITE_BYTE  0x271 1           // GENERAL: HUMANOID

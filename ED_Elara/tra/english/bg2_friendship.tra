@@ -1,0 +1,122 @@
+// Elara's friendship talks in Shadows of Amn (ED#E2J, bg2/dlg/friendship.d).
+// Range @1500-@1799 is reserved for this file: talk N uses @1500 + 30*(N-1).
+// Text only.
+
+// --- Talk 1: faith, the fourth Tenet ---
+@1500 = ~(Elara walks a little apart from the others, her lips moving without sound. When she notices you watching, she colors.) I was saying the Tenets again. The order's Tenets of Torm. Nine of them, and I still trip over the fourth like a squire on her first day.~
+@1501 = ~Which one is the fourth?~
+@1502 = ~Perhaps you trip over it because part of you does not believe it.~
+@1503 = ~You know them well enough. Let the knights fuss over the wording.~
+@1504 = ~"Obey the lawful commands of those set above you, for the order is stronger than any one heart." (She sighs.) It is a good tenet. I know it is. An order where every squire follows her own heart is not an order at all.~
+@1505 = ~But on the road north I had no one set above me but my own conscience, and I grew used to listening to it. Now I have a hall full of knights who know better, and my conscience has not learned to keep quiet.~
+@1506 = ~(She is silent for a moment.) That is not a comfortable thing to hear, <CHARNAME>. It may also be true. I believe in the order. I am less sure I believe it is always right.~
+@1507 = ~(She laughs.) The knights would not thank you for that advice. But I will take it, a little. Torm cares more for the deed than for the words, I think. He would have to, with squires like me.~
+@1508 = ~Thank you for listening. Most people's eyes glaze over when a paladin starts on the tenets. I will say them again tonight, all nine, and perhaps the fourth will behave.~
+@1509 = ~(Her hand goes to her chest, where the order's sigil used to hang.) I still say them, every night. I am not sure I have the right any more. But I do not know how to stop.~
+
+// --- Talk 2: life as a squire ---
+@1530 = ~Do you know what I miss about the hall, <CHARNAME>? Squire Melvin's snoring. He sleeps on the cot by the armory door, and he sounds like a forge bellows with a cough. I never thought I would miss it.~
+@1531 = ~What is a squire's life like in the order?~
+@1532 = ~You are already a paladin. Why serve as a squire at all?~
+@1533 = ~Do the knights treat you well?~
+@1534 = ~Up before dawn for prayers. Then armor: polishing it, mending it, carrying it, strapping knights into it. Drill in the yard until noon, the Tenets and the histories after, and supper, if Melvin has not eaten it.~
+@1535 = ~It sounds dull, and much of it is. But there is something in it I needed. On the Sword Coast I did everything at a run. In the hall, everything has its hour.~
+@1536 = ~Because a paladin is not a knight. Torm called me, but no one taught me how to answer. I learned with a sword in my hand and seven graves behind me. I wanted to learn it properly, from people who have kept the oath for forty years.~
+@1537 = ~Most of them, in their way. The old knights are gruff, and they test the young ones hard. One of them told me my sword arm was adequate and my opinions were not required. (She smiles.) He was right about my sword arm.~
+@1538 = ~I will be knighted one day, if Torm and the Prelate will it. Until then I am a squire who happens to be out of the hall, learning on the road again. I think that is what the Prelate intended.~
+@1539 = ~(Her smile fades.) I talk of it as if I will go back. I will not, will I? Not as a squire. Melvin will have to find someone else to keep awake.~
+
+// --- Talk 3: Athkatla (the player may decline) ---
+@1560 = ~<CHARNAME>, a moment? I gave my purse away this morning. All of it. A woman in the Temple District, with two children and no shoes between them.~
+@1561 = ~That was generous. Foolish, perhaps, but generous.~
+@1562 = ~Athkatla eats the generous. She may have been working a trick.~
+@1563 = ~Not now, Elara.~
+@1564 = ~Foolish, almost certainly. (She smiles.) My father used to say I would give away the shirt off my back and then apologize for the stitching.~
+@1565 = ~Perhaps. I thought of that afterward. But if she was lying, I lost some coin. If she was not and I had walked past, I would have lost something I cannot buy back.~
+@1566 = ~This city frightens me, a little. In Baldur's Gate the cruelty hid itself. Here it does business in the open, with permits and guild seals. The slavers have licenses. The wizards have licenses. Mercy, it seems, does not.~
+@1567 = ~Of course. Forgive me. It will keep.~
+@1568 = ~The order feeds the poor at the hall's gate every tenday. I used to think it was enough. Now I am not sure anything is enough, in a city this size.~
+@1569 = ~I used to help hand out bread at the order's gate. I cannot do that now. So I give away my purse instead, and hope Torm still counts it.~
+
+// --- Talk 4: her father and Elturel ---
+@1590 = ~(Elara is turning a folded, much-creased letter over in her hands.) From my father. A merchant from Elturel left it at the hall for me, and it has been in my pack ever since. I have read it eleven times.~
+@1591 = ~What does he write?~
+@1592 = ~Have you written back?~
+@1593 = ~Do you miss Elturel?~
+@1594 = ~Mostly about the forge. A new apprentice who burns everything, a horse that kicked him, the price of charcoal. (She smiles.) And at the very end, squeezed into the corner: "Torm keep you. I am proud of you. Eat something." That is my father, all of him.~
+@1595 = ~Twice. I tore up both letters. How do I tell a blacksmith in Elturel that his daughter fights things he has only heard of in tavern songs? He would worry himself grey. Greyer.~
+@1596 = ~Every day. The bells at dawn, the smell of the river, the sound of his hammer coming up through the floorboards. Athkatla is so loud, and none of the noise is mine.~
+@1597 = ~I will write to him tonight. I will tell him I am well, and that I have a friend I trust with my back. That much is true, and it will please him.~
+@1598 = ~I do not know how to tell him I am no longer a paladin. He never wanted me to take the vows. Now that they are taken from me, I find I cannot bear for him to know.~
+
+// --- Talk 5: the caravan, an echo ---
+@1620 = ~(A merchant's wagon rattles past, a boy perched on the sacks in the back. Elara watches it until it is out of sight.) He could not have been more than eleven.~
+@1621 = ~You are thinking of the caravan. On the road north you told me about the seven. Do you still say their names?~
+@1622 = ~You looked at that boy as if you knew him.~
+@1623 = ~It's only a wagon, Elara.~
+@1624 = ~Every night. (She looks at you, surprised and grateful.) You remember. Somewhere on that road I stopped dreaming of the ravine, and I think it was because you listened. I never thanked you properly. Thank you.~
+@1625 = ~(She hesitates.) Before I came south, I guarded a caravan out of Elturel. Bandits caught us in a ravine I had judged too narrow for horses. Seven died. One of them was a boy about his age.~
+@1626 = ~I say their names every night after my prayers. I used to think that was penance. Now I think it is only remembering, and someone ought to.~
+@1627 = ~I know. (A small smile.) An old memory, that is all: a caravan I once guarded, and a boy on it who did not live to be twelve. I am not lost in it, not any more. But some days a wagon is not only a wagon.~
+@1628 = ~I swore to protect the people on that road, and I failed them. On every road since, I have tried to keep that oath better. It is why I came to the order. It is why I am here with you.~
+@1629 = ~The order took my oath from me, <CHARNAME>. It did not take the names. I keep those, and I keep the promise I made over their graves. That one is mine, not theirs.~
+
+// --- Talk 6 (after the summons): loyalty ---
+@1650 = ~<CHARNAME>, may I speak plainly? Torm is called the Loyal Fury, and all my life I thought I understood the first word. Keep faith with those who keep faith with you. Simple. It is not simple any more.~
+@1651 = ~Your loyalty is to Torm, not to any order.~
+@1652 = ~I would never ask you to choose between me and the order.~
+@1653 = ~Loyalty is owed only to those who earn it.~
+@1654 = ~That is what I tell myself at night. But the order is how Torm's will reaches the world, or it is meant to be. If I cannot trust it, what do I trust? My own judgment? I have seen where that leads. Seven graves' worth.~
+@1655 = ~I know you would not. (She smiles, a little crookedly.) That is what makes it so hard. If you demanded it, I could refuse you. Instead you trust me, and leave the choosing to me.~
+@1656 = ~Spoken like a sellsword. (But she says it gently.) Perhaps you are right. The order earned my loyalty when it took me in. You have earned it every day since. I had not thought to weigh the one against the other until now.~
+@1657 = ~And now the order has summoned us. Whatever they ask of me in that hall, I want you to know this before we go: I will not lie to them, and I will not lie about you.~
+@1658 = ~The hearing is behind us, and the order heard me. I still wear the sigil. But I learned in that hall that I would have stood by you, if it had come to choosing. I am not sure what that makes me.~
+@1659 = ~I chose, in that hall. They called it betrayal and took my oath for it. Torm has not answered my prayers since. And still, <CHARNAME>, if I had to stand there again, I would say the same words.~
+
+// --- Talk 7 (after the summons): the blood in your veins ---
+@1680 = ~May I tell you something the knights would not like? Since I learned what runs in your veins, I have watched you. Every fight, every choice. Looking for the Bhaal in you.~
+@1681 = ~And did you find it?~
+@1682 = ~That is not very trusting of you.~
+@1683 = ~Sometimes I look for it too.~
+@1684 = ~No. I found someone tired, who keeps choosing the harder road when the easier one would serve. Whatever your father was, you are not his. I would swear to it before any court in Amn.~
+@1685 = ~No. It was not. (She lowers her eyes.) I am sorry. A paladin is taught to look for evil, and I was afraid. But I have stopped looking, because there is nothing to see, and I am ashamed I ever started.~
+@1686 = ~(She is quiet for a while.) Then let me look with you. I will tell you, honestly, if I ever see it. And I will tell you when I do not, which so far is always.~
+@1687 = ~That is what I mean to tell the order, when they ask. Not that your blood is clean, but that your choices are. I only hope they will listen to a squire.~
+@1688 = ~I told the order as much, and they believed me. I think that was the proudest moment of my life. Not that I won, but that I was right about you.~
+@1689 = ~I told the order as much, and they cast me out for it. I would tell them again. Being right about you is worth more to me than being believed.~
+
+// --- Talk 8 (after the summons): bread ---
+@1710 = ~<CHARNAME>, I have news. Great news. I have learned to make one thing without burning it.~
+@1711 = ~Truly? What miracle is this?~
+@1712 = ~I will believe it when I taste it.~
+@1713 = ~Please tell me it's not stew.~
+@1714 = ~A baker on the Promenade took pity on me. Flatbread: flour, water, salt and a hot stone. I made eleven this morning and only six were charcoal. (She beams.) Torm rewards perseverance.~
+@1715 = ~A wise policy. (She unwraps a cloth bundle and offers you a slightly blackened round.) Go on. The middle is perfectly edible. Mostly.~
+@1716 = ~(She laughs, loud enough that heads turn.) It is not stew! I have sworn off stew forever, for the good of the realm. It is flatbread, and it is only a little burned.~
+@1717 = ~It is good to laugh, with that hearing hanging over us. Whatever the knights decide, they cannot take away the fact that I baked bread. Some of it.~
+@1718 = ~I meant to take some to Squire Melvin, to celebrate the hearing. But I suspect he would report me to the Prelate for crimes against bread.~
+@1719 = ~Do you know, since the hearing I had not laughed once? Not once. Thank you for laughing with me. I had nearly forgotten how.~
+
+// --- Talk 9 (after the summons): prayers for the living ---
+@1740 = ~I have changed my prayers, <CHARNAME>. For years I said the names of the dead. I still do. But lately I have added the names of the living.~
+@1741 = ~Whose names?~
+@1742 = ~Including mine, I take it?~
+@1743 = ~I'm not sure a god of duty wants to hear about me.~
+@1744 = ~Everyone in this company. Even the ones who snore. And yours, every night, first. (She smiles.) It seemed only right. You are the one who keeps walking toward the danger.~
+@1745 = ~First, every night. (She shrugs, a little embarrassed.) A paladin should guard her friends with more than a sword.~
+@1746 = ~Torm is the god of duty, and a friend is a duty I chose. He will hear about you whether you like it or not.~
+@1747 = ~I pray for the order too, that they will see clearly when we stand before them. I am trying very hard to pray for that and not for a particular outcome. I am not succeeding.~
+@1748 = ~I pray for the order too, now. That they keep the clear sight they had at the hearing. And that I never give them cause to regret it.~
+@1749 = ~(Her voice falters.) Torm has not answered me since the hearing. I do not know if he still hears. But I say your name anyway. If he listens to anything of mine, I want it to be that.~
+
+// --- Talk 10 (after the summons): the family you choose ---
+@1770 = ~<CHARNAME>. When I came south, I thought the order would be my family. Knights for brothers, the Prelate for a father, Melvin for a very annoying cousin.~
+@1771 = ~And it turned out otherwise?~
+@1772 = ~You will always have a place in this company, Elara.~
+@1773 = ~Families are found on the road as often as in halls.~
+@1774 = ~Not quite as I imagined. They are good people, most of them, but they are an order before they are a family. I understand that now. (She meets your eyes.) You were the one who stood beside me when it counted.~
+@1775 = ~(She swallows.) I know. I think I have known it for a while. I only wanted to hear you say it.~
+@1776 = ~My father would like that. He always said the forge was the family he chose, and I was the one he was given. (She laughs.) I am beginning to understand him.~
+@1777 = ~Whatever the order decides about me, <CHARNAME>, you are my friend. That will not change in any hall, under any judgment.~
+@1778 = ~The order kept me, and I am grateful. But if it had not, I would still have had this. You are my friend, <CHARNAME>. Whatever comes next, that holds.~
+@1779 = ~The order cast me out, and I thought I had lost everything. I had not. You are my friend, <CHARNAME>. Of all my oaths, that is the one I mean to keep.~
