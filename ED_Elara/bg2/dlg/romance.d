@@ -24,7 +24,8 @@
 //   Talks 7-13  flirting  ED#E2Rom 13-25  any time
 //   Talks 14-18 bedroll   ED#E2Rom 27-35  only after the hearing
 //                                         (ED#E2Quest >= 2); talk 14 is the
-//                                         invitation, which fades to black;
+//                                         invitation, which starts only after
+//                                         a rest and fades to black;
 //                                         "Not tonight" brings it back after
 //                                         a friendship talk (ED#E2RomWait),
 //                                         "stay as we are" ends the romance
@@ -570,9 +571,12 @@ IF ~~ THEN BEGIN ed_r13_q3
 END
 
 // --- Talk 14 (her bedroll, ED#E2Quest >= 2): the invitation ------
+// Only after a rest: bg2/baf/ED#E2.baf starts it on PartyRested() and sets
+// ED#E2RomNight 1; every way out of the talk sets it back to 0.
 IF ~Global("ED#E2Rom","GLOBAL",27)
 Global("ED#E2RomActive","GLOBAL",1)
-GlobalGT("ED#E2Quest","GLOBAL",1)~ THEN BEGIN ed_r14
+GlobalGT("ED#E2Quest","GLOBAL",1)
+Global("ED#E2RomNight","GLOBAL",1)~ THEN BEGIN ed_r14
   SAY @2190
   IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_r14_paladin
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_r14_fallen
@@ -584,9 +588,9 @@ IF ~~ THEN BEGIN ed_r14_paladin
   IF ~~ THEN REPLY @2194 GOTO ed_r14_sure
   // Not tonight: back to waiting; the invitation returns only after a
   // friendship talk has come in between (ED#E2RomWait, bg2/baf/ED#E2.baf).
-  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) SetGlobal("ED#E2RomNight","GLOBAL",0) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
   // Stay as we are: ends the romance kindly; the friendship talks go on.
-  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2)~ GOTO ed_r14_stay
+  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("ED#E2RomNight","GLOBAL",0)~ GOTO ed_r14_stay
 END
 
 IF ~~ THEN BEGIN ed_r14_fallen
@@ -595,9 +599,9 @@ IF ~~ THEN BEGIN ed_r14_fallen
   IF ~~ THEN REPLY @2194 GOTO ed_r14_sure
   // Not tonight: back to waiting; the invitation returns only after a
   // friendship talk has come in between (ED#E2RomWait, bg2/baf/ED#E2.baf).
-  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) SetGlobal("ED#E2RomNight","GLOBAL",0) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
   // Stay as we are: ends the romance kindly; the friendship talks go on.
-  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2)~ GOTO ed_r14_stay
+  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2) SetGlobal("ED#E2RomNight","GLOBAL",0)~ GOTO ed_r14_stay
 END
 
 IF ~~ THEN BEGIN ed_r14_sure
@@ -608,7 +612,7 @@ END
 // The scene is implied only: a fade to black and back.
 IF ~~ THEN BEGIN ed_r14_night
   SAY @2196
-  IF ~~ THEN DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+  IF ~~ THEN DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) SetGlobal("ED#E2RomNight","GLOBAL",0) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 SetInterrupt(FALSE)
 FadeToColor([20.0],0)
 Wait(3)

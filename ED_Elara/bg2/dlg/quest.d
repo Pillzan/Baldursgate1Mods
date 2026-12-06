@@ -33,12 +33,14 @@
 //   ED#E2Hearing 1 once ED#ACCU has been created in AR0903 (bg2/baf/ED#E2.baf)
 //   ED#E2AccuDead 1 = Ser Aldric died before the hearing: the quest ends as a
 //                win (ED#E2Quest 2, no aftermath talks); 2 = her line played
-//   ED#E2PrelateDead the same if Prelate Wessalen dies before the hearing
+//   ED#E2PrelateDead the same if Prelate Wessalen dies before the hearing;
+//                3 = he died before the summons (no journal entry); 2 = said
 //   PaladinOrder vanilla, read only: 1 = the player is a knight of the order
 //
 // Score rule (spec "The order's hearing"), set when the hearing opens:
 //   Reputation 14+ (ReputationGT(Player1,13)) +2, 10-13 (ReputationGT 9) +1,
-//   below 10: 0; plus 1 if Keldorn is in the party or the player is a knight
+//   below 10: 0; plus 1 if Keldorn is in the party and can speak (InParty
+//   and IsValidForPartyDialogue, as for his lines) or the player is a knight
 //   of the order (PaladinOrder 1), not both. Then three reply points: each
 //   calm reply +1, each threatening or arrogant reply -2, neutral 0. The
 //   Prelate's judgment: GlobalGT("ED#E2Score","GLOBAL",2) wins (ED#E2Quest 2);
@@ -109,36 +111,57 @@ END // APPEND ED#MSGR
 // =============================================================================
 BEGIN ~ED#ACCU~
 
-// Opening: the score starts from Reputation and the witness. The six
-// transitions are mutually exclusive.
+// Opening: the score starts from Reputation and the witness. The nine
+// transitions (three per Reputation band: Keldorn can speak; else a knight of
+// the order; else no witness) are mutually exclusive. Keldorn counts only with
+// the same trigger as his lines below (InParty and IsValidForPartyDialogue).
 IF ~Global("ED#E2Quest","GLOBAL",1)
 InParty("ED#E2")
 IsValidForPartyDialogue("ED#E2")
 !Dead("hprelate")~ THEN BEGIN ed_h_open
   SAY @1320
   IF ~ReputationGT(Player1,13)
-OR(2)
-  InParty("Keldorn")
-  Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",3)~ EXTERN ~HPRELATE~ ed_h_charge
+InParty("Keldorn")
+IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",3)~ EXTERN ~HPRELATE~ ed_h_charge
   IF ~ReputationGT(Player1,13)
-!InParty("Keldorn")
-!Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",2)~ EXTERN ~HPRELATE~ ed_h_charge
+Global("PaladinOrder","GLOBAL",1)
+OR(2)
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",3)~ EXTERN ~HPRELATE~ ed_h_charge
+  IF ~ReputationGT(Player1,13)
+!Global("PaladinOrder","GLOBAL",1)
+OR(2)
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",2)~ EXTERN ~HPRELATE~ ed_h_charge
   IF ~ReputationGT(Player1,9)
 !ReputationGT(Player1,13)
-OR(2)
-  InParty("Keldorn")
-  Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",2)~ EXTERN ~HPRELATE~ ed_h_charge
+InParty("Keldorn")
+IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",2)~ EXTERN ~HPRELATE~ ed_h_charge
   IF ~ReputationGT(Player1,9)
 !ReputationGT(Player1,13)
-!InParty("Keldorn")
-!Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",1)~ EXTERN ~HPRELATE~ ed_h_charge
-  IF ~!ReputationGT(Player1,9)
+Global("PaladinOrder","GLOBAL",1)
 OR(2)
-  InParty("Keldorn")
-  Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",1)~ EXTERN ~HPRELATE~ ed_h_charge
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",2)~ EXTERN ~HPRELATE~ ed_h_charge
+  IF ~ReputationGT(Player1,9)
+!ReputationGT(Player1,13)
+!Global("PaladinOrder","GLOBAL",1)
+OR(2)
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",1)~ EXTERN ~HPRELATE~ ed_h_charge
   IF ~!ReputationGT(Player1,9)
-!InParty("Keldorn")
-!Global("PaladinOrder","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",0)~ EXTERN ~HPRELATE~ ed_h_charge
+InParty("Keldorn")
+IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",1)~ EXTERN ~HPRELATE~ ed_h_charge
+  IF ~!ReputationGT(Player1,9)
+Global("PaladinOrder","GLOBAL",1)
+OR(2)
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",1)~ EXTERN ~HPRELATE~ ed_h_charge
+  IF ~!ReputationGT(Player1,9)
+!Global("PaladinOrder","GLOBAL",1)
+OR(2)
+  !InParty("Keldorn")
+  !IsValidForPartyDialogue("Keldorn")~ THEN DO ~SetGlobal("ED#E2Score","GLOBAL",0)~ EXTERN ~HPRELATE~ ed_h_charge
 END
 
 // Clicked before the hearing can start.
@@ -428,6 +451,14 @@ END
 IF ~Global("ED#E2PrelateDead","GLOBAL",1)~ THEN BEGIN ed_prelate_dead
   SAY @1442
   IF ~~ THEN DO ~SetGlobal("ED#E2PrelateDead","GLOBAL",2)~ SOLVED_JOURNAL @1443 EXIT
+END
+
+// --- Prelate Wessalen died before the summons (ED#E2PrelateDead 3, set by
+// bg2/baf/ED#E2.baf with ED#E2Quest 2 and ED#E2After 6): no page, no charge,
+// no journal entry; one line from her.
+IF ~Global("ED#E2PrelateDead","GLOBAL",3)~ THEN BEGIN ed_prelate_gone
+  SAY @1444
+  IF ~~ THEN DO ~SetGlobal("ED#E2PrelateDead","GLOBAL",2)~ EXIT
 END
 
 END // APPEND ED#E2J

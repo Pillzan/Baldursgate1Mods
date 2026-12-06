@@ -22,13 +22,14 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$WORK/$x"; done
 mkdir "$WORK/out"
-for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG; do
+for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG ED#ACCU.DLG; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
 done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
-  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG --out out >/dev/null 2>&1)
+  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG out/ED#ACCU.DLG --out out >/dev/null 2>&1)
 E2="$WORK/out/ED#E2.baf"; MSGR="$WORK/out/ED#MSGR.baf"; J="$WORK/out/ED#E2J.d"
-for f in "$E2" "$MSGR" "$J"; do
+ACCU="$WORK/out/ED#ACCU.d"
+for f in "$E2" "$MSGR" "$J" "$ACCU"; do
   [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; exit 1; }
 done
 
@@ -78,6 +79,28 @@ block_has() { # FILE LINE FIXED-STRING DESCRIPTION
     END { exit !found }' "$1" || { echo "check: $4"; FAILED=1; }
 }
 
+# One script block holds a line that is exactly LINE and a line containing
+# each FIXED-STRING.
+block_has_all() { # FILE DESCRIPTION LINE FIXED-STRING...
+  ba_file=$1; ba_desc=$2; ba_line=$3; shift 3
+  /usr/bin/awk -v a="$ba_line" -v req="$(printf '%s\t' "$@")" '
+    BEGIN { nr = split(req, r, "\t"); if (r[nr] == "") nr-- }
+    /^IF/ { ina = 0; for (i = 1; i <= nr; i++) got[i] = 0 }
+    { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t); if (t == a) ina = 1
+      for (i = 1; i <= nr; i++) if (index($0, r[i])) got[i] = 1 }
+    /^END/ { ok = ina; for (i = 1; i <= nr; i++) if (!got[i]) ok = 0; if (ok) found = 1 }
+    END { exit !found }' "$ba_file" || { echo "check: $ba_desc"; FAILED=1; }
+}
+# Every script block that contains each of A and B also contains REQUIRED, and
+# at least one block contains A and B.
+blocks_with_need() { # FILE DESCRIPTION A B REQUIRED
+  /usr/bin/awk -v a="$3" -v b="$4" -v r="$5" '
+    /^IF/ { ga = gb = gr = 0 }
+    { if (index($0, a)) ga = 1; if (index($0, b)) gb = 1; if (index($0, r)) gr = 1 }
+    /^END/ { if (ga && gb) { seen = 1; if (!gr) bad = 1 } }
+    END { exit (bad || !seen) }' "$1" || { echo "check: $2"; FAILED=1; }
+}
+
 # Transitions of a decompiled .d (from "  IF ~" to the line ending in GOTO n,
 # EXTERN ~X~ n or EXIT): in states whose SAY contains SAY-SUBSTRING ("" = all
 # states), every transition containing MATCH also contains each REQUIRED
@@ -116,6 +139,18 @@ has "$J"  'Global("ED#E2PrelateDead","GLOBAL",1)' "ED#E2J: no line for the Prela
 #    The accuser is not created once the Prelate is dead (Task 6 review fix c).
 block_has "$E2" '!Dead("hprelate")' 'CreateCreature("ED#ACCU"' \
   "ED#E2.BCS: the accuser is created even when the Prelate is dead"
+#    No summons from a dead Prelate (final review fix 4): the page is only sent
+#    while he lives, and if he dies before the summons the quest ends quietly.
+block_has "$E2" '!Dead("hprelate")' 'CreateCreatureObjectOffScreen("ED#MSGR"' \
+  "ED#E2.BCS: the page brings a summons even when the Prelate is dead"
+block_has_all "$E2" "ED#E2.BCS: no quiet ending when the Prelate dies before the summons" \
+  'Dead("hprelate")' 'Global("ED#E2Quest","GLOBAL",0)' 'SetGlobal("ED#E2Quest","GLOBAL",2)' \
+  'SetGlobal("ED#E2After","GLOBAL",6)' 'SetGlobal("ED#E2PrelateDead","GLOBAL",3)'
+has "$J"  'Global("ED#E2PrelateDead","GLOBAL",3)' "ED#E2J: no line for the Prelate's death before the summons"
+#    Keldorn's +1 needs the same trigger as his lines (final review fix 5):
+#    every opening transition checks InParty and IsValidForPartyDialogue.
+trans_check "$ACCU" "ED#ACCU: the opening score does not use Keldorn's line trigger (InParty + IsValidForPartyDialogue)" \
+  "" 'SetGlobal("ED#E2Score"' 'InParty("Keldorn")' 'IsValidForPartyDialogue("Keldorn")'
 # b. One page at a time: a latch while one is out, and a page away from Elara leaves.
 has "$E2"   'Global("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: no page-sent latch"
 has "$E2"   'SetGlobal("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: the page-sent latch never resets"
@@ -144,6 +179,25 @@ block_has "$E2" 'SetGlobal("ED#E2RomWait","GLOBAL",0)' 'IncrementGlobal("ED#E2Fr
   "ED#E2.BCS: raising the friendship counter does not release the invitation"
 block_has "$E2" 'Global("ED#E2Friend","GLOBAL",20)' 'SetGlobal("ED#E2RomWait","GLOBAL",0)' \
   "ED#E2.BCS: the invitation never returns once the friendship talks are done"
+# Talk 14 only after resting (final review fix 1): the first block of the
+# script starts it on PartyRested() (so no other block can use up the event),
+# no other start block covers ED#E2Rom 27, and the state needs the rest latch
+# ED#E2RomNight that every way out of the talk clears.
+/usr/bin/awk '/^IF/ { n++ } n == 1 && index($0, "PartyRested()") { f = 1 } END { exit !f }' "$E2" ||
+  { echo "check: ED#E2.BCS: the first block does not start talk 14 on PartyRested()"; FAILED=1; }
+block_has_all "$E2" "ED#E2.BCS: no PartyRested() block starts talk 14" \
+  'PartyRested()' 'Global("ED#E2Rom","GLOBAL",27)' 'SetGlobal("ED#E2RomNight","GLOBAL",1)' 'StartDialogNoSet(Player1)'
+blocks_with_need "$E2" "ED#E2.BCS: talk 14 can start without a rest" \
+  'Global("ED#E2Rom","GLOBAL",27)' 'StartDialogNoSet(' 'PartyRested()'
+/usr/bin/awk '/^IF ~ *Global\("ED#E2Rom","GLOBAL",27\)/ { s = 1 } s && index($0, "Global(\"ED#E2RomNight\",\"GLOBAL\",1)") { f = 1 }
+  s && / THEN BEGIN / { s = 0 } END { exit !f }' "$J" ||
+  { echo "check: ED#E2J: talk 14 does not need ED#E2RomNight 1"; FAILED=1; }
+trans_check "$J" "ED#E2J: a talk-14 reply leaves ED#E2RomNight set" \
+  "" 'SetGlobal("ED#E2Rom","GLOBAL",26)' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
+trans_check "$J" "ED#E2J: \"stay as we are\" leaves ED#E2RomNight set" \
+  "Stay with me" 'SetGlobal("ED#E2RomActive","GLOBAL",2)' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
+trans_check "$J" "ED#E2J: the bedroll fade leaves ED#E2RomNight set" \
+  "" 'FadeToColor(' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
 has "$J" 'FadeToColor('                    "ED#E2J: no fade to black for the bedroll"
 has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"
 has "$J" 'Global("ED#E2RomBye","GLOBAL",1)' "ED#E2J: no withdrawal line"

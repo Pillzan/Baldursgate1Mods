@@ -151,3 +151,6 @@ Ser Aldric Vane is dead, and the charge he brought against Elara died with him. 
 @1443 = ~The order's summons
 
 Prelate Wessalen is dead, and with him the hearing he meant to hold. No one remains to judge Ser Aldric's charge against Elara. She remains a paladin of Torm, and she remains with me.~
+
+// --- Prelate Wessalen dies before the summons (no summons, no hearing) ---
+@1444 = ~(Elara stands very still.) Prelate Wessalen is dead. He took me into the order when I came south with nothing but a sword and a story. He was a just man, <CHARNAME>. (She bows her head.) The order will choose another to lead it, and I will serve whoever they choose. Torm keep him.~

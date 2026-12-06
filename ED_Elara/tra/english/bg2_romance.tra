@@ -166,13 +166,13 @@
 // =============================================================================
 
 // --- Talk 14: the invitation (fades to black) ---
-@2190 = ~(The fire has burned low, and the others are asleep or pretending to be. Elara sits beside you, unbuckling her vambraces one by one, not looking at you.) Everyone has had an opinion about us, <CHARNAME>. The knights, the city, the order. (She sets the last piece of armor down.) This is mine.~
-@2191 = ~I am still a paladin of Torm. I asked him last night if this was wrong, and the only answer I felt was warmth. (She holds out her hand.) Come to my bedroll. Stay with me tonight.~
-@2192 = ~I have no order left to forbid me, and no god left to ask. Only my own heart, and it has never been clearer. (She holds out her hand.) Come to my bedroll. Stay with me tonight.~
+@2190 = ~(You wake in the dark hour before dawn. The camp is still, and the others are asleep or pretending to be. Elara sits beside you, unbuckling her vambraces one by one, not looking at you.) Everyone has had an opinion about us, <CHARNAME>. The knights, the city, the order. (She sets the last piece of armor down.) This is mine.~
+@2191 = ~I am still a paladin of Torm. I asked him while you slept if this was wrong, and the only answer I felt was warmth. (She holds out her hand.) Come to my bedroll. Stay with me until morning.~
+@2192 = ~I have no order left to forbid me, and no god left to ask. Only my own heart, and it has never been clearer. (She holds out her hand.) Come to my bedroll. Stay with me until morning.~
 @2193 = ~(Take her hand.)~
 @2194 = ~Are you sure, Elara?~
 @2195 = ~Not tonight. Ask me again another time.~
-@2196 = ~(She draws you down beside her and pulls the blanket over you both. The fire settles into embers, and the camp goes quiet around you.)~
+@2196 = ~(She draws you down beside her and pulls the blanket over you both. The others sleep on, and the last of the night goes quiet around you.)~
 @2197 = ~(She laughs softly.) I have never been surer of anything. Except perhaps that my stew is terrible. (She tugs your hand.) Come here.~
 @2198 = ~(She smiles, and there is no hurt in it.) Then not tonight. The offer does not run out, <CHARNAME>. I will ask again.~
 @2199 = ~Elara... I would rather we stayed as we are. Can you forgive me?~
