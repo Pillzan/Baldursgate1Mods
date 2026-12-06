@@ -10,6 +10,18 @@ She is courageous, warm and honourable. She is also more human than the stern pa
 
 She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, bandits ambushed a merchant caravan she had sworn to protect. Seven travellers died, and she still says their names every night. What she fears most is not death. It is failing the people who depend on her again.
 
+## Features
+
+- **A front-line Paladin from level 1.** Lawful Good, with strong STR, CON and CHA. She has Lay on Hands, Detect Evil and Protection from Evil, and levels up like any Paladin.
+- **Her own sword.** Dawn's Promise +1 is a long sword that deals extra damage to undead. Only she can wield it.
+- **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
+- **Eight personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game.
+- **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
+- **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
+- **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
+- **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. All her dialogue is written text.
+- **Safe to install.** WeiDU patches the game files instead of replacing them, and you can uninstall her cleanly.
+
 ## Meeting Elara
 
 You find Elara in the small temple on the grounds of the Friendly Arm Inn, kneeling in prayer before the shrine. She is there the first time you enter the temple. She is on her way north and wants trustworthy company on roads full of bandits.
