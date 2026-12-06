@@ -8,7 +8,7 @@
 # a resource that the mod patches in place; its SHA-1 (or absence) must be the
 # same before install and after uninstall. Exit 0 = pass; otherwise prints
 # "FAIL: <reason>" and exits 1. If the mod was installed at the start it is
-# reinstalled from the current repo at the end.
+# reinstalled from the current repo at the end; if that fails the script fails.
 set -u
 
 REPO_DIR=$(cd "$(dirname "$0")/../.." && pwd)
@@ -28,10 +28,15 @@ sha() { # SHA-1 of override/NAME, or "absent"
 WAS_INSTALLED=0
 grep -qi '^~ED_ELARA/ED_ELARA.TP2~' "$GAME_DIR/WeiDU.log" 2>/dev/null && WAS_INSTALLED=1
 
+# Reinstall the mod if it was installed at the start. Returns non-zero if that fails.
 restore() {
   if [ "$WAS_INSTALLED" = 1 ]; then
-    "$INSTALL" "$GAME_DIR" reinstall >/dev/null 2>&1 \
-      && echo "restored: ED_Elara reinstalled" || echo "WARNING: could not reinstall ED_Elara"
+    if "$INSTALL" "$GAME_DIR" reinstall >/dev/null 2>&1; then
+      echo "restored: ED_Elara reinstalled"
+    else
+      echo "FAIL: could not reinstall ED_Elara to restore the game folder"
+      return 1
+    fi
   fi
 }
 fail() { echo "FAIL: $1"; restore; exit 1; }
@@ -62,5 +67,5 @@ if [ "$BEFORE" != "$AFTER" ]; then
   fail "patched files differ after uninstall"
 fi
 
-restore
+restore || exit 1
 echo "PASS: $(echo "$FILES" | wc -l | tr -d ' ') files installed and removed, $(echo "$PATCHED" | wc -w | tr -d ' ') patched files restored"

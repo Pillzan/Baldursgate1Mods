@@ -1,0 +1,8 @@
+# Files ED_Elara component 1 (BG2:EE) puts into override/. One name per line.
+# Skeleton only (Task 2): item, shared effect and portraits.
+
+ED#DAWN2.ITM
+ED#DAWN.EFF
+ED#ELARL.BMP
+ED#ELARM.BMP
+ED#ELARS.BMP

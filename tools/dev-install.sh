@@ -1,25 +1,22 @@
 #!/bin/sh
-# Copy the mod into a BG:EE installation and (re)install it with WeiDU.
+# Copy the mod into a BG:EE or BG2:EE installation and (re)install it with WeiDU.
 #
 # Usage:
-#   tools/dev-install.sh "/path/to/Baldur's Gate Enhanced Edition" [install|uninstall|reinstall]
+#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall]
 #
-# The game path can also be given through the BGEE_DIR environment variable.
-# The folder must contain chitin.key. If the game has Siege of Dragonspear as
-# dlc/sod-dlc.zip, merge it first with DLC Merger (see README.md).
+# The game path can also be given through the BGEE_DIR or BG2EE_DIR environment
+# variable. The folder must contain chitin.key. A BG2:EE folder (one that has
+# AR0903.ARE) installs component 1; a BG:EE folder installs component 0 and, if
+# it has Siege of Dragonspear as dlc/sod-dlc.zip, must be merged first with DLC
+# Merger (see README.md).
 set -eu
 
 REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
-GAME_DIR=${1:-${BGEE_DIR:-}}
+GAME_DIR=${1:-${BGEE_DIR:-${BG2EE_DIR:-}}}
 ACTION=${2:-reinstall}
 
 if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/chitin.key" ]; then
-  echo "Give the BG:EE folder (the one with chitin.key) as the first argument or in BGEE_DIR." >&2
-  exit 1
-fi
-
-if [ -f "$GAME_DIR/dlc/sod-dlc.zip" ]; then
-  echo "dlc/sod-dlc.zip is still active: merge it with DLC Merger before installing mods." >&2
+  echo "Give the game folder (the one with chitin.key) as the first argument or in BGEE_DIR / BG2EE_DIR." >&2
   exit 1
 fi
 
@@ -33,11 +30,20 @@ if [ -z "$WEIDU" ] || [ ! -x "$WEIDU" ]; then
 fi
 
 cd "$GAME_DIR"
+if "$WEIDU" --game . --list-files 2>/dev/null | grep -qi '^AR0903\.ARE'; then
+  COMPONENT=1   # BG2:EE: Shadows of Amn
+else
+  COMPONENT=0   # BG:EE
+  if [ -f dlc/sod-dlc.zip ]; then
+    echo "dlc/sod-dlc.zip is still active: merge it with DLC Merger before installing mods." >&2
+    exit 1
+  fi
+fi
 WEIDU_ARGS="--language 0 --use-lang en_US --no-exit-pause --noautoupdate --skip-at-view --log setup-ED_Elara.debug"
 
 if [ "$ACTION" = uninstall ] || [ "$ACTION" = reinstall ]; then
   if [ -f setup-ED_Elara ] && grep -qi "ED_ELARA" WeiDU.log 2>/dev/null; then
-    ./setup-ED_Elara $WEIDU_ARGS --force-uninstall 0 </dev/null
+    ./setup-ED_Elara $WEIDU_ARGS --force-uninstall $COMPONENT </dev/null
   fi
 fi
 
@@ -45,5 +51,5 @@ if [ "$ACTION" = install ] || [ "$ACTION" = reinstall ]; then
   rm -rf ED_Elara
   cp -R "$REPO_DIR/ED_Elara" ED_Elara
   cp "$WEIDU" setup-ED_Elara
-  ./setup-ED_Elara $WEIDU_ARGS --force-install 0 </dev/null
+  ./setup-ED_Elara $WEIDU_ARGS --force-install $COMPONENT </dev/null
 fi

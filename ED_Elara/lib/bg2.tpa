@@ -1,0 +1,5 @@
+// Elara Dawnshield - Shadows of Amn (BG2:EE) component.
+//
+// Skeleton: the creature, dialogues and scripts are added by later tasks.
+// Runs after lib/config.tpa, lib/shared.tpa and ED_DAWN_ITEM (which created
+// ED#DAWN2.ITM restricted to ED#E2).

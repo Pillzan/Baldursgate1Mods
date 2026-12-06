@@ -30,3 +30,33 @@ OUTER_SET    ed_talk_delay   = 2700
 OUTER_SPRINT ed_wait_area    ~AR2304~
 OUTER_SET    ed_wait_x       = 520
 OUTER_SET    ed_wait_y       = 250
+
+// -----------------------------------------------------------------------------
+// Shadows of Amn (BG2:EE, component 1)
+// -----------------------------------------------------------------------------
+
+// Where the player meets her: the Order of the Radiant Heart (AR0903),
+// standing in the hall west of the Guardian of Torm statue (HEARTG4 at
+// [1246.941]), facing it. Checked against AR0903SR.BMP: every search-map tile
+// within 3 tiles (48 px) of the point is the same open floor, the statue
+// footprint starts at x=1232 and nearest actor is a Knight of the Order at
+// [1125.914], 89 px away. The nearest door (Door08, [1170.1436]) and the two
+// travel regions to AR0900 (Tran0900 [341.1537-476.1699] and Tra0900b
+// [1918.1487-2067.1683], where the entrances Exi0903b and Exit0903 are
+// reached) are 400 px or more away.
+OUTER_SPRINT ed_bg2_area     ~AR0903~
+OUTER_SET    ed_bg2_x        = 1150
+OUTER_SET    ed_bg2_y        = 1000
+OUTER_SET    ed_bg2_face     = 12     // 12 = E (DIR.IDS), facing the statue
+
+// Where she waits when dismissed: the Temple District square (AR0900) in
+// front of the entrance to the Order of the Radiant Heart (travel region
+// Tra0903b [3261.3302-3345.3505], door Dor0903b). Checked against
+// AR0900SR.BMP: every tile within 4 tiles (64 px) of the point is open
+// walkable ground; nearest actor is 435 px away.
+OUTER_SPRINT ed_bg2_wait_area ~AR0900~
+OUTER_SET    ed_bg2_wait_x   = 3150
+OUTER_SET    ed_bg2_wait_y   = 3350
+
+// Real-time seconds between Elara's talks with the player. 2700 = 45 minutes.
+OUTER_SET    ed_bg2_talk_delay = 2700

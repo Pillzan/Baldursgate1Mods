@@ -27,6 +27,7 @@ AUTO_TRA ~ED_Elara/tra/%s~
 
 LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/setup.tra~
+  ~ED_Elara/tra/english/bg2_setup.tra~
   ~ED_Elara/tra/english/bg1_elara.tra~
   ~ED_Elara/tra/english/bg1_talks.tra~
   ~ED_Elara/tra/english/bg1_banters.tra~
@@ -44,3 +45,16 @@ INCLUDE ~ED_Elara/lib/shared.tpa~
 LAF ED_DAWN_ITEM END
 
 INCLUDE ~ED_Elara/lib/bg1.tpa~
+
+// -----------------------------------------------------------------------------
+BEGIN @30
+DESIGNATED 1
+LABEL ~ED_Elara_SoA~
+REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
+
+INCLUDE ~ED_Elara/lib/config.tpa~
+INCLUDE ~ED_Elara/lib/shared.tpa~
+
+LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#E2~ END
+
+INCLUDE ~ED_Elara/lib/bg2.tpa~
