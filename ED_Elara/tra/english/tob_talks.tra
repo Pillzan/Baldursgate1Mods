@@ -17,6 +17,59 @@
 @4112 = ~(Her hand goes to her side.) <CHARNAME>, look. Dawn's Promise. It is warm, as it always was, but now... it is burning. Not hot. Bright.~
 @4113 = ~(The steel holds the light and does not let it go.) My father forged this blade for a squire. It seems it was waiting for a knight. Come. We have a road to finish.~
 
+// Friendship talk 3: her father's forge
+@4140 = ~I wrote to my father last night. I have no idea how a letter finds its way out of... wherever we are now. But it helped to write it.~
+@4141 = ~He is a blacksmith in Elturel. He never wanted me to be a knight. A sword is only a tool, he used to say, and a tool does not care whose hand it is in. I used to think he was wrong.~
+@4142 = ~And now?~
+@4143 = ~I never knew my father. Not the real one, anyway. Gorion raised me.~
+@4144 = ~What did you tell him?~
+@4145 = ~Now I think he was right, and that is exactly why the hand matters so much. Yours. Mine.~
+@4146 = ~Then Gorion was your father, and Bhaal was only the ore. What a smith makes of the ore is what matters. My father would have liked Gorion, I think. They would have argued about everything and agreed on all of it.~
+@4147 = ~That I am well. That I am far from home. That I am with someone worth following. (She smiles.) He will read that last part three times and then go and sharpen something.~
+
+// Friendship talk 4: Bhaal's other children
+@4150 = ~Every one we fight now is your kin, <CHARNAME>. Your brothers and sisters. Bhaal's other children.~
+@4151 = ~When I took my vows, I swore to protect the innocent. I keep asking myself whether any of them were ever innocent, or whether they simply never had the chance to be.~
+@4152 = ~They chose to be monsters.~
+@4153 = ~It weighs on me too.~
+@4154 = ~If they come for me, I will end them. That is all there is to it.~
+@4155 = ~Some did, and gladly. But I wonder how many chose, and how many were never offered anything else. You were offered Gorion. Not all of them had that.~
+@4156 = ~Then let it weigh. A weight like that is what keeps you from becoming them. I would worry far more if you felt nothing at all.~
+@4157 = ~I know. And I will stand beside you when you do. But I will pray for them afterward, every one of them, and you cannot stop me.~
+
+// Friendship talk 6: after the verdict, faith
+@4160 = ~I have been praying more since the letter came. Not out of duty. Because I want to.~
+@4161 = ~All those months after the hall, there was nothing. I knelt and spoke into the dark. I think now that the silence was not Torm turning away from me. It was Him waiting to see whether I would keep faith without being paid for it.~
+@4162 = ~A knight. I used to dream of that word when I was a girl at my father's forge. Now it feels like armor a size too large. I suppose I will grow into it, or it will grow around me.~
+@4163 = ~You kept faith.~
+@4164 = ~And if the silence had never ended?~
+@4165 = ~We both did. You never once asked me to stop praying, even when I was only praying to silence.~
+@4166 = ~Then I would have kept praying. A vow is not a bargain. (She smiles.) That is the lesson, I think. It took a fall to teach it to me.~
+@4167 = ~You will grow into it.~
+@4168 = ~Keldorn says the same. He also says the armor never stops pinching. I have decided to hear only the first part.~
+@4169 = ~Does the order own you now?~
+@4170 = ~No. The order has my service, and Torm has my oath. And you have my friendship, which no letter can command or take away.~
+
+// Romance talk 3: the scar
+@4180 = ~(She catches you looking at the scar on her cheek, and for once she does not turn away.) You never asked about it. Not once, in all this time. Most people ask on the first day.~
+@4181 = ~I thought you would tell me when you wanted to.~
+@4182 = ~(Touch the scar, gently.)~
+@4183 = ~It makes you look fierce.~
+@4184 = ~I am telling you now. It was the ambush on the coast road. Seven died, and I lived, with this. For years I hated it, because it was the only thing I brought back.~
+@4185 = ~Lately I do not mind it. You look at it as if it were simply part of my face. I suppose it is.~
+@4186 = ~(She closes her eyes and leans into your hand.) No one has ever done that. Not even me. (When she opens her eyes, they are bright.) Thank you.~
+@4187 = ~(She laughs out loud.) Fierce! My father said it made me look as though I had lost an argument with an anvil. I like your version better.~
+
+// Romance talk 5: the night before the Throne
+@4190 = ~You cannot sleep either? (She sits by the embers with Dawn's Promise across her knees, its light turned low.) Tomorrow, or the day after, it ends. One way or another.~
+@4191 = ~I am not going to make a speech. I only want you to know this: whatever you become at the Throne, the woman sitting here loved you first, as you are.~
+@4192 = ~Stay with me tonight.~
+@4193 = ~I love you, Elara.~
+@4194 = ~Whatever I become, I will remember this.~
+@4195 = ~(She sets the sword aside, and its light fades to a glow.) Tonight, and as many nights as the gods leave us.~
+@4196 = ~I know. (She smiles.) I have known since Athkatla. But it is good to hear it, with the end so close.~
+@4197 = ~Then remember this: the fire, the cold, and me telling you to get some sleep. Get some sleep, love.~
+
 // Friendship talk 1: Bhaal's child
 @4200 = ~They have a name for you in every village south of Athkatla now, <CHARNAME>. Bhaal's get. The Lord of Murder's child. I heard a farmer use it at the well this morning, the way one talks about the weather.~
 @4201 = ~I knew what you were before any of them did. I find I care very little what they call you. I care what you do.~

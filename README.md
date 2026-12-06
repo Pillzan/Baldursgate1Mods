@@ -50,10 +50,10 @@ The Throne of Bhaal component carries Elara to the end of the Bhaalspawn saga. I
 
 - **Joining.** If she is in your party when Shadows of Amn ends, she comes with you. If not, ask the Fate Spirit in your pocket plane to bring her. A player who never met her in Athkatla can meet her there for the first time.
 - **Dismissal.** You can tell her to wait where she is, or send her to the pocket plane.
-- **Four new talks** about Bhaal's children, the siege of Saradush, what she will do afterward and the choice that waits at the Throne.
+- **Seven new talks** about Bhaal's children, the siege of Saradush, her father's forge, your brothers and sisters, her faith, what she will do afterward and the choice that waits at the Throne.
 - **Ser Aldric returns.** Her accuser from the hearing finds the party, carrying the order's final word on her. You can talk him down, if your name is good enough, or fight him.
 - **The verdict.** She reads the order's last letter. If the hearing cost her Torm's favor, this is where she can win it back. Either way, Dawn's Promise is reforged.
-- **The romance goes on**, with three more talks, if you followed it in Shadows of Amn.
+- **The romance goes on**, with five more talks, if you followed it in Shadows of Amn.
 - **Banters** with Sarevok, Jaheira, Keldorn and Imoen.
 - **An epilogue** that depends on her story: the hearing, the verdict, the romance and your own last choice.
 

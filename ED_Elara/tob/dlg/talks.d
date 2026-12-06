@@ -8,9 +8,15 @@
 //                                 Promise is reforged (ED#DAWN3)
 //   friendship 1  ED#E2Tob 1      Bhaalspawn and the oath
 //   friendship 2  ED#E2Tob 3      Saradush
-//   friendship 3  ED#E2Tob 5      after the verdict: Elturel
-//   friendship 4  ED#E2Tob 7      Chapter 10: the choice at the Throne
-//   romance 1-3   ED#E2TobRom 1,3,5 (ED#E2RomActive 1)
+//   friendship 3  ED#E2Tob 5      her father's forge
+//   friendship 4  ED#E2Tob 7      Bhaal's other children
+//   friendship 5  ED#E2Tob 9      after the verdict: Elturel
+//   friendship 6  ED#E2Tob 11     after the verdict: faith
+//   friendship 7  ED#E2Tob 13     Chapter 10: the choice at the Throne
+//   romance 1-5   ED#E2TobRom 1,3,5,7,9 (ED#E2RomActive 1): afraid of
+//                 losing you, the eighth name, the scar, room for two
+//                 (after the verdict), the night before the Throne
+//                 (after the verdict, Chapter 10)
 //   withdrawal    ED#E2TobRomBye 1
 //
 // Every reply of a talk's opening state makes its counter even and restarts
@@ -152,8 +158,60 @@ IF ~~ THEN BEGIN ed_t2_c
   IF ~~ THEN EXIT
 END
 
-// --- Talk 3: after the verdict, Elturel ---------------------------------------
-IF ~Global("ED#E2Tob","GLOBAL",5)~ THEN BEGIN ed_t3
+// --- Talk 3: her father's forge ------------------------------------------------
+IF ~Global("ED#E2Tob","GLOBAL",5)~ THEN BEGIN ed_tf
+  SAY @4140 = @4141
+  IF ~~ THEN REPLY @4142 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tf_a
+  IF ~~ THEN REPLY @4143 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tf_b
+  IF ~~ THEN REPLY @4144 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tf_c
+END
+
+IF ~~ THEN BEGIN ed_tf_a
+  SAY @4145
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_tf_b
+  SAY @4146
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_tf_c
+  SAY @4147
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 4: Bhaal's other children -----------------------------------------
+IF ~Global("ED#E2Tob","GLOBAL",7)~ THEN BEGIN ed_ts
+  SAY @4150 = @4151
+  IF ~~ THEN REPLY @4152 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_ts_a
+  IF ~~ THEN REPLY @4153 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_ts_b
+  IF ~~ THEN REPLY @4154 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_ts_c
+END
+
+IF ~~ THEN BEGIN ed_ts_a
+  SAY @4155
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_ts_b
+  SAY @4156
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_ts_c
+  SAY @4157
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 5: after the verdict, Elturel ---------------------------------------
+IF ~Global("ED#E2Tob","GLOBAL",9)~ THEN BEGIN ed_t3
   SAY @4230 = @4231
   IF ~~ THEN REPLY @4232 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_t3_a
@@ -171,8 +229,49 @@ IF ~~ THEN BEGIN ed_t3_b
   IF ~~ THEN EXIT
 END
 
-// --- Talk 4: before the Throne --------------------------------------------------
-IF ~Global("ED#E2Tob","GLOBAL",7)~ THEN BEGIN ed_t4
+// --- Talk 6: after the verdict, faith (redeemed, or a new knight) -----------
+IF ~Global("ED#E2Tob","GLOBAL",11)~ THEN BEGIN ed_tp
+  SAY @4160
+  IF ~Global("ED#E2Redeemed","GLOBAL",1)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tp_redeemed
+  IF ~!Global("ED#E2Redeemed","GLOBAL",1)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tp_knight
+END
+
+IF ~~ THEN BEGIN ed_tp_redeemed
+  SAY @4161
+  IF ~~ THEN REPLY @4163 GOTO ed_tp_r1
+  IF ~~ THEN REPLY @4164 GOTO ed_tp_r2
+END
+
+IF ~~ THEN BEGIN ed_tp_r1
+  SAY @4165
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_tp_r2
+  SAY @4166
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_tp_knight
+  SAY @4162
+  IF ~~ THEN REPLY @4167 GOTO ed_tp_k1
+  IF ~~ THEN REPLY @4169 GOTO ed_tp_k2
+END
+
+IF ~~ THEN BEGIN ed_tp_k1
+  SAY @4168
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_tp_k2
+  SAY @4170
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 7: before the Throne --------------------------------------------------
+IF ~Global("ED#E2Tob","GLOBAL",13)~ THEN BEGIN ed_t4
   SAY @4240 = @4241
   IF ~~ THEN REPLY @4242 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_t4_a
@@ -255,8 +354,35 @@ IF ~~ THEN BEGIN ed_tr2_b
   IF ~~ THEN EXIT
 END
 
-// --- Romance 3: after the verdict, room for two -----------------------------
+// --- Romance 3: the scar -----------------------------------------------------
 IF ~Global("ED#E2TobRom","GLOBAL",5)
+Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_trs
+  SAY @4180
+  IF ~~ THEN REPLY @4181 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trs_a
+  IF ~~ THEN REPLY @4182 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trs_b
+  IF ~~ THEN REPLY @4183 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trs_c
+END
+
+IF ~~ THEN BEGIN ed_trs_a
+  SAY @4184 = @4185
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_trs_b
+  SAY @4186
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_trs_c
+  SAY @4187
+  IF ~~ THEN EXIT
+END
+
+// --- Romance 4: after the verdict, room for two -----------------------------
+IF ~Global("ED#E2TobRom","GLOBAL",7)
 Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_tr3
   SAY @4280 = @4281
   IF ~~ THEN REPLY @4282 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -279,6 +405,33 @@ END
 
 IF ~~ THEN BEGIN ed_tr3_c
   SAY @4287
+  IF ~~ THEN EXIT
+END
+
+// --- Romance 5: Chapter 10, the night before the Throne ---------------------
+IF ~Global("ED#E2TobRom","GLOBAL",9)
+Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_trn
+  SAY @4190 = @4191
+  IF ~~ THEN REPLY @4192 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trn_a
+  IF ~~ THEN REPLY @4193 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trn_b
+  IF ~~ THEN REPLY @4194 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trn_c
+END
+
+IF ~~ THEN BEGIN ed_trn_a
+  SAY @4195
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_trn_b
+  SAY @4196
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_trn_c
+  SAY @4197
   IF ~~ THEN EXIT
 END
 

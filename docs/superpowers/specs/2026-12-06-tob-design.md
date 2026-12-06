@@ -18,8 +18,9 @@ the same arc with her name cleared in her absence.
 - Elara works in ToB like a vanilla NPC: carried over from SoA, or summoned by
   the Fate Spirit in the pocket plane; dismissal sends her to the pocket plane
   or makes her wait.
-- Four ToB friendship talks, three ToB romance talks (only while
-  `ED#E2RomActive` is 1), one verdict talk.
+- Seven ToB friendship talks, five ToB romance talks (only while
+  `ED#E2RomActive` is 1), one verdict talk. (Started with four and three;
+  the user asked for more talks.)
 - Ser Aldric returns in ToB carrying the order's final verdict. He can be
   talked down (Reputation 15+) or fought.
 - After the scene she reads the verdict. If she fell in SoA she is redeemed
@@ -90,11 +91,16 @@ innates and Bless slots for level 12. Its dialogue is `ED#E25P`.
 |-------|-------|------|---------|
 | Friendship 1 | `ED#E2Tob` 1 | first timer | Bhaalspawn and the oath; absentia/fallen lines |
 | Friendship 2 | 3 | - | Saradush, mercy in a siege |
+| Friendship 3 | 5 | - | her father's forge, Gorion |
+| Friendship 4 | 7 | - | Bhaal's other children |
 | Aldric | `ED#E2Aldric` 1 | Tob >= 4, Chapter >= 9 | scene with Ser Aldric |
 | Verdict | `ED#E2Verdict` 1 | Aldric 2 (yielded) or 3 (dead) | verdict, redemption, sword |
-| Friendship 3 | 5 | verdict done | what comes after |
-| Friendship 4 | 7 | Chapter >= 10 | before the Throne |
-| Romance 1-3 | `ED#E2TobRom` 1,3,5 | RomActive 1; 3rd after verdict | love under the shadow of the Throne |
+| Friendship 5 | 9 | verdict done | Elturel, what comes after |
+| Friendship 6 | 11 | verdict done | faith: redeemed, or a new knight |
+| Friendship 7 | 13 | Chapter >= 10 | before the Throne |
+| Romance 1-3 | `ED#E2TobRom` 1,3,5 | RomActive 1 | afraid of losing you, the eighth name, the scar |
+| Romance 4 | 7 | verdict done | room for two in Elturel |
+| Romance 5 | 9 | verdict done, Chapter >= 10 | the night before the Throne |
 
 **Dawn's Promise +3** (`ED#DAWN3.ITM`): copy of `ED#DAWN2` with enchantment 3,
 THAC0 and damage +3, +4 damage against undead (`ED#DAWN3.EFF`), +1 to all

@@ -291,6 +291,16 @@ block_has "$T/ED#E225.baf" 'Dead("ED#ACCT")' 'SetGlobal("ED#E2Aldric","GLOBAL",3
 block_has "$T/ED#E225.baf" 'Global("ED#E2Verdict","GLOBAL",0)' 'SetGlobal("ED#E2Verdict","GLOBAL",1)' "ED#E225: the verdict talk is never readied"
 block_has "$T/ED#E225.baf" 'GlobalLT("ED#E2Quest","GLOBAL",2)' 'SetGlobal("ED#E2Absentia","GLOBAL",1)' "ED#E225: no absentia block"
 block_has "$T/ED#E225.baf" 'Global("ED#E2TFell","LOCALS",0)' 'RemovePaladinHood()' "ED#E225: a summoned fallen Elara does not fall"
+# Every ToB talk number the script can make ready has a state in ED#E25J and
+# is in the start block.
+for v in 1 3 5 7 9 11 13; do
+  has "$T/ED#E25J.d" "Global(\"ED#E2Tob\",\"GLOBAL\",$v)" "ED#E25J: no friendship talk for ED#E2Tob $v"
+  block_has "$T/ED#E225.baf" "Global(\"ED#E2Tob\",\"GLOBAL\",$v)" 'StartDialogNoSet(Player1)' "ED#E225: ED#E2Tob $v is never started"
+done
+for v in 1 3 5 7 9; do
+  has "$T/ED#E25J.d" "Global(\"ED#E2TobRom\",\"GLOBAL\",$v)" "ED#E25J: no romance talk for ED#E2TobRom $v"
+  block_has "$T/ED#E225.baf" "Global(\"ED#E2TobRom\",\"GLOBAL\",$v)" 'StartDialogNoSet(Player1)' "ED#E225: ED#E2TobRom $v is never started"
+done
 # The verdict redeems a fallen Elara and reforges the sword.
 has "$T/ED#E25J.d" 'RegainPaladinHood()' "ED#E25J: no redemption"
 has "$T/ED#E25J.d" 'GiveItemCreate("ED#DAWN3",Myself,0,0,0)' "ED#E25J: Dawn's Promise +3 is never given"
