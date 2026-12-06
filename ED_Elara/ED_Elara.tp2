@@ -1,27 +1,42 @@
 // =============================================================================
 // Elara Dawnshield - a joinable Paladin NPC for Baldur's Gate: Enhanced Edition
+// (component 0) and Baldur's Gate II: Enhanced Edition, Shadows of Amn
+// (component 1). The installer offers the one that matches the game.
 //
 // Resource prefix: ED#   (every new resource and global uses it)
 //
+// Component 0, BG:EE (Paladin level 1; lib/bg1.tpa, bg1/):
 //   ED#ELARA.CRE  creature          ED#ELARA.DLG  pre-join dialogue
 //   ED#ELARP.DLG  post dialogue     ED#ELARJ.DLG  joined: talks, interjections
 //   ED#ELARB.DLG  banters
 //   ED#ELARA.BCS  override (talks)  ED#ELARD.BCS  dream script (empty)
 //   ED#DAWN.ITM   Dawn's Promise +1 ED#DAWN.EFF   +2 damage vs. undead
-//   ED#ELARL.BMP  large portrait    ED#ELARM.BMP  medium portrait
-//   ED#ELARS.BMP  small portrait
 //
-// Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (one row each),
-// the spawn area's script (AR2304.BCS by default; created, since vanilla BG:EE
-// has none for that area), the
-// banter files of seven companions (states appended) and eight vanilla
-// dialogues (one interjection each).
+// Component 1, BG2:EE SoA (Paladin level 9; lib/bg2.tpa, bg2/):
+//   ED#E2.CRE     creature          ED#E2.DLG     first meeting / reunion
+//   ED#E2P.DLG    post dialogue     ED#E2J.DLG    joined: friendship, quest,
+//   ED#E2B.DLG    banters                         romance, interjections
+//   ED#E2.BCS     override (talk scheduling, quest trigger)
+//   ED#E2D.BCS    dream script (empty)
+//   ED#DAWN2.ITM  Dawn's Promise, restricted to ED#E2
+//   ED#MSGR / ED#ACCU  the order's page and Ser Aldric Vane (CRE, DLG, BCS)
+//
+// Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
+// (lib/shared.tpa).
+//
+// Patched vanilla resources, all in place and restored on uninstall:
+//   BG:EE:  PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2304.BCS,
+//           created, since vanilla has none), seven companion banter files
+//           and eight vanilla dialogues (one interjection each).
+//   BG2:EE: PDIALOG.2DA, INTERDIA.2DA, AR0903.BCS, HPRELATE.DLG, KELDORJ.DLG,
+//           eight companion banter files and eight vanilla dialogues (one
+//           interjection each).
 // All added text is text only: no sounds are added.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.1.0~
+VERSION ~v0.2.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 

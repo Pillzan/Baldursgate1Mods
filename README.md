@@ -1,10 +1,10 @@
 # Elara Dawnshield
 
-*A Paladin of Torm for Baldur's Gate: Enhanced Edition*
+*A Paladin of Torm for Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition*
 
 <img src="Elara.png" alt="Elara Dawnshield" width="300">
 
-Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition. She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
+Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
 
 She is courageous, warm and honourable. She is also more human than the stern paladins of legend. She laughs at her own cooking, she doubts herself, and she listens.
 
@@ -22,13 +22,27 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. All her dialogue is written text.
 - **Safe to install.** WeiDU patches the game files instead of replacing them, and you can uninstall her cleanly.
 
-## Meeting Elara
+## Meeting Elara in Baldur's Gate
 
 You find Elara in the small temple on the grounds of the Friendly Arm Inn, kneeling in prayer before the shrine. She is there the first time you enter the temple. She is on her way north and wants trustworthy company on roads full of bandits.
 
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
 - If you part ways later, you can tell her to wait where she is or send her back to the temple at the Friendly Arm Inn, and recruit her again whenever you like.
+
+## Elara in Shadows of Amn
+
+The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shadows of Amn). She is a level 9 Paladin, with her sword, plate mail and a few potions. She is no longer the green recruit you may remember, but she is the same woman.
+
+- **Where to meet her.** She stands in the hall of the Order of the Radiant Heart, in the Temple District of Athkatla, in front of the statue of Torm. If you travelled with her in Baldur's Gate, she remembers you, and you can say so.
+- **Dismissal.** You can tell her to wait where she is, send her back to the order's hall and recruit her again whenever you like.
+- **Friendship talks.** As you travel, she talks with you about her past, her faith and what the Sword Coast has made of her. These talks continue through the whole of Shadows of Amn.
+- **A quest.** The order calls her to account. A page brings the summons, and the hearing is held in the order's hall. How you answer matters, to her and to you.
+- **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it.
+- **Banters with eight companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Viconia and Edwin.
+- **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
+
+Her talks, banters and the hearing are written text only. She uses a built-in female voice, as in Baldur's Gate.
 
 ## In the party
 
@@ -63,9 +77,11 @@ All of her dialogue is written text in the style of the original game. She speak
 
 ## Installation
 
-You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Steam or GOG, merge it first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
+You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Shadows of Amn), or both. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
 
-1. Download `ED_Elara-v0.1.0.zip` from the [latest release](../../releases/latest).
+The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
+
+1. Download `ED_Elara-v0.2.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -73,13 +89,13 @@ You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Ste
      xattr -dr com.apple.quarantine setup-ED_Elara setup-ED_Elara.command ED_Elara
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-ED_Elara.exe` (Windows) or `setup-ED_Elara` (Linux). Then run it.
-4. Choose English and install.
-5. Start a new game, or load a save from before your first visit to the Friendly Arm Inn temple.
+4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component. On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component.
+5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 
 ## About this version
 
-Version 0.1.0 is the first release. There is no quest, romance or custom voice acting yet.
+Version 0.2.0 adds Shadows of Amn: Elara in Athkatla, with friendship talks, a quest, a romance, banters and interjections. It supports Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition (Shadows of Amn). Throne of Bhaal and the Enhanced Edition Trilogy (EET) are not supported yet, and there is no custom voice acting.
 
 Developer notes are in [DEVELOPMENT.md](DEVELOPMENT.md).
