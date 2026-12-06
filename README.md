@@ -2,8 +2,6 @@
 
 *A Paladin of Torm for Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition*
 
-<img src="Elara.png" alt="Elara Dawnshield" width="300">
-
 Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and, since version 0.3.0, Throne of Bhaal). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
 
 She is courageous, warm and honourable. She is also more human than the stern paladins of legend. She laughs at her own cooking, she doubts herself, and she listens.
