@@ -11,6 +11,8 @@
 //   ED#E2RomActive  0 not started, 1 active, 2 ended by the player (talks 1-6),
 //                   3 withdrawn (another romance became active)
 //   ED#E2RomBye     1 = her withdrawal line is ready, 2 = said
+//   ED#E2RomWait    1 = talk 14 declined ("Not tonight"); cleared by the
+//                   override script once a friendship talk is raised
 //
 // The override script (bg2/baf/ED#E2.baf) makes ED#E2Rom odd when the talk
 // timer expires and starts the talk; every reply of a talk's opening state
@@ -22,7 +24,11 @@
 //   Talks 7-13  flirting  ED#E2Rom 13-25  any time
 //   Talks 14-18 bedroll   ED#E2Rom 27-35  only after the hearing
 //                                         (ED#E2Quest >= 2); talk 14 is the
-//                                         invitation, which fades to black
+//                                         invitation, which fades to black;
+//                                         "Not tonight" brings it back after
+//                                         a friendship talk (ED#E2RomWait),
+//                                         "stay as we are" ends the romance
+//                                         kindly (ED#E2RomActive 2)
 //
 // Closing lines follow the order's hearing (ED#E2Quest: 0-1 before it, 2 won,
 // 3 lost = fallen): talks 1-6 and 14-18 have a paladin line (not 3) and a
@@ -576,16 +582,22 @@ IF ~~ THEN BEGIN ed_r14_paladin
   SAY @2191
   IF ~~ THEN REPLY @2193 GOTO ed_r14_night
   IF ~~ THEN REPLY @2194 GOTO ed_r14_sure
-  // Not tonight: back to waiting; the invitation comes again after the next delay.
-  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  // Not tonight: back to waiting; the invitation returns only after a
+  // friendship talk has come in between (ED#E2RomWait, bg2/baf/ED#E2.baf).
+  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  // Stay as we are: ends the romance kindly; the friendship talks go on.
+  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2)~ GOTO ed_r14_stay
 END
 
 IF ~~ THEN BEGIN ed_r14_fallen
   SAY @2192
   IF ~~ THEN REPLY @2193 GOTO ed_r14_night
   IF ~~ THEN REPLY @2194 GOTO ed_r14_sure
-  // Not tonight: back to waiting; the invitation comes again after the next delay.
-  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  // Not tonight: back to waiting; the invitation returns only after a
+  // friendship talk has come in between (ED#E2RomWait, bg2/baf/ED#E2.baf).
+  IF ~~ THEN REPLY @2195 DO ~SetGlobal("ED#E2Rom","GLOBAL",26) SetGlobal("ED#E2RomWait","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_r14_later
+  // Stay as we are: ends the romance kindly; the friendship talks go on.
+  IF ~~ THEN REPLY @2199 DO ~IncrementGlobal("ED#E2Rom","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",2)~ GOTO ed_r14_stay
 END
 
 IF ~~ THEN BEGIN ed_r14_sure
@@ -606,6 +618,11 @@ END
 
 IF ~~ THEN BEGIN ed_r14_later
   SAY @2198
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_r14_stay
+  SAY @2200
   IF ~~ THEN EXIT
 END
 

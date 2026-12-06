@@ -15,6 +15,9 @@
 //   ED#E2RomActive         0 not started, 1 active, 2 ended by the player,
 //                          3 withdrawn (another romance became active)
 //   ED#E2RomBye            1 = her withdrawal line is ready, 2 = said
+//   ED#E2RomWait           1 = the player said "Not tonight" to talk 14: the
+//                          invitation waits until a friendship talk has been
+//                          raised (or one extra delay once none is left)
 //   ED#E2After             hearing aftermath talks (bg2/dlg/quest.d):
 //                          even = waiting, odd = ready (1,3,5), 6 = done
 //   ED#E2Quest             0 none, 1 summoned, 2 hearing won, 3 lost (fallen)
@@ -160,12 +163,14 @@ END
 // If she leaves or dies before it, ED#E2Quest stays 1 and the hearing waits.
 // He is created again whenever he is missing from the hall and not dead (for
 // example if something removed him); ED#E2Hearing only records that he was.
+// Not while the Prelate is dead: the block below ends the quest instead.
 IF
   InParty(Myself)
   Global("ED#E2Quest","GLOBAL",1)
   AreaCheck("AR0903")
   !InMyArea("ED#ACCU")
   !Dead("ED#ACCU")
+  !Dead("hprelate")
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Hearing","GLOBAL",1)
@@ -304,12 +309,16 @@ THEN
 END
 
 // Talks 14-18: only after the hearing (ED#E2Quest 2 or 3). The aftermath
-// timer above runs first, so its three talks come before talk 14.
+// timer above runs first, so its three talks come before talk 14. Held back
+// while ED#E2RomWait is 1 (the player said "Not tonight" to talk 14): then the
+// friendship blocks below raise their counter, a friendship talk plays, and
+// raising it clears ED#E2RomWait, so the invitation returns after that talk.
 IF
   InParty(Myself)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   GlobalGT("ED#E2Quest","GLOBAL",1)
+  Global("ED#E2RomWait","GLOBAL",0)
   OR(5)
     Global("ED#E2Rom","GLOBAL",26)
     Global("ED#E2Rom","GLOBAL",28)
@@ -342,10 +351,24 @@ THEN
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
 END
 
+// "Not tonight" with no friendship talk left (ED#E2Friend 20): the invitation
+// returns one delay later instead.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomWait","GLOBAL",1)
+  Global("ED#E2Friend","GLOBAL",20)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomWait","GLOBAL",0)
+    RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
 // =============================================================================
 // FRIENDSHIP TIMER. Runs when the romance blocks above did not fire: no
 // romance, or its next gate is closed. Blocked while a romance talk (odd
-// ED#E2Rom) or an aftermath talk (odd ED#E2After) is ready.
+// ED#E2Rom) or an aftermath talk (odd ED#E2After) is ready. Raising the
+// counter also releases a held-back invitation (ED#E2RomWait, see above).
 // =============================================================================
 
 // Talks 1-5: any time.
@@ -382,6 +405,7 @@ IF
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
+    SetGlobal("ED#E2RomWait","GLOBAL",0)
 END
 
 // Talks 6-10: once the order has summoned her (ED#E2Quest >= 1).
@@ -419,6 +443,7 @@ IF
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
+    SetGlobal("ED#E2RomWait","GLOBAL",0)
 END
 
 // =============================================================================

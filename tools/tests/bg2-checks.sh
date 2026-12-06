@@ -44,17 +44,31 @@ has() { # FILE FIXED-STRING DESCRIPTION
 hasnot() { # FILE FIXED-STRING DESCRIPTION
   ! /usr/bin/grep -qF "$2" "$1" || { echo "check: $3"; FAILED=1; }
 }
+# One script block (IF ... END) of a decompiled .baf holds a line that is exactly
+# LINE (blanks around it and WeiDU's trailing "// comment" ignored) and a line
+# containing FIXED-STRING.
+block_has() { # FILE LINE FIXED-STRING DESCRIPTION
+  /usr/bin/awk -v a="$2" -v b="$3" '
+    /^IF/ { ina = 0; inb = 0 }
+    { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t); if (t == a) ina = 1; if (index($0, b)) inb = 1 }
+    /^END/ { if (ina && inb) found = 1 }
+    END { exit !found }' "$1" || { echo "check: $4"; FAILED=1; }
+}
 
 # --- The order's hearing (Task 5 review fixes) -------------------------------
 # a. Ser Aldric is created again while he is missing and not dead; if he dies
 #    before the hearing the quest ends as a win.
 has "$E2" '!InMyArea("ED#ACCU")'          "ED#E2.BCS: the accuser is not re-created when missing"
 has "$E2" '!Dead("ED#ACCU")'              "ED#E2.BCS: accuser creation does not check his death"
-has "$E2" 'Dead("ED#ACCU")'               "ED#E2.BCS: no win when the accuser dies before the hearing"
+block_has "$E2" 'Dead("ED#ACCU")' 'SetGlobal("ED#E2AccuDead","GLOBAL",1)' \
+  "ED#E2.BCS: no win block (un-negated Dead(\"ED#ACCU\")) when the accuser dies before the hearing"
 has "$J"  'Global("ED#E2AccuDead","GLOBAL",1)' "ED#E2J: no line for the accuser's death"
 #    The same if Prelate Wessalen dies before the hearing.
 has "$E2" 'Dead("hprelate")'              "ED#E2.BCS: no win when the Prelate dies before the hearing"
 has "$J"  'Global("ED#E2PrelateDead","GLOBAL",1)' "ED#E2J: no line for the Prelate's death"
+#    The accuser is not created once the Prelate is dead (Task 6 review fix c).
+block_has "$E2" '!Dead("hprelate")' 'CreateCreature("ED#ACCU"' \
+  "ED#E2.BCS: the accuser is created even when the Prelate is dead"
 # b. One page at a time: a latch while one is out, and a page away from Elara leaves.
 has "$E2"   'Global("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: no page-sent latch"
 has "$E2"   'SetGlobal("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: the page-sent latch never resets"
@@ -73,7 +87,16 @@ done
 [ "$ENTRIES" = 18 ] || { echo "check: ED#E2J has $ENTRIES romance entry states (want 18)"; FAILED=1; }
 has "$J" 'SetGlobal("ED#E2RomActive","GLOBAL",1)' "ED#E2J: no romance-start reply"
 ENDS=$(/usr/bin/grep -c 'SetGlobal("ED#E2RomActive","GLOBAL",2)' "$J")
-[ "$ENDS" -ge 6 ] || { echo "check: ED#E2J has $ENDS kind romance endings (want 6, talks 1-6)"; FAILED=1; }
+[ "$ENDS" -ge 8 ] || { echo "check: ED#E2J has $ENDS kind romance endings (want 8: talks 1-6, talk 14 paladin and fallen)"; FAILED=1; }
+# Talk 14 "Not tonight" (Task 6 review fix a): a friendship talk plays before
+# the invitation returns (ED#E2RomWait), or one extra delay once none is left.
+has "$J" 'SetGlobal("ED#E2RomWait","GLOBAL",1)' "ED#E2J: \"Not tonight\" does not hold back the invitation"
+block_has "$E2" 'Global("ED#E2RomWait","GLOBAL",0)' 'IncrementGlobal("ED#E2Rom","GLOBAL",1)' \
+  "ED#E2.BCS: the romance timer does not wait for ED#E2RomWait 0"
+block_has "$E2" 'SetGlobal("ED#E2RomWait","GLOBAL",0)' 'IncrementGlobal("ED#E2Friend","GLOBAL",1)' \
+  "ED#E2.BCS: raising the friendship counter does not release the invitation"
+block_has "$E2" 'Global("ED#E2Friend","GLOBAL",20)' 'SetGlobal("ED#E2RomWait","GLOBAL",0)' \
+  "ED#E2.BCS: the invitation never returns once the friendship talks are done"
 has "$J" 'FadeToColor('                    "ED#E2J: no fade to black for the bedroll"
 has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"
 has "$J" 'Global("ED#E2RomBye","GLOBAL",1)' "ED#E2J: no withdrawal line"

@@ -175,6 +175,8 @@
 @2196 = ~(She draws you down beside her and pulls the blanket over you both. The fire settles into embers, and the camp goes quiet around you.)~
 @2197 = ~(She laughs softly.) I have never been surer of anything. Except perhaps that my stew is terrible. (She tugs your hand.) Come here.~
 @2198 = ~(She smiles, and there is no hurt in it.) Then not tonight. The offer does not run out, <CHARNAME>. I will ask again.~
+@2199 = ~Elara... I would rather we stayed as we are. Can you forgive me?~
+@2200 = ~(She is quiet for a long moment. Then she nods, and her fingers close around yours once, gently, before letting go.) There is nothing to forgive, <CHARNAME>. I asked because I wanted to know, and now I know. (A small, crooked smile.) I am still your friend, and I will still stand at your back. That does not change, and it never will.~
 
 // --- Talk 15: afterwards ---
 @2220 = ~(Elara falls into step beside you, and for a while she only smiles at the road.) I keep waiting to feel guilty. About that night. Every squire's tale says I should. (She laughs.) I do not. I feel as though I have come home.~
