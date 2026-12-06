@@ -22,12 +22,14 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
 // The order's hearing: creates ED#MSGR and ED#ACCU, appends states to ED#E2J,
 // HPRELATE and KELDORJ (vanilla states are left untouched).
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
+// The romance (18 talks): appends states to ED#E2J only.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
   COMPILE_BAF_TO_BCS
 
-// Override script: schedules the friendship (and romance) talks.
+// Override script: schedules the friendship, romance and aftermath talks.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/baf/ED#E2.baf~
 
 // -----------------------------------------------------------------------------

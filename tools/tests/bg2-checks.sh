@@ -54,5 +54,28 @@ has "$E2"   'Global("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: no page-sent latch"
 has "$E2"   'SetGlobal("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: the page-sent latch never resets"
 has "$MSGR" '!InMyArea("ED#E2")'          "ED#MSGR.BCS: a page away from Elara does not leave"
 
+# --- Romance (Task 6) -----------------------------------------------------------
+# 18 talks: exactly one entry state of ED#E2J per odd ED#E2Rom 1..35.
+ENTRIES=0
+n=1
+while [ $n -le 35 ]; do
+  c=$(/usr/bin/grep -c "^IF ~ *Global(\"ED#E2Rom\",\"GLOBAL\",$n)" "$J")
+  [ "$c" = 1 ] || { echo "check: ED#E2J has $c entry states for ED#E2Rom $n (want 1)"; FAILED=1; }
+  ENTRIES=$((ENTRIES + c))
+  n=$((n + 2))
+done
+[ "$ENTRIES" = 18 ] || { echo "check: ED#E2J has $ENTRIES romance entry states (want 18)"; FAILED=1; }
+has "$J" 'SetGlobal("ED#E2RomActive","GLOBAL",1)' "ED#E2J: no romance-start reply"
+ENDS=$(/usr/bin/grep -c 'SetGlobal("ED#E2RomActive","GLOBAL",2)' "$J")
+[ "$ENDS" -ge 6 ] || { echo "check: ED#E2J has $ENDS kind romance endings (want 6, talks 1-6)"; FAILED=1; }
+has "$J" 'FadeToColor('                    "ED#E2J: no fade to black for the bedroll"
+has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"
+has "$J" 'Global("ED#E2RomBye","GLOBAL",1)' "ED#E2J: no withdrawal line"
+has "$E2" 'IncrementGlobal("ED#E2Rom","GLOBAL",1)' "ED#E2.BCS: the romance counter is never raised"
+has "$E2" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E2.BCS: no withdrawal"
+for g in Aerie Anomen Jaheira Viconia Neera Dorn Rasaad Hexxat; do
+  has "$E2" "\"${g}RomanceActive\"" "ED#E2.BCS: withdrawal does not check ${g}RomanceActive"
+done
+
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

@@ -1,0 +1,228 @@
+// Elara's romance in Shadows of Amn (ED#E2J, bg2/dlg/romance.d).
+// Range @1800-@2499 is reserved for this file: talk N uses @1800 + 30*(N-1);
+// the romance-start reply (friendship talk 1) and the withdrawal use @2400+.
+// Text only. The bedroll scene is implied and fades to black.
+
+// =============================================================================
+// Growing (talks 1-6)
+// =============================================================================
+
+// --- Talk 1: the stew ---
+@1800 = ~(Elara hands you a bowl, then hovers.) You ate all of it last night. Nobody eats all of my cooking, <CHARNAME>. Not even Squire Melvin, and Melvin eats boot leather on a dare.~
+@1801 = ~It was good. Truly.~
+@1802 = ~I ate it because you made it.~
+@1803 = ~I was hungry, Elara. Nothing more to it.~
+@1804 = ~(She laughs.) It was not good, and we both know it. But you are kind to lie so well. (She sits beside you, a little closer than she needs to.) I think I will keep cooking for you, if only to see how long you can keep it up.~
+@1805 = ~(Her cheeks color, and for once she has nothing quick to say.) Oh. (A pause.) Then I shall have to learn to make something worth eating. That is a terrible responsibility to put on a squire.~
+@1806 = ~(She nods, and something in her face settles, gently.) Of course. Forgive me, I read too much into a bowl of stew. (She smiles, and means it.) I am glad you were hungry. Friends feed each other. That is enough.~
+@1807 = ~I should say my prayers before the watch. (She hesitates at the edge of the firelight.) Good night, <CHARNAME>. Sleep well.~
+@1808 = ~I still say my prayers before the watch, out of habit, though no one answers now. Tonight I think I will add a word of thanks for full bowls. (She hesitates.) Good night, <CHARNAME>.~
+
+// --- Talk 2: the scar ---
+@1830 = ~(Elara catches you looking at her cheek, and her hand rises to the thin scar there before she can stop it.) It is not pretty, I know. My father wept when he saw it. A blacksmith who has burned himself a thousand times, and he wept.~
+@1831 = ~I was not thinking it was ugly. I was thinking it suits you.~
+@1832 = ~May I? (Reach out to touch the scar.)~
+@1833 = ~I am sorry. I did not mean to stare.~
+@1834 = ~Suits me? (She laughs in surprise.) A reminder of the worst day of my life, and you say it suits me. (Softer.) Perhaps it does. It reminds me what I am for. I would rather wear that on my face than hide it.~
+@1835 = ~(She goes very still. Then she nods, and your fingertips find the scar, rough and pale against her skin.) No one has ever asked. They look, or they look away. (Her voice is not quite steady.) Thank you for asking.~
+@1836 = ~No, do not be sorry. Everyone stares. (She lowers her hand.) You are a good friend to notice and not make a fuss of it. That is rarer than you would think.~
+@1837 = ~I say the names of the seven every night. Tonight... tonight I think I will not feel quite so alone saying them.~
+@1838 = ~The order took my tabard, and Torm took his blessing, but this is still mine. So are the seven. (She lowers her hand.) I am glad someone can look at it without flinching.~
+
+// --- Talk 3: the night watch ---
+@1860 = ~(You share the night watch. Elara sits with her sword across her knees, watching the stars rather than the dark.) Do you ever think about after, <CHARNAME>? When the fighting is done, if it is ever done. What do you want?~
+@1861 = ~A quiet place. Somewhere no one has heard of Bhaal.~
+@1862 = ~I have not dared to think that far. What do you want?~
+@1863 = ~I think we should keep our minds on the watch, Elara. And on the road.~
+@1864 = ~(She smiles at the stars.) That sounds lovely. A small house with a door that sticks, and a garden full of things that will not grow. I would visit. (She glances at you, then away.) If I were invited.~
+@1865 = ~Me? (She considers.) I used to want a knighthood and a great hall full of banners. Now I think I want smaller things. Mornings without blood. A kitchen I am not banned from. (Quietly.) Good company.~
+@1866 = ~(She straightens, and for a moment the squire is back.) You are right, of course. The watch is no place for daydreams. (Lighter.) Still, I am glad it is you I keep it with.~
+@1867 = ~My father used to say the stars are the gauntlets of Torm's knights, keeping watch so the rest of us can sleep. Sleep, if you like. I will wake you.~
+@1868 = ~I used to think Torm watched through the stars. I am not sure he watches me any more. (She shifts a little closer.) But someone does. That helps more than I expected.~
+
+// --- Talk 4: more than a squire ought ---
+@1890 = ~<CHARNAME>, may I say something foolish? I have been rehearsing it for three days, and it has not got any less foolish. (She takes a breath.) I think about you more than a squire of the order ought to think about anyone. There. It is said.~
+@1891 = ~I think about you too, Elara.~
+@1892 = ~Does Torm forbid it?~
+@1893 = ~You are dear to me, Elara, but as a friend.~
+@1894 = ~(Relief and fright cross her face together.) You do? Torm's gauntlet. I had a whole speech ready for when you laughed at me. (She laughs instead, shakily.) I do not know what to do with this, <CHARNAME>. I only know I do not want to put it down.~
+@1895 = ~No. Torm asks for duty, honesty and courage, not an empty heart. Knights of the order marry; half the great houses of Athkatla have one at the table. (She looks down.) It is not Torm I am afraid of. It is that one day I will want you more than my duty, and have to choose.~
+@1896 = ~(She is quiet for a moment, then nods firmly.) Then a friend you shall have, and a good one. I would rather have that honestly than anything else falsely. (A small, crooked smile.) And I will stop making you eat my cooking out of pity.~
+@1897 = ~I will be honest with you, always. That is the one vow I am sure of. The rest... we will find out together, I think.~
+@1898 = ~I have no vows left to break, it seems. That should make this easier. It does not. (She smiles crookedly.) Be patient with me, <CHARNAME>.~
+
+// --- Talk 5: her father's charm ---
+@1920 = ~(Elara presses something small into your hand: a tiny iron gauntlet on a leather cord, worn smooth.) My father made it the night before I left Elturel. Torm's gauntlet, for protection. I have worn it every day since. I want you to have it.~
+@1921 = ~I cannot take this, Elara. It is yours.~
+@1922 = ~(Tie it around your neck.) I will wear it every day.~
+@1923 = ~This is too much. Keep it, and keep me as a friend.~
+@1924 = ~That is the point. (She closes your fingers over it.) It has kept me safe for years. I would rather it kept you safe now. I have my shield. You have... well. You have a great many people who want you dead.~
+@1925 = ~(She watches you tie the cord, and her eyes are bright.) There. Now my father's work protects the person I... (She stops herself, laughing.) The person I travel with. Yes. That is what I was going to say.~
+@1926 = ~(She takes it back, slowly, and loops it over her own neck again.) As you wish. (She manages a smile.) A friend's protection is worth more than iron anyway.~
+@1927 = ~I will pray for you tonight, as I always do. But I will sleep better knowing a little of Elturel goes with you.~
+@1928 = ~My prayers may not be heard now. But my father's hands made that, and his love does not need a god's permission. Let it keep you.~
+
+// --- Talk 6: what are we? ---
+@1950 = ~<CHARNAME>, I am a plain-spoken woman, and I have been very bad at it lately. So I will ask plainly. What are we, you and I? Companions? Friends? Something more? I would like to know where I stand before I trip over it.~
+@1951 = ~Something more. If you want it to be.~
+@1952 = ~I do not know yet. But I would like to find out, with you.~
+@1953 = ~Friends, Elara. I am sorry.~
+@1954 = ~(A slow smile spreads across her face, the kind she usually keeps behind her shield.) I want it to be. Torm help me, I want it very much.~
+@1955 = ~(She nods, thoughtfully.) That is an honest answer, and I would rather have it than a pretty one. Then we find out. Together. (She grins.) I warn you, I am a very slow learner at everything except swordplay.~
+@1956 = ~(She takes the words as she would take a blow on her shield: squarely, without flinching.) Thank you for telling me true. It hurts a little, and it will stop hurting. (She squeezes your arm.) Friends, then. The best kind.~
+@1957 = ~Whatever the order thinks, I have not broken a single Tenet by asking. I checked. Twice.~
+@1958 = ~Once I would have asked the order's permission for this. Now I am asking only you. It is frightening. It is also, I think, rather wonderful.~
+
+// =============================================================================
+// Flirting (talks 7-13). Closing lines: before the hearing, won, fallen.
+// =============================================================================
+
+// --- Talk 7: sparring ---
+@1980 = ~(Elara tosses you a practice stick and takes up one of her own, grinning.) On guard, <CHARNAME>. I have watched you fight for months, and you drop your left shoulder when you are tired. I intend to take shameless advantage of it.~
+@1981 = ~Shameless? From a paladin?~
+@1982 = ~Then I will have to keep you too busy to notice.~
+@1983 = ~What do I get if I win?~
+@1984 = ~Torm values courage, not modesty. (She feints, laughing, and taps your shoulder.) There! Left shoulder. I told you.~
+@1985 = ~(She is fast; you are faster, just. For a while there is only the crack of wood and her laughter. When you finally disarm her she is flushed and grinning.) Again. No, wait, let me breathe first. You are much too good at that.~
+@1986 = ~(She lowers her stick and considers you with mock gravity.) If you win, I will cook you supper. (A beat.) If I win, I will also cook you supper. I am afraid there is no escaping it.~
+@1987 = ~(She leans on her stick, breathing hard.) The knights in the hall would be scandalized. A squire laughing in the drill yard. (She grins.) Let them be.~
+@1988 = ~(She leans on her stick, breathing hard.) The Prelate said I should learn on the road. I do not think this is what he meant. (She grins.) I am learning anyway.~
+@1989 = ~(She leans on her stick, breathing hard.) No more drill yard for me, and no more knights to scold me for laughing in it. (She grins.) I find I do not miss them much, as long as I have a partner.~
+
+// --- Talk 8: the serving maid ---
+@2010 = ~(Elara has been watching a serving maid lean very low over your table to refill your cup.) She has refilled that cup three times, <CHARNAME>. It was full the second time. I counted.~
+@2011 = ~Are you jealous, Elara?~
+@2012 = ~I only had eyes for the paladin across the table.~
+@2013 = ~Perhaps I should ask her to stop.~
+@2014 = ~Jealous? A paladin of Torm, jealous of a serving maid? (She takes a long drink.) Yes. Terribly. It is not a virtue, and I am working on it. Very slowly.~
+@2015 = ~(She chokes on her ale.) That... (She coughs.) That was shameless, and I am going to remember it for a very long time.~
+@2016 = ~(She laughs.) No, let her be, she is only doing her work. (She reaches across and takes your hand, very deliberately, where the whole room can see.) There. Now she knows.~
+@2017 = ~(Still holding your hand.) Half of Athkatla will be telling the order about this by morning. I find I do not care as much as I should.~
+@2018 = ~(Still holding your hand.) The order has heard every rumor there is about us, and I am still standing. Let them have one more, and a true one.~
+@2019 = ~(Still holding your hand.) The order cannot cast me out twice. I may hold your hand in any tavern I please.~
+
+// --- Talk 9: the order's eyes ---
+@2040 = ~(Elara is frowning at nothing.) A knight of the order passed us in the street today. Ser Ilvane. He saw how close we were walking, and he looked at me the way my father looks at a cracked blade.~
+@2041 = ~Let him look. You have done nothing wrong.~
+@2042 = ~Does it matter what he thinks?~
+@2043 = ~If this is going to cost you, Elara, tell me.~
+@2044 = ~I know. In my head I know it. (She presses a hand to her chest.) But in here I am still seventeen, kneeling in the temple, terrified of disappointing everyone. That girl does not know what to do with you.~
+@2045 = ~It should not. It does. The order was going to be my whole life, <CHARNAME>. I do not know how to stop wanting its good opinion. (Softly.) I only know I will not trade you for it.~
+@2046 = ~(She looks at you for a long moment.) It might. I think it will. (She takes your hand.) And I am telling you, as you asked, so that you know I chose it with my eyes open.~
+@2047 = ~Whatever the order decides about me, I want it to decide on the truth. So I will not hide you. Not from them, not from anyone.~
+@2048 = ~The order kept me. I am grateful, and I will be a good squire. But some knights will never forgive me for it. I have decided I can live with that.~
+@2049 = ~They have already decided about me. It still stings when one of them looks at me like that. (She lifts her chin.) Less every day.~
+
+// --- Talk 10: the reel ---
+@2070 = ~(Somewhere nearby a fiddler strikes up a reel. Elara's foot is tapping before she notices it.) Oh, I love this one. They played it at every harvest fair in Elturel. (She looks at you, suddenly shy.) Dance with me? I should warn you, I dance the way I cook.~
+@2071 = ~Then I will be ready to catch you.~
+@2072 = ~I do not know the steps.~
+@2073 = ~(Bow.) My lady.~
+@2074 = ~(She pulls you into the reel. She is terrible: eager, fast and almost always on the wrong foot. She treads on you twice and laughs so hard she has to stop.) I did warn you!~
+@2075 = ~Neither do I, not properly. (She takes both your hands.) The trick is to go round in a circle and laugh when you go wrong. That is all Elturel ever did.~
+@2076 = ~(She curtsies, an odd thing in plate armor, and dissolves into giggles halfway down.) "My lady." No one has ever called me that. Say it again some time. (She takes your hand.) Come on.~
+@2077 = ~(Breathless, still holding your hands when the music stops.) I have not danced since I took my vows. I had forgotten I liked it.~
+@2078 = ~(Breathless, still holding your hands when the music stops.) A squire of the Radiant Heart dancing a harvest reel in the street. If the order could see me now. (She laughs.) I hope it can.~
+@2079 = ~(Breathless, still holding your hands when the music stops.) When they cast me out I thought I had lost every good thing. And here I am, dancing. (She laughs, and her eyes are wet.) Torm, or someone, has a sense of humor.~
+
+// --- Talk 11: the kiss ---
+@2100 = ~(Elara stops you with a hand on your arm, away from the others. She opens her mouth to speak, closes it, then simply leans in and kisses you, quick and fierce and a little clumsy. When she pulls back her face is scarlet.) I... had a speech. I forgot the speech.~
+@2101 = ~(Kiss her back.)~
+@2102 = ~I liked that better than any speech.~
+@2103 = ~Elara. You took the initiative.~
+@2104 = ~(This time she does not pull away so fast. When she does, she is smiling against your cheek.) Oh. Yes. That is much better than the speech.~
+@2105 = ~(She laughs, still scarlet.) Good, because it was a terrible speech. It had three Tenets in it, and a list.~
+@2106 = ~(She lifts her chin.) Torm favors the bold. I have been waiting a tenday for you to do it, and patience is a virtue I am still practicing.~
+@2107 = ~(She touches her lips, wondering.) I should go and pray. I do not think I will manage to concentrate on a single word.~
+@2108 = ~(She touches her lips, wondering.) I promised the order I would give it no cause for regret. I do not think this counts. I hope it does not.~
+@2109 = ~(She touches her lips, wondering.) No one to answer to for this but myself. And you. (She smiles.) I find I like that very much.~
+
+// --- Talk 12: love or heresy ---
+@2130 = ~<CHARNAME>, may I tell you something I have not even told Torm? Last night at my prayers I realized I had spent the whole time asking him to keep you safe. Not the seven. Not the order. You. I do not know if that is love or heresy.~
+@2131 = ~Maybe it is both. Maybe Torm does not mind.~
+@2132 = ~I pray for you too, in my own way.~
+@2133 = ~Do you want me to step back, Elara?~
+@2134 = ~(She laughs softly.) Torm is the god of duty. I think he understands wanting to protect someone more than anything. Perhaps that is all love is, for a paladin. A duty you chose.~
+@2135 = ~(She looks at you, startled, then warm.) Do you? (She leans her head on your shoulder.) Then we are two fools praying for each other. I can think of worse things to be.~
+@2136 = ~(Quickly.) No. No, that is not what I meant at all. (She catches your hand.) I am afraid of how much this matters to me, not sorry that it does. Please do not step back.~
+@2137 = ~If the order ever calls me to account for this, I want to be able to say I was honest with Torm about it. So I tell him. Every night. He has not struck me down yet.~
+@2138 = ~The order let me keep my oath. I keep wondering whether it knew how much of my heart you already had. (She smiles.) Perhaps it did, and judged anyway.~
+@2139 = ~I pray, and no one answers. But I still pray for you. If anyone is listening, I want them to know your name.~
+
+// --- Talk 13: the choice ---
+@2160 = ~(Elara has been sharpening the same stretch of blade for some time.) I keep thinking about the order making me choose. Between my oath and you. I used to think I knew the answer. I used to think it would be easy.~
+@2161 = ~I would never ask you to choose.~
+@2162 = ~What would you choose?~
+@2163 = ~Whatever you choose, I will understand.~
+@2164 = ~I know. That is exactly why I love you. (She freezes.) I... said that. Aloud. (A shaky laugh.) Well. It is true, so I will not take it back.~
+@2165 = ~(She sets down the whetstone.) I would choose to tell the truth, to them and to you. That I love you, and that it has made me a better paladin, not a worse one. If that is not enough for them, it will have to be enough for me.~
+@2166 = ~(She shakes her head.) You should not have to understand. You should be loved without conditions, <CHARNAME>. (Quietly.) I love you. There. Now it is not a choice any more, only a fact.~
+@2167 = ~Whatever comes, I will stand before the Prelate with my head up. He will hear the truth from me, all of it.~
+@2168 = ~The order has had its say about us, and I kept both my oath and you. I do not intend to waste that gift. Not one day of it.~
+@2169 = ~The order made me choose, in the end, and I chose. I would choose the same tomorrow. (She smiles.) That is what I wanted you to know.~
+
+// =============================================================================
+// Her bedroll (talks 14-18, after the hearing). Paladin (2) or fallen (3).
+// =============================================================================
+
+// --- Talk 14: the invitation (fades to black) ---
+@2190 = ~(The fire has burned low, and the others are asleep or pretending to be. Elara sits beside you, unbuckling her vambraces one by one, not looking at you.) Everyone has had an opinion about us, <CHARNAME>. The knights, the city, the order. (She sets the last piece of armor down.) This is mine.~
+@2191 = ~I am still a paladin of Torm. I asked him last night if this was wrong, and the only answer I felt was warmth. (She holds out her hand.) Come to my bedroll. Stay with me tonight.~
+@2192 = ~I have no order left to forbid me, and no god left to ask. Only my own heart, and it has never been clearer. (She holds out her hand.) Come to my bedroll. Stay with me tonight.~
+@2193 = ~(Take her hand.)~
+@2194 = ~Are you sure, Elara?~
+@2195 = ~Not tonight. Ask me again another time.~
+@2196 = ~(She draws you down beside her and pulls the blanket over you both. The fire settles into embers, and the camp goes quiet around you.)~
+@2197 = ~(She laughs softly.) I have never been surer of anything. Except perhaps that my stew is terrible. (She tugs your hand.) Come here.~
+@2198 = ~(She smiles, and there is no hurt in it.) Then not tonight. The offer does not run out, <CHARNAME>. I will ask again.~
+
+// --- Talk 15: afterwards ---
+@2220 = ~(Elara falls into step beside you, and for a while she only smiles at the road.) I keep waiting to feel guilty. About that night. Every squire's tale says I should. (She laughs.) I do not. I feel as though I have come home.~
+@2221 = ~So do I.~
+@2222 = ~No regrets, then?~
+@2223 = ~You were very brave.~
+@2224 = ~(She bumps her shoulder against yours, armor clanking.) Good. Then we are both home, wherever we happen to be standing.~
+@2225 = ~One. I burned breakfast the next morning, and you ate it anyway, and I nearly cried. That is not a regret, exactly. It is only embarrassing.~
+@2226 = ~(She flushes to the ears.) Brave! I was shaking like a leaf. (A grin.) But yes. I think I was. Thank you for noticing.~
+@2227 = ~I prayed at dawn, the way I always do. Torm's warmth was there, the same as ever. He did not turn his face from me. I do not think he ever meant to.~
+@2228 = ~I prayed at dawn, out of habit, and heard nothing, as always now. But I did not feel alone. (She takes your hand.) That is new.~
+
+// --- Talk 16: love with its boots on ---
+@2250 = ~<CHARNAME>, Melvin once asked me if paladins are allowed to love. I gave him the order's answer: only if it does not come before duty. I have been thinking about whether that is true. About what you are to me, set against what I swore.~
+@2251 = ~And what did you decide?~
+@2252 = ~I would never want to come before your duty.~
+@2253 = ~Does it have to be one or the other?~
+@2254 = ~That I was asking the wrong question. Duty is not the opposite of love. It is love with its boots on, getting up in the dark to do what needs doing.~
+@2255 = ~I know. That is why you never will. (She smiles.) You make me want to be better at my duty, not worse. In every fight I am fighting for someone now, not only for an oath.~
+@2256 = ~No. I think the knights who say so are afraid. Love is a vow too, <CHARNAME>, made without a temple or a priest. I mean to keep both.~
+@2257 = ~I am still Torm's, and I am yours. I used to think that was a contradiction. Now I think it is simply who I am.~
+@2258 = ~I have no oath to Torm left to keep. What I have is my own word, and you. It is enough to build a life on. I am sure of that now.~
+
+// --- Talk 17: the future ---
+@2280 = ~(Elara watches you across the fire.) Your blood will bring you trouble for the rest of your life, <CHARNAME>. Irenicus, the other children of Bhaal, whatever comes after. I want you to know I have thought about that. Properly. Not with my heart, with my head.~
+@2281 = ~And what did your head say?~
+@2282 = ~You can still walk away. I would not blame you.~
+@2283 = ~When this is over, where would you go?~
+@2284 = ~That it does not care. (She laughs.) My head has been overruled. I will stand beside you through all of it, as long as you will have me.~
+@2285 = ~I know you would not. That is one of the reasons I will not. (She reaches over and takes your hand.) I could not save that caravan. I will not walk away from you.~
+@2286 = ~Home, I think. Elturel. I want you to meet my father. He will scowl at you, and feed you, and ask about your intentions. (She grins.) Then he will make you something at the forge, because that is how he tells people he loves them.~
+@2287 = ~One day I will have to tell the order that I mean to follow you wherever this goes. I think the Prelate already knows. He has eyes.~
+@2288 = ~The order has closed its doors to me, but my father never will. He will be proud of me, I think, fallen or not. Especially once he meets you.~
+
+// --- Talk 18: her vow ---
+@2310 = ~(Elara kneels in front of you, the way she knelt before Torm's statue the day you found her in the hall.) No, do not laugh. I want to do this properly. I have made one great vow in my life and kept it as well as I could. I want to make another.~
+@2311 = ~(Take her hands.) I am listening.~
+@2312 = ~Elara, you do not need to kneel to me.~
+@2313 = ~Then I will make one too.~
+@2314 = ~I swear to stand beside you, in battle and in peace, in good fortune and in bad, and to tell you the truth even when it costs me. Not because anyone commands it. Because I choose it.~
+@2315 = ~(She smiles up at you.) I know. I kneel because it is how I make vows. You may stand me up when I am done. (She takes your hands.) I swear to stand beside you, in battle and in peace, and to tell you the truth even when it costs me. Not because anyone commands it. Because I choose it.~
+@2316 = ~(Her eyes shine.) Then we will swear together. (She takes your hands.) I swear to stand beside you, in battle and in peace, and to tell you the truth even when it costs me. Not because anyone commands it. Because I choose it.~
+@2317 = ~(She rises.) Torm heard my first vow. I think he heard this one too, and I do not think he minds sharing. (She laughs.) Now. Shall I make us supper to celebrate?~
+@2318 = ~(She rises.) No god heard that one but you. That is as it should be; it was meant for you. (She laughs.) Now. Shall I make us supper to celebrate?~
+
+// =============================================================================
+// Romance start (friendship talk 1) and withdrawal
+// =============================================================================
+@2400 = ~Say them aloud, then. I could listen to you all night, Elara.~
+@2401 = ~(She looks up, startled, and a slow color climbs her cheeks.) All night? That is a great many Tenets. (She ducks her head, smiling.) But I will remember you said it. I think I will remember it for quite a while.~
+@2410 = ~(Elara finds you alone, and her smile is careful.) I have seen how things are between you and someone else in this company, <CHARNAME>. No, do not explain. Hearts go where they go; I of all people know that. (She squeezes your hand once and lets it go.) I will step back. I would rather be your friend with my whole heart than stand between you and your happiness.~
