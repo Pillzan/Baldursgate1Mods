@@ -247,6 +247,10 @@ done
 trans_check "$J" "ED#E2J: interjection 7's follow-up lines do not check IsValidForPartyDialogue" \
   "Arise, Sir Anomen" 'Global("ED#E2Quest","GLOBAL",3)' 'IsValidForPartyDialogue("ED#E2")' 'GOTO '
 
+# Her CRE has no default script. DPLAYER2 there would start the leave-party
+# dialogue (ED#E2P) as soon as she is created, before she ever joined.
+python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_script= >/dev/null ||
+  { echo "check: ED#E2.CRE has a default script (want none)"; FAILED=1; }
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

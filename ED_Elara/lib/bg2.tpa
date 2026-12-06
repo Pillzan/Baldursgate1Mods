@@ -123,7 +123,10 @@ CREATE CRE ~ED#E2~
   WRITE_SHORT 0x242 60          // morale recovery time
   WRITE_LONG  0x244 0           // kit: none (true Paladin)
   WRITE_ASCII 0x248 ~ED#E2~ #8     // override script (bg2/baf/ED#E2.baf)
-  WRITE_ASCII 0x268 ~DPLAYER2~ #8  // default script (as vanilla BG2 NPCs)
+  // Default script: none. DPLAYER2 must not be set here: its first block runs
+  // on any creature out of the party and starts the leave-party dialogue
+  // (ED#E2P). The engine gives her DPLAYER2 itself when she joins.
+  WRITE_ASCII 0x268 ~~ #8          // default script: none
   WRITE_BYTE  0x270 128         // EA: NEUTRAL
   WRITE_BYTE  0x271 1           // GENERAL: HUMANOID
   WRITE_BYTE  0x272 1           // RACE: HUMAN
