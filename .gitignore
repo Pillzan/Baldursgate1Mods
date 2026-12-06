@@ -1,0 +1,4 @@
+dist/
+tools/dl/
+.DS_Store
+__pycache__/

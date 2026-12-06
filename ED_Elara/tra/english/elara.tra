@@ -1,0 +1,36 @@
+// Dialogue strings for Elara Dawnshield (ED#ELARA, ED#ELARP, ED#ELARJ).
+
+// --- First encounter (ED#ELARA) ---
+@100  = ~Well met, traveler. Forgive me for intruding, but you seem to be preparing for a journey. Are you leaving Candlekeep?~
+@101  = ~Yes. Though I am not entirely certain where the road will take me.~
+@102  = ~Perhaps. Why do you ask?~
+@103  = ~That is none of your concern.~
+@104  = ~Few journeys begin with such certainty. I have found that the road often reveals our purpose before we discover it ourselves.~
+@105  = ~My name is Elara Dawnshield, a servant of Torm. I intend to travel north, but with all the reports of bandit attacks, I would welcome trustworthy company.~
+@106  = ~Of course. Forgive my curiosity. May your travels be safe.~
+
+// --- Recruitment offer ---
+@110  = ~I have sworn to protect those who cannot protect themselves, though lately I have found that one sword is seldom enough.~
+@111  = ~Perhaps we could travel together. You would have my sword and my shield, should you wish it.~
+@112  = ~A paladin at my side? I could certainly do worse. You are welcome to join me.~
+@113  = ~Then you have my sword, my shield, and my word. I shall not disappoint you.~
+@114  = ~I would rather travel without you, for now.~
+@115  = ~Very well. Should you reconsider, I shall be here a while longer. May Torm watch over you.~
+
+// --- Subsequent encounter (not yet recruited) ---
+@120  = ~Well met again. Have you reconsidered my offer?~
+
+// --- Dismissal (ED#ELARP) ---
+@130  = ~You wish for us to part ways? Very well. I respect your decision, though I had hoped our journey would be longer.~
+@131  = ~No, I spoke in haste. Stay with me.~
+@132  = ~Yes. Wait for me here.~
+@133  = ~Yes. Go to the Friendly Arm Inn and wait for me there.~
+@134  = ~Then I shall remain here. Seek me out, should you have need of my sword.~
+@135  = ~The Friendly Arm Inn, then. I shall wait for you there. May Torm watch over you.~
+@136  = ~Gladly. Let us continue, then.~
+
+// --- After dismissal (ED#ELARP) ---
+@140  = ~You have returned. Do you wish me to travel with you once more?~
+@141  = ~Yes. Rejoin me, Elara.~
+@142  = ~Not yet. Wait here a while longer.~
+@143  = ~I shall be here, should you need me.~

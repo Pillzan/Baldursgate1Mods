@@ -1,0 +1,26 @@
+// Elara's interjections into vanilla conversations (spoken from ED#ELARJ).
+// Text only.
+
+// TARNES 0 - the assassin at the Friendly Arm Inn
+@400 = ~(Elara leans close and speaks softly.) There is something false in this man's smile, <CHARNAME>. Keep your hand near your weapon.~
+
+// BASSIL 2 - Bassilus and his "family"
+@410 = ~Torm preserve us... Those are no kin of his. They are corpses, and he has made them dance. Whatever grief broke this man, it cannot excuse this.~
+
+// BRAGE 2 - Brage comes to his senses
+@420 = ~<CHARNAME>, look at him. Whatever drove him to this, the man before us now is horrified by it. Justice must be served, but let it be served by those who can tell a madman from a murderer.~
+
+// MULAHE 3 - Mulahey surrenders
+@430 = ~He yields, <CHARNAME>. I despise what he has done to the miners of Nashkel, but a surrender offered should be weighed before it is refused.~
+
+// NEB 2 - Neb boasts of murdering children
+@440 = ~(Elara's knuckles whiten on the bars.) Children. He killed children, and he laughs. If Torm grants me one mercy in this life, let it be that I am the one who sees this creature answer for it.~
+
+// TRANZI 7 - Tranzig surrenders
+@450 = ~He is a coward and a liar, but he is beaten. Let him talk, <CHARNAME>. What he knows may spare the next caravan on these roads.~
+
+// TAZOK 5 - the bandit captain who has preyed on the trade roads
+@460 = ~(Elara speaks through clenched teeth, barely above a whisper.) This is the man whose bandits butcher merchants on the roads. Play your part, <CHARNAME>. I will hold my tongue... for now.~
+
+// DAVAEO 0 - Davaeorn in the Cloakwood mines
+@470 = ~Righteous punishment? You keep men in chains beneath the earth and call it efficiency. Yes, Davaeorn. That is precisely why we have come.~

@@ -1,0 +1,84 @@
+// Elara-initiated talks with the player (ED#ELARJ). Text only.
+
+// --- Talk 1: Elturel and her father ---
+@200 = ~<CHARNAME>, may I ask you something? Candlekeep is a strange place to call home. All those books, and so few windows. Did you ever miss the open sky?~
+@201 = ~Sometimes. Why do you ask?~
+@202 = ~Not really. The library was all the world I needed.~
+@203 = ~I'd rather not talk about home right now.~
+@204 = ~I ask because I missed my father's forge, when I first left Elturel. The heat of it, the ringing of the hammer. I used to fall asleep to that sound.~
+@205 = ~He made horseshoes and plough-blades, mostly. Honest work. He used to say a good blade is just a horseshoe that forgot its manners.~
+@206 = ~He did not want me to take the vows. He said Torm already had plenty of swords, and only one daughter. He gave me his blessing anyway. I think that was the bravest thing I ever saw him do.~
+@207 = ~I understand. Forgive me. When you wish to speak of it, I will listen.~
+@208 = ~A library for a whole world? Then you will find this road very large indeed. I hope it treats you kindly.~
+
+// --- Talk 2: Torm and the vows ---
+@210 = ~You have watched me at prayer, <CHARNAME>. I suppose you are wondering what a paladin asks of her god.~
+@211 = ~Strength in battle, I would imagine.~
+@212 = ~Forgiveness, perhaps?~
+@213 = ~I hadn't given it much thought.~
+@214 = ~Strangely, almost never. Torm is the Loyal Fury, but it is the loyalty I pray for, not the fury. Anyone can find anger. Keeping faith with people when it is hard, that takes practice.~
+@215 = ~Closer than you might think. Torm himself failed once, and was forgiven, and rose again. Some of the older knights find that story uncomfortable. I find it the most hopeful thing in the faith.~
+@216 = ~That is fair. Most people don't, until they need someone to stand between them and the dark.~
+@217 = ~I do not ask you to share my faith. Only know that if you are ever in need, my oath does not care whether you pray.~
+
+// --- Talk 3: the scar ---
+@220 = ~You keep glancing at my cheek. It's all right. Most people do.~
+@221 = ~I didn't mean to stare. How did it happen?~
+@222 = ~It suits you. A warrior's mark.~
+@223 = ~Sorry. I'll mind my own business.~
+@224 = ~Bandits, on the road south of Elturel. A caravan I had sworn to protect. I would rather not say more, not yet. It is not a story with a good ending.~
+@225 = ~That is kind of you. I would trade it gladly for the lives that were lost that night. But that is a story for another day.~
+@226 = ~No need to apologize. One day I will tell you about it. Just not today.~
+
+// --- Talk 4 (Chapter 3+): the caravan ---
+@230 = ~These roads... Bandits everywhere, preying on merchants. It is like that night all over again.~
+@231 = ~You mentioned that night before. Will you tell me now?~
+@232 = ~We're putting a stop to them. That has to count for something.~
+@233 = ~Let's keep moving.~
+@234 = ~Twelve wagons. Pilgrims, a spice merchant and his two sons, a cooper. I had three men-at-arms and a great deal of confidence.~
+@235 = ~They came at dusk, out of a ravine I had judged too narrow for horses. I was wrong. I held the lead wagon. By the time I fought my way to the rear, it was over.~
+@236 = ~Seven dead. One of the boys was eleven. I still know their names. I say them every night, after my prayers.~
+@237 = ~It does. Each camp we break is one less ravine to fear. I keep telling myself that.~
+@238 = ~Of course. Forgive me. The road has a way of digging things up.~
+@239 = ~Thank you for listening, <CHARNAME>. I have not told that to anyone who was not a priest.~
+
+// --- Talk 5 (Chapter 3+): fear ---
+@240 = ~<CHARNAME>, may I ask you something difficult? Gorion died protecting you. How do you carry that?~
+@241 = ~Not well. Some days it is all I can think about.~
+@242 = ~By finding the ones responsible.~
+@243 = ~I don't. I've put it behind me.~
+@244 = ~Thank you for being honest. I think the ones who say they carry it easily are lying, or have stopped caring.~
+@245 = ~I am afraid, you know. Not of dying. Of standing beside you when it matters, and not being enough. Again.~
+@246 = ~Then let it be a lesson to me. You do not stand still with grief. You walk forward and take it with you.~
+@247 = ~I envy you that, a little. I have tried to put mine behind me for years. It keeps catching up.~
+@248 = ~Then that is my promise. Whatever comes, I will not run and I will not falter. And if I do, I trust you to tell me.~
+
+// --- Talk 6 (Chapter 3+): something lighter ---
+@250 = ~I must confess something, <CHARNAME>. I cannot cook. At all.~
+@251 = ~I noticed. The stew last night was... memorable.~
+@252 = ~Surely it can't be that bad.~
+@253 = ~Neither can I, to be honest.~
+@254 = ~Memorable is generous. The novices at the temple once paid me in candles to stay out of the kitchens.~
+@255 = ~I once burned water. I am not certain how. Brother Aldric said it was a minor miracle, of the wrong sort.~
+@256 = ~Then we shall starve together, bravely. Torm would approve. He is very fond of hopeless causes.~
+@257 = ~It is good to laugh. I had forgotten how much I missed it.~
+
+// --- Talk 7 (Chapter 5+): law and justice ---
+@260 = ~This city troubles me. So many laws, so many guards, and still the Iron Throne buys whatever it wishes.~
+@261 = ~Laws are only as good as the people who keep them.~
+@262 = ~Then we'll have to go around the law.~
+@263 = ~That's how cities work. Get used to it.~
+@264 = ~Yes. That is what I keep coming back to. My oath is to justice, and I always assumed the law was its servant. Here it seems more like its jailer.~
+@265 = ~Perhaps. I will not break faith with what is right. But I am learning that what is lawful and what is right do not always walk the same road.~
+@266 = ~I hope I never do. The day I stop being troubled by this, I think I will have lost something worth keeping.~
+@267 = ~Thank you, <CHARNAME>. It helps, having someone to think aloud with.~
+
+// --- Talk 8 (Chapter 5+): the scar, again ---
+@270 = ~<CHARNAME>? I wanted to tell you... I said the names last night, as always. But afterward, for the first time, I slept without dreaming of that ravine.~
+@271 = ~I'm glad. You deserve some peace.~
+@272 = ~What changed?~
+@273 = ~Good. I need you rested.~
+@274 = ~I am not sure I deserve it. But I am beginning to believe I may be allowed it.~
+@275 = ~I think it was you, and this company. Every time we stood together and held, something in me grew a little quieter.~
+@276 = ~Ha! Spoken like a true commander. Rested I shall be.~
+@277 = ~I took my vows to protect others. I never expected to be protected in turn. Thank you, my friend. Truly.~

@@ -1,0 +1,58 @@
+// Banters between Elara and vanilla companions (ED#ELARB, chained with the
+// companions' own banter files). Text only.
+
+// --- Imoen 1: polishing armour ---
+@300 = ~Imoen, you are staring again.~
+@301 = ~Can't help it! You've been polishing that breastplate since breakfast. I can see my nose in it. It's a very good nose, mind.~
+@302 = ~Rust is patient. If you give it one night, it takes a week to undo.~
+@303 = ~You sound just like Gorion. "One night of laziness, Imoen, and the books will never forgive you."~
+@304 = ~Then he was a wise man. Here, take the other cloth. If you help, I will teach you how to sharpen a dagger so it doesn't squeal.~
+@305 = ~Ooh. Deal. Squealing daggers are terrible for sneaking.~
+
+// --- Imoen 2 (Chapter 3+): the scar ---
+@310 = ~Elara? Can I ask about your scar? You don't have to answer. I just... I see you touch it sometimes, when you think nobody's looking.~
+@311 = ~Bandits. A caravan I failed to protect. People died who trusted me.~
+@312 = ~That's awful. But you know what? Bandits did that, not you. You're the one who stayed and fought. I bet they knew that.~
+@313 = ~You are kinder than you let on, Imoen.~
+@314 = ~Don't tell anyone. I've got a reputation for being a terrible influence.~
+
+// --- Khalid: fear ---
+@320 = ~Y-you never seem afraid, Elara. Even when the arrows start flying. H-how do you do it?~
+@321 = ~I am afraid, Khalid. Every time. My hands shake before every fight. I simply hold the shield a little tighter.~
+@322 = ~R-really? I thought... I thought it was only me.~
+@323 = ~Courage is not the absence of fear. It is deciding that someone else matters more than it does. I have watched you do that for Jaheira a dozen times.~
+@324 = ~I... th-thank you. That means a great deal.~
+
+// --- Jaheira: law and balance ---
+@330 = ~Tell me, paladin. When your god's law and the needs of the land disagree, which do you serve?~
+@331 = ~I serve what is right, Jaheira. I hope that is usually both. When it isn't, I pray, and then I choose, and I live with the choice.~
+@332 = ~Hmph. A more honest answer than I expected from one in such shiny armour.~
+@333 = ~And you? When the balance demands something cruel, do you never hesitate?~
+@334 = ~Always. Anyone who does not hesitate should not be trusted with the choice. Perhaps we are less different than I thought.~
+
+// --- Ajantis: two paladins ---
+@340 = ~It gladdens me to stand beside another of our calling, Lady Elara. The Order of the Radiant Heart would welcome one of your conviction.~
+@341 = ~You honour me, Sir Ajantis. Though I fear your Order would find me poor at ceremony. I never could keep my tabard straight.~
+@342 = ~Ceremony is the least of a knight's duties. It is the oath, kept in darkness, that matters.~
+@343 = ~Then we are of one mind. Torm and Helm have ever been friends. Let us see that their servants are as well.~
+
+// --- Minsc: Boo ---
+@350 = ~Boo has been watching you, shining lady. He says your sword arm is strong and your heart is stronger. Boo is never wrong about hearts.~
+@351 = ~Then please tell Boo that I am honoured by his good opinion. Few judges are so discerning.~
+@352 = ~He squeaks that you may scratch behind his ears. This is a great privilege! Only Dynaheir and Minsc have been permitted.~
+@353 = ~Very gently, then. There. He is... surprisingly soft. Thank you, Boo.~
+@354 = ~Boo says when evil comes, he will go for its eyes, and you will go for its everything else! A fine plan!~
+
+// --- Viconia: faith ---
+@360 = ~Tell me, little sunbeam, does it not exhaust you? Smiling at peasants, forgiving them their stupidity. Your god asks so very much and gives so little.~
+@361 = ~Torm asks me to keep faith with people, Viconia. That includes you, whether you wish it or not.~
+@362 = ~How touching. I shall weep later, in private, where it will not embarrass you.~
+@363 = ~I would not be embarrassed. I would only be glad you had something left to weep for.~
+@364 = ~...Your kind are infuriating. Go and polish something.~
+
+// --- Edwin: pomposity ---
+@370 = ~(Must she clank so loudly? Every step like a pot falling down stairs.) Woman, is there no spell to silence armour? I would pay handsomely.~
+@371 = ~There is, Edwin. It is called walking at the back. I would offer, but someone must stand between you and whatever you have just angered.~
+@372 = ~I anger nothing! I merely demonstrate superiority, and the lesser beings respond poorly.~
+@373 = ~Of course. And I merely stand in front of them while they respond. We all have our talents.~
+@374 = ~(Insolent. Useful, but insolent.) Hmph.~

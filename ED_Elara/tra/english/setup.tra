@@ -1,0 +1,45 @@
+// Installer and resource strings for Elara Dawnshield.
+
+@1    = ~Elara Dawnshield NPC for BG:EE~
+@2    = ~This mod requires Baldur's Gate: Enhanced Edition.~
+
+// Creature
+@10   = ~Elara~
+
+@11   = ~When asked about her past, ELARA tells you that she was born in Elturel, the daughter of a humble blacksmith. Inspired by the knights who protected her homeland, she entered the service of Torm at the age of seventeen.
+
+During her first years as a paladin, she was assigned to protect pilgrims and merchant caravans along the Sword Coast. One such journey ended in tragedy when bandits ambushed her company, leaving several innocent travelers dead and Elara with a permanent scar upon her cheek.
+
+Although she rarely speaks of that night, it is clear that she considers their deaths a personal failure.
+
+She now travels the Sword Coast, determined to protect those who cannot protect themselves. Beneath her confident demeanor lies a quiet fear that, when the time comes, she may once again fail those who depend upon her.~
+
+// Item: Dawn's Promise +1
+@20   = ~Dawn's Promise +1~
+
+@21   = ~Forged in Elturel and blessed in the name of Torm, this blade was presented to Elara upon taking her sacred vows. Though modest in appearance, the steel carries a faint warmth even in the coldest darkness.
+
+Etched upon its blade are the words:
+
+"Let no darkness endure where courage remains."
+
+STATISTICS:
+
+Combat abilities:
+– +2 slashing damage against undead
+
+THAC0: +1
+Damage: 1d8 +1
+Damage type: Slashing
+Speed Factor: 4
+Proficiency Type: Long Sword
+Type: One-handed
+Requires:
+ 6 Strength
+
+Weight: 3
+
+Usable only by:
+ Elara~
+
+@22   = ~Only Elara may wield Dawn's Promise.~

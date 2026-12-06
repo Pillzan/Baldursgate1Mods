@@ -1,0 +1,12 @@
+// Spawns Elara once per game. Added to the top of the spawn area's script
+// (%ed_spawn_area%.BCS) with EXTEND_TOP and EVALUATE_BUFFER.
+// The global guard prevents duplicates after save/load, area re-entry,
+// recruitment or death.
+IF
+  Global("ED#ElaraSpawned","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#ElaraSpawned","GLOBAL",1)
+    CreateCreature("ED#ELARA",[%ed_spawn_x%.%ed_spawn_y%],%ed_spawn_face%)
+    Continue()
+END

@@ -1,0 +1,194 @@
+// Elara-initiated talks with the player, appended to ED#ELARJ.
+//
+// ED#ElaraTalk counts talks: even = waiting for the timer, odd = talk ready.
+// Her override script (baf/ED#ELARA.baf) makes it odd and starts the
+// dialogue; every opening reply below makes it even again and restarts the
+// timer. Compiled with EVALUATE_BUFFER (%ed_talk_delay% from lib/config.tpa).
+
+APPEND ~ED#ELARJ~
+
+// --- Talk 1: Elturel and her father -----------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",1)~ THEN BEGIN talk1
+  SAY @200
+  IF ~~ THEN REPLY @201 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk1_forge
+  IF ~~ THEN REPLY @202 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk1_library
+  IF ~~ THEN REPLY @203 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk1_later
+END
+
+IF ~~ THEN BEGIN talk1_forge
+  SAY @204 = @205 = @206
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk1_library
+  SAY @208 = @204 = @205 = @206
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk1_later
+  SAY @207
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 2: Torm and the vows ----------------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",3)~ THEN BEGIN talk2
+  SAY @210
+  IF ~~ THEN REPLY @211 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk2_strength
+  IF ~~ THEN REPLY @212 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk2_forgiveness
+  IF ~~ THEN REPLY @213 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk2_none
+END
+
+IF ~~ THEN BEGIN talk2_strength
+  SAY @214 = @217
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk2_forgiveness
+  SAY @215 = @217
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk2_none
+  SAY @216 = @217
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 3: the scar --------------------------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",5)~ THEN BEGIN talk3
+  SAY @220
+  IF ~~ THEN REPLY @221 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_how
+  IF ~~ THEN REPLY @222 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_mark
+  IF ~~ THEN REPLY @223 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_sorry
+END
+
+IF ~~ THEN BEGIN talk3_how
+  SAY @224
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk3_mark
+  SAY @225
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk3_sorry
+  SAY @226
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 4 (Chapter 3+): the caravan ---------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",7)~ THEN BEGIN talk4
+  SAY @230
+  IF ~~ THEN REPLY @231 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk4_story
+  IF ~~ THEN REPLY @232 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk4_count
+  IF ~~ THEN REPLY @233 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk4_move
+END
+
+IF ~~ THEN BEGIN talk4_story
+  SAY @234 = @235 = @236 = @239
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk4_count
+  SAY @237
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk4_move
+  SAY @238
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 5 (Chapter 3+): fear ----------------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",9)~ THEN BEGIN talk5
+  SAY @240
+  IF ~~ THEN REPLY @241 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_honest
+  IF ~~ THEN REPLY @242 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_forward
+  IF ~~ THEN REPLY @243 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_behind
+END
+
+IF ~~ THEN BEGIN talk5_honest
+  SAY @244 = @245 = @248
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk5_forward
+  SAY @246 = @245 = @248
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk5_behind
+  SAY @247 = @245 = @248
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 6 (Chapter 3+): something lighter ---------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",11)~ THEN BEGIN talk6
+  SAY @250
+  IF ~~ THEN REPLY @251 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_stew
+  IF ~~ THEN REPLY @252 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_water
+  IF ~~ THEN REPLY @253 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_starve
+END
+
+IF ~~ THEN BEGIN talk6_stew
+  SAY @254 = @257
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk6_water
+  SAY @255 = @257
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk6_starve
+  SAY @256 = @257
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 7 (Chapter 5+): law and justice -----------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",13)~ THEN BEGIN talk7
+  SAY @260
+  IF ~~ THEN REPLY @261 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk7_people
+  IF ~~ THEN REPLY @262 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk7_around
+  IF ~~ THEN REPLY @263 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk7_used
+END
+
+IF ~~ THEN BEGIN talk7_people
+  SAY @264 = @267
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk7_around
+  SAY @265 = @267
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk7_used
+  SAY @266
+  IF ~~ THEN EXIT
+END
+
+// --- Talk 8 (Chapter 5+): peace ---------------------------------------------
+IF ~Global("ED#ElaraTalk","GLOBAL",15)~ THEN BEGIN talk8
+  SAY @270
+  IF ~~ THEN REPLY @271 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_deserve
+  IF ~~ THEN REPLY @272 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_changed
+  IF ~~ THEN REPLY @273 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_rested
+END
+
+IF ~~ THEN BEGIN talk8_deserve
+  SAY @274 = @277
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_changed
+  SAY @275 = @277
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_rested
+  SAY @276 = @277
+  IF ~~ THEN EXIT
+END
+
+END

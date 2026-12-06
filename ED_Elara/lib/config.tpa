@@ -1,0 +1,29 @@
+// Elara Dawnshield - installation settings.
+//
+// Change these values to move Elara's spawn point or the place she waits
+// after being dismissed inside Candlekeep. Coordinates were verified against
+// the search maps (walkable tiles) and actor lists of the vanilla BG:EE areas.
+
+// Initial spawn: Candlekeep exterior, a few steps east of the Candlekeep Inn
+// door. The player starts at [1110.600]; party start slots run up to [1277.490].
+OUTER_SPRINT ed_spawn_area   ~AR2600~
+OUTER_SET    ed_spawn_x      = 1330
+OUTER_SET    ed_spawn_y      = 680
+OUTER_SET    ed_spawn_face   = 4      // 4 = W (DIR.IDS), facing the inn door
+
+// Voice: a vanilla player voice column from CHARSND.2DA.
+// Female voices: FEMALE (default PC voice), FEMALE1-FEMALE6 (13 lines each),
+// FEMALE7, FEMALE8 (EE voices with ~40 lines). FEMALE8 is calm and
+// authoritative ("Your doom approaches.", "What is needed?", "I shall.").
+OUTER_SPRINT ed_voice        ~FEMALE8~
+
+// Real-time seconds between Elara's talks with the player (dlg/talks.d).
+// 2700 = 45 minutes of play.
+OUTER_SET    ed_talk_delay   = 2700
+
+// Fallback waiting place if Elara is dismissed anywhere in Candlekeep
+// (AR26xx), which becomes inaccessible once the prologue ends.
+// AR2301 = Friendly Arm Inn, ground floor, between the entrance and the bar.
+OUTER_SPRINT ed_wait_area    ~AR2301~
+OUTER_SET    ed_wait_x       = 880
+OUTER_SET    ed_wait_y       = 890
