@@ -28,6 +28,7 @@ AUTO_TRA ~ED_Elara/tra/%s~
 LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/setup.tra~
   ~ED_Elara/tra/english/bg2_setup.tra~
+  ~ED_Elara/tra/english/bg2_elara.tra~
   ~ED_Elara/tra/english/bg1_elara.tra~
   ~ED_Elara/tra/english/bg1_talks.tra~
   ~ED_Elara/tra/english/bg1_banters.tra~

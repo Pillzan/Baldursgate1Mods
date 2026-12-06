@@ -1,0 +1,54 @@
+// Dialogue strings for Elara Dawnshield in Shadows of Amn (ED#E2, ED#E2P).
+// Range @1100-@1299 is reserved for this file.
+
+// --- First encounter (ED#E2) ---
+@1100 = ~(A young woman in plate armor and the tabard of a squire kneels before the great statue of Torm, murmuring the words of an oath. A thin scar runs along her cheek. At the sound of your steps she rises.) ...and to keep faith with those who keep faith with me. Forgive me. I was saying the Tenets. The knights say a squire should know them better than her own name, and I still stumble over the fourth.~
+@1101 = ~Elara? We travelled together on the Sword Coast. Do you not remember me?~
+@1102 = ~No need to apologize. Who are you?~
+@1103 = ~I did not come here to listen to prayers.~
+
+// --- Reunion ---
+@1104 = ~(She looks at you properly for the first time, and the color leaves her face.) <CHARNAME>? By Torm's gauntlet... it is you. Forgive me, I did not know you. You are thinner, and paler, and you have the look of someone who has not seen the sun in a long while. What happened to you?~
+@1105 = ~I was taken prisoner. It is a long story, and not a pleasant one.~
+@1106 = ~I would rather not talk about it. What are you doing in Athkatla?~
+@1107 = ~Then I will not press you, not here. But I will listen, whenever you are ready to tell it. (She takes your hand in both of hers, gauntlets and all.) When we parted, after Baldur's Gate, I did not think I would ever see you again.~
+@1108 = ~After Sarevok, I could not stay in the north. Every road there reminded me of something: the bandits, the burned wagons, that little temple at the Friendly Arm where we first met. So I came south, to the Order of the Radiant Heart. They took me as a squire. I polish a great deal of armor, and I am learning patience with the older knights.~
+@1109 = ~(Her voice drops.) I have not told them what you are, <CHARNAME>. Your blood, I mean. They never asked, and I did not offer. I am not sure Torm would call that a lie. I am not sure he would not.~
+@1110 = ~The Prelate says a squire learns more on the road than in the hall, and gives us leave to go out in good company. I can think of no better company than yours. The road north taught me that much. Let me come with you, as before.~
+@1111 = ~I would be glad to have you at my side again, Elara.~
+@1112 = ~Not now. I have to find my own way first.~
+
+// --- First meeting ---
+@1113 = ~My name is Elara Dawnshield, a paladin of Torm and, for my sins, a squire of the Order of the Radiant Heart. I came south from the Sword Coast. You may have heard what happened there, with the Iron Throne and Sarevok. I was caught up in some of it, and I wanted to learn how to do better.~
+@1114 = ~(She smiles, a little ruefully.) So far the order has taught me to polish armor and to keep my opinions to myself. I am better at the first.~
+@1115 = ~You have the look of someone with hard work ahead of them. The Prelate gives squires leave to go out into the city in good company, to learn what the hall cannot teach. If you have need of a sword and a shield, you would have mine.~
+@1116 = ~A paladin at my side? I could certainly do worse. Welcome, Elara.~
+@1117 = ~Of course. This is a place of prayer, and you are welcome in it all the same. May Torm watch over you.~
+
+// --- Joining ---
+@1118 = ~Then you have my sword, my shield and my word. Give me a moment to tell Squire Melvin he will be polishing alone this tenday.~
+@1119 = ~(She laughs, and some of the hall's stiffness goes out of her shoulders.) Just like the road north. I should warn you, my cooking has not improved. Not even a little.~
+@1120 = ~I understand. I will be here in the hall, somewhere between the armor and the Tenets. Seek me out if you change your mind.~
+
+// --- Subsequent encounters (not yet recruited) ---
+@1121 = ~Well met again. Have you reconsidered? My offer stands.~
+@1122 = ~<CHARNAME>! You came back. Will you let me come with you?~
+@1123 = ~Yes. Join me, Elara.~
+@1124 = ~Not yet.~
+
+// --- Dismissal (ED#E2P) ---
+@1130 = ~You wish us to part ways? Very well. I respect your choice, though I had hoped we would walk a little further together.~
+@1131 = ~No, I spoke in haste. Stay with me.~
+@1132 = ~Yes. Wait for me here.~
+@1133 = ~Yes. Go back to the order's hall in Athkatla and wait for me there.~
+@1134 = ~Yes. Go back to Athkatla and wait for me in the Temple District.~
+@1135 = ~Gladly. Let us go on, then.~
+@1136 = ~Then I will stay here. Seek me out when you have need of my sword.~
+@1137 = ~The hall, then. I will keep my vigil before Torm's statue until you return. Squire Melvin will be pleased. He hates polishing alone.~
+@1138 = ~Not the hall. Not anymore. (She is quiet for a moment.) I will wait in the Temple District, in the square outside. Near enough to see the doors, at least.~
+
+// --- After dismissal (ED#E2P) ---
+@1140 = ~You came back. Shall I travel with you once more?~
+@1141 = ~Yes. Rejoin me, Elara.~
+@1142 = ~Not yet. Wait a while longer.~
+@1143 = ~I will be here, should you need me.~

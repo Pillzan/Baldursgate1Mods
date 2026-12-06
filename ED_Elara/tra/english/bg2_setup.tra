@@ -1,2 +1,13 @@
 // Strings of the Shadows of Amn component (component 1, BG2:EE).
 // Range @1000-@1099 is reserved for this file; installer strings are in setup.tra.
+
+// Creature (ED#E2)
+@1000 = ~Elara~
+
+@1001 = ~When asked about her past, ELARA tells you that she was born in Elturel, the daughter of a humble blacksmith. Inspired by the knights who protected her homeland, she entered the service of Torm at the age of seventeen.
+
+As a young paladin she guarded pilgrims and merchant caravans along the Sword Coast. One such journey ended in tragedy when bandits ambushed her company, leaving seven travelers dead and Elara with a permanent scar upon her cheek. She still says their names every night after her prayers.
+
+After the fall of Sarevok and the end of the iron crisis, she travelled south to Athkatla and was accepted as a squire of the Order of the Radiant Heart. She hopes the order will teach her to be the knight she once failed to be, though she admits that so far it has mostly taught her to polish armor.
+
+Elara holds that Torm is the Loyal Fury, and that it is the loyalty a paladin should pray for, not the fury. Keeping faith with those who keep faith with her is the oath she guards most fiercely, even when it is hard.~

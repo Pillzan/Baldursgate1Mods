@@ -1,8 +1,21 @@
 # Files ED_Elara component 1 (BG2:EE) puts into override/. One name per line.
-# Skeleton only (Task 2): item, shared effect and portraits.
+# 'patched:' lines name vanilla resources that are modified in place: their SHA-1
+# (or absence) must be identical before install and after uninstall.
 
+AR0903.BCS
 ED#DAWN2.ITM
 ED#DAWN.EFF
+ED#E2.CRE
+ED#E2.DLG
+ED#E2D.BCS
+ED#E2J.DLG
+ED#E2P.DLG
 ED#ELARL.BMP
 ED#ELARM.BMP
 ED#ELARS.BMP
+INTERDIA.2DA
+PDIALOG.2DA
+
+# patched: PDIALOG.2DA
+# patched: INTERDIA.2DA
+# patched: AR0903.BCS

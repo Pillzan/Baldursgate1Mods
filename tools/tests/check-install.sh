@@ -9,6 +9,9 @@
 # same before install and after uninstall. Exit 0 = pass; otherwise prints
 # "FAIL: <reason>" and exits 1. If the mod was installed at the start it is
 # reinstalled from the current repo at the end; if that fails the script fails.
+# WeiDU never removes strings from dialog.tlk on uninstall, so the script saves
+# lang/en_US/dialog.tlk after the first uninstall and puts it back after the
+# last one; a failed run leaves the mod (and its strings) installed.
 set -u
 
 REPO_DIR=$(cd "$(dirname "$0")/../.." && pwd)
@@ -20,6 +23,8 @@ if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/chitin.key" ] || [ ! -f "$EXPECT" ]; 
 fi
 INSTALL="$REPO_DIR/tools/dev-install.sh"
 OVERRIDE="$GAME_DIR/override"
+TLK="$GAME_DIR/lang/en_US/dialog.tlk"
+TLK_SAVE=$(mktemp -d)/dialog.tlk
 
 sha() { # SHA-1 of override/NAME, or "absent"
   if [ -f "$OVERRIDE/$1" ]; then shasum -a 1 "$OVERRIDE/$1" | cut -d' ' -f1; else echo absent; fi
@@ -47,6 +52,8 @@ PATCHED=$(sed -n 's/^# patched: *//p' "$EXPECT")
 # 1. Clean baseline (uninstall if present), then record checksums.
 "$INSTALL" "$GAME_DIR" uninstall >/dev/null 2>&1 || fail "initial uninstall failed"
 BEFORE=$(for p in $PATCHED; do echo "$p $(sha "$p")"; done)
+TLK_MODE=$(stat -f '%Lp' "$TLK")
+cp -p "$TLK" "$TLK_SAVE" || fail "could not save dialog.tlk"
 
 # 2. Install and check every expected file exists.
 "$INSTALL" "$GAME_DIR" install >/dev/null 2>&1 || fail "install failed"
@@ -66,6 +73,8 @@ if [ "$BEFORE" != "$AFTER" ]; then
   echo "before:"; echo "$BEFORE"; echo "after:"; echo "$AFTER"
   fail "patched files differ after uninstall"
 fi
+cp "$TLK_SAVE" "$TLK" && chmod "$TLK_MODE" "$TLK" || fail "could not restore dialog.tlk"
+rm -rf "$(dirname "$TLK_SAVE")"
 
 restore || exit 1
 echo "PASS: $(echo "$FILES" | wc -l | tr -d ' ') files installed and removed, $(echo "$PATCHED" | wc -w | tr -d ' ') patched files restored"

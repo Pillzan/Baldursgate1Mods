@@ -58,5 +58,11 @@ OUTER_SPRINT ed_bg2_wait_area ~AR0900~
 OUTER_SET    ed_bg2_wait_x   = 3150
 OUTER_SET    ed_bg2_wait_y   = 3350
 
+// Voice: a vanilla player voice column from BG2:EE's CHARSND.2DA, which has
+// no FEMALE5-FEMALE8 (so BG1's FEMALE8 cannot be used). Female voices:
+// FEMALE, FEMALE1-FEMALE4. FEMALE is calm and firm ("Speak.", "It will be
+// done.", "Certainly.").
+OUTER_SPRINT ed_bg2_voice    ~FEMALE~
+
 // Real-time seconds between Elara's talks with the player. 2700 = 45 minutes.
 OUTER_SET    ed_bg2_talk_delay = 2700

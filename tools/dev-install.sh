@@ -30,8 +30,16 @@ if [ -z "$WEIDU" ] || [ ! -x "$WEIDU" ]; then
 fi
 
 cd "$GAME_DIR"
-if "$WEIDU" --game . --list-files 2>/dev/null | grep -qi '^AR0903\.ARE'; then
+# Decide the game from its resources: AR0903 (Order of the Radiant Heart) is
+# BG2:EE, AR2600 (Candlekeep) is BG:EE. WeiDU exits 0 even after a fatal error,
+# so if it fails or lists neither area, stop rather than guess the component.
+GAME_FILES=$("$WEIDU" --game . --list-files 2>&1) || GAME_FILES=
+if printf '%s\n' "$GAME_FILES" | grep -qi '^AR0903\.ARE'; then
   COMPONENT=1   # BG2:EE: Shadows of Amn
+elif ! printf '%s\n' "$GAME_FILES" | grep -qi '^AR2600\.ARE'; then
+  echo "weidu --list-files failed in $GAME_DIR, or it is neither BG:EE nor BG2:EE:" >&2
+  printf '%s\n' "$GAME_FILES" | grep -i 'error' | head -3 >&2
+  exit 1
 else
   COMPONENT=0   # BG:EE
   if [ -f dlc/sod-dlc.zip ]; then
