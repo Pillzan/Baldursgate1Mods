@@ -46,6 +46,8 @@ Her talks, banters and the hearing are written text only. She uses a built-in fe
 
 ## In the party
 
+### In Baldur's Gate
+
 | | |
 |---|---|
 | Class | Paladin, level 1 |
@@ -56,6 +58,20 @@ Her talks, banters and the hearing are written text only. She uses a built-in fe
 | Equipment | Dawn's Promise +1, Chain Mail, Medium Shield, Mace, 2 × Potion of Healing, Antidote |
 
 She fights with sword and shield on the front line. She lays on hands, detects evil and grows as any Paladin does.
+
+### In Shadows of Amn
+
+| | |
+|---|---|
+| Class | Paladin, level 9 |
+| Race | Human |
+| Alignment | Lawful Good |
+| Abilities | STR 17 · DEX 15 · CON 16 · INT 12 · WIS 14 · CHA 17 |
+| Hit points | 68 |
+| Skills | Long Sword ★★, Sword and Shield Style ★★, Mace ★ |
+| Equipment | Dawn's Promise +1, Plate Mail, Large Shield, Helmet, 3 × Potion of Extra Healing |
+
+She is still a squire of the order, but no longer a beginner. She has Lay on Hands, Detect Evil, Protection from Evil and the priest spell Bless.
 
 ### Dawn's Promise +1
 

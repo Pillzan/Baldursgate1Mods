@@ -177,7 +177,7 @@ Patched vanilla resources (patched in place, restored on uninstall; `tools/tests
 
 ### Globals
 
-All globals use the `GLOBAL` scope.
+All globals use the `GLOBAL` scope except two `LOCALS` on the mod's own creatures: `ED#MsgrLeaving` (Page Tomas) and `ED#AccuLeaving` (Ser Aldric), each 1 once he has started to walk out of the area.
 
 | Global | Meaning |
 |---|---|
@@ -186,9 +186,10 @@ All globals use the `GLOBAL` scope.
 | `ED#E2Reunion` | 1 if the player said they travelled with her in BG1 |
 | `ED#E2KickedOut` | 1 while she is dismissed |
 | `ED#E2Friend` | Friendship counter: even = waiting, odd = talk ready, 10 = talks 1–5 done (waits for the quest), 20 = all done |
-| `ED#E2Rom` | Romance counter: even = waiting, odd = talk ready, 26 = talks 1–13 done (talk 14 waits for the quest), 28 = after the invitation, 36 = all done |
+| `ED#E2Rom` | Romance counter: even = waiting, odd = talk ready, 26 = talks 1–13 done (talk 14 waits for the hearing, then for a rest), 28 = after the invitation, 36 = all done |
 | `ED#E2RomActive` | 0 not started, 1 active, 2 ended by the player, 3 withdrawn (another romance became active) |
 | `ED#E2RomWait` | 1 after "Not tonight" to talk 14: a friendship talk plays before the invitation returns |
+| `ED#E2RomNight` | 1 while talk 14 has been started after a rest; its dialogue state needs it, and every reply (or dropping the talk) sets it back to 0 |
 | `ED#E2RomBye` | 1 = her withdrawal line is ready, 2 = said |
 | `ED#E2TalkTimer`, `ED#E2TalkTimerStarted` | Real-time delay between talks (`ed_bg2_talk_delay`) |
 | `ED#E2Quest` | 0 none, 1 summoned, 2 hearing won, 3 hearing lost (fallen) |
@@ -196,7 +197,8 @@ All globals use the `GLOBAL` scope.
 | `ED#E2After` | Aftermath talks counter: even = waiting, odd = ready, 6 = done (also set to 6 when the hearing never happens) |
 | `ED#E2PageSent`, `ED#E2PageTimer` | One page at a time; a stale page is replaced after 180 real seconds out of her area |
 | `ED#E2Hearing` | 1 once Ser Aldric has been created (he is recreated if he vanishes without dying) |
-| `ED#E2AccuDead`, `ED#E2PrelateDead` | 1 if Ser Aldric or Prelate Wessalen died before the hearing: the quest ends as a quiet win; 2 once her line has been said |
+| `ED#E2AccuDead`, `ED#E2PrelateDead` | 1 if Ser Aldric or Prelate Wessalen died before the hearing: the quest ends as a quiet win; `ED#E2PrelateDead` 3 if the Prelate died before the summons (no page comes, same quiet ending, no journal entry); 2 once her line has been said |
+| `ED#MsgrLeaving`, `ED#AccuLeaving` (`LOCALS`) | 1 once Page Tomas or Ser Aldric has started to leave the area |
 | `ED#E2B<Name>` | Banter played: `Keldorn1`, `Keldorn2`, `Keldorn3`, `Jaheira`, `Minsc`, `Imoen`, `Aerie`, `Anomen`, `Viconia`, `Edwin` |
 | `ED#E2I1` to `ED#E2I8` | Interjection played |
 
@@ -207,10 +209,11 @@ Vanilla globals read, never written: `PaladinOrder` (1 = the player is a knight 
 - **Creature.** Built with `CREATE CRE`, like the BG:EE one, but at level 9: THAC0, saves and HP follow Keldorn's `KELDOR9.CRE`. Priest spell: Bless. Innates: Lay on Hands 1, Detect Evil 12, Protection from Evil 9 (`CLABPA01.2DA`).
 - **Voice.** Soundset strrefs from the `ed_bg2_voice` column of BG2:EE's `CHARSND.2DA` (default `FEMALE`; BG2:EE has no FEMALE5–8).
 - **Spawn.** `AR0903` `[1150.1000]` facing east, towards the Guardian of Torm statue. She waits in the Temple District (`AR0900` `[3150.3350]`) once the hall option is no longer offered.
-- **Dismissal.** Never changes romance, quest or fallen state; only `ED#E2KickedOut`. "Go back to the hall" is replaced by "wait in the Temple District" once the quest is under way. "Wait here" is not offered in Chapter 4 and later.
-- **Talk engine.** One timer drives three tracks, and the first that is ready wins: aftermath (`ED#E2After`) > romance (`ED#E2Rom`) > friendship (`ED#E2Friend`). A ready romance talk stops the friendship counter from rising. A talk starts only when Elara and the player pass `IsValidForPartyDialogue`, with no combat and no enemy in sight. Friendship talks 6–10 and romance talk 14 onward wait for `ED#E2Quest` of 2 or more (and `ED#E2After` 6).
-- **Quest.** At `ED#E2Friend` 8 (and `ED#E2Quest` 0), entering an Athkatla exterior brings Page Tomas to the party; afterwards `ED#E2Quest` is 1. In `AR0903` the script creates Ser Aldric beside the Prelate; the hearing starts when the player walks up to the Prelate, and only with Elara in the party.
-- **Hearing.** The score is Reputation (14 or more = 2, 10–13 = 1), calm replies (+1 each), Keldorn in the party or a knight of the order (`PaladinOrder` 1; counted once, +1), and wins at 3 or more. The rule is internal to the dialogue and is not described in the README.
+- **Dismissal.** Never changes romance, quest or fallen state; only `ED#E2KickedOut`. "Go back to the hall" is replaced by "wait in the Temple District" only once she has been cast out (`ED#E2Quest` 3). "Wait here" is not offered in Chapters 4 and 5 (Brynnlaw and Spellhold, the Underdark), which have no way back.
+- **Talk engine.** One timer drives three tracks, and the first that is ready wins: aftermath (`ED#E2After`) > romance (`ED#E2Rom`) > friendship (`ED#E2Friend`). A ready romance talk stops the friendship counter from rising. A talk starts only when Elara and the player pass `IsValidForPartyDialogue`, with no combat and no enemy in sight. Friendship talks 6–10 wait for `ED#E2Quest` 1 or more; romance talk 14 onward waits for `ED#E2Quest` 2 or more (and `ED#E2After` 6).
+- **Talk 14 after a rest.** The timer raises `ED#E2Rom` to 27 as usual, so the invitation waits ready and blocks the other tracks, but it starts only when the party has rested: the first block of `ED#E2.BCS` checks `PartyRested()` (first, so no other block can run in its place in that pass), sets `ED#E2RomNight` 1 and starts the talk. The general romance start block leaves 27 out, and talk 14's state needs `ED#E2RomNight` 1, so clicking on her does not start it either. "Not tonight", "stay as we are" and the fade clear the latch; the `ED#E2RomWait` rules are unchanged. Its text is set in the dark hour before dawn, after the rest.
+- **Quest.** At `ED#E2Friend` 8 or more, or `ED#E2Rom` 8 or more (and `ED#E2Quest` 0), entering an Athkatla exterior brings Page Tomas to the party, unless Prelate Wessalen is dead; afterwards `ED#E2Quest` is 1. If the Prelate is dead at that point, no page comes and the quest ends quietly instead (`ED#E2Quest` 2, `ED#E2After` 6, `ED#E2PrelateDead` 3: she says one line, no journal entry). In `AR0903` the script creates Ser Aldric beside the Prelate; the hearing starts when the player walks up to the Prelate, and only with Elara in the party.
+- **Hearing.** The score is Reputation (14 or more = 2, 10–13 = 1), calm replies (+1 each), threatening or arrogant replies (−2 each), Keldorn in the party and able to speak (`InParty` and `IsValidForPartyDialogue`, the same triggers as his lines) or a knight of the order (`PaladinOrder` 1; counted once, +1), and wins at 3 or more. The rule is internal to the dialogue and is not described in the README.
 - **Fall.** `ActionOverride("ED#E2",RemovePaladinHood())`, the engine action vanilla BG2:EE uses for the player (`AR2901-AR2905.BCS`). It sets bit 0x200 of the CRE flags; `FallenPaladin("ED#E2")` becomes true, and her innates and Bless are gone. She stays in the party and nobody turns hostile.
 - **Knight global.** `PaladinOrder` is the only vanilla knight global read. Keldorn adds to the score and speaks in the hearing and aftermath through patched `KELDORJ.DLG` states.
 - **Romance.** Offered in friendship talk 1 for any player character, unless a vanilla romance is already committed. The conflict check is only on a value of 2 in another `<Name>RomanceActive` global (committed); 1 ("possible") does not count. If one becomes 2 mid-romance, she withdraws once (`ED#E2RomActive` 3) and the vanilla global is untouched. No explicit content: the bedroll scene fades to black.
@@ -224,6 +227,8 @@ Checked automatically with WeiDU v251 on macOS:
 - `check-install.sh` passes for both games: install, all files in `bg1-files.txt` / `bg2-files.txt` exist, uninstall removes them, patched vanilla files have the same SHA-1 afterwards, `dialog.tlk` is restored.
 - `bg2-checks.sh` decompiles `ED#E2.BCS`, `ED#MSGR.BCS`, `ED#ACCU.BCS` and `ED#E2J.DLG` from the installed game and asserts the structure the checklist depends on.
 - `cre.py` on `ED#E2.CRE`.
+
+`check-install.sh` has no `INT`/`TERM` trap: stopping it with Ctrl-C mid-run can leave the mod installed (and `dialog.tlk` changed) in the game folder. Let it finish; if it was interrupted, uninstall by hand and compare `dialog.tlk` against a clean copy.
 
 ### Still to test in-game (BG2:EE)
 
@@ -265,6 +270,9 @@ Nothing has been played in-game yet. Set `ed_bg2_talk_delay` and `ed_bg2_quest_d
 - [ ] Task 7 (Task 6 fix 3c): with `ED#E2Quest` 1 and Prelate Wessalen dead (`C:ActionOverride("hprelate",Kill(Myself))` before entering AR0903 with Elara, or kill him there), Ser Aldric is not created in the hall; the Prelate-death ending plays.
 - [ ] Task 7: Keldorn banters: with Elara and Keldorn in the party (`C:SetGlobal("ED#E2BKeldorn1","GLOBAL",0)`, wait or rest for banters), Keldorn opens "Squire Dawnshield..." (`ED#E2BKeldorn1` 1); later Elara opens "You have a family in the city" (`ED#E2BKeldorn2` 1). With `ED#E2Quest` 2 (and `ED#E2AccuDead`/`ED#E2PrelateDead` 0) Keldorn's "I have been thinking on your hearing" plays the won lines; with 3 the fallen lines (`ED#E2BKeldorn3` 1). Each plays once.
 - [ ] Task 7: one banter each with Jaheira, Minsc, Imoen (after Spellhold), Aerie, Anomen (before his knighthood, Elara not fallen), Viconia and Edwin plays once (`ED#E2B<Name>` 1); Imoen's third line changes with `ED#E2Quest` 3; Viconia adds two lines with `ED#E2RomActive` 1.
+- [ ] Final review fix 1: with `ED#E2Rom` 26, `ED#E2RomActive` 1, `ED#E2Quest` 2 and `ED#E2After` 6, once the timer raises `ED#E2Rom` to 27 talk 14 does not start while walking around or when clicking on Elara (the invitation does not play), and no other talk starts; after a completed rest it starts at once, set before dawn (try a rest in the open and one in an inn room). "Not tonight" and "stay as we are" still work as above, and `ED#E2RomNight` is 0 after each reply.
+- [ ] Final review fix 4: with `ED#E2Quest` 0 and `ED#E2Friend` 8, kill Prelate Wessalen (`C:ActionOverride("hprelate",Kill(Myself))`) before the page comes: entering an Athkatla exterior brings no page; `ED#E2Quest` becomes 2, `ED#E2After` 6, Elara says her one line about his death (no journal entry), and friendship talks 6-10 follow. With the Prelate alive the page still comes.
+- [ ] Final review fix 5: with Keldorn in the party but unable to speak when the hearing opens (any state that fails `IsValidForPartyDialogue`, for example asleep or held), `ED#E2Score` gets no +1 for him and he has no lines; with Keldorn able to speak he adds 1 and speaks.
 - [ ] Task 7: interjections (teleport with `C:MoveToPointObject`/`CLUAConsole:MoveToArea` and set the vanilla globals named in bg2/dlg/interjections.d): Gaelan Bayle's 20,000 gold line (GAELAN 26) is followed by Elara's line and then his normal replies (`ED#E2I2` 1); Bodhi's greeting (BODHI 0) is followed by Elara's warning and Bodhi's conversation continues (`ED#E2I1` 1). Neither plays again on a second talk, nor when Elara is out of the party.
 
 ## Before a public release
