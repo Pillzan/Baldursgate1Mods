@@ -1,0 +1,29 @@
+// Elara's interjections into vanilla SoA conversations (bg2/dlg/interjections.d).
+// Range @3000-@3199 is reserved for this file: interjection N uses
+// @3000 + 10*(N-1). Text only.
+
+// --- 1. Bodhi greets the party (BODHI 0) ---
+@3000 = ~(Elara's hand drifts to her sword hilt.) <CHARNAME>, be careful. Whatever she is, there is no warmth in her at all. The cold in this place is coming from her.~
+
+// --- 2. Gaelan Bayle names his price (GAELAN 26) ---
+@3010 = ~Twenty thousand? That is more than my father's forge earns in twenty years. (She lowers her voice.) <CHARNAME>, people who ask so much for their help usually want something besides gold. Let us be careful what we sell to raise it.~
+
+// --- 3. Aran Linvail proposes a trade of services (ARAN 1) ---
+@3020 = ~(Elara stiffens.) The Shadow Thieves. The order spends half its sermons warning against men like this, <CHARNAME>. If we take his bargain, I will guard and I will fight, but I will not cut throats for him. Know that before you answer.~
+
+// --- 4. Irenicus at Spellhold, before the battle (PPIRENI2 35) ---
+@3030 = ~You speak of revenge as if it were your right, Irenicus. Justice is owed to the wronged. It is not something the wronged may simply take. You stole their souls, and <CHARNAME>'s. (She draws her sword.) Today the debt comes due.~
+
+// --- 5. Hendak frees the slaves of the Copper Coronet (HENDAK 14) ---
+@3040 = ~(Elara watches the freed men stream past, some of them weeping.) Go. Go, and do not look back. (She turns to you, her eyes bright.) This is why I took the oath, <CHARNAME>. Not for the hall, not for the knights. For this.~
+
+// --- 6. Lady Maria names Sir William (MARIA 5) ---
+@3050 = ~(Elara looks away, stricken, and speaks to you very quietly.) This is not ours to hear, <CHARNAME>. But I pray Sir Keldorn remembers that the law permits him his vengeance. It does not require it of him.~
+
+// --- 7. The Prelate knights Anomen (HPRELATE 4) ---
+@3060 = ~(At the back of the hall, Elara presses her fist to her heart.) Arise, Sir Anomen.~
+@3061 = ~(Under her breath, to you.) One day, <CHARNAME>. One day I will kneel there, and he will say those words to me.~
+@3062 = ~(Under her breath, to you.) I used to dream of hearing those words. I am glad for him, <CHARNAME>. I am.~
+
+// --- 8. Saemon Havarian at Spellhold (PPSAEM2 0) ---
+@3070 = ~Saemon Havarian. (Her voice is flat.) You sold us to Irenicus, and now you smile at us as if we were old friends. <CHARNAME>, I would not turn my back on this man, not even to reach the door.~

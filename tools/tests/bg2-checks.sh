@@ -32,6 +32,29 @@ for f in "$E2" "$MSGR" "$J"; do
   [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; exit 1; }
 done
 
+# Banters and interjections (Task 7): Elara's banter file, the companions'
+# banter files and the interjection targets as installed (out/), and the
+# vanilla targets straight from the game's BIFFs (van/), to compare state counts.
+BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN"
+IJ_FILES="BODHI GAELAN ARAN PPIRENI2 HENDAK MARIA HPRELATE PPSAEM2"
+mkdir "$WORK/van"
+for f in ED#E2B $BANTER_FILES $IJ_FILES; do
+  cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" || { echo "check: override/$f.DLG missing"; exit 1; }
+done
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+  out/ED#E2B.DLG $(for f in $BANTER_FILES $IJ_FILES; do printf 'out/%s.DLG ' "$f"; done) \
+  --out out >/dev/null 2>&1 </dev/null)
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --biff-get \
+  "^\\($(echo $BANTER_FILES $IJ_FILES | sed 's/ /\\|/g')\\)\\.DLG\$" --out van >/dev/null 2>&1 </dev/null)
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+  $(for f in $BANTER_FILES $IJ_FILES; do printf 'van/%s.DLG ' "$f"; done) --out van >/dev/null 2>&1 </dev/null)
+for f in ED#E2B $BANTER_FILES $IJ_FILES; do
+  [ -s "$WORK/out/$f.d" ] || { echo "check: could not decompile installed $f.DLG"; exit 1; }
+done
+for f in $BANTER_FILES $IJ_FILES; do
+  [ -s "$WORK/van/$f.d" ] || { echo "check: could not decompile vanilla $f.DLG"; exit 1; }
+done
+
 if [ -n "${ED_CHECK_KEEP:-}" ]; then
   mkdir -p "$ED_CHECK_KEEP" && cp "$WORK"/out/*.baf "$WORK"/out/*.d "$ED_CHECK_KEEP"/ &&
     cp "$GAME_DIR/setup-ED_Elara.debug" "$ED_CHECK_KEEP"/ 2>/dev/null
@@ -108,6 +131,37 @@ for g in Aerie Anomen Jaheira Viconia Neera Dorn Rasaad Hexxat; do
   has "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",2)" "ED#E2J: romance start does not check ${g}RomanceActive 2"
   hasnot "$E2" "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2.BCS: ${g}RomanceActive 1 still counts as another romance"
   hasnot "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2J: ${g}RomanceActive 1 still blocks the romance start"
+done
+
+# --- Banters and interjections (Task 7) ------------------------------------------
+states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
+# Every patched vanilla DLG keeps its vanilla states and gains exactly ADDED.
+#   banters: one state per companion line of its CHAINs (conditional lines too);
+#   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
+for pair in BKELDOR:14 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:4 BVICONI:5 BEDWIN:4 \
+            BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
+  f=${pair%%:*}; added=${pair#*:}
+  van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
+  [ "$now" = $((van + added)) ] ||
+    { echo "check: $f.DLG has $now states, want $van vanilla + $added added"; FAILED=1; }
+done
+# ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie).
+B="$WORK/out/ED#E2B.d"
+[ "$(states "$B")" = 35 ] || { echo "check: ED#E2B has $(states "$B") states (want 35)"; FAILED=1; }
+OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
+[ "$OPEN" = 3 ] || { echo "check: ED#E2B has $OPEN opening states (want 3)"; FAILED=1; }
+# One global per banter, set in the file of the line that opens it.
+for pair in BKELDOR:Keldorn1 ED#E2B:Keldorn2 BKELDOR:Keldorn3 BJAHEIR:Jaheira ED#E2B:Minsc \
+            BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin; do
+  f=${pair%%:*}; g=${pair#*:}
+  has "$WORK/out/$f.d" "SetGlobal(\"ED#E2B$g\",\"GLOBAL\",1)" "$f: banter ED#E2B$g is not opened here"
+done
+# Interjections: each target gains a transition guarded by its ED#E2I<n> into ED#E2J.
+n=1
+for f in $IJ_FILES; do
+  has "$WORK/out/$f.d" "Global(\"ED#E2I$n\",\"GLOBAL\",0)" "$f.DLG: no interjection ED#E2I$n"
+  has "$WORK/out/$f.d" 'EXTERN ~ED#E2J~' "$f.DLG: no transition into ED#E2J"
+  n=$((n + 1))
 done
 
 [ "$FAILED" = 0 ] || exit 1

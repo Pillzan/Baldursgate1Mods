@@ -1,0 +1,102 @@
+// Elara's banters with the vanilla SoA companions (bg2/dlg/banters.d).
+// Range @2500-@2999 is reserved for this file: banter N uses @2500 + 20*(N-1).
+// Text only.
+
+// --- 1. Keldorn 1: the road and the fourth Tenet (Keldorn opens) ---
+@2500 = ~Squire Dawnshield. I confess I did not expect to find one of our hall's squires on the road, and in such company. Does the Prelate know where you are?~
+@2501 = ~He does, Sir Keldorn. He sent me. (She hesitates.) More or less. He said a paladin learns more on the road than in the drill yard, and that I should go and learn it.~
+@2502 = ~Wessalen has always believed that. He said much the same to me, forty years ago, and I have been learning ever since. Mostly the hard way.~
+@2503 = ~May I ask you something, ser? The fourth Tenet. "Obey the lawful commands of those set above you." Have you ever... found it hard?~
+@2504 = ~(He is silent for a time.) Every knight worth the name has. The Tenet does not ask you to stop thinking, squire. It asks you to be very sure before you stop obeying. Those are not the same thing.~
+@2505 = ~I will remember that, ser. I think I am going to need it.~
+@2506 = ~Aye. I think you are.~
+
+// --- 2. Keldorn 2: letters home (Elara opens) ---
+@2520 = ~Sir Keldorn? You have a family in the city, do you not? A wife, and daughters. Squire Melvin told me.~
+@2521 = ~Melvin talks a great deal for a boy who is meant to be polishing armor. Yes. Maria, and my girls.~
+@2522 = ~How do you bear it? Being away from them so long, for the order?~
+@2523 = ~Not as well as I should. The order asks much, and I have given it much. Some nights I fear I have given it what was owed to them.~
+@2524 = ~My father is a smith in Elturel. He never wanted me to take the vows. I write him letters, and then I tear them up.~
+@2525 = ~Send the next one, squire. Take it from an old man: those who love us would rather have a poor letter than a perfect silence.~
+@2526 = ~(She nods slowly.) Then I will. If you will go home to yours, ser, the next time we pass through the Government District.~
+@2527 = ~(A rare smile.) Impudent. Wessalen chose well with you.~
+
+// --- 3. Keldorn 3: after the hearing (Keldorn opens; ED#E2Quest 2 or 3) ---
+@2540 = ~Squire. Walk with me a moment. I have been thinking on your hearing.~
+@2541 = ~Aldric is not a wicked man, you understand. He is afraid. He saw what the blood of Bhaal did to the Sword Coast, and he would build a wall between it and everything he loves.~
+@2542 = ~I know. That is what made it so hard. I could not even hate him properly.~
+@2543 = ~Good. Hatred is a poor shield for a squire. You held to your conscience and to the law both, before the Prelate. That is rarer than you know.~
+@2544 = ~(She flushes.) I was shaking the whole time, ser.~
+@2545 = ~So was I, at my first judgment. Torm does not ask us to be unafraid. Only to stand.~
+@2546 = ~(His eyes go to the place on her chest where the order's sigil used to hang.) I would have judged differently, had the judgment been mine. I want you to know that.~
+@2547 = ~Please don't, ser. The Prelate judged by the Tenets, and by the Tenets he was not wrong. I chose. I would choose the same again.~
+@2548 = ~Then you are braver than many who still wear the sigil. Torm's grace is not the order's to give, child, nor the order's to take away. Remember that when the nights are long.~
+@2549 = ~(Her voice catches.) I will try. Thank you, Sir Keldorn.~
+
+// --- 4. Jaheira: orders and leashes (Jaheira opens) ---
+@2560 = ~You recite those Tenets of yours every night like a child counting sheep, girl. Does it never occur to you to ask who wrote them, and why?~
+@2561 = ~Men and women who kept faith with Torm for a thousand years. Better ones than me, mostly.~
+@2562 = ~Hmph. I trusted the Harpers in just the same way. Every order is made of people, and people make mistakes, and then they write the mistakes down and call them law.~
+@2563 = ~Is that why you are so hard on them now? The Harpers?~
+@2564 = ~(A pause.) It is why I keep my eyes open. You would do well to keep yours open too. Loyalty that cannot see is not loyalty. It is a leash.~
+@2565 = ~(Quietly.) Torm would say the same, I think. He was a god who chose to obey. It only counts if you can see what you are choosing.~
+@2566 = ~Hmph. Perhaps there is hope for you yet.~
+
+// --- 5. Minsc: Boo the squire (Elara opens) ---
+@2580 = ~Minsc, why is Boo wearing a... is that a thimble?~
+@2581 = ~It is a helmet! Boo has decided to become a squire, like you. He is very serious about it. Look at his whiskers. Very serious whiskers.~
+@2582 = ~(She laughs.) I see. Well, a squire must learn the Tenets. Does Boo know them?~
+@2583 = ~Boo knows the most important one: kick evil in the butt, and then kick it again where it hurts! Boo is a very advanced squire.~
+@2584 = ~That is... not quite how the order phrases it. But I cannot say he is wrong.~
+@2585 = ~And Boo says you must not worry so much, Elara. Minsc sees you frowning at the stars. When Minsc frowns, Boo bites his ear, and then Minsc is not frowning any more!~
+@2586 = ~(She smiles.) Please tell Boo I am grateful, and that he may keep his teeth to himself.~
+@2587 = ~Boo makes no promises! He is a squire of JUSTICE!~
+
+// --- 6. Imoen: the same blood (Imoen opens) ---
+@2600 = ~Hey, Elara? Can I ask you somethin' kinda weird?~
+@2601 = ~Of course, Imoen.~
+@2602 = ~You know what I am now, right? Same as <CHARNAME>. Bhaal's blood and all. Irenicus made real sure I'd never forget it.~
+@2603 = ~I know.~
+@2604 = ~Does it... I dunno. Does it bother you? You're a paladin and everythin'. Isn't it your job to smite stuff like me?~
+@2605 = ~Does it... I dunno. Does it bother you? I know the order took your paladin-ness away 'cause of <CHARNAME>. Bet you wish you'd never met either of us.~
+@2606 = ~(She takes Imoen's hand.) Imoen, I have smitten a great many things, and not one of them ever stole my bootlaces for a jest or saved me the last of the honey cakes. You are not a thing. You are <CHARNAME>'s sister, and I think you are becoming mine.~
+@2607 = ~(Sniffs.) Aw, stop it. You'll make me all teary, and then I'll have to steal your bootlaces again just to feel normal.~
+@2608 = ~I would expect nothing less.~
+
+// --- 7. Aerie: wings (Elara opens) ---
+@2620 = ~Aerie, you are shivering. Here, take my cloak. It smells of armor oil, I am afraid, but it is warm.~
+@2621 = ~Oh! I—thank you. I'm not cold, really. I was just... watching the birds. They make it look so easy.~
+@2622 = ~You miss flying.~
+@2623 = ~Every day. Every—every single day. Sometimes I dream I still have my wings, and then I wake up and reach for them, and...~
+@2624 = ~(She is quiet for a moment.) I know a little of what it is to wake reaching for something that is gone. It does not get smaller, I think. But your arms grow stronger for carrying it.~
+@2625 = ~That's—that's a strange thing for a paladin to say. I thought paladins were supposed to say everything happens for a reason.~
+@2626 = ~Some do. Perhaps I am not a very good one. (She smiles.) Keep the cloak anyway.~
+@2627 = ~I—I will. Thank you, Elara.~
+
+// --- 8. Anomen: the knighthood (Anomen opens; before his test) ---
+@2640 = ~Squire Dawnshield. I trust you have been keeping up your forms? When I sit my test before the Prelate, I would not have it said that the Order's squires went soft in my absence.~
+@2641 = ~I have, Anomen. Though I seem to recall you are not yet a knight either.~
+@2642 = ~A formality! The Prelate need only hear what I have done in this company, and the matter is settled. My father shall have to take notice then.~
+@2643 = ~(Gently.) Is that why you want it? For your father?~
+@2644 = ~I... That is none of your concern, squire. A knight serves justice, not his family's opinion.~
+@2645 = ~Then serve justice, Anomen, and let the knighthood come or not. I think Torm sees the difference, even when the Prelate cannot.~
+@2646 = ~Hmph. You speak boldly for a squire. (A pause.) But perhaps not foolishly.~
+
+// --- 9. Viconia: kneeling (Viconia opens) ---
+@2660 = ~Tell me, little paladin, does it chafe? Kneeling to your god, kneeling to your knights, kneeling to every grey-bearded fool with a sigil on his chest?~
+@2661 = ~I do not kneel to them, Viconia. I kneel with them. There is a difference.~
+@2662 = ~Is there? In Menzoberranzan we knelt with our matrons too. Usually just before the knife found us. Your Tenets are only a prettier knife.~
+@2663 = ~Then why do you travel with <CHARNAME>? You follow too. You simply will not admit it.~
+@2664 = ~I follow no one. I walk where it suits me, and it suits me to walk where the danger keeps others away from my back.~
+@2665 = ~And you, of course, walk where <CHARNAME> walks for... other reasons. Do your knights know how their little squire looks at <PRO_HIMHER>?~
+@2666 = ~(She reddens.) That is between <CHARNAME>, Torm and me, Viconia. Not you.~
+@2667 = ~Hmph. Stubborn. Perhaps the surface does breed one or two who are not entirely tedious.~
+
+// --- 10. Edwin: charity (Edwin opens) ---
+@2680 = ~Paladin. I observed you handing coin to yet another filthy urchin this morning. Have you any notion what that gold could buy? Reagents! Scrolls! (A modest jeweled circlet, befitting my station.)~
+@2681 = ~It could buy that boy his supper, Edwin. That was rather the point.~
+@2682 = ~And tomorrow he will be hungry again, and you will be poorer, and the world will be precisely as miserable as before. Your charity is a bucket against the sea.~
+@2683 = ~Perhaps. But the boy had his supper. If I may only empty one bucket a day, I will empty that one.~
+@2684 = ~Bah! Sentimental drivel. (Though I suppose it is cheaper than the circlet.)~
+@2685 = ~Was that a compliment, Edwin?~
+@2686 = ~It was nothing of the sort! (I must stop thinking aloud around this one.)~

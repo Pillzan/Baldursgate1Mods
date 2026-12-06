@@ -6,7 +6,7 @@
 //   ED#E2.CRE   creature            ED#E2.DLG   pre-join dialogue
 //   ED#E2P.DLG  post dialogue       ED#E2J.DLG  joined dialogue (later tasks
 //   ED#E2D.BCS  dream script (empty)            append talks, quest, romance)
-//   ED#E2B.DLG  banters (registered here, created by a later task)
+//   ED#E2B.DLG  banters (bg2/dlg/banters.d)
 //   ED#E2.BCS   override script: talk timer (bg2/baf/ED#E2.baf)
 //   ED#MSGR     the order's page (CRE, DLG, BCS)      Task 5: the order's
 //   ED#ACCU     Ser Aldric Vane, accuser (CRE, DLG, BCS)       hearing
@@ -24,6 +24,12 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
 // The romance (18 talks): appends states to ED#E2J only.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
+// Banters: creates ED#E2B and appends CHAIN states to the companions' banter
+// files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
+COMPILE ~ED_Elara/bg2/dlg/banters.d~
+// Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
+// target state gains one transition into them.
+COMPILE ~ED_Elara/bg2/dlg/interjections.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
@@ -193,7 +199,7 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
 APPEND ~PDIALOG.2DA~ ~ED#E2        ED#E2P             ED#E2J            ED#E2D~
   UNLESS ~^ED#E2[ %TAB%]~
 
-// Banter file, keyed by script name (ED#E2B.DLG is added by a later task).
+// Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
 APPEND ~INTERDIA.2DA~ ~ED#E2      ED#E2B~
   UNLESS ~^ED#E2[ %TAB%]~
 
