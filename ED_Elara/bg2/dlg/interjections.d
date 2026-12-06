@@ -6,9 +6,9 @@
 // continues unchanged. Her lines become states of ED#E2J (her joined
 // dialogue); the vanilla state only gains one transition into them. Each
 // fires once (WeiDU sets the named global ED#E2I1-8) and only while she is in
-// the party and able to talk. All eight are from Athkatla onward, where she
-// can be in the party. State numbers were checked against the decompiled
-// vanilla BG2:EE dialogues.
+// the party and able to talk (every line of an interjection checks it).
+// All eight are from Athkatla onward, where she can be in the party. State
+// numbers were checked against the decompiled vanilla BG2:EE dialogues.
 
 // 1. BODHI state 0: Bodhi greets the party at the meeting Valen arranged
 //    ("I am Bodhi, and I greet you warmly"), before her offer.
@@ -52,11 +52,12 @@ END
 
 // 7. HPRELATE state 4: the Prelate met outside her quest. He knights Anomen
 //    ("I dub thee Sir Anomen"). Her second line depends on the hearing:
-//    still a paladin (ED#E2Quest 0-2) or fallen (3).
+//    still a paladin (ED#E2Quest 0-2) or fallen (3). Every line checks that
+//    she can talk, not only the first.
 I_C_T ~HPRELATE~ 4 ED#E2I7
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("ED#E2")~ THEN @3060
-  == ~ED#E2J~ IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN @3061
-  == ~ED#E2J~ IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN @3062
+  == ~ED#E2J~ IF ~IsValidForPartyDialogue("ED#E2") !Global("ED#E2Quest","GLOBAL",3)~ THEN @3061
+  == ~ED#E2J~ IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Quest","GLOBAL",3)~ THEN @3062
 END
 
 // 8. PPSAEM2 state 0: Saemon Havarian finds the party again in Spellhold

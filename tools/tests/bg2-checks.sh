@@ -78,6 +78,29 @@ block_has() { # FILE LINE FIXED-STRING DESCRIPTION
     END { exit !found }' "$1" || { echo "check: $4"; FAILED=1; }
 }
 
+# Transitions of a decompiled .d (from "  IF ~" to the line ending in GOTO n,
+# EXTERN ~X~ n or EXIT): in states whose SAY contains SAY-SUBSTRING ("" = all
+# states), every transition containing MATCH also contains each REQUIRED
+# string, and at least one transition contains MATCH.
+trans_check() { # FILE DESCRIPTION SAY-SUBSTRING MATCH REQUIRED...
+  tc_file=$1; tc_desc=$2; tc_say=$3; tc_match=$4; shift 4
+  /usr/bin/awk -v say="$tc_say" -v m="$tc_match" -v req="$(printf '%s\t' "$@")" '
+    BEGIN { nr = split(req, r, "\t"); if (r[nr] == "") nr-- }
+    /^IF / || /^IF ~/ { instate = (say == ""); intr = 0 }
+    /^  SAY / { instate = (say == "" || index($0, say) > 0) }
+    /^  IF ~/ { intr = 1; t = "" }
+    intr { t = t $0 "\n"
+      if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) {
+        intr = 0
+        if (instate && index(t, m)) {
+          seen = 1
+          for (i = 1; i <= nr; i++) if (!index(t, r[i])) bad = 1
+        }
+      }
+    }
+    END { exit (bad || !seen) }' "$tc_file" || { echo "check: $tc_desc"; FAILED=1; }
+}
+
 # --- The order's hearing (Task 5 review fixes) -------------------------------
 # a. Ser Aldric is created again while he is missing and not dead; if he dies
 #    before the hearing the quest ends as a win.
@@ -87,7 +110,8 @@ block_has "$E2" 'Dead("ED#ACCU")' 'SetGlobal("ED#E2AccuDead","GLOBAL",1)' \
   "ED#E2.BCS: no win block (un-negated Dead(\"ED#ACCU\")) when the accuser dies before the hearing"
 has "$J"  'Global("ED#E2AccuDead","GLOBAL",1)' "ED#E2J: no line for the accuser's death"
 #    The same if Prelate Wessalen dies before the hearing.
-has "$E2" 'Dead("hprelate")'              "ED#E2.BCS: no win when the Prelate dies before the hearing"
+block_has "$E2" 'Dead("hprelate")' 'SetGlobal("ED#E2PrelateDead","GLOBAL",1)' \
+  "ED#E2.BCS: no win block (un-negated Dead(\"hprelate\")) when the Prelate dies before the hearing"
 has "$J"  'Global("ED#E2PrelateDead","GLOBAL",1)' "ED#E2J: no line for the Prelate's death"
 #    The accuser is not created once the Prelate is dead (Task 6 review fix c).
 block_has "$E2" '!Dead("hprelate")' 'CreateCreature("ED#ACCU"' \
@@ -156,13 +180,19 @@ for pair in BKELDOR:Keldorn1 ED#E2B:Keldorn2 BKELDOR:Keldorn3 BJAHEIR:Jaheira ED
   f=${pair%%:*}; g=${pair#*:}
   has "$WORK/out/$f.d" "SetGlobal(\"ED#E2B$g\",\"GLOBAL\",1)" "$f: banter ED#E2B$g is not opened here"
 done
-# Interjections: each target gains a transition guarded by its ED#E2I<n> into ED#E2J.
+# Interjections: each target gains a transition guarded by its ED#E2I<n> and
+# by Elara being able to talk, into ED#E2J (all in the same transition).
 n=1
 for f in $IJ_FILES; do
-  has "$WORK/out/$f.d" "Global(\"ED#E2I$n\",\"GLOBAL\",0)" "$f.DLG: no interjection ED#E2I$n"
-  has "$WORK/out/$f.d" 'EXTERN ~ED#E2J~' "$f.DLG: no transition into ED#E2J"
+  trans_check "$WORK/out/$f.d" "$f.DLG: no transition guarded by ED#E2I$n and IsValidForPartyDialogue into ED#E2J" \
+    "" "Global(\"ED#E2I$n\",\"GLOBAL\",0)" 'IsValidForPartyDialogue("ED#E2")' 'EXTERN ~ED#E2J~'
   n=$((n + 1))
 done
+# Her follow-up lines inside an interjection are gated on her too (I_C_T 7:
+# the paladin / fallen line after "Arise, Sir Anomen").
+trans_check "$J" "ED#E2J: interjection 7's follow-up lines do not check IsValidForPartyDialogue" \
+  "Arise, Sir Anomen" 'Global("ED#E2Quest","GLOBAL",3)' 'IsValidForPartyDialogue("ED#E2")' 'GOTO '
+
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"
