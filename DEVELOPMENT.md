@@ -22,7 +22,7 @@ Every new resource and global uses the prefix `ED#`.
 Patched vanilla resources (patched in place, never replaced):
 
 - `PDIALOG.2DA` and `INTERDIA.2DA`: one row each.
-- `AR2600.BCS`: spawn block prepended, guarded by `ED#ElaraSpawned`.
+- `AR2304.BCS` (Friendly Arm Inn temple): created with the spawn block, guarded by `ED#ElaraSpawned`. The area has no script in vanilla; if another mod adds one, the block is prepended with `EXTEND_TOP`.
 - `BIMOEN`, `BKHALI`, `BJAHEI`, `BAJANT`, `BMINSC`, `BVICON`, `BEDWIN`: banter states appended with `CHAIN`.
 - `TARNES` 0, `BASSIL` 2, `BRAGE` 2, `MULAHE` 3, `NEB` 2, `TRANZI` 7, `TAZOK` 5, `DAVAEO` 0: one `I_C_T` interjection each.
 
@@ -46,9 +46,8 @@ Globals:
   - Saves are 12/14/13/15/15: `SAVEWAR.2DA` level 1 with the Paladin +2.
 - **Voice.** The soundset strrefs are copied from the `ed_voice` column of `CHARSND.2DA` (default `FEMALE8`). No sounds or strings are added.
 - **Item restriction.** Opcode 319 on the item, with power 1, parameter 2 = 11 (script name) and resource `ED#ELARA`.
-- **Spawn.** `AR2600` at `[1330.680]`, facing west. The point was checked against `AR2600SR.BMP` and the area's actors, doors and regions. The player starts at `[1110.600]`.
-- **Prologue.** The vanilla `CH1CUT01` moves Player2–6 with the player into `AR2700`.
-- **Dismissal.** The post dialogue offers "wait here" or "go to the Friendly Arm Inn" (`AR2301` `[880.890]`). Inside Candlekeep (38 `AR26xx` areas) only the inn is offered.
+- **Spawn.** `AR2304`, the temple on the Friendly Arm Inn grounds, at `[520.250]` facing north towards the shrine. The point was checked against `AR2304SR.BMP` and the area's actor (Gellana at `[468.308]`), doors and entrances. The tp2 reads the area's script name from the ARE header and creates the script if it is missing.
+- **Dismissal.** The post dialogue offers "wait here" or "go back to the temple" (the same point in `AR2304`). Inside Candlekeep (38 `AR26xx` areas) only the temple is offered, because Candlekeep closes behind the party.
 - **Talks.**
   - The override script raises `ED#ElaraTalk` when the timer expires. Talks 4–6 need `CHAPTER` > 2 and talks 7–8 need `CHAPTER` > 4.
   - It starts the talk only when both Elara and the player pass `IsValidForPartyDialogue`, with no combat and no enemy in sight.
@@ -104,7 +103,7 @@ Checked automatically with WeiDU v251 on macOS, with SoD merged:
 - All tp2, D and BAF files compile. Install, uninstall and reinstall succeed. Uninstall removes all 30 files and restores the patched ones.
 - The CRE fields, effects, innates and item slots are correct. The item has the right properties and the 177 and 319 effects.
 - All dialogue decompiles as intended. Companion banter files keep their vanilla states.
-- The spawn and fallback points are on walkable tiles. `AR2600`, `AR2301` and `CH1CUT01` are identical with and without the SoD merge.
+- The spawn and fallback point is on a walkable tile. `AR2304.BCS` is created with the spawn block.
 
 Still to test in-game, on a new game:
 
@@ -112,13 +111,11 @@ Still to test in-game, on a new game:
 - [ ] Portrait, biography, stats and equipment screens.
 - [ ] Dawn's Promise: damage, the bonus against undead, and the refusal for other characters.
 - [ ] Combat, innates and level-up.
-- [ ] The prologue transition with Elara in the party: Imoen still joins.
 - [ ] Save and load: no duplicates.
 - [ ] Talks: set `ed_talk_delay` to 60 for quick testing. Banters: set banter frequency to maximum. All 8 interjections.
-- [ ] Dismissal inside and outside Candlekeep, and re-recruitment.
+- [ ] Dismissal, "go back to the temple", and re-recruitment.
 
 ## Before a public release
 
 - Register the `ED#` prefix on the Gibberlings3 prefix list.
 - Compare her armour, skin and hair colours in-game against the portrait.
-- Consider a spawn point outside Candlekeep. If you leave Candlekeep without recruiting her, she is unreachable until Chapter 6.

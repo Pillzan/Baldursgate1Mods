@@ -12,7 +12,8 @@
 //   ED#ELARS.BMP  small portrait
 //
 // Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (one row each),
-// the spawn area's script (AR2600.BCS by default, one block prepended), the
+// the spawn area's script (AR2304.BCS by default; created, since vanilla BG:EE
+// has none for that area), the
 // banter files of seven companions (states appended) and eight vanilla
 // dialogues (one interjection each).
 // All added text is text only: no sounds are added.
@@ -246,4 +247,19 @@ APPEND ~INTERDIA.2DA~ ~ED#ELARA        ED#ELARB~
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by ED#ElaraSpawned)
 // -----------------------------------------------------------------------------
-EXTEND_TOP ~%ed_spawn_area%.BCS~ ~ED_Elara/baf/spawn.baf~ EVALUATE_BUFFER
+// The block goes into the area's own script, as named in the ARE header.
+// Some areas (such as AR2304) name a script that does not exist; then the
+// installer creates it from the spawn block alone.
+COPY_EXISTING ~%ed_spawn_area%.ARE~ ~override~
+  READ_ASCII 0x94 ed_area_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%ed_area_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~%ed_spawn_area%.ARE has no area script name; choose another spawn area in lib/config.tpa.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_area_script%.BCS~) BEGIN
+  EXTEND_TOP ~%ed_area_script%.BCS~ ~ED_Elara/baf/spawn.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  COPY ~ED_Elara/baf/spawn.baf~ ~override/%ed_area_script%.BCS~
+    EVALUATE_BUFFER
+    COMPILE_BAF_TO_BCS
+END

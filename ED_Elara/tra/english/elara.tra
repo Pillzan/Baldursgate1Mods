@@ -1,8 +1,8 @@
 // Dialogue strings for Elara Dawnshield (ED#ELARA, ED#ELARP, ED#ELARJ).
 
 // --- First encounter (ED#ELARA) ---
-@100  = ~Well met, traveler. Forgive me for intruding, but you seem to be preparing for a journey. Are you leaving Candlekeep?~
-@101  = ~Yes. Though I am not entirely certain where the road will take me.~
+@100  = ~(The armored woman kneeling before the shrine finishes her prayer and rises.) Well met, traveler. Forgive me, I did not hear you come in. You have the look of someone with a long road ahead. Where are you bound?~
+@101  = ~I am not entirely certain where the road will take me.~
 @102  = ~Perhaps. Why do you ask?~
 @103  = ~That is none of your concern.~
 @104  = ~Few journeys begin with such certainty. I have found that the road often reveals our purpose before we discover it ourselves.~
@@ -24,9 +24,9 @@
 @130  = ~You wish for us to part ways? Very well. I respect your decision, though I had hoped our journey would be longer.~
 @131  = ~No, I spoke in haste. Stay with me.~
 @132  = ~Yes. Wait for me here.~
-@133  = ~Yes. Go to the Friendly Arm Inn and wait for me there.~
+@133  = ~Yes. Go back to the temple at the Friendly Arm Inn and wait for me there.~
 @134  = ~Then I shall remain here. Seek me out, should you have need of my sword.~
-@135  = ~The Friendly Arm Inn, then. I shall wait for you there. May Torm watch over you.~
+@135  = ~The temple at the Friendly Arm, then. I shall keep my vigil there until you return. May Torm watch over you.~
 @136  = ~Gladly. Let us continue, then.~
 
 // --- After dismissal (ED#ELARP) ---

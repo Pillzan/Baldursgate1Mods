@@ -12,11 +12,11 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 
 ## Meeting Elara
 
-You find Elara in Candlekeep at the very start of a new game, just outside the inn. She is passing through on her way north and wants trustworthy company on roads full of bandits.
+You find Elara in the small temple at the Friendly Arm Inn, kneeling in prayer before the shrine. She is on her way north and wants trustworthy company on roads full of bandits.
 
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
-- If you part ways later, you can tell her to wait where she is or send her to the Friendly Arm Inn, and recruit her again whenever you like.
+- If you part ways later, you can tell her to wait where she is or send her back to the temple at the Friendly Arm Inn, and recruit her again whenever you like.
 
 ## In the party
 

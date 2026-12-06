@@ -1,15 +1,18 @@
 // Elara Dawnshield - installation settings.
 //
-// Change these values to move Elara's spawn point or the place she waits
-// after being dismissed inside Candlekeep. Coordinates were verified against
-// the search maps (walkable tiles) and actor lists of the vanilla BG:EE areas.
+// Change these values to move the place where the player meets Elara, or the
+// place she goes when sent to the Friendly Arm Inn after being dismissed.
+// Coordinates were verified against the search maps (walkable tiles), actor
+// lists, doors and travel regions of the vanilla BG:EE areas.
 
-// Initial spawn: Candlekeep exterior, a few steps east of the Candlekeep Inn
-// door. The player starts at [1110.600]; party start slots run up to [1277.490].
-OUTER_SPRINT ed_spawn_area   ~AR2600~
-OUTER_SET    ed_spawn_x      = 1330
-OUTER_SET    ed_spawn_y      = 680
-OUTER_SET    ed_spawn_face   = 4      // 4 = W (DIR.IDS), facing the inn door
+// Where the player meets her: the temple at the Friendly Arm Inn (AR2304),
+// praying before the shrine niche in the north wall. The only other actor is
+// the priestess Gellana at [468.308]; the doors enter at [337.392] and
+// [619.477]. AR2304 has no area script of its own, so the installer creates one.
+OUTER_SPRINT ed_spawn_area   ~AR2304~
+OUTER_SET    ed_spawn_x      = 520
+OUTER_SET    ed_spawn_y      = 250
+OUTER_SET    ed_spawn_face   = 8      // 8 = N (DIR.IDS), facing the shrine
 
 // Voice: a vanilla player voice column from CHARSND.2DA.
 // Female voices: FEMALE (default PC voice), FEMALE1-FEMALE6 (13 lines each),
@@ -21,9 +24,9 @@ OUTER_SPRINT ed_voice        ~FEMALE8~
 // 2700 = 45 minutes of play.
 OUTER_SET    ed_talk_delay   = 2700
 
-// Fallback waiting place if Elara is dismissed anywhere in Candlekeep
-// (AR26xx), which becomes inaccessible once the prologue ends.
-// AR2301 = Friendly Arm Inn, ground floor, between the entrance and the bar.
-OUTER_SPRINT ed_wait_area    ~AR2301~
-OUTER_SET    ed_wait_x       = 880
-OUTER_SET    ed_wait_y       = 890
+// Where she waits when the player sends her to the Friendly Arm Inn after
+// dismissing her (always offered; the only option inside Candlekeep, which
+// closes behind the player). Same spot as where the player first meets her.
+OUTER_SPRINT ed_wait_area    ~AR2304~
+OUTER_SET    ed_wait_x       = 520
+OUTER_SET    ed_wait_y       = 250
