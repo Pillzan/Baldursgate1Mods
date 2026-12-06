@@ -8,6 +8,8 @@
 //   ED#E2D.BCS  dream script (empty)            append talks, quest, romance)
 //   ED#E2B.DLG  banters (registered here, created by a later task)
 //   ED#E2.BCS   override script: talk timer (bg2/baf/ED#E2.baf)
+//   ED#MSGR     the order's page (CRE, DLG, BCS)      Task 5: the order's
+//   ED#ACCU     Ser Aldric Vane, accuser (CRE, DLG, BCS)       hearing
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -17,6 +19,13 @@ COMPILE ~ED_Elara/bg2/baf/ED#E2D.baf~
 // Order matters: ED#E2.d creates ED#E2J, which later files append to.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/ED#E2.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
+// The order's hearing: creates ED#MSGR and ED#ACCU, appends states to ED#E2J,
+// HPRELATE and KELDORJ (vanilla states are left untouched).
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
+COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
+  COMPILE_BAF_TO_BCS
 
 // Override script: schedules the friendship (and romance) talks.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/baf/ED#E2.baf~
@@ -139,6 +148,40 @@ CREATE CRE ~ED#E2~
   ADD_CRE_ITEM ~SHLD05~   #0 #0 #0 ~IDENTIFIED~ ~SHIELD~            // Large Shield
   ADD_CRE_ITEM ~HELM01~   #0 #0 #0 ~IDENTIFIED~ ~HELMET~            // Helmet
   ADD_CRE_ITEM ~POTN52~   #3 #0 #0 ~IDENTIFIED~ ~QITEM1~            // 3 x Potion of Extra Healing
+
+// -----------------------------------------------------------------------------
+// The order's hearing: Page Tomas (ED#MSGR) and Ser Aldric Vane (ED#ACCU),
+// copies of the hall's vanilla squire (HMELVIN) and knight (HEARTG1) with
+// their own name, scripts and dialogue. Every other script slot is cleared
+// (the vanilla ones shout for the hall's guards), and they give no XP.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~HMELVIN.CRE~ ~override/ED#MSGR.CRE~   // Page Tomas
+  SAY NAME1 @1315
+  SAY NAME2 @1315
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_ASCII 0x248 ~ED#MSGR~ #8     // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#MSGR~ #32    // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#MSGR~ #8     // dialogue
+  BUT_ONLY
+
+COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
+  SAY NAME1 @1316
+  SAY NAME2 @1316
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_ASCII 0x248 ~ED#ACCU~ #8     // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#ACCU~ #32    // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#ACCU~ #8     // dialogue
+  BUT_ONLY
 
 // -----------------------------------------------------------------------------
 // NPC registration: post, join and dream files, keyed by script name. The

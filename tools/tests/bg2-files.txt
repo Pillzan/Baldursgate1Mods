@@ -3,6 +3,9 @@
 # (or absence) must be identical before install and after uninstall.
 
 AR0903.BCS
+ED#ACCU.BCS
+ED#ACCU.CRE
+ED#ACCU.DLG
 ED#DAWN2.ITM
 ED#DAWN.EFF
 ED#E2.BCS
@@ -14,9 +17,16 @@ ED#E2P.DLG
 ED#ELARL.BMP
 ED#ELARM.BMP
 ED#ELARS.BMP
+ED#MSGR.BCS
+ED#MSGR.CRE
+ED#MSGR.DLG
+HPRELATE.DLG
 INTERDIA.2DA
+KELDORJ.DLG
 PDIALOG.2DA
 
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
 # patched: AR0903.BCS
+# patched: HPRELATE.DLG
+# patched: KELDORJ.DLG

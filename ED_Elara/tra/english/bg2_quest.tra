@@ -1,0 +1,141 @@
+// The order's hearing in Shadows of Amn (bg2/dlg/quest.d): the page's
+// summons (ED#MSGR), the hearing (ED#ACCU, HPRELATE, ED#E2J, KELDORJ) and
+// the aftermath talks (ED#E2J, KELDORJ).
+// Range @1300-@1499 is reserved for this file. Text only.
+
+// --- Names ---
+@1315 = ~Page Tomas~
+@1316 = ~Ser Aldric Vane~
+
+// --- The summons (ED#MSGR) ---
+@1300 = ~(A boy in the tabard of the Radiant Heart pushes through the crowd, red-faced and out of breath.) Squire Elara Dawnshield? Thank Torm. I have been through half the city looking for you. And you must be <CHARNAME>.~
+@1301 = ~Tomas? You are a long way from the armory. What is it?~
+@1302 = ~A summons, from Prelate Wessalen himself. Ser Aldric Vane has brought a charge before him, and the Prelate will hear it in the hall of the order. He asks that you come, squire, and <CHARNAME> with you.~
+@1303 = ~A charge? Against me?~
+@1304 = ~Ser Aldric did not tell me what it is. Only that it concerns... (He glances at you, then quickly away.) ...the company you keep.~
+@1305 = ~(Her jaw sets.) I see. Thank you, Tomas. Tell the Prelate we will come.~
+@1306 = ~We will come. I would like to hear this charge for myself.~
+@1307 = ~What business does the order have with my company?~
+@1308 = ~Tell the Prelate we will come when we have the time.~
+@1309 = ~I will tell him. Torm keep you, squire. And... good luck.~
+@1310 = ~I am only a page, <PRO_SIRMAAM>. I carry the messages, I do not read them. But Ser Aldric was very... certain. Torm keep you, squire.~
+@1311 = ~I have delivered my message. The Prelate awaits you both in the hall of the order, in the Temple District.~
+@1317 = ~I am looking for Squire Elara Dawnshield, of the Order of the Radiant Heart. If you see her, tell her the Prelate has sent for her.~
+
+// --- Journal ---
+@1312 = ~The order's summons
+
+A page of the Order of the Radiant Heart found us in Athkatla. Ser Aldric Vane has brought a charge before Prelate Wessalen concerning the company Elara keeps, and the Prelate asks that Elara and I come to the order's hall in the Temple District to answer it.~
+@1313 = ~The order's summons
+
+Prelate Wessalen heard Ser Aldric Vane's charge against Elara and dismissed it. Elara remains a paladin of Torm and a squire of the order, and she remains with me. Ser Aldric did not take the judgment well.~
+@1314 = ~The order's summons
+
+Prelate Wessalen heard Ser Aldric Vane's charge against Elara and found against her. She has been cast out of the Order of the Radiant Heart, and Torm's favor has left her: she is a fallen paladin. She has chosen to stay with me.~
+
+// --- The hearing ---
+@1318 = ~The Prelate will hear this matter when the squire stands before him with her companion. Not before.~
+@1319 = ~The Prelate has given his judgment. We have nothing more to say to each other.~
+@1320 = ~(A tall knight with an iron-grey beard steps out from beside the Prelate's chair. His eyes go to you, then to Elara, and his lip curls.) So the squire answers the summons, and she brings the Bhaalspawn into Torm's own hall. Prelate, they are here.~
+@1321 = ~I see them, Ser Aldric. Squire Elara Dawnshield, <CHARNAME>: be welcome. Ser Aldric Vane has brought a charge before me, and I will hear it with you both present, as is just. Speak, Ser Aldric.~
+@1322 = ~This squire travels with <CHARNAME>, a child of Bhaal, the Lord of Murder. She knew it, and she kept it from this order. I ask that she be commanded to leave that company today, by the fourth Tenet: obey the lawful commands of those set above you.~
+@1323 = ~This squire travels with <CHARNAME>, a child of Bhaal, the Lord of Murder. She knew it, and she kept it from this order. And that is not the worst of it. Half the Promenade knows she shares more than the road with <PRO_HIMHER>. She is bewitched by Bhaal's blood, Prelate. I ask that she be commanded to leave that company today, by the fourth Tenet.~
+@1324 = ~A grave charge. Is it true, squire?~
+@1325 = ~It is true that <CHARNAME> is Bhaal's child, and true that I did not tell the order. I did not hide it to deceive anyone. I did not speak because the blood is not the deed, and I have never once seen the deed.~
+@1326 = ~And the rest is true as well. (Her chin comes up.) But it is not bewitchment, Ser Aldric. What I feel, I feel with my eyes open. I will not lie about it before Torm, and I will not apologize for it.~
+@1327 = ~<CHARNAME>. You are not on trial in this hall, but you stand accused through her. Will you speak?~
+@1328 = ~I did not choose my father. Everything since, I have chosen. Judge me by that, not by him.~
+@1329 = ~Call me Bhaalspawn once more, knight, and you will learn exactly what the blood can do.~
+@1330 = ~I have nothing to say to this man.~
+@1331 = ~I am a knight of this order myself, Ser Aldric, and I swore the same oaths you did. If my blood made me unfit, you should have said so when the Prelate heard my vows.~
+@1332 = ~Pretty words. The children of Bhaal have always had pretty words. Sarevok had them too, before the killing started.~
+@1333 = ~(He turns to the Prelate, almost satisfied.) You hear it, Prelate? The blood speaks for itself.~
+@1335 = ~That you did, and I heard them myself. Mark that, Ser Aldric: this order has judged <CHARNAME> once already, and found <PRO_HIMHER> worthy.~
+@1336 = ~The order has been wrong before, Prelate. Sarevok had friends in high places too.~
+@1337 = ~Enough, Aldric. I have fought beside <CHARNAME> in this city. I have seen what <PRO_HESHE> does when no one of the order is watching. I would stake my own spurs on <PRO_HIMHER>.~
+@1338 = ~Sir Keldorn. Your word carries weight in this hall. It will be remembered which side you gave it to.~
+@1339 = ~Sarevok chose murder, Ser Aldric. I saw what he made of the Sword Coast. <CHARNAME> has the same blood and every chance to choose the same, and chooses otherwise. Every day. I have watched.~
+@1340 = ~The city speaks well of <CHARNAME>, Ser Aldric. Even in Athkatla, that is not easily earned.~
+@1341 = ~What the city says of <CHARNAME> is mixed, as it is of most who carry a sword in Athkatla.~
+@1342 = ~And yet what the city says of <CHARNAME> is not kind, squire. The order has ears in Athkatla, and they hear a great deal.~
+@1343 = ~<CHARNAME>, tell me why this order should trust one of Torm's squires to your company.~
+@1344 = ~Do not trust me, then. Trust her. She has kept her oath every day she has walked with me.~
+@1345 = ~The order should be grateful I let her come along. I have done more good in this city in a month than this hall has in a year.~
+@1346 = ~Trust is your affair, Prelate, not mine.~
+@1347 = ~(Ser Aldric barks a laugh.) Grateful! You hear the humility of Bhaal's get, Prelate.~
+@1349 = ~Then let the squire answer to the fourth Tenet herself. Obey the lawful commands of those set above you. Prelate, command her to leave <PRO_HIMHER>, here and now, and let us see whether she obeys.~
+@1350 = ~That is within my right. Squire, if I give that command, will you obey it?~
+@1351 = ~(For a long moment she says nothing. When she speaks, her voice is steady.) I will obey every lawful command you give me, Prelate. I always have. But a command to abandon someone who has done no wrong, for the blood <PRO_HESHE> was born with... I do not believe Torm would give it. If that is disobedience, I will answer for it.~
+@1352 = ~And not because of what I feel for <PRO_HIMHER>. Because it is true.~
+@1353 = ~<CHARNAME>, she has staked her oath on you. Have you anything to say before I give my judgment?~
+@1354 = ~Only that she has been honest with you and with me. Whatever you decide, do not punish her for that.~
+@1355 = ~Take her oath from her, Prelate, and you will answer to me for it.~
+@1356 = ~Give your judgment and be done with it.~
+@1357 = ~(The Prelate rises, and the hall falls silent.) May the spirit of Torm enter this chamber, and may my judgment be unclouded. I have heard the charge and the answer. I have heard what the city says of <CHARNAME>, and I have seen how <PRO_HESHE> bears <PRO_HIMHER>self in this hall.~
+@1358 = ~The judgment is clear. Squire Elara Dawnshield, you have kept faith with Torm and with this order. The blood of a companion is not a sin, and I will not make it one. The charge is dismissed.~
+@1359 = ~Go with <CHARNAME>, squire, and with my blessing. And Ser Aldric: you will let this rest.~
+@1360 = ~As the Prelate wills. (He leans close to Elara as he passes.) But I will be watching, squire. Both of you.~
+@1361 = ~(She lets out a breath she seems to have been holding since the page found you.) Thank you, Prelate. I will not give you cause to regret it.~
+@1362 = ~Well judged, Prelate. And well spoken, squire. You will make a fine knight one day.~
+@1363 = ~The judgment is clear, and it gives me no joy. Elara Dawnshield, you have set your own heart above the lawful word of this order, and you have done it in this hall, before me. The fourth Tenet is not a suggestion.~
+@1364 = ~You are cast out of the Most Noble Order of the Radiant Heart. Go, and may Torm be more merciful than I am permitted to be.~
+@1365 = ~(She bows her head. Then something changes in her face, as if a warm hand has been lifted from her shoulder.) I... I cannot feel him. Torm. He was always there, and now... (She steadies herself against you.) No. I will not weep in front of Ser Aldric.~
+@1366 = ~Torm has judged as well, it seems. Take your Bhaalspawn and go, Dawnshield.~
+@1367 = ~This is a dark day for the order, Prelate. I fear we will come to regret it. (He lays a hand on Elara's shoulder.) Courage, girl. Torm is not done with you.~
+@1368 = ~(She turns to you, pale but upright.) Let us go, <CHARNAME>. I chose this. I would choose it again.~
+
+// --- Aftermath, hearing won (ED#E2Quest 2) ---
+// Talk 1: outside the hall
+@1380 = ~(Elara has been quiet since the hall. Now she stops in the street and laughs, a little shakily.) I cannot stop my hands shaking. I have faced ogres with steadier hands than I had in front of the Prelate.~
+@1381 = ~You were magnificent in there.~
+@1382 = ~It is over. Breathe.~
+@1383 = ~Ser Aldric will not let this go.~
+@1384 = ~(She flushes.) I was terrified. But thank you. You helped me more than you know, just by standing there beside me.~
+@1385 = ~(She does, slowly.) Yes. Over. Torm be thanked. And thank you, for standing beside me.~
+@1386 = ~No. He will not. He believes he is right, which makes him dangerous and honest at the same time. I would rather have an honest enemy than a false friend.~
+@1387 = ~Whatever comes of Ser Aldric, today the order heard the truth and listened. I will hold on to that.~
+@1388 = ~Mark it well, squire. Aldric is a good knight and a hard man, and he forgets nothing. Keep your conduct clean, and he will find nothing to remember.~
+// Talk 2: the vows renewed
+@1390 = ~<CHARNAME>, I went back to the hall this morning while you slept. I knelt before the statue of Torm and said my vows again, all of them. It felt like saying them for the first time.~
+@1391 = ~Did anything change?~
+@1392 = ~You did not need to. You kept them.~
+@1393 = ~I think I did. When I took them in the north, I did not know what they would cost. Now I do, and I said them anyway. That is a different oath, even with the same words.~
+@1394 = ~I know. But I wanted Torm to hear me say them with the hearing behind me. (She smiles.) He is patient. He listened to all nine.~
+@1395 = ~The fourth Tenet did not trip me this time. I think I finally understand it. Obey, yes, but obey the lawful word, and know the difference.~
+@1396 = ~That is the hardest lesson of the order, and many knights go grey before they learn it. You have learned it young. Do not let it make you proud.~
+// Talk 3: Ser Aldric's watchers
+@1400 = ~Did you see the knight by the fountain this morning? One of Ser Aldric's men. He has been in the corner of my eye for three days now.~
+@1401 = ~Do you want me to have a word with him?~
+@1402 = ~Let him watch. He will see nothing worth reporting.~
+@1403 = ~(She laughs.) No. Please. That is exactly what Ser Aldric hopes for. Let him report that we bought bread and argued about the route.~
+@1404 = ~That is what I tell myself. If he wants to watch a paladin keep her oath, he may watch all he likes.~
+@1405 = ~I will be honest with you: it frightens me, a little. Not for me. For you. The order heard me once. If Ser Aldric ever finds something true to say, it may not hear me twice.~
+@1406 = ~Aldric will not move without proof, and he will not invent it. For all his faults, he is no liar. Give him nothing, and nothing is what he will bring.~
+
+// --- Aftermath, hearing lost (ED#E2Quest 3) ---
+// Talk 1: the tabard
+@1410 = ~(Elara has taken off the order's tabard. She folds it carefully, corners square, and puts it at the bottom of her pack.) Squire Melvin taught me to fold it like that. I never thought I would fold it for the last time.~
+@1411 = ~I am sorry, Elara. This happened because of me.~
+@1412 = ~You do not have to stay with me. I would understand.~
+@1413 = ~They were wrong, and you know it.~
+@1414 = ~No. Do not take it from me. It happened because I chose. You did not make me stand there and say those words.~
+@1415 = ~(She looks at you sharply.) Leave? <CHARNAME>, I gave up my oath for this company. I am not going to walk away and make that a waste. I am staying.~
+@1416 = ~I do not know what I know any more. I thought I knew what Torm wanted. Then he left me, in front of the whole hall.~
+@1417 = ~I need time, that is all. Be patient with me.~
+@1418 = ~Squire... Elara. I have known paladins who fell and climbed back, and Torm stood waiting for them at the top. Do not mistake his silence for his absence.~
+// Talk 2: prayers without an answer
+@1420 = ~I prayed last night. Out of habit, I think. The evening prayers, the Tenets, the names. And then I waited, the way I always wait, for him to answer. There was nothing. Just the fire.~
+@1421 = ~Then why pray at all?~
+@1422 = ~Perhaps he is listening, and waiting for something.~
+@1423 = ~Because the words are still true, whether or not he answers them. Because I do not know who I am if I stop. (A small, tired smile.) And because I am stubborn. My father would tell you.~
+@1424 = ~Waiting for what? For me to go back and kneel to Ser Aldric? (She shakes her head.) No. Forgive me. You may be right. I hope you are.~
+@1425 = ~I can still swing a sword. Most of what I was is still here. It is only the part that mattered most that is gone.~
+@1426 = ~Faith that is never tested is only habit, girl. Yours is being tested now. Keep praying.~
+// Talk 3: her own oath
+@1430 = ~<CHARNAME>, I made an oath this morning. Not to Torm, not to the order. To myself, and to the seven on the road, and to you.~
+@1431 = ~What did you swear?~
+@1432 = ~You do not need an oath to be good, Elara.~
+@1433 = ~To protect the people who cannot protect themselves. To tell the truth when it costs me. To stand beside you until this road ends. The same things I always swore. Only now no one gives them to me. I give them myself.~
+@1434 = ~Perhaps not. But I need one to be myself. So I wrote my own: protect the weak, tell the truth, stand beside you. It is short, but I think I can keep it.~
+@1435 = ~If Torm ever wants me back, he will know where to find me. Until then I will keep my own oath, and see whether it is enough.~
+@1436 = ~That is a paladin's oath, whatever the Prelate says. I would be proud to ride beside the woman who swore it.~

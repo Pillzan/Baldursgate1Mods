@@ -3,7 +3,8 @@
 //
 // Out of the party it does nothing. In the party, party AI (DPLAYER2, default
 // script slot) drives her and this script schedules her talks with the player.
-// One real-time timer serves both talk tracks:
+// It also runs the order's hearing (bg2/dlg/quest.d). One real-time timer
+// serves all three talk tracks:
 //
 //   ED#E2TalkTimer         real-time delay between talks (%ed_bg2_talk_delay% s)
 //   ED#E2TalkTimerStarted  1 once the first timer has been started
@@ -11,11 +12,16 @@
 //                          even = waiting, odd = ready, 20 = done
 //   ED#E2Rom               romance talks (Task 6): even = waiting, odd = ready
 //   ED#E2RomActive         1 = romance active (Task 6)
+//   ED#E2After             hearing aftermath talks (bg2/dlg/quest.d):
+//                          even = waiting, odd = ready (1,3,5), 6 = done
+//   ED#E2Quest             0 none, 1 summoned, 2 hearing won, 3 lost (fallen)
+//   ED#E2Hearing           1 once Ser Aldric (ED#ACCU) is in the hall
 //
-// When the timer expires, the romance counter is raised if the romance is
-// active and its next talk's gate is open; otherwise the friendship counter.
-// A counter is only raised while no talk of either track is ready, so at most
-// one talk is ever waiting. The talk's replies make the counter even again and
+// When the timer expires, the aftermath counter is raised first (after the
+// hearing), then the romance counter if the romance is active and its next
+// talk's gate is open, otherwise the friendship counter. A counter is only
+// raised while no talk of any track is ready, so at most one talk is ever
+// waiting. The talk's replies make the counter even again and
 // restart the timer; the timer keeps running while she is out of the party,
 // and the counters keep their values.
 //
@@ -34,19 +40,116 @@ THEN
 END
 
 // =============================================================================
+// THE ORDER'S HEARING (bg2/dlg/quest.d)
+// =============================================================================
+
+// The summons: once four talks have played (ED#E2Friend or ED#E2Rom >= 8),
+// a page of the order (ED#MSGR, bg2/baf/msgr.baf) finds the party in an
+// Athkatla exterior: City Gates, Docks, Slums, Bridge District, Waukeen's
+// Promenade, Temple District, Government District. Only while she is in the
+// party; his dialogue sets ED#E2Quest to 1 and restarts the talk timer. If he
+// leaves before that (Elara left the party), a new page comes once she is back.
+IF
+  InParty(Myself)
+  Global("ED#E2Quest","GLOBAL",0)
+  OR(2)
+    GlobalGT("ED#E2Friend","GLOBAL",7)
+    GlobalGT("ED#E2Rom","GLOBAL",7)
+  OR(7)
+    AreaCheck("AR0020")
+    AreaCheck("AR0300")
+    AreaCheck("AR0400")
+    AreaCheck("AR0500")
+    AreaCheck("AR0700")
+    AreaCheck("AR0900")
+    AreaCheck("AR1000")
+  !InMyArea("ED#MSGR")
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    CreateCreatureObjectOffScreen("ED#MSGR",Player1,0,0,0)
+END
+
+// The hearing: entering the order's hall (AR0903) with her in the party
+// after the summons creates Ser Aldric Vane (ED#ACCU, bg2/baf/accu.baf)
+// beside Prelate Wessalen (HPRELATE at [2020.587]), facing him. [1960.620] is
+// open floor on AR0903SR.BMP. He opens the hearing when the player comes near.
+// If she leaves or dies before it, ED#E2Quest stays 1 and the hearing waits.
+IF
+  InParty(Myself)
+  Global("ED#E2Quest","GLOBAL",1)
+  Global("ED#E2Hearing","GLOBAL",0)
+  AreaCheck("AR0903")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Hearing","GLOBAL",1)
+    CreateCreature("ED#ACCU",[1960.620],11)  // 11 = ENE, facing the Prelate
+END
+
+// =============================================================================
+// AFTERMATH TIMER: after the hearing (ED#E2Quest 2 or 3) its three talks come
+// before any romance or friendship talk. The hearing's last line sets the
+// timer to %ed_bg2_quest_delay% seconds for the first one. Blocked while a
+// friendship or romance talk is ready.
+// =============================================================================
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  GlobalGT("ED#E2Quest","GLOBAL",1)
+  OR(3)
+    Global("ED#E2After","GLOBAL",0)
+    Global("ED#E2After","GLOBAL",2)
+    Global("ED#E2After","GLOBAL",4)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2After","GLOBAL",1)
+END
+
+// =============================================================================
 // ROMANCE TIMER (Task 6 adds its blocks here, above the friendship blocks).
 // Each block: InParty(Myself), RealGlobalTimerExpired("ED#E2TalkTimer",
 // "GLOBAL"), Global("ED#E2RomActive","GLOBAL",1), an even ED#E2Rom whose next
 // talk's gate is open, and no friendship talk ready (!Global("ED#E2Friend",
-// "GLOBAL",N) for N = 1,3,...,19); response IncrementGlobal("ED#E2Rom",
+// "GLOBAL",N) for N = 1,3,...,19), no aftermath talk ready
+// (!Global("ED#E2After","GLOBAL",N) for N = 1,3,5); response
+// IncrementGlobal("ED#E2Rom",
 // "GLOBAL",1). Anything that makes an odd ED#E2Rom even without a talk reply
 // (withdrawal) must also restart ED#E2TalkTimer.
 // =============================================================================
 
 // =============================================================================
 // FRIENDSHIP TIMER. Runs when the romance blocks above did not fire: no
-// romance, or its next gate is closed. Blocked while a romance talk is ready
-// (odd ED#E2Rom).
+// romance, or its next gate is closed. Blocked while a romance talk (odd
+// ED#E2Rom) or an aftermath talk (odd ED#E2After) is ready.
 // =============================================================================
 
 // Talks 1-5: any time.
@@ -77,6 +180,9 @@ IF
   !Global("ED#E2Rom","GLOBAL",31)
   !Global("ED#E2Rom","GLOBAL",33)
   !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -111,6 +217,9 @@ IF
   !Global("ED#E2Rom","GLOBAL",31)
   !Global("ED#E2Rom","GLOBAL",33)
   !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -146,3 +255,19 @@ END
 
 // ROMANCE START (Task 6 adds a block here like the one above, with an OR over
 // the odd values of ED#E2Rom.)
+
+// An aftermath talk is ready.
+IF
+  InParty(Myself)
+  OR(3)
+    Global("ED#E2After","GLOBAL",1)
+    Global("ED#E2After","GLOBAL",3)
+    Global("ED#E2After","GLOBAL",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

@@ -1,0 +1,33 @@
+// Ser Aldric Vane (ED#ACCU.CRE), the accuser. Created beside Prelate
+// Wessalen in the order's hall (AR0903) by Elara's override script
+// (bg2/baf/ED#E2.baf) once ED#E2Quest is 1; compiled to ED#ACCU.BCS.
+//
+// He opens the hearing (ED#ACCU, bg2/dlg/quest.d) when the player comes near
+// the Prelate with Elara able to talk. Until then he waits: if Elara has left
+// the party or is dead, ED#E2Quest stays 1 and the hearing waits for her.
+// After the judgment (ED#E2Quest 2 or 3) he walks out of the hall. Never
+// hostile, never killed by the mod.
+
+IF
+  GlobalGT("ED#E2Quest","GLOBAL",1)
+  Global("ED#AccuLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#AccuLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+IF
+  Global("ED#E2Quest","GLOBAL",1)
+  InParty("ED#E2")
+  See(Player1)
+  Range(Player1,15)
+  IsValidForPartyDialogue("ED#E2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+  !Dead("hprelate")
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

@@ -1,0 +1,32 @@
+// Page Tomas (ED#MSGR.CRE), the order's messenger. Created off screen near
+// the party by Elara's override script (bg2/baf/ED#E2.baf) while ED#E2Quest
+// is 0; compiled to ED#MSGR.BCS. His dialogue (ED#MSGR, bg2/dlg/quest.d)
+// sets ED#E2Quest to 1.
+//
+// He leaves the area once the summons is delivered, or at once if Elara is
+// no longer in the party (she creates a new page when she is back). Never
+// hostile, never killed by the mod.
+
+IF
+  OR(2)
+    GlobalGT("ED#E2Quest","GLOBAL",0)
+    !InParty("ED#E2")
+  Global("ED#MsgrLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#MsgrLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+IF
+  Global("ED#E2Quest","GLOBAL",0)
+  Global("ED#MsgrLeaving","LOCALS",0)
+  InParty("ED#E2")
+  IsValidForPartyDialogue("ED#E2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

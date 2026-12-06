@@ -66,3 +66,7 @@ OUTER_SPRINT ed_bg2_voice    ~FEMALE~
 
 // Real-time seconds between Elara's talks with the player. 2700 = 45 minutes.
 OUTER_SET    ed_bg2_talk_delay = 2700
+
+// Real-time seconds from the end of the order's hearing (bg2/dlg/quest.d) to
+// Elara's first talk about its outcome. 300 = 5 minutes.
+OUTER_SET    ed_bg2_quest_delay = 300
