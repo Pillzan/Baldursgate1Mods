@@ -4,7 +4,7 @@
 //
 // Open to every player character: no gender or race check. It starts with the
 // romance reply in friendship talk 1 (bg2/dlg/friendship.d), which sets
-// ED#E2RomActive 1 only while no vanilla romance is active.
+// ED#E2RomActive 1 only while no vanilla romance is committed (2).
 //
 // Globals:
 //   ED#E2Rom        talks: even = waiting, odd = ready (1,3,...,35), 36 = done

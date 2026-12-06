@@ -33,6 +33,7 @@
 //   ED#E2Hearing 1 once ED#ACCU has been created in AR0903 (bg2/baf/ED#E2.baf)
 //   ED#E2AccuDead 1 = Ser Aldric died before the hearing: the quest ends as a
 //                win (ED#E2Quest 2, no aftermath talks); 2 = her line played
+//   ED#E2PrelateDead the same if Prelate Wessalen dies before the hearing
 //   PaladinOrder vanilla, read only: 1 = the player is a knight of the order
 //
 // Score rule (spec "The order's hearing"), set when the hearing opens:
@@ -421,6 +422,12 @@ END
 IF ~Global("ED#E2AccuDead","GLOBAL",1)~ THEN BEGIN ed_accu_dead
   SAY @1440
   IF ~~ THEN DO ~SetGlobal("ED#E2AccuDead","GLOBAL",2)~ SOLVED_JOURNAL @1441 EXIT
+END
+
+// --- Prelate Wessalen died before the hearing (same ending, ED#E2PrelateDead).
+IF ~Global("ED#E2PrelateDead","GLOBAL",1)~ THEN BEGIN ed_prelate_dead
+  SAY @1442
+  IF ~~ THEN DO ~SetGlobal("ED#E2PrelateDead","GLOBAL",2)~ SOLVED_JOURNAL @1443 EXIT
 END
 
 END // APPEND ED#E2J

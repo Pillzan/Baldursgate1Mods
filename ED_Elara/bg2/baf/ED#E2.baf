@@ -22,6 +22,7 @@
 //   ED#E2PageSent          1 while a page (ED#MSGR) is out; reset once he has
 //                          not been in Elara's area for ED#E2PageTimer
 //   ED#E2AccuDead          1 = Ser Aldric died before the hearing (bg2/dlg/quest.d)
+//   ED#E2PrelateDead       1 = Prelate Wessalen died before the hearing
 //
 // When the timer expires, the aftermath counter is raised first (after the
 // hearing), then the romance counter if the romance is active and its next
@@ -47,29 +48,23 @@ END
 
 // =============================================================================
 // ONE ROMANCE AT A TIME. Elara only withdraws herself; no vanilla romance
-// global is changed. If a vanilla romance becomes active (1 or 2, as the
-// vanilla romance scripts read them, e.g. AERIE.BCS) while hers is, she steps
-// back (ED#E2RomActive 3) and says one line; the friendship talks go on.
+// global is changed. If a vanilla romance becomes committed (2) while hers is
+// active, she steps back (ED#E2RomActive 3) and says one line; the friendship
+// talks go on. Value 1 does not count: vanilla sets it by itself early on,
+// whenever a romance is merely possible (gender, race, party), so it says
+// nothing about the player's choice.
 // =============================================================================
 IF
   InParty(Myself)
   Global("ED#E2RomActive","GLOBAL",1)
-  OR(16)
-    Global("AerieRomanceActive","GLOBAL",1)
+  OR(8)
     Global("AerieRomanceActive","GLOBAL",2)
-    Global("AnomenRomanceActive","GLOBAL",1)
     Global("AnomenRomanceActive","GLOBAL",2)
-    Global("JaheiraRomanceActive","GLOBAL",1)
     Global("JaheiraRomanceActive","GLOBAL",2)
-    Global("ViconiaRomanceActive","GLOBAL",1)
     Global("ViconiaRomanceActive","GLOBAL",2)
-    Global("NeeraRomanceActive","GLOBAL",1)
     Global("NeeraRomanceActive","GLOBAL",2)
-    Global("DornRomanceActive","GLOBAL",1)
     Global("DornRomanceActive","GLOBAL",2)
-    Global("RasaadRomanceActive","GLOBAL",1)
     Global("RasaadRomanceActive","GLOBAL",2)
-    Global("HexxatRomanceActive","GLOBAL",1)
     Global("HexxatRomanceActive","GLOBAL",2)
 THEN
   RESPONSE #100
@@ -193,6 +188,21 @@ THEN
     RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 END
 
+// Prelate Wessalen (HPRELATE, death variable "hprelate") died before the
+// hearing: no one can judge the charge. Ended the same way as above, with
+// her own line (ED#E2PrelateDead 1). If both are dead, the block above wins.
+IF
+  InParty(Myself)
+  Global("ED#E2Quest","GLOBAL",1)
+  Dead("hprelate")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Quest","GLOBAL",2)
+    SetGlobal("ED#E2After","GLOBAL",6)
+    SetGlobal("ED#E2PrelateDead","GLOBAL",1)
+    RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
 // =============================================================================
 // AFTERMATH TIMER: after the hearing (ED#E2Quest 2 or 3) its three talks come
 // before any romance or friendship talk. The hearing's last line sets the
@@ -242,7 +252,7 @@ END
 
 // =============================================================================
 // ROMANCE TIMER (bg2/dlg/romance.d), above the friendship blocks. Only while
-// the romance is active, no vanilla romance is active (the withdrawal block
+// the romance is active, no vanilla romance is committed (the withdrawal block
 // above handles that), and no friendship or aftermath talk is ready. Anything
 // that makes an odd ED#E2Rom even without a talk reply (the drop block above)
 // also restarts ED#E2TalkTimer.
@@ -267,21 +277,13 @@ IF
     Global("ED#E2Rom","GLOBAL",20)
     Global("ED#E2Rom","GLOBAL",22)
     Global("ED#E2Rom","GLOBAL",24)
-  !Global("AerieRomanceActive","GLOBAL",1)
   !Global("AerieRomanceActive","GLOBAL",2)
-  !Global("AnomenRomanceActive","GLOBAL",1)
   !Global("AnomenRomanceActive","GLOBAL",2)
-  !Global("JaheiraRomanceActive","GLOBAL",1)
   !Global("JaheiraRomanceActive","GLOBAL",2)
-  !Global("ViconiaRomanceActive","GLOBAL",1)
   !Global("ViconiaRomanceActive","GLOBAL",2)
-  !Global("NeeraRomanceActive","GLOBAL",1)
   !Global("NeeraRomanceActive","GLOBAL",2)
-  !Global("DornRomanceActive","GLOBAL",1)
   !Global("DornRomanceActive","GLOBAL",2)
-  !Global("RasaadRomanceActive","GLOBAL",1)
   !Global("RasaadRomanceActive","GLOBAL",2)
-  !Global("HexxatRomanceActive","GLOBAL",1)
   !Global("HexxatRomanceActive","GLOBAL",2)
   !Global("ED#E2Friend","GLOBAL",1)
   !Global("ED#E2Friend","GLOBAL",3)
@@ -314,21 +316,13 @@ IF
     Global("ED#E2Rom","GLOBAL",30)
     Global("ED#E2Rom","GLOBAL",32)
     Global("ED#E2Rom","GLOBAL",34)
-  !Global("AerieRomanceActive","GLOBAL",1)
   !Global("AerieRomanceActive","GLOBAL",2)
-  !Global("AnomenRomanceActive","GLOBAL",1)
   !Global("AnomenRomanceActive","GLOBAL",2)
-  !Global("JaheiraRomanceActive","GLOBAL",1)
   !Global("JaheiraRomanceActive","GLOBAL",2)
-  !Global("ViconiaRomanceActive","GLOBAL",1)
   !Global("ViconiaRomanceActive","GLOBAL",2)
-  !Global("NeeraRomanceActive","GLOBAL",1)
   !Global("NeeraRomanceActive","GLOBAL",2)
-  !Global("DornRomanceActive","GLOBAL",1)
   !Global("DornRomanceActive","GLOBAL",2)
-  !Global("RasaadRomanceActive","GLOBAL",1)
   !Global("RasaadRomanceActive","GLOBAL",2)
-  !Global("HexxatRomanceActive","GLOBAL",1)
   !Global("HexxatRomanceActive","GLOBAL",2)
   !Global("ED#E2Friend","GLOBAL",1)
   !Global("ED#E2Friend","GLOBAL",3)
@@ -491,6 +485,19 @@ END
 IF
   InParty(Myself)
   Global("ED#E2RomBye","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Her line on the Prelate's death is ready.
+IF
+  InParty(Myself)
+  Global("ED#E2PrelateDead","GLOBAL",1)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

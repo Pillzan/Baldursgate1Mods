@@ -41,6 +41,9 @@ FAILED=0
 has() { # FILE FIXED-STRING DESCRIPTION
   /usr/bin/grep -qF "$2" "$1" || { echo "check: $3"; FAILED=1; }
 }
+hasnot() { # FILE FIXED-STRING DESCRIPTION
+  ! /usr/bin/grep -qF "$2" "$1" || { echo "check: $3"; FAILED=1; }
+}
 
 # --- The order's hearing (Task 5 review fixes) -------------------------------
 # a. Ser Aldric is created again while he is missing and not dead; if he dies
@@ -49,6 +52,9 @@ has "$E2" '!InMyArea("ED#ACCU")'          "ED#E2.BCS: the accuser is not re-crea
 has "$E2" '!Dead("ED#ACCU")'              "ED#E2.BCS: accuser creation does not check his death"
 has "$E2" 'Dead("ED#ACCU")'               "ED#E2.BCS: no win when the accuser dies before the hearing"
 has "$J"  'Global("ED#E2AccuDead","GLOBAL",1)' "ED#E2J: no line for the accuser's death"
+#    The same if Prelate Wessalen dies before the hearing.
+has "$E2" 'Dead("hprelate")'              "ED#E2.BCS: no win when the Prelate dies before the hearing"
+has "$J"  'Global("ED#E2PrelateDead","GLOBAL",1)' "ED#E2J: no line for the Prelate's death"
 # b. One page at a time: a latch while one is out, and a page away from Elara leaves.
 has "$E2"   'Global("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: no page-sent latch"
 has "$E2"   'SetGlobal("ED#E2PageSent","GLOBAL",0)' "ED#E2.BCS: the page-sent latch never resets"
@@ -73,8 +79,12 @@ has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"
 has "$J" 'Global("ED#E2RomBye","GLOBAL",1)' "ED#E2J: no withdrawal line"
 has "$E2" 'IncrementGlobal("ED#E2Rom","GLOBAL",1)' "ED#E2.BCS: the romance counter is never raised"
 has "$E2" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E2.BCS: no withdrawal"
+# Another romance counts only once committed (2), not at 1.
 for g in Aerie Anomen Jaheira Viconia Neera Dorn Rasaad Hexxat; do
-  has "$E2" "\"${g}RomanceActive\"" "ED#E2.BCS: withdrawal does not check ${g}RomanceActive"
+  has "$E2" "Global(\"${g}RomanceActive\",\"GLOBAL\",2)" "ED#E2.BCS: withdrawal does not check ${g}RomanceActive 2"
+  has "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",2)" "ED#E2J: romance start does not check ${g}RomanceActive 2"
+  hasnot "$E2" "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2.BCS: ${g}RomanceActive 1 still counts as another romance"
+  hasnot "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2J: ${g}RomanceActive 1 still blocks the romance start"
 done
 
 [ "$FAILED" = 0 ] || exit 1
