@@ -1,0 +1,29 @@
+// Strings of Elara's ToB banters (tob/dlg/banters.d).
+// Range @4500-@4599 is reserved for this file.
+
+// Sarevok
+@4500 = ~Sarevok. I was in Baldur's Gate when you died. I stood in the crowd outside the ducal palace and watched them carry the bodies out of the Iron Throne.~
+@4501 = ~And now you share a campfire with me. Life is full of small disappointments, paladin.~
+@4502 = ~I am not disappointed. I am watching. You murdered your way toward a throne once. You walk toward one again now, at your sibling's side.~
+@4503 = ~Then watch closely. I have no throne left to want. What I want now is to see how it ends, and to see that it does not end with Melissan.~
+@4504 = ~That, at least, we want together. Keep your sword pointed the same way as mine, Sarevok, and we will get along. Point it anywhere else, and we will not.~
+
+// Jaheira
+@4510 = ~Jaheira, may I ask you something? Your Harpers, the oaths you took. Do they still hold you, after everything?~
+@4511 = ~They hold me as a rope holds a climber, girl. Sometimes it is the only thing between you and the drop. Sometimes it is the thing pulling you off the cliff.~
+@4512 = ~My order cast me off once, or nearly. I had thought it would feel like falling. It felt more like being let go of.~
+@4513 = ~That is because you kept hold of something else. Keep holding it. And do not let <CHARNAME> know I said anything so sentimental.~
+
+// Keldorn (after the verdict)
+@4520 = ~Elara. I heard the Prelate's letter found you after all, and I have seen what became of that sword of yours. Dawn's Promise has not shone like that since the day it was forged, I would wager.~
+@4521 = ~Not only the letter, Sir Keldorn. Torm came back to me. Or I came back to Him. I am still not sure which of us was lost.~
+@4522 = ~It does. I only wish the order had found the words before it found Ser Aldric to carry them.~
+@4523 = ~The order is made of men, and men are slow to say they were wrong. I should know: it took me twenty years and a Bhaalspawn to learn it myself.~
+@4524 = ~Then I am in good company, sir.~
+
+// Imoen
+@4530 = ~Hey, Elara? Can I ask you something kind of personal?~
+@4531 = ~You may ask. I may not answer.~
+@4532 = ~Fair. Back in Candlekeep, nobody ever stayed for <CHARNAME>. Not really. Except Gorion, and me. And now there's you, and you stayed through everything, even Spellhold, even this. Why?~
+@4533 = ~Because <PRO_HESHE> stayed for me, when it would have been easier not to. Loyalty is not something you are owed, Imoen. It is something you answer.~
+@4534 = ~Huh. That's nice. Sappy, but nice. You're all right, sir knight.~

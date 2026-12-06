@@ -70,3 +70,11 @@ OUTER_SET    ed_bg2_talk_delay = 2700
 // Real-time seconds from the end of the order's hearing (bg2/dlg/quest.d) to
 // Elara's first talk about its outcome. 300 = 5 minutes.
 OUTER_SET    ed_bg2_quest_delay = 300
+
+// -----------------------------------------------------------------------------
+// Throne of Bhaal (BG2:EE, component 2)
+// -----------------------------------------------------------------------------
+
+// Real-time seconds between Elara's ToB talks. ToB is shorter than SoA, so the
+// delay is shorter too. 1800 = 30 minutes.
+OUTER_SET    ed_tob_talk_delay = 1800

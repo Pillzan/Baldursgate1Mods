@@ -1,0 +1,157 @@
+// Elara Dawnshield - Throne of Bhaal (BG2:EE) component. Requires component 1
+// (lib/bg2.tpa), whose resources it builds on: ED#E2.CRE, ED#E2.BCS, ED#E2D,
+// ED#DAWN2.ITM and ED#ACCU.CRE. Design: docs/superpowers/specs/2026-12-06-tob-design.md.
+//
+//   ED#E2T.CRE   Elara summoned by the Fate Spirit (copy of ED#E2, raised to ToB)
+//   ED#E25P.DLG  ToB post dialogue: summoning, dismissal, rejoining
+//   ED#E25J.DLG  ToB joined dialogue: talks, romance, verdict
+//   ED#E25B.DLG  ToB banters
+//   ED#E225.BCS  ToB override script (talk scheduling, Ser Aldric, absentia)
+//   ED#ACCT      Ser Aldric Vane in ToB (CRE, DLG, BCS)
+//   ED#DAWN3.ITM Dawn's Promise +3, ED#DAWN3.EFF +4 damage vs. undead
+//   ED#EP1-4.2DA epilogues
+//
+// Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (her row, added by
+// component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, BKELDO25.DLG,
+// BIMOEN25.DLG; and component 1's ED#E2.BCS.
+
+// -----------------------------------------------------------------------------
+// Scripts and dialogue
+// -----------------------------------------------------------------------------
+// Order matters: ED#E25.d creates ED#E25J, which talks.d and aldric.d append to.
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/ED#E25.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/aldric.d~
+COMPILE ~ED_Elara/tob/dlg/banters.d~
+COMPILE ~ED_Elara/tob/dlg/fatesp.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/baf/ED#E225.baf~
+COPY ~ED_Elara/tob/baf/acct.baf~ ~override/ED#ACCT.BCS~
+  COMPILE_BAF_TO_BCS
+
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
+EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
+// Epilogue: on top, so the vanilla EndCredits block cannot run first.
+EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~
+// Safety net: an Elara carried over from SoA gets the ToB override script
+// even if the engine did not set it from PDIALOG.2DA.
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~
+
+// -----------------------------------------------------------------------------
+// NPC registration: component 1 added her rows with the SoA columns only.
+// Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
+// the 25 banter file).
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~PDIALOG.2DA~ ~override~
+  REPLACE_TEXTUALLY ~^ED#E2 .*$~
+    ~ED#E2        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
+  BUT_ONLY
+
+COPY_EXISTING ~INTERDIA.2DA~ ~override~
+  REPLACE_TEXTUALLY ~^ED#E2 .*$~ ~ED#E2     ED#E2B    ED#E25B~
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Creature for the Fate Spirit: ED#E2 raised to ToB the way vanilla raises
+// Keldorn (KELDOR14.CRE): 2,500,000 XP at level 12, so the player takes the
+// remaining level-ups. Level 12 Paladin: THAC0 9, saves 5/7/6/6/8 (Keldorn's),
+// 77 HP (68 at level 9 + 3 per level). Same script name and death variable
+// (ED#E2), so every global and Dead() check carries on.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~ED#E2.CRE~ ~override/ED#E2T.CRE~
+  WRITE_LONG  0x18 2500000      // current XP
+  WRITE_SHORT 0x24 77           // current HP
+  WRITE_SHORT 0x26 77           // maximum HP
+  WRITE_BYTE  0x52 9            // THAC0
+  WRITE_BYTE  0x54 5            // save vs. death
+  WRITE_BYTE  0x55 7            // save vs. wands
+  WRITE_BYTE  0x56 6            // save vs. polymorph
+  WRITE_BYTE  0x57 6            // save vs. breath
+  WRITE_BYTE  0x58 8            // save vs. spells
+  WRITE_BYTE  0x234 12          // level
+  WRITE_ASCII 0x248 ~ED#E225~ #8   // override script
+  WRITE_ASCII 0x2cc ~ED#E25P~ #8   // dialogue: the summoning (ED#E25P)
+  // One more proficiency pip at level 12 (a Paladin gains one every 3 levels).
+  LPF ALTER_EFFECT INT_VAR match_opcode = 233 match_parameter2 = 101 parameter1 = 2 END // Mace
+  // CLABPA01.2DA, levels 10-12: one Detect Evil and one Protection from Evil
+  // each. MXSPLPAL.2DA at level 12: two level 1 and two level 2 priest slots.
+  ADD_MEMORIZED_SPELL ~SPCL212~ #0 ~innate~ (3)    // Detect Evil
+  ADD_MEMORIZED_SPELL ~SPCL213~ #0 ~innate~ (3)    // Protection from Evil
+  ADD_MEMORIZED_SPELL ~SPPR103~ #0 ~priest~        // Cure Light Wounds
+  ADD_MEMORIZED_SPELL ~SPPR201~ #1 ~priest~ (2)    // Aid
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Ser Aldric Vane in ToB: component 1's accuser, now a hunter of Bhaalspawn.
+// A level 18 fighter with 140 HP; neutral until his dialogue turns him hostile.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~ED#ACCU.CRE~ ~override/ED#ACCT.CRE~
+  WRITE_LONG  0x14 26000            // XP value when killed
+  WRITE_SHORT 0x24 140              // current HP
+  WRITE_SHORT 0x26 140              // maximum HP
+  WRITE_BYTE  0x52 3                // THAC0
+  WRITE_BYTE  0x54 3                // save vs. death
+  WRITE_BYTE  0x55 5                // save vs. wands
+  WRITE_BYTE  0x56 4                // save vs. polymorph
+  WRITE_BYTE  0x57 4                // save vs. breath
+  WRITE_BYTE  0x58 6                // save vs. spells
+  WRITE_BYTE  0x234 18              // level
+  WRITE_ASCII 0x248 ~ED#ACCT~ #8     // override script
+  WRITE_ASCII 0x280 ~ED#ACCT~ #32    // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#ACCT~ #8     // dialogue
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Dawn's Promise +3: component 1's ED#DAWN2 with enchantment 3, THAC0 and
+// damage +3, speed factor 2, +4 damage against undead (ED#DAWN3.EFF in place of ED#DAWN.EFF)
+// and +1 to every saving throw while equipped. Still restricted to ED#E2.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~ED#DAWN.EFF~ ~override/ED#DAWN3.EFF~
+  WRITE_LONG 0x1c 4                 // parameter 1: 4 points
+  BUT_ONLY
+
+COPY_EXISTING ~ED#DAWN2.ITM~ ~override/ED#DAWN3.ITM~
+  SAY NAME2 @4000
+  SAY IDENTIFIED_DESC @4001
+  WRITE_LONG 0x34 12000             // price
+  WRITE_LONG 0x60 3                 // enchantment
+  READ_LONG  0x64 ed_ab_off
+  READ_SHORT 0x68 ed_ab_count
+  FOR (i = 0; i < ed_ab_count; ++i) BEGIN
+    WRITE_SHORT (ed_ab_off + i * 0x38 + 0x12) 2   // speed factor
+    WRITE_SHORT (ed_ab_off + i * 0x38 + 0x14) 3   // THAC0 bonus
+    WRITE_SHORT (ed_ab_off + i * 0x38 + 0x1a) 3   // damage bonus
+  END
+  // Every effect that applies ED#DAWN.EFF (opcode 177) applies ED#DAWN3.EFF.
+  READ_LONG  0x6a ed_fx_off
+  READ_SHORT 0x70 ed_fx_global
+  SET ed_fx_total = ed_fx_global
+  FOR (i = 0; i < ed_ab_count; ++i) BEGIN
+    READ_SHORT (ed_ab_off + i * 0x38 + 0x1e) ed_ab_fx
+    SET ed_fx_total += ed_ab_fx
+  END
+  FOR (i = 0; i < ed_fx_total; ++i) BEGIN
+    READ_SHORT (ed_fx_off + i * 0x30) ed_fx_op
+    READ_ASCII (ed_fx_off + i * 0x30 + 0x14) ed_fx_res (8) NULL
+    PATCH_IF (ed_fx_op = 177 AND ~%ed_fx_res%~ STRING_EQUAL_CASE ~ED#DAWN~) BEGIN
+      WRITE_ASCII (ed_fx_off + i * 0x30 + 0x14) ~ED#DAWN3~ #8
+    END
+  END
+  FOR (op = 33; op < 38; ++op) BEGIN   // saves vs. death, wands, polymorph, breath, spells
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = 1 END
+  END
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Epilogues: TextScreen 2DAs like the vanilla ones (KELDORND.2DA): her large
+// portrait as background, vanilla title strref 71020, then the text.
+//   ED#EP1 paladin              ED#EP2 fallen, never redeemed
+//   ED#EP3 romance, mortal      ED#EP4 romance, the Bhaalspawn ascended
+// -----------------------------------------------------------------------------
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP1.2DA~
+  REPLACE ~ED_TEXT~ @4010
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP2.2DA~
+  REPLACE ~ED_TEXT~ @4011
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP3.2DA~
+  REPLACE ~ED_TEXT~ @4012
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP4.2DA~
+  REPLACE ~ED_TEXT~ @4013

@@ -1,0 +1,81 @@
+// Strings of the Throne of Bhaal component (component 2): Dawn's Promise +3,
+// epilogues, the Fate Spirit's reply and ED#E25P (summoning, dismissal).
+// Range @4000-@4099 is reserved for this file.
+
+// Dawn's Promise +3 (ED#DAWN3)
+@4000 = ~Dawn's Promise +3~
+@4001 = ~Forged in Elturel and blessed in the name of Torm, this blade was presented to Elara upon taking her sacred vows. Through the years of her service it was only ever a modest sword, warm even in the coldest darkness.
+
+On the day the Order of the Radiant Heart sent its final word to her, far from Athkatla on the road to the Throne of Bhaal, the steel caught the light and kept it. It has burned brighter ever since, as though the oath it was forged for had finally been fulfilled.
+
+Etched upon its blade are the words:
+
+"Let no darkness endure where courage remains."
+
+STATISTICS:
+
+Combat abilities:
+– +4 slashing damage against undead
+– +1 bonus to all saving throws
+
+THAC0: +3
+Damage: 1d8 +3
+Damage type: Slashing
+Speed Factor: 2
+Proficiency Type: Long Sword
+Type: One-handed
+Requires:
+ 6 Strength
+
+Weight: 3
+
+Usable only by:
+ Elara~
+
+// Epilogues (ED#EP1-ED#EP4)
+@4010 = ~Elara Dawnshield returned to Athkatla a Knight of the Most Noble Order of the Radiant Heart, but she did not stay long. Within a year she asked the Prelate's leave to found a new chapter of the order in Elturel, the city of her birth, and he granted it gladly.
+
+The Chapter of the Seven, as it came to be known, guarded the caravan roads of the Sword Coast for a generation. Its knights swore one oath above the Tenets of Torm: that no traveler under their protection would be abandoned. Elara led it for thirty years, and every night of those thirty years she spoke seven names after her prayers, and later many more.
+
+She never spoke of <CHARNAME>'s blood, only of <PRO_HISHER> choices. When squires asked her who had taught her what loyalty meant, she would touch the scar on her cheek and say that she had learned it twice: once on a road where she failed, and once on a road where she did not.~
+@4011 = ~Elara Dawnshield never regained the favor of Torm, and the Order of the Radiant Heart never called her back. Those who expected her to break were disappointed. She returned to Elturel and took up her father's hammer, and the swords she forged were sought from Baldur's Gate to Calimport.
+
+She trained no squires, wore no tabard and swore no new oaths, yet she rode out each spring to guard the caravans along the coast road for no pay. Travelers who asked why were told only that she owed a debt to seven people, and that a debt is not cancelled because a god stops listening.
+
+In old age she was heard to say that she did not regret the choice she made in the Prelate's hall. "I lost my god for a friend," she said. "It turned out the friend was worth keeping."~
+@4012 = ~After the Throne of Bhaal, Elara Dawnshield and <CHARNAME> went north together, to Elturel and the coast road where her oath had begun. The Order of the Radiant Heart offered her a hall of her own in Athkatla; she declined, and founded instead a small chapter of knights to guard the caravans of the Sword Coast, with <CHARNAME> at her side as its least obedient and most dependable member.
+
+Their life together was not quiet, for the world was slow to forget whose blood <CHARNAME> carried. But no one who came looking for Bhaal's child ever got past the knight at the gate. They were married at the shrine of Torm in Elturel, and the forge behind their house rang late into every night.
+
+Elara said seven names after her prayers until the end of her days. In later years she added one more at the end of them, not for the dead, but in thanks for the living.~
+@4013 = ~When <CHARNAME> took up the essence of Bhaal and ascended, Elara Dawnshield did not weep where anyone could see her. She returned to Athkatla, accepted the rank the Order of the Radiant Heart offered her, and served it faithfully and well for the rest of her life.
+
+Those who knew her said that she changed after the Throne. She laughed less, and she prayed longer. Some nights, the knights of her chapter heard her speaking at the altar long after the candles had burned out, and it did not sound like any prayer to Torm they had ever learned. If anyone ever answered, she kept it to herself.
+
+She never married. When a young squire once asked her if she had ever been in love, she smiled and said that she still was, and that it was a very long-distance arrangement.~
+
+// The Fate Spirit (FATESP.DLG, state 6)
+@4029 = ~Bring me Elara Dawnshield, the paladin.~
+
+// Summoning (ED#E25P)
+@4030 = ~(Light fades around a kneeling woman in plate. She looks up, blinking, and for a moment her hand goes to her sword. Then she sees you.) <CHARNAME>? I was at my prayers, and then there was a voice that said my thread was tied to yours, and... Torm's road leads to strange places. Where is this?~
+@4031 = ~Somewhere my father left me. I need you, Elara. Will you stand with me again?~
+@4032 = ~Not yet. Wait here for me.~
+@4033 = ~(Light fades around a kneeling woman in plate. She rises slowly, sword half drawn, and looks you over.) A voice spoke to me at my prayers and said that my thread was tied to yours. I am Elara Dawnshield, paladin of Torm, of the Order of the Radiant Heart.~
+@4034 = ~You are the child of Bhaal the whole south is hunting. I have heard what they say of you, and I have heard what Saradush says of you. I would rather judge you by the second. If there is a fight to be had at your side, I will have it.~
+@4035 = ~I could use a paladin. Join me.~
+@4036 = ~Then let us go, and may Torm watch over us both.~
+@4037 = ~I will wait. This place is strange, but I have kept stranger vigils.~
+
+// Dismissal (ED#E25P)
+@4040 = ~You want me to leave the party? Here, of all places? Tell me what you would have me do.~
+@4041 = ~No, stay with us.~
+@4042 = ~Wait here for me.~
+@4043 = ~Go to the pocket plane and wait for me there.~
+@4044 = ~Good. I would not have liked to miss the end of this.~
+@4045 = ~I will be here when you need me.~
+@4046 = ~Very well. Do not leave me there too long.~
+@4047 = ~<CHARNAME>. Is it time? I have kept my sword ready.~
+@4048 = ~It is. Come with me.~
+@4049 = ~Not yet. Keep waiting.~
+@4050 = ~Then I will wait.~

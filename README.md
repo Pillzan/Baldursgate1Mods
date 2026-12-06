@@ -4,7 +4,7 @@
 
 <img src="Elara.png" alt="Elara Dawnshield" width="300">
 
-Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
+Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and, since version 0.3.0, Throne of Bhaal). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
 
 She is courageous, warm and honourable. She is also more human than the stern paladins of legend. She laughs at her own cooking, she doubts herself, and she listens.
 
@@ -43,6 +43,27 @@ The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shado
 - **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
 
 Her talks, banters and the hearing are written text only. She uses a built-in female voice, as in Baldur's Gate.
+
+## Elara in Throne of Bhaal
+
+The Throne of Bhaal component carries Elara to the end of the Bhaalspawn saga. It needs the Shadows of Amn component.
+
+- **Joining.** If she is in your party when Shadows of Amn ends, she comes with you. If not, ask the Fate Spirit in your pocket plane to bring her. A player who never met her in Athkatla can meet her there for the first time.
+- **Dismissal.** You can tell her to wait where she is, or send her to the pocket plane.
+- **Four new talks** about Bhaal's children, the siege of Saradush, what she will do afterward and the choice that waits at the Throne.
+- **Ser Aldric returns.** Her accuser from the hearing finds the party, carrying the order's final word on her. You can talk him down, if your name is good enough, or fight him.
+- **The verdict.** She reads the order's last letter. If the hearing cost her Torm's favor, this is where she can win it back. Either way, Dawn's Promise is reforged.
+- **The romance goes on**, with three more talks, if you followed it in Shadows of Amn.
+- **Banters** with Sarevok, Jaheira, Keldorn and Imoen.
+- **An epilogue** that depends on her story: the hearing, the verdict, the romance and your own last choice.
+
+### In Throne of Bhaal
+
+If the Fate Spirit brings her, she arrives as a level 12 Paladin with 2,500,000 experience, as the game's own companions do, so you choose her remaining level-ups. Her hit points are 77, and she has one more pip in Mace. An Elara who came with you from Shadows of Amn keeps her own level and equipment.
+
+### Dawn's Promise +3
+
+When the order's verdict reaches her, her sword is reforged. Dawn's Promise +3 deals 4 extra damage to undead and gives +1 to all saving throws. Only Elara can wield it.
 
 ## In the party
 
@@ -97,7 +118,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Sh
 
 The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
 
-1. Download `ED_Elara-v0.2.0.zip` from the [latest release](../../releases/latest).
+1. Download `ED_Elara-v0.3.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -105,11 +126,11 @@ The same download works for both games. Unzip it into the game you want her in. 
      xattr -dr com.apple.quarantine setup-ED_Elara setup-ED_Elara.command ED_Elara
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-ED_Elara.exe` (Windows) or `setup-ED_Elara` (Linux). Then run it.
-4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component. On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component.
+4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component. On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component.
 5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 
 ## About this version
 
-Version 0.2.0 adds Shadows of Amn: Elara in Athkatla, with friendship talks, a quest, a romance, banters and interjections. It supports Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition (Shadows of Amn). Throne of Bhaal and the Enhanced Edition Trilogy (EET) are not supported yet, and there is no custom voice acting.
+Version 0.3.0 adds Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.

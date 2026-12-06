@@ -183,7 +183,11 @@ block_has "$E2" 'Global("ED#E2Friend","GLOBAL",20)' 'SetGlobal("ED#E2RomWait","G
 # script starts it on PartyRested() (so no other block can use up the event),
 # no other start block covers ED#E2Rom 27, and the state needs the rest latch
 # ED#E2RomNight that every way out of the talk clears.
-/usr/bin/awk '/^IF/ { n++ } n == 1 && index($0, "PartyRested()") { f = 1 } END { exit !f }' "$E2" ||
+# The ToB component (2) puts one block above it: a switch to ED#E225 guarded
+# by Chapter > 7, which is never true in SoA, so it cannot use up the event.
+# Skip that block when counting.
+/usr/bin/awk '/^IF/ { n++; skip = 0 } /GlobalGT\("Chapter","GLOBAL",7\)/ { skip = 1 }
+  /^END/ { if (skip) n-- } n == 1 && index($0, "PartyRested()") { f = 1 } END { exit !f }' "$E2" ||
   { echo "check: ED#E2.BCS: the first block does not start talk 14 on PartyRested()"; FAILED=1; }
 block_has_all "$E2" "ED#E2.BCS: no PartyRested() block starts talk 14" \
   'PartyRested()' 'Global("ED#E2Rom","GLOBAL",27)' 'SetGlobal("ED#E2RomNight","GLOBAL",1)' 'StartDialogNoSet(Player1)'
@@ -251,6 +255,63 @@ trans_check "$J" "ED#E2J: interjection 7's follow-up lines do not check IsValidF
 # dialogue (ED#E2P) as soon as she is created, before she ever joined.
 python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_script= >/dev/null ||
   { echo "check: ED#E2.CRE has a default script (want none)"; FAILED=1; }
+
+# ---------------------------------------------------------------------------
+# Throne of Bhaal (component 2)
+# ---------------------------------------------------------------------------
+TOB_FILES="ED#E225.BCS ED#ACCT.BCS ED#E2.BCS AR4500.BCS AR6200.BCS FATESP.DLG ED#E25J.DLG ED#E25P.DLG ED#E25B.DLG ED#ACCT.DLG"
+mkdir "$WORK/tob"
+for f in $TOB_FILES; do
+  cp "$GAME_DIR/override/$f" "$WORK/tob/" || { echo "check: override/$f missing"; exit 1; }
+done
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+  $(for f in $TOB_FILES; do printf 'tob/%s ' "$f"; done) --out tob >/dev/null 2>&1 </dev/null)
+T="$WORK/tob"
+for f in ED#E225.baf ED#ACCT.baf ED#E2.baf AR4500.baf AR6200.baf FATESP.d ED#E25J.d ED#E25P.d ED#E25B.d ED#ACCT.d; do
+  [ -s "$T/$f" ] || { echo "check: could not decompile ToB $f"; FAILED=1; }
+done
+# Registration: her rows carry the ToB columns.
+/usr/bin/grep -qE '^ED#E2 +ED#E2P +ED#E2J +ED#E2D +ED#E25P +ED#E25J +ED#E2D +ED#E225 *$' "$GAME_DIR/override/PDIALOG.2DA" ||
+  { echo "check: PDIALOG.2DA row for ED#E2 lacks the ToB columns"; FAILED=1; }
+/usr/bin/grep -qE '^ED#E2 +ED#E2B +ED#E25B *$' "$GAME_DIR/override/INTERDIA.2DA" ||
+  { echo "check: INTERDIA.2DA row for ED#E2 lacks ED#E25B"; FAILED=1; }
+# Summoning: the Fate Spirit offers her, the pocket plane creates ED#E2T, and
+# an Elara carried over from SoA switches to the ToB script.
+has "$T/FATESP.d" 'SetGlobal("ED#E2Summoned","GLOBAL",1)' "FATESP: no reply that summons Elara"
+block_has "$T/AR4500.baf" 'Global("ED#E2Summoned","GLOBAL",1)' 'CreateCreature("ED#E2T"' "AR4500: no block creating ED#E2T"
+block_has "$T/ED#E2.baf" 'GlobalGT("Chapter","GLOBAL",7)' 'ChangeAIScript("ED#E225",OVERRIDE)' "ED#E2.BCS: no switch to ED#E225 in ToB"
+# Epilogues: four TextScreen blocks, each continuing to the vanilla ones.
+for n in 1 2 3 4; do
+  block_has "$T/AR6200.baf" "TextScreen(\"ED#EP$n\")" 'Continue()' "AR6200: epilogue ED#EP$n missing or does not continue"
+  /usr/bin/grep -q '^\*ED#ELARL' "$GAME_DIR/override/ED#EP$n.2DA" || { echo "check: ED#EP$n.2DA has no portrait background"; FAILED=1; }
+done
+# The override script readies Ser Aldric, the verdict and the talks.
+block_has "$T/ED#E225.baf" 'Global("ED#E2Aldric","GLOBAL",0)' 'CreateCreatureObjectOffScreen("ED#ACCT"' "ED#E225: Ser Aldric is never created"
+block_has "$T/ED#E225.baf" 'Dead("ED#ACCT")' 'SetGlobal("ED#E2Aldric","GLOBAL",3)' "ED#E225: Ser Aldric's death is not noticed"
+block_has "$T/ED#E225.baf" 'Global("ED#E2Verdict","GLOBAL",0)' 'SetGlobal("ED#E2Verdict","GLOBAL",1)' "ED#E225: the verdict talk is never readied"
+block_has "$T/ED#E225.baf" 'GlobalLT("ED#E2Quest","GLOBAL",2)' 'SetGlobal("ED#E2Absentia","GLOBAL",1)' "ED#E225: no absentia block"
+block_has "$T/ED#E225.baf" 'Global("ED#E2TFell","LOCALS",0)' 'RemovePaladinHood()' "ED#E225: a summoned fallen Elara does not fall"
+# The verdict redeems a fallen Elara and reforges the sword.
+has "$T/ED#E25J.d" 'RegainPaladinHood()' "ED#E25J: no redemption"
+has "$T/ED#E25J.d" 'GiveItemCreate("ED#DAWN3",Myself,0,0,0)' "ED#E25J: Dawn's Promise +3 is never given"
+# Ser Aldric's hostility is always aimed at him, never at the speaker.
+hasnot "$T/ED#E25J.d" '~Enemy()' "ED#E25J: a bare Enemy() would turn Elara hostile"
+hasnot "$T/ED#ACCT.d" '~Enemy()' "ED#ACCT: hostility not routed through ActionOverride"
+has "$T/ED#ACCT.d" 'ReputationGT(Player1,14)' "ED#ACCT: no Reputation check for the peaceful ending"
+# Creatures and the sword.
+python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2T.CRE" xp=2500000 level=12 thac0=9 hp_max=77 default_script= >/dev/null ||
+  { echo "check: ED#E2T.CRE stats differ from the design"; FAILED=1; }
+python3 - "$GAME_DIR/override/ED#DAWN3.ITM" <<'PY' || { echo "check: ED#DAWN3.ITM is not +3 or does not apply ED#DAWN3.EFF"; FAILED=1; }
+import struct, sys
+d = open(sys.argv[1], 'rb').read()
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+ab, fx = u(0x64), u(0x6a)
+ok = u(0x60) == 3 and u(ab + 0x14, '<h') == 3 and u(ab + 0x1a, '<h') == 3
+i = u(ab + 0x20, '<H')
+ok = ok and any(u(fx + (i + k) * 0x30, '<H') == 177 and d[fx + (i + k) * 0x30 + 0x14:][:8] == b'ED#DAWN3'
+                for k in range(u(ab + 0x1e, '<H')))
+sys.exit(0 if ok else 1)
+PY
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

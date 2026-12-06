@@ -21,6 +21,12 @@
 //   ED#DAWN2.ITM  Dawn's Promise, restricted to ED#E2
 //   ED#MSGR / ED#ACCU  the order's page and Ser Aldric Vane (CRE, DLG, BCS)
 //
+// Component 2, BG2:EE Throne of Bhaal (requires component 1; lib/tob.tpa, tob/):
+//   ED#E2T.CRE    summoned by the Fate Spirit   ED#E25P.DLG  summoning, dismissal
+//   ED#E25J.DLG   ToB talks, verdict, romance   ED#E25B.DLG  ToB banters
+//   ED#E225.BCS   ToB override script           ED#ACCT      Ser Aldric in ToB
+//   ED#DAWN3.ITM  Dawn's Promise +3             ED#EP1-4.2DA epilogues
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -31,12 +37,14 @@
 //   BG2:EE: PDIALOG.2DA, INTERDIA.2DA, AR0903.BCS, HPRELATE.DLG, KELDORJ.DLG,
 //           eight companion banter files and eight vanilla dialogues (one
 //           interjection each).
+//   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
+//           AR6200.BCS, BKELDO25.DLG, BIMOEN25.DLG, and component 1's ED#E2.BCS.
 // All added text is text only: no sounds are added.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.2.0~
+VERSION ~v0.3.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
@@ -49,6 +57,10 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg2_romance.tra~
   ~ED_Elara/tra/english/bg2_banters.tra~
   ~ED_Elara/tra/english/bg2_interjections.tra~
+  ~ED_Elara/tra/english/tob_elara.tra~
+  ~ED_Elara/tra/english/tob_talks.tra~
+  ~ED_Elara/tra/english/tob_aldric.tra~
+  ~ED_Elara/tra/english/tob_banters.tra~
   ~ED_Elara/tra/english/bg1_elara.tra~
   ~ED_Elara/tra/english/bg1_talks.tra~
   ~ED_Elara/tra/english/bg1_banters.tra~
@@ -79,3 +91,14 @@ INCLUDE ~ED_Elara/lib/shared.tpa~
 LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#E2~ END
 
 INCLUDE ~ED_Elara/lib/bg2.tpa~
+
+// -----------------------------------------------------------------------------
+BEGIN @32
+DESIGNATED 2
+LABEL ~ED_Elara_ToB~
+REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
+REQUIRE_COMPONENT ~ED_Elara/ED_Elara.tp2~ 1 @33
+
+INCLUDE ~ED_Elara/lib/config.tpa~
+
+INCLUDE ~ED_Elara/lib/tob.tpa~

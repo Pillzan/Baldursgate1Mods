@@ -1,0 +1,45 @@
+// Ser Aldric Vane in ToB (ED#ACCT). Created near the party by Elara's ToB
+// override script (ED#E225) with ED#E2Aldric 1; his dialogue (tob/dlg/aldric.d)
+// sets 2 (yielded, leaves) or 4 (hostile).
+//
+// A copy left behind after the scene was reset (ED#E2Aldric back to 0), or
+// one that no longer has Elara in his area before the scene, leaves quietly.
+IF
+  OR(2)
+    Global("ED#E2Aldric","GLOBAL",0)
+    !InMyArea("ED#E2")
+  !Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+// Attacked before the talk: he fights.
+IF
+  Global("ED#E2Aldric","GLOBAL",1)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Aldric","GLOBAL",4)
+    Enemy()
+END
+
+// Walk up to the party and speak once Elara can take part.
+IF
+  Global("ED#E2Aldric","GLOBAL",1)
+  See(Player1)
+  InParty("ED#E2")
+  IsValidForPartyDialogue("ED#E2")
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    StartDialogNoSet(Player1)
+END
+
+IF
+  Global("ED#E2Aldric","GLOBAL",1)
+  !See(Player1)
+THEN
+  RESPONSE #100
+    MoveToObject(Player1)
+END

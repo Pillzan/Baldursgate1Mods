@@ -1,0 +1,12 @@
+// Pocket plane (AR4500): create Elara once the Fate Spirit has been asked for
+// her (tob/dlg/fatesp.d), at the vanilla summoning point.
+IF
+  Global("ED#E2Summoned","GLOBAL",1)
+  Global("ED#E2SpawnPlane","GLOBAL",0)
+THEN
+  RESPONSE #100
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    Wait(2)
+    CreateCreature("ED#E2T",[1999.1218],0)
+    SetGlobal("ED#E2SpawnPlane","GLOBAL",1)
+END

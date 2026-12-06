@@ -1,0 +1,278 @@
+// Elara's override script in Throne of Bhaal (ED#E225). Set by the engine from
+// PDIALOG.2DA (25OVERRIDE) when the game moves to ToB, by the safety block on
+// top of ED#E2.BCS, and written into the summoned creature ED#E2T. Compiled
+// with EVALUATE_BUFFER (%ed_tob_talk_delay% from lib/config.tpa).
+//
+// Globals (all GLOBAL unless noted):
+//   ED#E2Summoned     0 never, 1 asked of the Fate Spirit, 2 met in ToB (or
+//                     already in a ToB party: no second copy can be summoned)
+//   ED#E2SpawnPlane   1 once AR4500 has created ED#E2T
+//   ED#E2Absentia     1 = the SoA hearing never ended; her name was cleared
+//                     while she was away (ED#E2Quest set to 2)
+//   ED#E2Redeemed     1 = she fell in SoA and was redeemed in the verdict talk
+//   ED#E2TFell        LOCALS: 1 once a summoned fallen Elara has been made to fall
+//   ED#E2TobTimer     real-time delay between ToB talks (%ed_tob_talk_delay% s)
+//   ED#E2TobTimerOn   1 once the first ToB timer has been started
+//   ED#E2Tob          friendship talks: even = waiting, odd = ready (1,3,5,7),
+//                     8 = done. Talk 3 (5) waits for the verdict, talk 4 (7)
+//                     for Chapter 10
+//   ED#E2TobRom       romance talks (ED#E2RomActive 1): 1,3,5 ready, 6 done;
+//                     talk 3 (5) waits for the verdict
+//   ED#E2TobRomBye    1 = her withdrawal line is ready, 2 = said
+//   ED#E2Aldric       0 none, 1 Ser Aldric (ED#ACCT) created, 2 yielded,
+//                     3 dead, 4 fighting
+//   ED#E2Verdict      0 none, 1 verdict talk ready, 2 done
+//
+// As in SoA, a counter is only raised while nothing else is ready, romance
+// before friendship, and the talk's replies make it even again and restart
+// the timer.
+
+// The summoned creature greets the player (ED#E25P).
+IF
+  Global("ED#E2Summoned","GLOBAL",1)
+  !InParty(Myself)
+THEN
+  RESPONSE #100
+    StartDialogNoSet(Player1)
+END
+
+// In a ToB party: the Fate Spirit no longer offers her.
+IF
+  InParty(Myself)
+  !Global("ED#E2Summoned","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Summoned","GLOBAL",2)
+    Continue()
+END
+
+// A summoned Elara who fell in SoA (and was not redeemed) falls again: the new
+// creature starts as a paladin.
+IF
+  Global("ED#E2Quest","GLOBAL",3)
+  !Global("ED#E2Redeemed","GLOBAL",1)
+  Global("ED#E2TFell","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TFell","LOCALS",1)
+    RemovePaladinHood()
+    Continue()
+END
+
+// The hearing never ended (never summoned, or summoned and not heard before
+// SoA ended): the order cleared her name in her absence.
+IF
+  GlobalLT("ED#E2Quest","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Quest","GLOBAL",2)
+    SetGlobal("ED#E2Absentia","GLOBAL",1)
+    Continue()
+END
+
+// Start the first ToB timer.
+IF
+  InParty(Myself)
+  Global("ED#E2TobTimerOn","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobTimerOn","GLOBAL",1)
+    RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+END
+
+// =============================================================================
+// ONE ROMANCE AT A TIME, as in SoA: if a vanilla romance becomes committed
+// while hers is active, she steps back and says one line.
+// =============================================================================
+IF
+  InParty(Myself)
+  Global("ED#E2RomActive","GLOBAL",1)
+  OR(8)
+    Global("AerieRomanceActive","GLOBAL",2)
+    Global("AnomenRomanceActive","GLOBAL",2)
+    Global("JaheiraRomanceActive","GLOBAL",2)
+    Global("ViconiaRomanceActive","GLOBAL",2)
+    Global("NeeraRomanceActive","GLOBAL",2)
+    Global("DornRomanceActive","GLOBAL",2)
+    Global("RasaadRomanceActive","GLOBAL",2)
+    Global("HexxatRomanceActive","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomActive","GLOBAL",3)
+    SetGlobal("ED#E2TobRomBye","GLOBAL",1)
+END
+
+// A ToB romance talk left ready when the romance ended is dropped.
+IF
+  GlobalGT("ED#E2RomActive","GLOBAL",1)
+  OR(3)
+    Global("ED#E2TobRom","GLOBAL",1)
+    Global("ED#E2TobRom","GLOBAL",3)
+    Global("ED#E2TobRom","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2TobRom","GLOBAL",-1)
+    RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+END
+
+// =============================================================================
+// SER ALDRIC AND THE ORDER'S VERDICT (tob/dlg/aldric.d, tob/dlg/talks.d)
+// =============================================================================
+
+// After friendship talk 2, from Chapter 9, in an outdoor area away from the
+// pocket plane and the Throne: Ser Aldric finds the party.
+IF
+  InParty(Myself)
+  Global("ED#E2Aldric","GLOBAL",0)
+  GlobalGT("ED#E2Tob","GLOBAL",3)
+  GlobalGT("Chapter","GLOBAL",8)
+  AreaType(OUTDOOR)
+  !AreaCheck("AR4500")
+  !AreaCheck("AR4000")
+  !AreaCheck("AR6200")
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Aldric","GLOBAL",1)
+    RealSetGlobalTimer("ED#E2AldricTimer","GLOBAL",180)
+    CreateCreatureObjectOffScreen("ED#ACCT",Player1,0,0,0)
+END
+
+// He was left behind before the scene (creatures in areas without the party
+// do not run their scripts): start over; the stale copy leaves on its own.
+IF
+  Global("ED#E2Aldric","GLOBAL",1)
+  !InMyArea("ED#ACCT")
+  RealGlobalTimerExpired("ED#E2AldricTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Aldric","GLOBAL",0)
+END
+
+IF
+  OR(2)
+    Global("ED#E2Aldric","GLOBAL",1)
+    Global("ED#E2Aldric","GLOBAL",4)
+  Dead("ED#ACCT")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Aldric","GLOBAL",3)
+END
+
+IF
+  OR(2)
+    Global("ED#E2Aldric","GLOBAL",2)
+    Global("ED#E2Aldric","GLOBAL",3)
+  Global("ED#E2Verdict","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Verdict","GLOBAL",1)
+END
+
+// =============================================================================
+// TALK SCHEDULING
+// =============================================================================
+
+// Romance talks 1-2.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  OR(2)
+    Global("ED#E2TobRom","GLOBAL",0)
+    Global("ED#E2TobRom","GLOBAL",2)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Verdict","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+END
+
+// Romance talk 3: after the verdict.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2TobRom","GLOBAL",4)
+  Global("ED#E2Verdict","GLOBAL",2)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2TobRom","GLOBAL",1)
+END
+
+// Friendship talks 1-2.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  OR(2)
+    Global("ED#E2Tob","GLOBAL",0)
+    Global("ED#E2Tob","GLOBAL",2)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2Verdict","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Tob","GLOBAL",1)
+END
+
+// Friendship talk 3: after the verdict.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2Tob","GLOBAL",4)
+  Global("ED#E2Verdict","GLOBAL",2)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Tob","GLOBAL",1)
+END
+
+// Friendship talk 4: Chapter 10, on the way to the Throne.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2Tob","GLOBAL",6)
+  GlobalGT("Chapter","GLOBAL",9)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2Verdict","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Tob","GLOBAL",1)
+END
+
+// =============================================================================
+// STARTING A READY TALK
+// =============================================================================
+IF
+  InParty(Myself)
+  OR(9)
+    Global("ED#E2Verdict","GLOBAL",1)
+    Global("ED#E2TobRomBye","GLOBAL",1)
+    Global("ED#E2Tob","GLOBAL",1)
+    Global("ED#E2Tob","GLOBAL",3)
+    Global("ED#E2Tob","GLOBAL",5)
+    Global("ED#E2Tob","GLOBAL",7)
+    Global("ED#E2TobRom","GLOBAL",1)
+    Global("ED#E2TobRom","GLOBAL",3)
+    Global("ED#E2TobRom","GLOBAL",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

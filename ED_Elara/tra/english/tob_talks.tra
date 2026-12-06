@@ -1,0 +1,89 @@
+// Strings of Elara's ToB talks (tob/dlg/talks.d, ED#E25J).
+// Range @4100-@4299 is reserved for this file.
+
+// The verdict
+@4100 = ~(Elara kneels beside Ser Aldric's body for a long moment, her lips moving in a soldier's prayer. Then she takes a sealed letter from his belt and stands.) He carried it all this way to keep it from me. Torm forgive him. I am not sure I can, not yet.~
+@4101 = ~(Elara turns the sealed letter over in her hands. The wax bears the sun of the Radiant Heart and the Prelate's own mark.) He kept his word in the end. I did not think he would. I am glad to have been wrong about him, at least once.~
+@4102 = ~(She breaks the seal and reads in silence. Her face does not change until she reaches the end.) It is the Prelate's hand. Listen.~
+@4103 = ~"To Elara Dawnshield, squire of the Order. The charge brought against you is closed, and the order will hear no other of its kind. You have kept your oath in a company the order did not understand, and you have kept it where the order could not follow."~
+@4104 = ~"Let it be known that from this day you are a Knight of the Most Noble Order of the Radiant Heart, with all its rights and duties. When your road is done, our door is open to you. Torm keep you." (She lowers the letter.) A knight. On a road to Bhaal's throne. The Prelate always did have a sense of humor.~
+@4105 = ~Congratulations, Ser Elara. You earned it.~
+@4106 = ~Does it change anything?~
+@4107 = ~"To Elara Dawnshield. This order cannot give back what Torm has taken, and it does not pretend to. But the order was wrong to make your faithfulness a crime, and I was wrong to let it. The door of this hall is not closed to you."~
+@4108 = ~"If you seek Him still, seek Him. He has always been more merciful than His servants." (Her voice breaks on the last words.) I have prayed every night since the hall, <CHARNAME>. Into silence. Every night. I will pray once more. Will you stay?~
+@4109 = ~I'll stay with you.~
+@4110 = ~Pray. I'll keep watch.~
+@4111 = ~(She kneels on the hard ground and bows her head. For a long while nothing happens. Then the air grows warm, as if the sun had come out at midnight, and a pale gold light settles on her shoulders like a hand. When she looks up, there are tears on her face, and she is smiling.) He answered. He was there all along. I only had to stop being afraid of the silence.~
+@4112 = ~(Her hand goes to her side.) <CHARNAME>, look. Dawn's Promise. It is warm, as it always was, but now... it is burning. Not hot. Bright.~
+@4113 = ~(The steel holds the light and does not let it go.) My father forged this blade for a squire. It seems it was waiting for a knight. Come. We have a road to finish.~
+
+// Friendship talk 1: Bhaal's child
+@4200 = ~They have a name for you in every village south of Athkatla now, <CHARNAME>. Bhaal's get. The Lord of Murder's child. I heard a farmer use it at the well this morning, the way one talks about the weather.~
+@4201 = ~I knew what you were before any of them did. I find I care very little what they call you. I care what you do.~
+@4202 = ~Does it not trouble a paladin, to walk beside a child of Bhaal?~
+@4203 = ~You could still walk away. No one would blame you for it.~
+@4204 = ~I am glad you are here, Elara.~
+@4205 = ~Torm does not ask whose blood runs in a person. He asks whom they keep faith with. You have kept faith with me, and with everyone who has needed you. That is the only thing I need to know.~
+@4206 = ~I would blame me. Seven people died on a road once because I was not where I should have been. I did not walk away from them, but I failed them all the same. I will not choose to fail anyone else.~
+@4207 = ~So am I. Even here, at the end of everything.~
+@4208 = ~It is strange. The last word I had from the order was that my name had been cleared, without a hearing, while I was away. It should feel like a gift. Instead it feels like a door that closed quietly behind me, and I never saw who closed it.~
+@4209 = ~I am no paladin now, not in the order's eyes, and not, I think, in Torm's. And still I wake before dawn and pray. Habit, perhaps. Or hope. I have not decided which.~
+@4210 = ~The order cleared my name in Athkatla. I wonder what the Prelate would say if he could see where his squire has gone. Probably that he expected nothing less.~
+@4211 = ~(She is quiet a moment, turning her scarred cheek toward the wind.) And the order... I think of them more than I expected to.~
+
+// Friendship talk 2: Saradush
+@4220 = ~I keep thinking of Saradush. The people on those walls. Gromnir would have let them all starve to keep his little crown. In Elturel the old knights told us that a siege is where an oath is truly tested. Not in the charge, they said, but in the rationing.~
+@4221 = ~We did what we could.~
+@4222 = ~War makes monsters of everyone.~
+@4223 = ~We did. And it was not enough. Both are true. I have learned to carry both, the way you carry a shield and a sword: one in each hand, and neither one put down.~
+@4224 = ~It makes choices of everyone. Some choose to be monsters. I will not let you be one of them, <CHARNAME>. Nor me.~
+@4225 = ~I'd rather not talk about it.~
+@4226 = ~Then we will not. But if it wakes you at night, as it wakes me... my tent is the one with the lamp still lit.~
+
+// Friendship talk 3: after the verdict, Elturel
+@4230 = ~I have been thinking about what comes after. The order's door is open to me again. Squires to train, halls to guard, feast days in Athkatla. It is everything I wanted when I first came south.~
+@4231 = ~But I keep thinking of Elturel. Of the coast road, where those seven died. There is no hall of the order there, nobody to guard the caravans, nobody to be where they should be. Perhaps there ought to be.~
+@4232 = ~You would make a fine commander.~
+@4233 = ~Do whatever keeps faith with your oath.~
+@4234 = ~A commander? (She laughs.) I would settle for a knight who arrives in time. But yes. I think I would like to try.~
+@4235 = ~Then it is Elturel. I think I knew it the moment I broke the seal on that letter. Thank you, <CHARNAME>. You always did make hard things sound simple.~
+
+// Friendship talk 4: before the Throne
+@4240 = ~We are close now. I can feel it, the way an old soldier feels a storm in the joints.~
+@4241 = ~Whatever waits at the end, you will have to choose: to take what your father left you, or to set it down. I will not tell you which. It is not mine to choose, and I will not pretend that it is.~
+@4242 = ~What would you do?~
+@4243 = ~Will you stand by me, whichever I choose?~
+@4244 = ~Let's just finish this.~
+@4245 = ~Set it down. But I am a blacksmith's daughter who swore an oath to a god. I already have all the power I can carry.~
+@4246 = ~I will stand by you. If you become a god, you will have the most difficult worshipper in all the planes. And if you stay as you are, I will be beside you on the first morning after, complaining about breakfast.~
+@4247 = ~(She takes your hand and does not let go.) And because you are not only my friend, <CHARNAME>. Gods or no gods, you have my heart. That is the one oath I never had to learn.~
+@4248 = ~Yes. Together, then, to the end of it.~
+
+// Romance talk 1: afraid of losing you
+@4260 = ~<CHARNAME>... may I speak plainly? When you vanished into this place your father made, I was afraid. Not of the demons, or of the others like you. I was afraid of losing you to what you are.~
+@4261 = ~You won't lose me.~
+@4262 = ~I am afraid too.~
+@4263 = ~Elara, I think we should end what is between us. This road is too dark for it.~
+@4264 = ~Promise me that, and I will hold you to it like an oath. You know how I am about oaths.~
+@4265 = ~Good. Then we can be afraid together, and brave anyway. I think that is all courage ever is.~
+@4266 = ~(She is silent a long time.) I understand. I will not pretend it does not hurt. But I am still your sword, if I am not your heart, and I will see you to the end of this road.~
+
+// Romance talk 2: the eighth name
+@4270 = ~Sit with me a while? (She makes room for you by the fire.) You know I say the names of the seven every night. Lately there is an eighth name in my prayers. Yours. Not with theirs, not for the dead. For the living.~
+@4271 = ~What do you pray for?~
+@4272 = ~Then let me give you something to pray about.~
+@4273 = ~That you will still be you when all this is done. Selfish, perhaps. I think Torm will forgive me that.~
+@4274 = ~(She laughs, and then she kisses you, slowly, while the fire burns down.) That was not a prayer, <CHARNAME>. But it was very close.~
+
+// Romance talk 3: room for two
+@4280 = ~The order has written what it has written, and Torm has said what He has said. But there is one thing in all of this that nobody gave me. I chose it myself. I chose you.~
+@4281 = ~When this ends, if you are still mortal... will you come to Elturel with me? There is a forge there, and a road that needs guarding, and room for two.~
+@4282 = ~Yes. Wherever you are.~
+@4283 = ~And if I am not mortal, when this ends?~
+@4284 = ~Let us survive first.~
+@4285 = ~Then it is a promise. (She smiles.) The second most important one I have ever made.~
+@4286 = ~Then I will build you a very small shrine and argue with it every day. (She is smiling, but her eyes are wet.) Do not make me do that, love.~
+@4287 = ~Spoken like a soldier. Very well. Survive first. Then Elturel.~
+
+// Withdrawal: another romance became committed
+@4290 = ~I have seen how you look at another, <CHARNAME>, and how they look at you. I will not stand between you. But I will still stand beside you, as your friend, if you will have me.~

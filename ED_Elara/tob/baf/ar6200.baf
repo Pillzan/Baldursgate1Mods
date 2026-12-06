@@ -1,0 +1,63 @@
+// Epilogue (AR6200, the Throne of Bhaal), added on top of the area script so
+// it runs before the vanilla EndCredits block. Each block continues to the
+// vanilla epilogues; ED#E2Bio makes sure only one of hers is shown.
+//   ED#EP1 paladin (never fell, or redeemed)  ED#EP2 fallen, never redeemed
+//   ED#EP3 romance, the player stayed mortal  ED#EP4 romance, the player ascended
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  OR(2)
+    !Global("ED#E2Quest","GLOBAL",3)
+    Global("ED#E2Redeemed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP1")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Quest","GLOBAL",3)
+  !Global("ED#E2Redeemed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP2")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("PlayerChoseEssence","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP3")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP4")
+    SmallWait(1)
+    Continue()
+END

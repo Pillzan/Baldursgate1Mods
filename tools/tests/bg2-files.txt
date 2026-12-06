@@ -1,36 +1,57 @@
-# Files ED_Elara component 1 (BG2:EE) puts into override/. One name per line.
+# Files ED_Elara components 1 (SoA) and 2 (ToB) put into override/ (BG2:EE). One name per line.
 # 'patched:' lines name vanilla resources that are modified in place: their SHA-1
 # (or absence) must be identical before install and after uninstall.
 
 AR0903.BCS
+AR4500.BCS
+AR6200.BCS
 ARAN.DLG
 BAERIE.DLG
 BANOMEN.DLG
 BEDWIN.DLG
 BIMOEN2.DLG
+BIMOEN25.DLG
+BJAHEI25.DLG
 BJAHEIR.DLG
+BKELDO25.DLG
 BKELDOR.DLG
 BMINSC.DLG
 BODHI.DLG
+BSAREV25.DLG
 BVICONI.DLG
+ED#ACCT.BCS
+ED#ACCT.CRE
+ED#ACCT.DLG
 ED#ACCU.BCS
 ED#ACCU.CRE
 ED#ACCU.DLG
 ED#DAWN.EFF
 ED#DAWN2.ITM
+ED#DAWN3.EFF
+ED#DAWN3.ITM
 ED#E2.BCS
 ED#E2.CRE
 ED#E2.DLG
+ED#E225.BCS
+ED#E25B.DLG
+ED#E25J.DLG
+ED#E25P.DLG
 ED#E2B.DLG
 ED#E2D.BCS
 ED#E2J.DLG
 ED#E2P.DLG
+ED#E2T.CRE
 ED#ELARL.BMP
 ED#ELARM.BMP
 ED#ELARS.BMP
+ED#EP1.2DA
+ED#EP2.2DA
+ED#EP3.2DA
+ED#EP4.2DA
 ED#MSGR.BCS
 ED#MSGR.CRE
 ED#MSGR.DLG
+FATESP.DLG
 GAELAN.DLG
 HENDAK.DLG
 HPRELATE.DLG
@@ -61,3 +82,10 @@ PPSAEM2.DLG
 # patched: HENDAK.DLG
 # patched: MARIA.DLG
 # patched: PPSAEM2.DLG
+# patched: FATESP.DLG
+# patched: AR4500.BCS
+# patched: AR6200.BCS
+# patched: BKELDO25.DLG
+# patched: BIMOEN25.DLG
+# patched: BJAHEI25.DLG
+# patched: BSAREV25.DLG

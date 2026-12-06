@@ -1,0 +1,25 @@
+// Strings of Ser Aldric Vane's return in ToB (tob/dlg/aldric.d, ED#ACCT and
+// ED#E25J). Range @4300-@4399 is reserved for this file.
+
+@4300 = ~(A knight in travel-stained plate steps into your path. The sun of the Radiant Heart has been torn from his tabard, but you know the iron-grey beard.) Dawnshield. I knew the trail of Bhaal's get would lead me to you sooner or later.~
+@4301 = ~Ser Aldric. You are a long way from Athkatla.~
+@4302 = ~Further than you know. The Prelate took my spurs for "false witness" the day you walked out of that hall. Since then I have ridden with those who hunt Bhaal's children. Honest work, at last.~
+@4303 = ~Further than you know. While you were away, the order cleared your name without so much as a hearing. My charge was struck from the record, and I with it. Since then I have ridden with those who hunt Bhaal's children.~
+@4304 = ~Further than you know. The order cast you out on my word, and I was right to give it. Yet the Prelate grew soft in his old age, and they are not done with you.~
+@4305 = ~(He draws a sealed letter from his belt.) I carry the order's final word on you, under the Prelate's own seal. They needed a rider to bring it south. I asked for the task.~
+@4306 = ~Then deliver it, Ser Aldric, and let us each go our own way.~
+@4307 = ~Not while you walk at the heel of a child of murder. Stand aside, Bhaalspawn. This is the order's business, and mine.~
+@4308 = ~She travels with me by her own choice. Hand her the letter and go.~
+@4309 = ~Elara, this is your choice. What will you do?~
+@4310 = ~If you want her, you will have to go through me.~
+@4311 = ~(He looks at you for a long moment.) I have heard of you on the road, Bhaalspawn. Saradush. The villages. Even the hunters say you spare those you could kill. I do not understand it. (He holds out the letter to Elara.) Perhaps I was wrong about the company you keep. Take it.~
+@4312 = ~Thank you, Aldric. Go in peace.~
+@4313 = ~Peace. I have not known it since Athkatla. Farewell, Dawnshield.~
+@4314 = ~Words. Every child of Bhaal has fine words, and Sarevok had the finest. (He draws his sword.) I will take my answer in steel.~
+@4315 = ~Then it is steel. Torm forgive us both, Ser Aldric.~
+@4316 = ~(Elara steps forward, between you and the knight.) I will not stand aside, Ser Aldric. Not for you, and not for the order.~
+@4317 = ~You took my oath from me once, with your words. You have nothing left to take. Give me the letter, or draw.~
+@4318 = ~I am still Torm's, whatever you think of me. Give me the letter, or draw.~
+@4319 = ~So be it, Dawnshield. Let Torm judge between us.~
+@4320 = ~Gladly. I have waited a long time for this.~
+@4321 = ~Stand with me, <CHARNAME>. I would rather not have to kill him, but I will not let him kill you.~
