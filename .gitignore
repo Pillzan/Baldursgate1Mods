@@ -3,3 +3,4 @@ tools/dl/
 .DS_Store
 __pycache__/
 CLAUDE.md
+DEVELOPMENT.md

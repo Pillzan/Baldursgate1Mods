@@ -113,5 +113,3 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 ## About this version
 
 Version 0.2.0 adds Shadows of Amn: Elara in Athkatla, with friendship talks, a quest, a romance, banters and interjections. It supports Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition (Shadows of Amn). Throne of Bhaal and the Enhanced Edition Trilogy (EET) are not supported yet, and there is no custom voice acting.
-
-Developer notes are in [DEVELOPMENT.md](DEVELOPMENT.md).
