@@ -83,25 +83,16 @@ THEN
 END
 
 // =============================================================================
-// ONE ROMANCE AT A TIME, as in SoA: if a vanilla romance becomes committed
-// while hers is active, she steps back and says one line.
+// ROMANCES RUN SIDE BY SIDE, as in SoA (v0.3.1): a romance withdrawn under the
+// old rule (ED#E2RomActive 3) is restored, and its withdrawal line dropped.
 // =============================================================================
 IF
   InParty(Myself)
-  Global("ED#E2RomActive","GLOBAL",1)
-  OR(8)
-    Global("AerieRomanceActive","GLOBAL",2)
-    Global("AnomenRomanceActive","GLOBAL",2)
-    Global("JaheiraRomanceActive","GLOBAL",2)
-    Global("ViconiaRomanceActive","GLOBAL",2)
-    Global("NeeraRomanceActive","GLOBAL",2)
-    Global("DornRomanceActive","GLOBAL",2)
-    Global("RasaadRomanceActive","GLOBAL",2)
-    Global("HexxatRomanceActive","GLOBAL",2)
+  Global("ED#E2RomActive","GLOBAL",3)
 THEN
   RESPONSE #100
-    SetGlobal("ED#E2RomActive","GLOBAL",3)
-    SetGlobal("ED#E2TobRomBye","GLOBAL",1)
+    SetGlobal("ED#E2RomActive","GLOBAL",1)
+    SetGlobal("ED#E2TobRomBye","GLOBAL",2)
 END
 
 // A ToB romance talk left ready when the romance ended is dropped.

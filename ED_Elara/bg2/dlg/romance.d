@@ -4,12 +4,12 @@
 //
 // Open to every player character: no gender or race check. It starts with the
 // romance reply in friendship talk 1 (bg2/dlg/friendship.d), which sets
-// ED#E2RomActive 1 only while no vanilla romance is committed (2).
+// ED#E2RomActive 1. Other romances never block or end it (since v0.3.1).
 //
 // Globals:
 //   ED#E2Rom        talks: even = waiting, odd = ready (1,3,...,35), 36 = done
 //   ED#E2RomActive  0 not started, 1 active, 2 ended by the player (talks 1-6),
-//                   3 withdrawn (another romance became active)
+//                   3 withdrawn under the pre-v0.3.1 rule (restored to 1)
 //   ED#E2RomBye     1 = her withdrawal line is ready, 2 = said
 //   ED#E2RomWait    1 = talk 14 declined ("Not tonight"); cleared by the
 //                   override script once a friendship talk is raised

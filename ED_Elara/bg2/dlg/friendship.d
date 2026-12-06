@@ -18,11 +18,8 @@
 // and 3. Every branch is chosen by mutually exclusive triggers.
 //
 // Talk 1 also holds the romance-start reply (bg2/dlg/romance.d): open to
-// every player character, offered only while Elara's romance has not started
-// and no vanilla romance is active (AerieRomanceActive, AnomenRomanceActive,
-// JaheiraRomanceActive, ViconiaRomanceActive, NeeraRomanceActive,
-// DornRomanceActive, RasaadRomanceActive, HexxatRomanceActive: 2 =
-// committed; 1, where vanilla merely makes a romance possible, does not count). It sets ED#E2RomActive 1 and, like the other replies, raises
+// every player character, offered only while Elara's romance has not started.
+// Other romances, vanilla or modded, do not block it (since v0.3.1). It sets ED#E2RomActive 1 and, like the other replies, raises
 // ED#E2Friend and restarts the timer.
 
 APPEND ~ED#E2J~
@@ -34,15 +31,7 @@ IF ~Global("ED#E2Friend","GLOBAL",1)~ THEN BEGIN ed_f1
   IF ~~ THEN REPLY @1502 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f1_b
   IF ~~ THEN REPLY @1503 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f1_c
   // Romance start (text in bg2_romance.tra).
-  IF ~Global("ED#E2RomActive","GLOBAL",0)
-!Global("AerieRomanceActive","GLOBAL",2)
-!Global("AnomenRomanceActive","GLOBAL",2)
-!Global("JaheiraRomanceActive","GLOBAL",2)
-!Global("ViconiaRomanceActive","GLOBAL",2)
-!Global("NeeraRomanceActive","GLOBAL",2)
-!Global("DornRomanceActive","GLOBAL",2)
-!Global("RasaadRomanceActive","GLOBAL",2)
-!Global("HexxatRomanceActive","GLOBAL",2)~ THEN REPLY @2400 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",1)~ GOTO ed_f1_rom
+  IF ~Global("ED#E2RomActive","GLOBAL",0)~ THEN REPLY @2400 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",1)~ GOTO ed_f1_rom
 END
 
 IF ~~ THEN BEGIN ed_f1_rom

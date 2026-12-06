@@ -44,7 +44,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.3.0~
+VERSION ~v0.3.1~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 

@@ -38,7 +38,7 @@ The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shado
 - **Dismissal.** You can tell her to wait where she is, send her back to the order's hall and recruit her again whenever you like.
 - **Friendship talks.** As you travel, she talks with you about her past, her faith and what the Sword Coast has made of her. These talks continue through the whole of Shadows of Amn.
 - **A quest.** The order calls her to account. A page brings the summons, and the hearing is held in the order's hall. How you answer matters, to her and to you.
-- **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it.
+- **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it. Her romance can run alongside any other romance: another companion's romance never ends hers.
 - **Banters with eight companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
 
@@ -118,7 +118,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Sh
 
 The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
 
-1. Download `ED_Elara-v0.3.0.zip` from the [latest release](../../releases/latest).
+1. Download `ED_Elara-v0.3.1.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -133,4 +133,4 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.3.0 adds Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.
+Version 0.3.1 lets Elara's romance run alongside other romances; she no longer steps back when another companion's romance begins. In saves where she already stepped back, her romance resumes. Version 0.3.0 added Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.

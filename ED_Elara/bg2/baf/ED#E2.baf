@@ -13,7 +13,7 @@
 //   ED#E2Rom               romance talks (bg2/dlg/romance.d): even = waiting,
 //                          odd = ready (1,3,...,35), 36 = done
 //   ED#E2RomActive         0 not started, 1 active, 2 ended by the player,
-//                          3 withdrawn (another romance became active)
+//                          3 withdrawn under the pre-v0.3.1 rule (restored to 1)
 //   ED#E2RomBye            1 = her withdrawal line is ready, 2 = said
 //   ED#E2RomWait           1 = the player said "Not tonight" to talk 14: the
 //                          invitation waits until a friendship talk has been
@@ -77,29 +77,18 @@ THEN
 END
 
 // =============================================================================
-// ONE ROMANCE AT A TIME. Elara only withdraws herself; no vanilla romance
-// global is changed. If a vanilla romance becomes committed (2) while hers is
-// active, she steps back (ED#E2RomActive 3) and says one line; the friendship
-// talks go on. Value 1 does not count: vanilla sets it by itself early on,
-// whenever a romance is merely possible (gender, race, party), so it says
-// nothing about the player's choice.
+// ROMANCES RUN SIDE BY SIDE. Since v0.3.1 Elara never withdraws because
+// another romance is active. Saves where she withdrew under the old rule
+// (ED#E2RomActive 3) get her romance back: it resumes with the next talk, and
+// a withdrawal line still waiting (ED#E2RomBye 1) is dropped.
 // =============================================================================
 IF
   InParty(Myself)
-  Global("ED#E2RomActive","GLOBAL",1)
-  OR(8)
-    Global("AerieRomanceActive","GLOBAL",2)
-    Global("AnomenRomanceActive","GLOBAL",2)
-    Global("JaheiraRomanceActive","GLOBAL",2)
-    Global("ViconiaRomanceActive","GLOBAL",2)
-    Global("NeeraRomanceActive","GLOBAL",2)
-    Global("DornRomanceActive","GLOBAL",2)
-    Global("RasaadRomanceActive","GLOBAL",2)
-    Global("HexxatRomanceActive","GLOBAL",2)
+  Global("ED#E2RomActive","GLOBAL",3)
 THEN
   RESPONSE #100
-    SetGlobal("ED#E2RomActive","GLOBAL",3)
-    SetGlobal("ED#E2RomBye","GLOBAL",1)
+    SetGlobal("ED#E2RomActive","GLOBAL",1)
+    SetGlobal("ED#E2RomBye","GLOBAL",2)
     RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 END
 
@@ -310,8 +299,7 @@ END
 
 // =============================================================================
 // ROMANCE TIMER (bg2/dlg/romance.d), above the friendship blocks. Only while
-// the romance is active, no vanilla romance is committed (the withdrawal block
-// above handles that), and no friendship or aftermath talk is ready. Anything
+// the romance is active and no friendship or aftermath talk is ready. Anything
 // that makes an odd ED#E2Rom even without a talk reply (the drop block above)
 // also restarts ED#E2TalkTimer.
 // =============================================================================
@@ -335,14 +323,6 @@ IF
     Global("ED#E2Rom","GLOBAL",20)
     Global("ED#E2Rom","GLOBAL",22)
     Global("ED#E2Rom","GLOBAL",24)
-  !Global("AerieRomanceActive","GLOBAL",2)
-  !Global("AnomenRomanceActive","GLOBAL",2)
-  !Global("JaheiraRomanceActive","GLOBAL",2)
-  !Global("ViconiaRomanceActive","GLOBAL",2)
-  !Global("NeeraRomanceActive","GLOBAL",2)
-  !Global("DornRomanceActive","GLOBAL",2)
-  !Global("RasaadRomanceActive","GLOBAL",2)
-  !Global("HexxatRomanceActive","GLOBAL",2)
   !Global("ED#E2Friend","GLOBAL",1)
   !Global("ED#E2Friend","GLOBAL",3)
   !Global("ED#E2Friend","GLOBAL",5)
@@ -379,14 +359,6 @@ IF
     Global("ED#E2Rom","GLOBAL",30)
     Global("ED#E2Rom","GLOBAL",32)
     Global("ED#E2Rom","GLOBAL",34)
-  !Global("AerieRomanceActive","GLOBAL",2)
-  !Global("AnomenRomanceActive","GLOBAL",2)
-  !Global("JaheiraRomanceActive","GLOBAL",2)
-  !Global("ViconiaRomanceActive","GLOBAL",2)
-  !Global("NeeraRomanceActive","GLOBAL",2)
-  !Global("DornRomanceActive","GLOBAL",2)
-  !Global("RasaadRomanceActive","GLOBAL",2)
-  !Global("HexxatRomanceActive","GLOBAL",2)
   !Global("ED#E2Friend","GLOBAL",1)
   !Global("ED#E2Friend","GLOBAL",3)
   !Global("ED#E2Friend","GLOBAL",5)

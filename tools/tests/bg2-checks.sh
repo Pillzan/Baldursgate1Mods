@@ -204,15 +204,14 @@ trans_check "$J" "ED#E2J: the bedroll fade leaves ED#E2RomNight set" \
   "" 'FadeToColor(' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
 has "$J" 'FadeToColor('                    "ED#E2J: no fade to black for the bedroll"
 has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"
-has "$J" 'Global("ED#E2RomBye","GLOBAL",1)' "ED#E2J: no withdrawal line"
 has "$E2" 'IncrementGlobal("ED#E2Rom","GLOBAL",1)' "ED#E2.BCS: the romance counter is never raised"
-has "$E2" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E2.BCS: no withdrawal"
-# Another romance counts only once committed (2), not at 1.
+# Since v0.3.1 other romances never block or end hers: no vanilla romance
+# global is read, and an old withdrawal (ED#E2RomActive 3) is restored to 1.
+hasnot "$E2" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E2.BCS: she still withdraws"
+has "$E2" 'Global("ED#E2RomActive","GLOBAL",3)' "ED#E2.BCS: an old withdrawal is not restored"
 for g in Aerie Anomen Jaheira Viconia Neera Dorn Rasaad Hexxat; do
-  has "$E2" "Global(\"${g}RomanceActive\",\"GLOBAL\",2)" "ED#E2.BCS: withdrawal does not check ${g}RomanceActive 2"
-  has "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",2)" "ED#E2J: romance start does not check ${g}RomanceActive 2"
-  hasnot "$E2" "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2.BCS: ${g}RomanceActive 1 still counts as another romance"
-  hasnot "$J"  "Global(\"${g}RomanceActive\",\"GLOBAL\",1)" "ED#E2J: ${g}RomanceActive 1 still blocks the romance start"
+  hasnot "$E2" "${g}RomanceActive" "ED#E2.BCS: still checks ${g}RomanceActive"
+  hasnot "$J"  "${g}RomanceActive" "ED#E2J: the romance start still checks ${g}RomanceActive"
 done
 
 # --- Banters and interjections (Task 7) ------------------------------------------
@@ -286,6 +285,8 @@ for n in 1 2 3 4; do
   /usr/bin/grep -q '^\*ED#ELARL' "$GAME_DIR/override/ED#EP$n.2DA" || { echo "check: ED#EP$n.2DA has no portrait background"; FAILED=1; }
 done
 # The override script readies Ser Aldric, the verdict and the talks.
+hasnot "$T/ED#E225.baf" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E225: she still withdraws in ToB"
+hasnot "$T/ED#E225.baf" 'AerieRomanceActive' "ED#E225: still checks vanilla romances"
 block_has "$T/ED#E225.baf" 'Global("ED#E2Aldric","GLOBAL",0)' 'CreateCreatureObjectOffScreen("ED#ACCT"' "ED#E225: Ser Aldric is never created"
 block_has "$T/ED#E225.baf" 'Dead("ED#ACCT")' 'SetGlobal("ED#E2Aldric","GLOBAL",3)' "ED#E225: Ser Aldric's death is not noticed"
 block_has "$T/ED#E225.baf" 'Global("ED#E2Verdict","GLOBAL",0)' 'SetGlobal("ED#E2Verdict","GLOBAL",1)' "ED#E225: the verdict talk is never readied"
