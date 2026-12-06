@@ -14,3 +14,4 @@ Checks for v0.2.0 that need the game itself. Task 8 folds them into DEVELOPMENT.
 - [ ] Task 4: dismissing and re-recruiting Elara mid-track keeps `ED#E2Friend`; a talk that was ready when she left plays once she is back.
 - [ ] Task 4: closing lines: talks 1-5 give the paladin line with `ED#E2Quest` 0-2 and the fallen line with 3; talks 6-10 give the summoned, won and fallen lines with 1, 2 and 3. Talk 5 offers the "road north" reply only with `ED#E2Reunion` = 1. Talk 3's "Not now, Elara." skips the talk and still advances the counter.
 - [ ] Task 4: `C:SetGlobal("ED#E2Rom","GLOBAL",1)` (a fake ready romance talk) stops the friendship counter from rising when the timer expires; setting it back to 0 lets it rise again.
+- [ ] Task 4: a ready talk does not start during combat or with an enemy in sight, and starts once the field is clear.
