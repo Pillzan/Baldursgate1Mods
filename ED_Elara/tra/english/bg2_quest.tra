@@ -139,3 +139,9 @@ Prelate Wessalen heard Ser Aldric Vane's charge against Elara and found against 
 @1434 = ~Perhaps not. But I need one to be myself. So I wrote my own: protect the weak, tell the truth, stand beside you. It is short, but I think I can keep it.~
 @1435 = ~If Torm ever wants me back, he will know where to find me. Until then I will keep my own oath, and see whether it is enough.~
 @1436 = ~That is a paladin's oath, whatever the Prelate says. I would be proud to ride beside the woman who swore it.~
+
+// --- Ser Aldric dies before the hearing (no hearing is held) ---
+@1440 = ~(Elara is quiet for a long moment.) Ser Aldric is dead. I did not like him, but he was a knight of Torm, and he believed what he said. (She draws a slow breath.) With no accuser there is no charge, and no hearing. I will say a prayer for him tonight, after the seven.~
+@1441 = ~The order's summons
+
+Ser Aldric Vane is dead, and the charge he brought against Elara died with him. No hearing will be held. Elara remains a paladin of Torm and a squire of the order, and she remains with me.~

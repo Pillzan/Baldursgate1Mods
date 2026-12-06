@@ -31,6 +31,8 @@
 //   ED#E2Score   the hearing's score (see below); win at 3 or more
 //   ED#E2After   aftermath talks: even = waiting, odd = ready (1,3,5), 6 = done
 //   ED#E2Hearing 1 once ED#ACCU has been created in AR0903 (bg2/baf/ED#E2.baf)
+//   ED#E2AccuDead 1 = Ser Aldric died before the hearing: the quest ends as a
+//                win (ED#E2Quest 2, no aftermath talks); 2 = her line played
 //   PaladinOrder vanilla, read only: 1 = the player is a knight of the order
 //
 // Score rule (spec "The order's hearing"), set when the hearing opens:
@@ -412,6 +414,13 @@ END
 IF ~~ THEN BEGIN ed_al3_b
   SAY @1434
   IF ~~ THEN GOTO ed_al3_end
+END
+
+// --- Ser Aldric died before the hearing (bg2/baf/ED#E2.baf sets
+// ED#E2AccuDead 1, ED#E2Quest 2 and skips the aftermath): one line from her.
+IF ~Global("ED#E2AccuDead","GLOBAL",1)~ THEN BEGIN ed_accu_dead
+  SAY @1440
+  IF ~~ THEN DO ~SetGlobal("ED#E2AccuDead","GLOBAL",2)~ SOLVED_JOURNAL @1441 EXIT
 END
 
 END // APPEND ED#E2J
