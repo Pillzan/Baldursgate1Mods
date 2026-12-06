@@ -155,7 +155,7 @@ Still to test in-game, on a new game:
 
 | Resource | Purpose |
 |---|---|
-| `ED#E2.CRE` (script name `ED#E2`) | Elara: Paladin 9, LG, 68 HP, THAC0 12, saves 6/8/7/7/9, STR 17 DEX 15 CON 16 INT 12 WIS 14 CHA 17 |
+| `ED#E2.CRE` (script name `ED#E2`) | Elara: Paladin 9, LG, 68 HP in the CRE (86 in game with the CON 16 bonus), THAC0 12, saves 6/8/7/7/9, STR 17 DEX 15 CON 16 INT 12 WIS 14 CHA 17 |
 | `ED#E2.DLG` | First meeting, reunion with the player, recruitment |
 | `ED#E2P.DLG` | Dismissal and re-recruitment (`PDIALOG.2DA` post file) |
 | `ED#E2J.DLG` | Joined: friendship talks, quest, aftermath, romance, interjection lines |
@@ -232,13 +232,15 @@ Checked automatically with WeiDU v251 on macOS:
 
 ### Still to test in-game (BG2:EE)
 
-Nothing has been played in-game yet. Set `ed_bg2_talk_delay` and `ed_bg2_quest_delay` low in `lib/config.tpa` for the timed checks, and use the console for globals. Tick an item only after seeing it in the game.
+A first play test on 2026-12-06 (new SoA game, Story Mode, Abdel pregen, debug console) saw the items ticked below, plus these parts of unticked items: Elara stands at [1150.1000] on open floor and only one was created on the first visit; her record screen shows the portrait, Paladin 9, 86 HP (68 + 2 per level for CON 16) and saves 6/8/7/7/9; friendship talk 1 started on its own once `ED#E2Friend` was 1 and offered the romance reply to a male human PC; with `ED#E2Quest` 1 Ser Aldric appeared beside the Prelate and the hearing opened; with the romance active his charge mentioned it and Elara answered; Reputation 11 plus three calm replies won, and the journal entry closed. The same test found that her CRE had DPLAYER2 as default script, which started the leave-party dialogue (ED#E2P) before she ever joined; fixed in 6dff43f. Not confirmed: that clicking her starts the first meeting (the test's synthetic clicks missed every actor, so it was started with `ActionOverride("ED#E2",StartDialogueNoSet(Player1))`).
+
+Set `ed_bg2_talk_delay` and `ed_bg2_quest_delay` low in `lib/config.tpa` for the timed checks, and use the console for globals. Tick an item only after seeing it in the game.
 
 - [ ] Task 2: Elara stands at AR0903 [1150.1000] facing east on open floor, not inside a statue or wall; the Temple District wait point AR0900 [3150.3350] is walkable and reachable (walkability was inferred from search-map indices).
 - [ ] Task 3: on a new SoA game, entering AR0903 creates exactly one Elara at [1150.1000] facing the Guardian of Torm statue; after save/reload and leaving and re-entering the hall there is still only one.
-- [ ] Task 3: the reunion reply ("We travelled together on the Sword Coast") plays the reunion lines and ends in a join offer; accepting recruits her (`ED#E2Reunion` = 1).
+- [x] Task 3: the reunion reply ("We travelled together on the Sword Coast") plays the reunion lines and ends in a join offer; accepting recruits her (`ED#E2Reunion` = 1).
 - [ ] Task 3: the first-meeting reply plays the introduction and recruits her; the rude reply ends the talk, and talking to her again offers recruitment; declining lets her wait and she can be talked to again.
-- [ ] Task 3: in the party she shows the BG1 portraits, the FEMALE voice, level 9 Paladin, 68 HP, Dawn's Promise equipped, Plate Mail, Large Shield, Helmet, 3 Potions of Extra Healing, Bless memorized and the innates (Lay on Hands 1, Detect Evil 12, Protection from Evil 9).
+- [ ] Task 3: in the party she shows the BG1 portraits, the FEMALE voice, level 9 Paladin, 86 HP (68 + CON bonus), Dawn's Promise equipped, Plate Mail, Large Shield, Helmet, 3 Potions of Extra Healing, Bless memorized and the innates (Lay on Hands 1, Detect Evil 12, Protection from Evil 9).
 - [ ] Task 3: dismissal: "stay" keeps her; "wait here" leaves her in place; "go back to the order's hall" moves her to AR0903 [1150.1000]; talking to her rejoins her. With `C:SetGlobal("ED#E2Quest","GLOBAL",3)` the hall option is replaced by "wait in the Temple District" and she appears at AR0900 [3150.3350]. With `C:SetGlobal("Chapter","GLOBAL",4)` "wait here" is not offered. Only `ED#E2KickedOut` changes.
 - [ ] Task 3: PDIALOG.2DA row without the 25* columns works: dismissing and re-recruiting Elara uses ED#E2P; Bless is castable; kit field 0 shows "Paladin" on the record screen.
 - [ ] Task 4: with `ed_bg2_talk_delay` = 60 (lib/config.tpa), friendship talks 1-5 play in order about a minute apart once Elara has joined (`ED#E2Friend` 1,3,5,7,9 when ready, 10 after talk 5); no talk starts in combat, with an enemy in sight, or while Elara or the player cannot talk.
