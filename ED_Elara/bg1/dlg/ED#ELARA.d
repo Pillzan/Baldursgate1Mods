@@ -111,7 +111,7 @@ IF ~~ THEN BEGIN keep_waiting
 END
 
 // ---------------------------------------------------------------------------
-// Joined dialogue: talks (dlg/talks.d) and interjections (dlg/interjections.d)
+// Joined dialogue: talks (bg1/dlg/talks.d) and interjections (bg1/dlg/interjections.d)
 // are appended to this file.
 // ---------------------------------------------------------------------------
 BEGIN ~ED#ELARJ~

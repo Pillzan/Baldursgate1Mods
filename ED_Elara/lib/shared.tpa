@@ -1,0 +1,67 @@
+// Elara Dawnshield - code shared by every component.
+//
+// ED_DAWN_ITEM builds Dawn's Promise and copies the portraits. The item is a
+// copy of the vanilla weapon "base", restricted to the creature whose script
+// name is "owner". ED#DAWN.EFF is created once and shared by every item.
+
+DEFINE_ACTION_FUNCTION ED_DAWN_ITEM
+  STR_VAR itm   = ~ED#DAWN~
+          owner = ~ED#ELARA~
+          base  = ~SW1H05~
+BEGIN
+  // -----------------------------------------------------------------------------
+  // Portraits (large 210x330, medium 169x266, small 54x84; 24-bit BMP)
+  // -----------------------------------------------------------------------------
+  COPY ~ED_Elara/portraits/ED#ELARL.bmp~ ~override/ED#ELARL.BMP~
+       ~ED_Elara/portraits/ED#ELARM.bmp~ ~override/ED#ELARM.BMP~
+       ~ED_Elara/portraits/ED#ELARS.bmp~ ~override/ED#ELARS.BMP~
+
+  // -----------------------------------------------------------------------------
+  // Dawn's Promise +1, based on the vanilla Long Sword +1 (SW1H05 by default):
+  // 1d8+1 slashing, THAC0 +1, speed factor 4, enchantment +1, same icons,
+  // animation and sounds. Changes: name, description, weight, undead bonus
+  // and an Elara-only restriction.
+  // -----------------------------------------------------------------------------
+  // The bonus damage lives in an EFF so that opcode 177 can filter on
+  // GENERAL.IDS = UNDEAD (4).
+  ACTION_IF (NOT FILE_EXISTS_IN_GAME ~ED#DAWN.EFF~) BEGIN
+    CREATE EFF ~ED#DAWN~
+      WRITE_LONG 0x10 12           // opcode: HP: Damage
+      WRITE_LONG 0x14 2            // target: preset target
+      WRITE_LONG 0x1c 2            // parameter 1: 2 points
+      WRITE_LONG 0x20 0x01000000   // parameter 2: slashing, normal mode
+      WRITE_LONG 0x24 1            // timing: instant / permanent
+      WRITE_SHORT 0x2c 100         // probability 1
+      WRITE_SHORT 0x2e 0           // probability 2
+  END
+
+  COPY_EXISTING ~%base%.ITM~ ~override/%itm%.ITM~
+    SAY NAME2 @20
+    SAY IDENTIFIED_DESC @21
+    WRITE_LONG 0x4c 3            // weight
+    WRITE_SHORT 0x42 0           // lore to identify: none needed
+    // Melee header: apply ED#DAWN.EFF to undead targets on hit
+    LPF ADD_ITEM_EFFECT INT_VAR
+      type = 1                   // melee header
+      opcode = 177               // Use EFF file
+      target = 2                 // preset target
+      timing = 1
+      parameter1 = 4             // UNDEAD
+      parameter2 = 3             // GENERAL.IDS
+      probability1 = 100
+    STR_VAR resource = ~ED#DAWN~
+    END
+    // Usable only by the creature whose script name is ED#ELARA.
+    // Opcode 319 must sit on the item itself (not in an EFF); power = 1 means
+    // "restrict to the match"; special holds the message shown to others.
+    LPF ADD_ITEM_EQEFFECT INT_VAR
+      opcode = 319
+      target = 1
+      timing = 2
+      parameter1 = 0
+      parameter2 = 11            // actor's script name, held in resource
+      power = 1
+      special = RESOLVE_STR_REF(@22)
+    STR_VAR resource = EVAL ~%owner%~
+    END
+END

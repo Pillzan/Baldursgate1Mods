@@ -1,7 +1,7 @@
 // Elara-initiated talks with the player, appended to ED#ELARJ.
 //
 // ED#ElaraTalk counts talks: even = waiting for the timer, odd = talk ready.
-// Her override script (baf/ED#ELARA.baf) makes it odd and starts the
+// Her override script bg1/baf/ED#ELARA.baf) makes it odd and starts the
 // dialogue; every opening reply below makes it even again and restarts the
 // timer. Compiled with EVALUATE_BUFFER (%ed_talk_delay% from lib/config.tpa).
 

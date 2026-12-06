@@ -1,0 +1,53 @@
+# Files ED_Elara component 0 (BG:EE) puts into override/. One name per line.
+# 'patched:' lines name vanilla resources that are modified in place: their SHA-1
+# (or absence) must be identical before install and after uninstall.
+# Generated from a v0.1.0 install: 30 files.
+
+AR2304.BCS
+BAJANT.DLG
+BASSIL.DLG
+BEDWIN.DLG
+BIMOEN.DLG
+BJAHEI.DLG
+BKHALI.DLG
+BMINSC.DLG
+BRAGE.DLG
+BVICON.DLG
+DAVAEO.DLG
+ED#DAWN.EFF
+ED#DAWN.ITM
+ED#ELARA.BCS
+ED#ELARA.CRE
+ED#ELARA.DLG
+ED#ELARB.DLG
+ED#ELARD.BCS
+ED#ELARJ.DLG
+ED#ELARL.BMP
+ED#ELARM.BMP
+ED#ELARP.DLG
+ED#ELARS.BMP
+INTERDIA.2DA
+MULAHE.DLG
+NEB.DLG
+PDIALOG.2DA
+TARNES.DLG
+TAZOK.DLG
+TRANZI.DLG
+
+# patched: PDIALOG.2DA
+# patched: INTERDIA.2DA
+# patched: BIMOEN.DLG
+# patched: BKHALI.DLG
+# patched: BJAHEI.DLG
+# patched: BAJANT.DLG
+# patched: BMINSC.DLG
+# patched: BVICON.DLG
+# patched: BEDWIN.DLG
+# patched: TARNES.DLG
+# patched: BASSIL.DLG
+# patched: BRAGE.DLG
+# patched: MULAHE.DLG
+# patched: NEB.DLG
+# patched: TRANZI.DLG
+# patched: TAZOK.DLG
+# patched: DAVAEO.DLG

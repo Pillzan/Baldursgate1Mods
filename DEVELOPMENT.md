@@ -59,20 +59,25 @@ Globals:
 ED_Elara/
   ED_Elara.tp2                   installer
   lib/config.tpa                 spawn point, fallback point, voice, talk interval
+  lib/shared.tpa                 ED_DAWN_ITEM: Dawn's Promise, its EFF and the portraits
+  lib/bg1.tpa                    BG:EE component: scripts, dialogue, creature, spawn
   tra/english/setup.tra          name, biography, item text
-  tra/english/elara.tra          recruitment and dismissal dialogue
-  tra/english/talks.tra          talks
-  tra/english/banters.tra        banters
-  tra/english/interjections.tra  interjections
-  dlg/ED#ELARA.d                 ED#ELARA, ED#ELARP and ED#ELARJ
-  dlg/talks.d                    talks (appended to ED#ELARJ)
-  dlg/banters.d                  ED#ELARB and companion banters (CHAIN)
-  dlg/interjections.d            interjections (I_C_T)
-  baf/                           spawn block, override and dream scripts
+  tra/english/bg1_elara.tra      recruitment and dismissal dialogue
+  tra/english/bg1_talks.tra      talks
+  tra/english/bg1_banters.tra    banters
+  tra/english/bg1_interjections.tra  interjections
+  bg1/dlg/ED#ELARA.d             ED#ELARA, ED#ELARP and ED#ELARJ
+  bg1/dlg/talks.d                talks (appended to ED#ELARJ)
+  bg1/dlg/banters.d              ED#ELARB and companion banters (CHAIN)
+  bg1/dlg/interjections.d        interjections (I_C_T)
+  bg1/baf/                       spawn block, override and dream scripts
   portraits/                     generated BMPs
 tools/
   weidu/weidu                    WeiDU v251 for macOS ARM64 (GPL, see tools/weidu/COPYING)
   dev-install.sh                 copy the mod into a game folder and (re)install it
+  tests/check-install.sh         install/uninstall check against a file list, restores the game
+  tests/cre.py                   assert CRE fields
+  tests/bg1-files.txt            files the BG:EE component creates and patches
   make_portraits.py              rebuild portraits from Elara.png (needs Pillow)
   package.sh                     build dist/ED_Elara-<version>.zip
 Elara.png                        source portrait
@@ -82,6 +87,11 @@ Elara.png                        source portrait
 
 ```bash
 tools/dev-install.sh "/path/to/Baldur's Gate Enhanced Edition" reinstall
+```
+
+```bash
+tools/tests/check-install.sh "/path/to/Baldur's Gate Enhanced Edition" tools/tests/bg1-files.txt
+python3 tools/tests/cre.py "/path/to/game/override/ED#ELARA.CRE" level=1 thac0=20 saves=12/14/13/15/15
 ```
 
 ```bash

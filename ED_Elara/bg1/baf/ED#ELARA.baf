@@ -2,7 +2,7 @@
 //
 // Out of the party she stays where she is until the player talks to her.
 // In the party, standard party AI (DPLAYER, default script slot) drives her
-// and this script only schedules her talks with the player (dlg/talks.d):
+// and this script only schedules her talks with the player (bg1/dlg/talks.d):
 //
 //   ED#ElaraTalk       even = waiting, odd = talk ready, 16 = all done
 //   ED#ElaraTalkTimer  real-time delay between talks (%ed_talk_delay% s)

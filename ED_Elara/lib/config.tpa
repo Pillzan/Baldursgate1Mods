@@ -20,7 +20,7 @@ OUTER_SET    ed_spawn_face   = 8      // 8 = N (DIR.IDS), facing the shrine
 // authoritative ("Your doom approaches.", "What is needed?", "I shall.").
 OUTER_SPRINT ed_voice        ~FEMALE8~
 
-// Real-time seconds between Elara's talks with the player (dlg/talks.d).
+// Real-time seconds between Elara's talks with the player (bg1/dlg/talks.d).
 // 2700 = 45 minutes of play.
 OUTER_SET    ed_talk_delay   = 2700
 
