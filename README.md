@@ -12,7 +12,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 
 ## Meeting Elara
 
-You find Elara in the small temple of Wisdom on the grounds of the Friendly Arm Inn, kneeling in prayer before the shrine. She is there the first time you enter the temple. She is on her way north and wants trustworthy company on roads full of bandits.
+You find Elara in the small temple on the grounds of the Friendly Arm Inn, kneeling in prayer before the shrine. She is there the first time you enter the temple. She is on her way north and wants trustworthy company on roads full of bandits.
 
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
