@@ -12,7 +12,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 
 ## Meeting Elara
 
-You find Elara in the small temple at the Friendly Arm Inn, kneeling in prayer before the shrine. She is on her way north and wants trustworthy company on roads full of bandits.
+You find Elara in the small temple of Wisdom on the grounds of the Friendly Arm Inn, kneeling in prayer before the shrine. She is there the first time you enter the temple. She is on her way north and wants trustworthy company on roads full of bandits.
 
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
@@ -62,7 +62,7 @@ You need Baldur's Gate: Enhanced Edition. If you own Siege of Dragonspear on Ste
      ```
    - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-ED_Elara.exe` (Windows) or `setup-ED_Elara` (Linux). Then run it.
 4. Choose English and install.
-5. Start a **new game**.
+5. Start a new game, or load a save from before your first visit to the Friendly Arm Inn temple.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 
