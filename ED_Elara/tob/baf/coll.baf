@@ -1,0 +1,73 @@
+// Ishaq yn Dalaar, the collector (ED#COLL.CRE), compiled to ED#COLL.BCS as his
+// override script. Created below Abazigal's Lair (AR6000) by ar6000.baf.
+// Neutral until the player decides (tob/dlg/collector.d):
+//   ED#E2Coll 1  he turned hostile (Enemy() in the dialogue) and fights
+//   ED#E2Coll 2  Torm's temple: waits until all six of his band (shared death
+//                variable ED#COLLM) are dead, then walks out to give himself up
+//   ED#E2Coll 3  let go without his relics: walks out at once; his band fights
+// Leaving works as for Varrel in SoA (bg2/baf/varrel.baf). If he dies before
+// the choice, or after 2 or 3, ar6000.baf sets ED#E2Coll to 1 (a dead
+// creature's own script no longer runs).
+//
+// He has no class or default script while neutral: the vanilla thief AI would
+// run between his own blocks and cancel EscapeArea(). Once hostile he gets the
+// vanilla ToB thief combat script CTHIE20B in the default slot.
+
+// Attacked before the talk: he fights (his band follows, collm.baf).
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#E2Coll","GLOBAL",0)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// Hostile (attacked, or the kill outcome): the thief combat AI, once.
+IF
+  Allegiance(Myself,ENEMY)
+  Global("ED#CollAI","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollAI","LOCALS",1)
+    ChangeAIScript("CTHIE20B",DEFAULT)
+END
+
+// Torm's temple: leave once no one of his band is left.
+IF
+  Global("ED#E2Coll","GLOBAL",2)
+  NumDeadGT("ED#COLLM",5)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#CollLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+// Let go without his relics: leave at once.
+IF
+  Global("ED#E2Coll","GLOBAL",3)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#CollLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+// The party comes into sight with Elara: he speaks first, once. If the talk
+// is cut short, the player can still click him (ED#E2Coll stays 0).
+IF
+  Global("ED#CollTalk","LOCALS",0)
+  Global("ED#E2Coll","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  See([PC])
+  InParty("ED#E2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollTalk","LOCALS",1)
+    StartDialogueNoSet(Player1)
+END

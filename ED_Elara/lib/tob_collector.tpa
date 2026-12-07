@@ -12,6 +12,12 @@
 //
 // Act 3 track ED#E2TobCar: 0 none, 1 lead ready (raised by ED#E225), 2 lead
 // heard (the band waits in AR6000, Abazigal's Lair), 3 done.
+//
+// Act 3, the encounter (below): ED#E2TobCarSpawned 1 once the band is created
+// (tob/baf/ar6000.baf, also the map note: ED#E2TobCarNote); ED#E2Coll, set by
+// the collector's dialogue (tob/dlg/collector.d): 0 not judged, 1 killed, 2
+// handed to Torm's temple, 3 let go. Death variables ED#COLL (the collector)
+// and ED#COLLM (all six of his band).
 
 // The names talk left pending in SoA (ED#E2Caravan 7).
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/caravan_tob.d~
@@ -19,3 +25,187 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/caravan_tob.d~
 // Act 3, the lead (ED#E2TobCar 1, raised by ED#E225): the collector is camped
 // below Abazigal's Lair (AR6000).
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
+
+// -----------------------------------------------------------------------------
+// Act 3, the encounter: Ishaq yn Dalaar and his band, copies of vanilla ToB
+// creatures with their own name, level, saves, scripts and dialogue. Every
+// vanilla script slot is cleared (their own scripts belong to vanilla
+// encounters) except one vanilla ToB combat script. Tuned below the vanilla
+// set pieces (Yaga-Shura's lieutenants are level 20): levels 14-17, THAC0 and
+// saves from THAC0.2DA and SAVE*.2DA at their level. All neutral until his
+// dialogue (tob/dlg/collector.d). The hoard item ED#COLLI is put in his
+// inventory by the close (Task 4), not here.
+// -----------------------------------------------------------------------------
+// The collector (ED#COLL): TOBPAR01 (Eler Had, ToB human thief level 16: Short
+// Sword +3, Dagger +3, Leather Armor +3, potions). No class or default script
+// while neutral; his override script gives him the vanilla thief AI CTHIE20B
+// once he is hostile (tob/baf/coll.baf). THAC0 13; saves SAVEROG.2DA at level
+// 16 (10/8/9/13/9).
+COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
+  SAY NAME1 @4630
+  SAY NAME2 @4630
+  WRITE_LONG  0x14 14000            // XP value when killed
+  WRITE_SHORT 0x24 90               // current HP
+  WRITE_SHORT 0x26 90               // maximum HP
+  WRITE_BYTE  0x52 13               // THAC0
+  WRITE_BYTE  0x54 10               // save vs. death
+  WRITE_BYTE  0x55 8                // save vs. wands
+  WRITE_BYTE  0x56 9                // save vs. polymorph
+  WRITE_BYTE  0x57 13               // save vs. breath
+  WRITE_BYTE  0x58 9                // save vs. spells
+  WRITE_BYTE  0x234 16              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: never flees
+  WRITE_ASCII 0x248 ~ED#COLL~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script: none while neutral
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#COLL~ #32   // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#COLL~ #8    // dialogue
+  BUT_ONLY
+
+// His band: six NPCs sharing the death variable ED#COLLM and the override
+// script ED#COLLM.BCS (tob/baf/collm.baf), which keeps them still while
+// neutral and turns them hostile on every outcome.
+// Champion (ED#COLLC): YARMY01 (Yaga-Shura's army fighter: Spear +3, Plate
+// Mail +1, Potion of Extra Healing) as a level 17 fighter. THAC0 4; saves
+// SAVEWAR.2DA at level 17 (3/5/4/4/6). Default script: the vanilla ToB fighter
+// script CFIGH20B.
+COPY_EXISTING ~YARMY01.CRE~ ~override/ED#COLLC.CRE~
+  SAY NAME1 @4631
+  SAY NAME2 @4631
+  WRITE_LONG  0x14 12000            // XP value when killed
+  WRITE_SHORT 0x24 150              // current HP
+  WRITE_SHORT 0x26 150              // maximum HP
+  WRITE_BYTE  0x52 4                // THAC0
+  WRITE_BYTE  0x54 3                // save vs. death
+  WRITE_BYTE  0x55 5                // save vs. wands
+  WRITE_BYTE  0x56 4                // save vs. polymorph
+  WRITE_BYTE  0x57 4                // save vs. breath
+  WRITE_BYTE  0x58 6                // save vs. spells
+  WRITE_BYTE  0x234 17              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: fights to the end
+  WRITE_ASCII 0x248 ~ED#COLLM~ #8   // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CFIGH20B~ #8   // default script: vanilla ToB fighter
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
+  WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  BUT_ONLY
+
+// War mage (ED#COLLW): YARMY03 (Yaga-Shura's army mage with its memorized
+// spells, Quarterstaff +2, a Stoneskin item) at level 16, with the vanilla
+// spellcasting script MAGE16B in the class slot. THAC0 15; saves SAVEWIZ.2DA
+// at level 16 (10/5/7/9/6).
+COPY_EXISTING ~YARMY03.CRE~ ~override/ED#COLLW.CRE~
+  SAY NAME1 @4632
+  SAY NAME2 @4632
+  WRITE_LONG  0x14 12000            // XP value when killed
+  WRITE_SHORT 0x24 60               // current HP
+  WRITE_SHORT 0x26 60               // maximum HP
+  WRITE_BYTE  0x52 15               // THAC0
+  WRITE_BYTE  0x54 10               // save vs. death
+  WRITE_BYTE  0x55 5                // save vs. wands
+  WRITE_BYTE  0x56 7                // save vs. polymorph
+  WRITE_BYTE  0x57 9                // save vs. breath
+  WRITE_BYTE  0x58 6                // save vs. spells
+  WRITE_BYTE  0x234 16              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: never flees
+  WRITE_ASCII 0x248 ~ED#COLLM~ #8   // override script (shared)
+  WRITE_ASCII 0x250 ~MAGE16B~ #8    // class script: vanilla spellcasting
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~WTASIGHT~ #8   // default script
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
+  WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  BUT_ONLY
+
+// Priest of Cyric (ED#COLLP): SHUGPR01 (a ToB human cleric with memorized
+// spells up to the 7th level, Mace +2, Plate Mail +1) at level 16, chaotic
+// evil, with the vanilla ToB cleric script CCLER20B. THAC0 10; saves
+// SAVEPRS.2DA at level 16 (4/8/7/10/9).
+COPY_EXISTING ~SHUGPR01.CRE~ ~override/ED#COLLP.CRE~
+  SAY NAME1 @4633
+  SAY NAME2 @4633
+  WRITE_LONG  0x14 12000            // XP value when killed
+  WRITE_SHORT 0x24 95               // current HP
+  WRITE_SHORT 0x26 95               // maximum HP
+  WRITE_BYTE  0x52 10               // THAC0
+  WRITE_BYTE  0x54 4                // save vs. death
+  WRITE_BYTE  0x55 8                // save vs. wands
+  WRITE_BYTE  0x56 7                // save vs. polymorph
+  WRITE_BYTE  0x57 10               // save vs. breath
+  WRITE_BYTE  0x58 9                // save vs. spells
+  WRITE_BYTE  0x234 16              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: never flees
+  WRITE_BYTE  0x27b 0x33            // alignment: chaotic evil
+  WRITE_ASCII 0x248 ~ED#COLLM~ #8   // override script (shared)
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CCLER20B~ #8   // default script: vanilla ToB cleric
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
+  WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  BUT_ONLY
+
+// Bowmen (ED#COLLB, created three times): YARMY02 (Yaga-Shura's army archer:
+// Shortbow +1, Arrows +1, Studded Leather +1) as level 14 fighters. THAC0 7;
+// saves SAVEWAR.2DA at level 14 (5/7/6/5/8). Default script: the vanilla ToB
+// archer script CARCH20B.
+COPY_EXISTING ~YARMY02.CRE~ ~override/ED#COLLB.CRE~
+  SAY NAME1 @4634
+  SAY NAME2 @4634
+  WRITE_LONG  0x14 8000             // XP value when killed
+  WRITE_SHORT 0x24 90               // current HP
+  WRITE_SHORT 0x26 90               // maximum HP
+  WRITE_BYTE  0x52 7                // THAC0
+  WRITE_BYTE  0x54 5                // save vs. death
+  WRITE_BYTE  0x55 7                // save vs. wands
+  WRITE_BYTE  0x56 6                // save vs. polymorph
+  WRITE_BYTE  0x57 5                // save vs. breath
+  WRITE_BYTE  0x58 8                // save vs. spells
+  WRITE_BYTE  0x234 14              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: fight to the end
+  WRITE_ASCII 0x248 ~ED#COLLM~ #8   // override script (shared)
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CARCH20B~ #8   // default script: vanilla ToB archer
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
+  WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  BUT_ONLY
+
+COPY ~ED_Elara/tob/baf/coll.baf~  ~override/ED#COLL.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/tob/baf/collm.baf~ ~override/ED#COLLM.BCS~
+  COMPILE_BAF_TO_BCS
+
+// His dialogue (needs ED#E25J, created in lib/tob.tpa).
+COMPILE ~ED_Elara/tob/dlg/collector.d~
+
+// Abazigal's Lair (AR6000): the map note, the one-time spawn and the death
+// fallbacks, on top of the area's own script as named in the ARE header
+// (vanilla: AR6000.BCS, which exists; created from the blocks if missing).
+COPY_EXISTING ~AR6000.ARE~ ~override~
+  READ_ASCII 0x94 ed_lair_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%ed_lair_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~AR6000.ARE has no area script name.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_lair_script%.BCS~) BEGIN
+  EXTEND_TOP ~%ed_lair_script%.BCS~ ~ED_Elara/tob/baf/ar6000.baf~
+END ELSE BEGIN
+  COPY ~ED_Elara/tob/baf/ar6000.baf~ ~override/%ed_lair_script%.BCS~
+    COMPILE_BAF_TO_BCS
+END

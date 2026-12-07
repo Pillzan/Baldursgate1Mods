@@ -1,0 +1,67 @@
+// Abazigal's Lair, the exterior (AR6000): prepended to the area's own script
+// by lib/tob_collector.tpa (vanilla AR6000.BCS, which is kept below).
+//
+// AR6000 is open stone plateau east of Amkethran. Its only vanilla actor is
+// Draconis (BAZDRA01) at [786.879]. Once Elara has given the lead
+// (ED#E2TobCar 2) and the party enters with her, Ishaq yn Dalaar and his band
+// of six are created once (ED#E2TobCarSpawned) around [1500.1350]: every
+// point is walkable on AR6000SR.BMP; the camp is about 855 px from Draconis,
+// 1000 px from the lair's travel region (Tran6001) and 960-1060 px from the
+// area's entrances (ExitE, ExitS, EXIT6001).
+
+// A map note at the camp once the lead has been heard. Set once
+// (ED#E2TobCarNote), so a note the player deletes does not come back.
+IF
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2TobCarNote","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCarNote","GLOBAL",1)
+    AddMapNote([1500.1350],@4685)
+    Continue()
+END
+
+IF
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2TobCarSpawned","GLOBAL",0)
+  InParty("ED#E2")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCarSpawned","GLOBAL",1)
+    CreateCreature("ED#COLL",[1500.1350],SE)
+    CreateCreature("ED#COLLC",[1570.1400],SE)
+    CreateCreature("ED#COLLW",[1430.1300],SE)
+    CreateCreature("ED#COLLP",[1500.1250],SE)
+    CreateCreature("ED#COLLB",[1570.1300],SE)
+    CreateCreature("ED#COLLB",[1430.1400],SE)
+    CreateCreature("ED#COLLB",[1620.1350],SE)
+END
+
+// The collector died before the choice (for example to an area spell): the
+// act closes as a kill. His own script stops running at death.
+IF
+  Dead("ED#COLL")
+  Global("ED#E2Coll","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Coll","GLOBAL",1)
+END
+
+// Killed after he was handed to the temple (2) or let go (3), before he could
+// leave: the close for a kill. On 3 this also keeps the hoard item he carries
+// from being given twice (dropped by his body and given by the close for 3).
+IF
+  Dead("ED#COLL")
+  Global("ED#E2Coll","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Coll","GLOBAL",1)
+END
+
+IF
+  Dead("ED#COLL")
+  Global("ED#E2Coll","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Coll","GLOBAL",1)
+END

@@ -1,0 +1,35 @@
+// The collector's band, compiled to ED#COLLM.BCS as the override script of all
+// six: ED#COLLC (Kesra, champion), ED#COLLW (Jhamal, war mage), ED#COLLP
+// (Malvek, priest of Cyric) and three ED#COLLB (bowmen). Their vanilla ToB
+// combat scripts sit in the class or default slot (lib/tob_collector.tpa).
+// All six share the death variable ED#COLLM, which coll.baf, ar6000.baf and
+// Elara's close count with NumDeadGT("ED#COLLM",5).
+//
+// They are created neutral so that the collector can talk first. They turn
+// hostile on every outcome of his dialogue (ED#E2Coll 1, 2 or 3: on 3 they
+// fight for the hoard they were promised), when he turns hostile or dies, or
+// when they or one of their own are attacked. They never leave.
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  OR(7)
+    Global("ED#E2Coll","GLOBAL",1)
+    Global("ED#E2Coll","GLOBAL",2)
+    Global("ED#E2Coll","GLOBAL",3)
+    Allegiance("ED#COLL",ENEMY)
+    Dead("ED#COLL")
+    AttackedBy([GOODCUTOFF],DEFAULT)
+    Heard([ANYONE],99)
+THEN
+  RESPONSE #100
+    Shout(99)
+    Enemy()
+END
+
+// Until then they stand guard (their combat scripts would otherwise run).
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
+END

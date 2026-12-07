@@ -620,5 +620,127 @@ for s in 'The Collector' "Abazigal's Lair, east of Amkethran"; do
     { echo "check: dialog.tlk lacks the lead's journal text \"$s\""; FAILED=1; }
 done
 
+# --- The collector, act 3: the band and the encounter (v0.5.0, Task 3) -------
+# Decompiled like the act 2 files. A missing file fails its own assertions (an
+# empty stand-in is used) instead of stopping the run.
+mkdir "$WORK/col"
+for f in ED#COLL.DLG ED#COLL.BCS ED#COLLM.BCS AR6000.BCS; do
+  if cp "$GAME_DIR/override/$f" "$WORK/col/" 2>/dev/null; then :; else
+    echo "check: override/$f missing"; FAILED=1
+  fi
+done
+if [ -n "$(ls "$WORK/col")" ]; then
+  (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+    $(cd "$WORK/col" && for f in *; do printf 'col/%s ' "$f"; done) --out col >/dev/null 2>&1 </dev/null)
+fi
+CD="$WORK/col/ED#COLL.d"; CB="$WORK/col/ED#COLL.baf"; CM="$WORK/col/ED#COLLM.baf"; AZ="$WORK/col/AR6000.baf"
+for f in "$CD" "$CB" "$CM" "$AZ"; do [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; FAILED=1; : > "$f"; }; done
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$CD" "$CB" "$CM" "$AZ" "$ED_CHECK_KEEP"/ 2>/dev/null
+# Some transition of a decompiled .d holds every STRING. A STRING starting with
+# "=" is matched un-negated: "=NumDeadGT(x)" must not be preceded by "!".
+trans_exists() { # FILE DESCRIPTION STRING...
+  te_file=$1; te_desc=$2; shift 2
+  /usr/bin/awk -v req="$(printf '%s\t' "$@")" '
+    BEGIN { nr = split(req, r, "\t"); if (r[nr] == "") nr-- }
+    /^  IF ~/ { intr = 1; t = "" }
+    intr { t = t $0 "\n"
+      if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) {
+        intr = 0; ok = 1
+        for (i = 1; i <= nr; i++) {
+          if (substr(r[i], 1, 1) == "=") {
+            s = substr(r[i], 2); p = index(t, s); hit = 0
+            while (p) { if (p == 1 || substr(t, p - 1, 1) != "!") hit = 1; q = index(substr(t, p + 1), s); p = q ? p + q : 0 }
+            if (!hit) ok = 0
+          } else if (!index(t, r[i])) ok = 0
+        }
+        if (ok) found = 1
+      }
+    }
+    END { exit !found }' "$te_file" || { echo "check: $te_desc"; FAILED=1; }
+}
+# Abazigal's Lair (AR6000): the vanilla blocks stay; the band is created once,
+# on ED#E2TobCar 2 with Elara in the party: the collector and six band members.
+has "$AZ" 'AMReturnOfElminster' "AR6000.BCS: the vanilla Elminster block is gone"
+has "$AZ" 'TriggerActivation("Tran6001"' "AR6000.BCS: the vanilla lair entrance blocks are gone"
+block_has_all "$AZ" "AR6000.BCS: no one-time spawn of the collector on ED#E2TobCar 2 with Elara in the party" \
+  'Global("ED#E2TobCarSpawned","GLOBAL",0)' 'Global("ED#E2TobCar","GLOBAL",2)' 'InParty("ED#E2")' \
+  'SetGlobal("ED#E2TobCarSpawned","GLOBAL",1)' 'CreateCreature("ED#COLL",' \
+  'CreateCreature("ED#COLLC",' 'CreateCreature("ED#COLLW",' 'CreateCreature("ED#COLLP",' 'CreateCreature("ED#COLLB",'
+/usr/bin/awk '
+  /^IF/ { sp = 0; n = 0 }
+  index($0, "SetGlobal(\"ED#E2TobCarSpawned\",\"GLOBAL\",1)") { sp = 1 }
+  /CreateCreature\("ED#COLL[CWPB]"/ { n++ }
+  /^END/ { if (sp) { blocks++; band = n } }
+  END { exit !(blocks == 1 && band == 6) }' "$AZ" ||
+  { echo "check: AR6000.BCS: the spawn block does not create exactly six band members (or there is more than one spawn block)"; FAILED=1; }
+# The map note at the spawn point, once, after the lead.
+block_has_all "$AZ" "AR6000.BCS: no one-time map note at the collector's camp on ED#E2TobCar 2" \
+  'Global("ED#E2TobCarNote","GLOBAL",0)' 'Global("ED#E2TobCar","GLOBAL",2)' \
+  'SetGlobal("ED#E2TobCarNote","GLOBAL",1)' 'AddMapNote' '([1500.1350],'
+# His death: before the choice, or after he was handed over or let go, counts
+# as a kill (a dead creature's own script no longer runs).
+for v in 0 2 3; do
+  block_has_all "$AZ" "AR6000.BCS: the collector's death on ED#E2Coll $v does not set ED#E2Coll 1" \
+    'Dead("ED#COLL")' "Global(\"ED#E2Coll\",\"GLOBAL\",$v)" 'SetGlobal("ED#E2Coll","GLOBAL",1)'
+done
+# His dialogue: one player reply per outcome, each with an alternate for a band
+# already dead (NumDeadGT("ED#COLLM",5): all six); Elara's lines only while she
+# can talk; her pre-choice line per ED#E2Varrel, for Hask only, and with none.
+for v in 1 2 3; do
+  trans_exists "$CD" "ED#COLL: no reply sets ED#E2Coll $v while the band lives" \
+    'REPLY' "SetGlobal(\"ED#E2Coll\",\"GLOBAL\",$v)" '!NumDeadGT("ED#COLLM",5)'
+  trans_exists "$CD" "ED#COLL: no reply sets ED#E2Coll $v once the band is dead" \
+    'REPLY' "SetGlobal(\"ED#E2Coll\",\"GLOBAL\",$v)" '=NumDeadGT("ED#COLLM",5)'
+done
+trans_check "$CD" "ED#COLL: a transition into Elara's lines (ED#E25J) does not check IsValidForPartyDialogue(\"ED#E2\")" \
+  "" 'EXTERN ~ED#E25J~' 'IsValidForPartyDialogue("ED#E2")'
+for v in 1 2 3; do
+  trans_exists "$CD" "ED#COLL: no pre-choice line of Elara's for ED#E2Varrel $v" \
+    "Global(\"ED#E2Varrel\",\"GLOBAL\",$v)" 'IsValidForPartyDialogue("ED#E2")' 'EXTERN ~ED#E25J~'
+done
+trans_exists "$CD" "ED#COLL: no pre-choice line of Elara's for Hask alone (ED#E2Varrel 0, ED#E2Hask > 0)" \
+  '=GlobalGT("ED#E2Hask","GLOBAL",0)' '!Global("ED#E2Varrel","GLOBAL",1)' 'EXTERN ~ED#E25J~'
+trans_exists "$CD" "ED#COLL: no pre-choice line of Elara's without a callback (ED#E2Varrel and ED#E2Hask 0)" \
+  '!GlobalGT("ED#E2Hask","GLOBAL",0)' '!Global("ED#E2Varrel","GLOBAL",1)' 'EXTERN ~ED#E25J~'
+# He offers to buy the shield, or to sell it back.
+has "$CD" '!PartyHasItem("ED#BULWK")' "ED#COLL: no opening for a party without the shield"
+trans_exists "$CD" "ED#COLL: the kill outcome does not turn him hostile" 'Enemy()'
+c=$(/usr/bin/grep -c 'ReputationInc(1)' "$CD")
+[ "$c" = 2 ] || { echo "check: ED#COLL has $c ReputationInc(1) (want 2: the temple outcome, with and without the band)"; FAILED=1; }
+# The journal says what is left to do after the choice while a fight remains:
+# the kill (with and without the band), the temple and the let-go outcomes.
+c=$(/usr/bin/grep -c 'UNSOLVED_JOURNAL' "$CD")
+[ "$c" = 4 ] || { echo "check: ED#COLL has $c journal updates (want 4)"; FAILED=1; }
+/usr/bin/grep -q 'must be defeated' "$GAME_DIR/lang/en_US/dialog.tlk" ||
+  { echo "check: dialog.tlk lacks the act 3 journal update (\"must be defeated\")"; FAILED=1; }
+hasnot "$CD" 'GiveItemCreate(' "ED#COLL: his dialogue gives an item (the rewards come from Elara's close)"
+# His script: hostile if attacked before the talk, the thief AI once hostile,
+# leaves after the band on 2 and at once on 3, starts the talk once.
+block_has_all "$CB" "ED#COLL.BCS: attacked before the talk, he does not turn hostile" \
+  'Global("ED#E2Coll","GLOBAL",0)' 'AttackedBy(' 'Enemy()'
+block_has_all "$CB" "ED#COLL.BCS: no thief combat script once hostile" \
+  'Allegiance(Myself,ENEMY)' 'ChangeAIScript("CTHIE20B",DEFAULT)'
+block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 2 he does not leave once the band is dead" \
+  'Global("ED#E2Coll","GLOBAL",2)' 'NumDeadGT("ED#COLLM",5)' 'EscapeArea()'
+block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 3 he does not leave" \
+  'Global("ED#E2Coll","GLOBAL",3)' 'EscapeArea()'
+block_has_all "$CB" "ED#COLL.BCS: no one-time talk start with Elara in the party and no combat" \
+  'Global("ED#CollTalk","LOCALS",0)' 'InParty("ED#E2")' 'CombatCounter(0)' 'SetGlobal("ED#CollTalk","LOCALS",1)' 'StartDialog'
+# The band: hostile on every outcome (and when he turns or dies, or one of
+# them is attacked or shouts); they stand still while neutral.
+block_has_all "$CM" "ED#COLLM.BCS: the band does not turn hostile on every outcome, his hostility or death, an attack or a shout" \
+  'Allegiance(Myself,NEUTRAL)' 'Global("ED#E2Coll","GLOBAL",1)' 'Global("ED#E2Coll","GLOBAL",2)' 'Global("ED#E2Coll","GLOBAL",3)' \
+  'Allegiance("ED#COLL",ENEMY)' 'Dead("ED#COLL")' 'Heard([ANYONE],99)' 'Shout(99)' 'Enemy()'
+block_has_all "$CM" "ED#COLLM.BCS: the band does not stand still while neutral" 'Allegiance(Myself,NEUTRAL)' 'NoAction()'
+hasnot "$CM" 'EscapeArea()' "ED#COLLM.BCS: the band leaves (it fights on every outcome)"
+# Creatures: neutral, the shared death variable, levels and scripts.
+O="$GAME_DIR/override"
+python3 "$REPO_DIR/tools/tests/cre.py" "$O/ED#COLL.CRE" level=16 ea=128 script_name=ED#COLL dialog=ED#COLL override_script=ED#COLL default_script= >/dev/null 2>&1 ||
+  { echo "check: ED#COLL.CRE differs from the design (level 16, neutral, ED#COLL, no default script)"; FAILED=1; }
+for c in ED#COLLC:17 ED#COLLW:16 ED#COLLP:16 ED#COLLB:14; do
+  python3 "$REPO_DIR/tools/tests/cre.py" "$O/${c%%:*}.CRE" level=${c##*:} ea=128 script_name=ED#COLLM override_script=ED#COLLM dialog= >/dev/null 2>&1 ||
+    { echo "check: ${c%%:*}.CRE differs from the design (level ${c##*:}, neutral, death variable and override script ED#COLLM, no dialogue)"; FAILED=1; }
+done
+
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

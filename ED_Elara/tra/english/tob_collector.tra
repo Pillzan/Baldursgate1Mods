@@ -1,6 +1,6 @@
 // Strings of act 3 of Elara's caravan quest in ToB, "The Collector"
 // (lib/tob_collector.tpa, tob/dlg/caravan_tob.d, tob/dlg/collector_lead.d,
-// tob/baf/ED#E225.baf).
+// tob/dlg/collector.d, tob/baf/ED#E225.baf, tob/baf/ar6000.baf).
 // Range @4600-@4899 is reserved for this file.
 
 // --- The SoA quest closed in ToB (ED#E225, ED#E2Caravan 1-4 -> 9) ---
@@ -54,3 +54,69 @@ A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collect
 @4627 = ~The Collector
 
 A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map (Elara has marked the place on our map). He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go.~
+
+// --- The collector and his band (tob/dlg/collector.d, lib/tob_collector.tpa) ---
+// Names.
+@4630 = ~Ishaq yn Dalaar~
+@4631 = ~Kesra the Sand Lion~
+@4632 = ~Jhamal the Kindler~
+@4633 = ~Malvek, Priest of Cyric~
+@4634 = ~Ishaq's Bowman~
+// Opening, the shield in the party: him, Elara, him.
+@4640 = ~(A plump man in saffron silks rises from a camp stool beneath a striped awning, a cup of tea in one ringed hand, and bows, deep and unhurried.) Peace upon you, travellers, and upon you, Dame Dawnshield. Ishaq yn Dalaar, of Calimport. I had meant to send for you, but you have saved me the trouble. And you have brought the Bulwark with you. How very kind.~
+@4641 = ~It is not a gift, and it is not for sale. You set hired men to watch us all the way south. Say what you want, collector.~
+@4642 = ~Only to make you an offer, as one civilised person to another. (He smiles.) I have never yet taken anything I could not pay for, lady. I simply pay more than other people do.~
+// Opening, the shield in his baggage: him, Elara, him.
+@4643 = ~(A plump man in saffron silks rises from a camp stool beneath a striped awning, a cup of tea in one ringed hand, and bows, deep and unhurried.) Peace upon you, travellers, and upon you, Dame Dawnshield. Ishaq yn Dalaar, of Calimport. I wondered when you would come. The priests of Elturel write such long letters.~
+@4644 = ~You have the Bulwark of Elturel. It was taken from my caravan over the bodies of seven people. I have come to bring it home.~
+@4645 = ~Taken? I bought it, lady, with a bill of sale and a merchant's seal. What happened before my purchase is between the dead and the man who sold it to me. (He sets his cup down.) But let us not quarrel. I am a reasonable man.~
+// Opening when Elara cannot talk.
+@4646 = ~(A plump man in saffron silks rises from a camp stool beneath a striped awning, a cup of tea in one ringed hand, and bows, deep and unhurried.) Peace upon you, travellers. Ishaq yn Dalaar, of Calimport. You have come a long way into the desert. I trust you have come to do business.~
+// Replies to the opening.
+@4647 = ~Say what you came to say, Ishaq.~
+@4648 = ~You have bought your last stolen relic.~
+// The offer: to buy the shield, or to sell it back.
+@4650 = ~Fifty thousand gold for the Bulwark, paid in Calishite gems, which are lighter to carry than coin. Your temple could build a new reliquary with it and fill it twice over.~
+@4651 = ~Think of it as a kindness. In my house the shield would hang among the treasures of a dozen temples, admired and safe. On a paladin's arm it walks into a war between the children of a dead god. Which of us will keep it longer, do you suppose?~
+@4652 = ~The shield is in my baggage, quite safe. I will sell it back to you. Not for what I paid; I am neither a fool nor a priest. Thirty thousand gold, and you may carry it north with my compliments.~
+@4653 = ~Or let me keep it, and take ten thousand for your trouble and a letter of credit for your temple. Either way, no one else need bleed for a piece of old iron. Surely seven dead are enough?~
+// Elara before the choice: per ED#E2Varrel, for Hask alone, and with no
+// callback (Elara first met in ToB).
+@4655 = ~Hask on the ravine road, Varrel in Athkatla, and now this man, the last link in the chain. We gave Varrel the sword. I still do not know whether that was justice or only an ending. (She looks at the collector's rings.) Choose as you think right, <CHARNAME>. But I will not sell Torm's things, and I will not buy them back.~
+@4656 = ~Hask on the ravine road, Varrel in Athkatla, and now this man, the last link in the chain. We gave Varrel to the Council's guard, and it was his own trial that put this man's name in a priest's letter. (A thin smile.) Courts have their uses. Torm's temple would judge him gladly. But the choice is yours as much as mine, <CHARNAME>, and Torm's things are not for sale.~
+@4657 = ~Hask on the ravine road, Varrel in Athkatla, and now this man, the last link in the chain. We let Varrel go, and he sold our names to Calimport for his trouble. (She is quiet for a moment.) I am still not sorry we spared him, <CHARNAME>. Mercy is not wrong because it is wasted. But whatever we do here, the shield goes home, and not for gold.~
+@4658 = ~On the ravine road there was Hask, and I had to choose: the sword, a court, or letting him walk away. It is the same choice again, <CHARNAME>, at the far end of the same road. I will stand by what you decide. Only do not ask me to take his gold.~
+@4659 = ~This man never drew a sword on the ravine road. He only paid for what the swords took. (Her hand tightens on her hilt.) That is its own kind of guilt, <CHARNAME>. Decide with me what he deserves. But Torm's things are not bought and sold.~
+// The choice.
+@4662 = ~Well? I am a patient man, but the desert is not a patient place. What is your answer?~
+@4663 = ~Your gold paid for seven deaths on the ravine road. You die here, Ishaq.~
+@4664 = ~Keep your gold. You will give yourself up to Torm's temple and answer for every relic you have bought.~
+@4665 = ~Leave your relics, every one of them, and you can walk away.~
+// The outcomes while his band lives.
+@4666 = ~(He sighs and sets down his cup, as if it had disappointed him.) Such a waste. Kesra, my friends: these people are no longer customers.~
+@4667 = ~Torm's temple? (He laughs softly.) My friends here were paid to keep me out of the hands of priests, and they were not paid to lose. Kesra, see to it. (He steps back beneath his awning.) If your side is still standing when it is over, paladin, I will go to your temple of my own will. You have my word as a merchant, which is worth more than most men's oaths.~
+@4668 = ~Leave it all? (He looks at his chests for a long moment, then shrugs.) Things can be bought again. Very well. But my friends were promised a share of that hoard, and they did not come this far to watch it carried off by a paladin. (He steps back and bows.) I am afraid that is between you and them now. Good day.~
+// Elara on letting him go (both cases).
+@4669 = ~(Elara is silent for a long moment.) He will be buying stolen relics again within the year. I do not like it. But he leaves with empty hands, and the holy things he carried go home. Let him go.~
+// The outcomes when all six of his band are already dead.
+@4670 = ~(He looks at the bodies of the people he hired, then sets down his cup.) Such a waste. It seems I must defend my purchases myself.~
+@4671 = ~Torm's temple? (He looks at the bodies of his hired swords and sighs.) It seems I have no one left to argue with you. Very well. I will go to your temple of my own will, and my factors in Calimport will meet me there with better lawyers than yours.~
+@4672 = ~Leave it all? (He steps carefully around the bodies of his hired swords and looks at his chests for a long moment.) Things can be bought again. Lives, it seems, cannot. Very well. Good day to you.~
+// Talked to again after the choice.
+@4673 = ~I gave my word, and I will keep it, once my people have stopped dying for me.~
+@4674 = ~We are done. Leave me my dignity, at least; it is the one thing I never paid for.~
+// Journal: "The Collector" after the choice, while a fight remains.
+@4680 = ~The Collector
+
+We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east of Amkethran. He offered gold, and we gave him the sword instead. He and his hired band must be defeated there before Elara can settle the matter of the Bulwark.~
+@4681 = ~The Collector
+
+We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east of Amkethran. His hired band already lies dead. He offered gold, and we gave him the sword instead: he must be defeated there before Elara can settle the matter of the Bulwark.~
+@4682 = ~The Collector
+
+We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east of Amkethran. He has agreed to give himself up to Torm's temple, but his hired band will not let him go without a fight. They must be defeated there. Then he will leave to surrender, and Elara can settle the matter of the Bulwark.~
+@4683 = ~The Collector
+
+We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east of Amkethran. We let him go on condition that he leave behind every relic he carried. His hired band was promised a share of that hoard and will not walk away: they must be defeated there before Elara can settle the matter of the Bulwark.~
+// Map note at his camp (tob/baf/ar6000.baf).
+@4685 = ~Ishaq yn Dalaar's camp~
