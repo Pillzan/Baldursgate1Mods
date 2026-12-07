@@ -90,14 +90,18 @@ OUTER_SET    ed_tob_talk_delay = 1800
 // Where she waits for the party in SoD's Baldur's Gate (chapter 7, before the
 // march north): the Ducal Palace ground floor (BD0101), where vanilla SoD
 // places the returning BG1 companions (Safana [904.645], Dynaheir [595.645],
-// Minsc [620.680], Viconia [550.800]). Nearest ARE actor 177 px (a seagull),
-// Flaming Fist Sergeant 179 px, nearest companion spot 269 px (Viconia); the
-// only travel region TranBD0102 [776.135-938.342], entrance ExitBD0102
-// [844.433] 631 px away; no doors or containers. A former companion who is not
+// Minsc [620.680], Viconia [550.800]), north of them. Besides the ARE actors,
+// check the creatures and points of the area's scripts here: BD0101.BCS creates
+// a block of 15 Flaming Fist soldiers [465.995]-[865.1095] on first entry, which
+// march south (BDFISTEX, BDCUT08). Nearest ARE actor 93 px (Flaming Fist
+// Sergeant), Rayphus 95 px, nearest scripted point 104 px (Corwin's saved spot
+// [840.555]), nearest companion spot 165 px (Dynaheir), soldier block 435 px;
+// the only travel region TranBD0102 [776.135-938.342], entrance ExitBD0102
+// [844.433] 167 px away; no doors or containers. A former companion who is not
 // in the party is moved here when the party first enters this area in SoD.
 OUTER_SPRINT ed_sod_area      ~BD0101~
-OUTER_SET    ed_sod_x         = 672
-OUTER_SET    ed_sod_y         = 1040
+OUTER_SET    ed_sod_x         = 736
+OUTER_SET    ed_sod_y         = 560
 OUTER_SET    ed_sod_face      = 8      // 8 = N (DIR.IDS)
 
 // The camps of the march, as SoD's bd_npc_camp_chapter names them (BDPARTY
