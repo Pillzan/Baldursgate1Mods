@@ -87,11 +87,17 @@ if [ "$ACTION" != uninstall ]; then
 fi
 
 # EET: take EET_end off before any change to the mod, and put it back on exit
-# whatever happened. The exit status keeps the first failure; a missing EET_end
-# at the end is a failure of its own.
+# whatever happened, also on Ctrl-C or kill (INT, TERM): dash runs an EXIT trap
+# only on a normal exit, not when a signal ends the script. The exit status
+# keeps the first failure (130 for INT, 143 for TERM); a missing EET_end at the
+# end is a failure of its own. The traps are cleared first, so the restore runs
+# once even when its own exit or a second signal would trigger them again.
 if [ "$EET" = 1 ] && { [ "$DO_UNINSTALL" = 1 ] || [ "$DO_INSTALL" = 1 ]; }; then
   restore_eet_end() {
     rc=$?
+    [ -n "${1:-}" ] && rc=$1
+    trap - EXIT
+    trap '' INT TERM
     set +e
     if [ "${ED_TEST_SKIP_EET_END:-}" = 1 ]; then
       echo "dev-install: ED_TEST_SKIP_EET_END=1, leaving EET_end uninstalled" >&2
@@ -109,6 +115,8 @@ if [ "$EET" = 1 ] && { [ "$DO_UNINSTALL" = 1 ] || [ "$DO_INSTALL" = 1 ]; }; then
     exit "$rc"
   }
   trap restore_eet_end EXIT
+  trap 'restore_eet_end 130' INT
+  trap 'restore_eet_end 143' TERM
   if eet_end_logged; then
     echo "dev-install: uninstalling EET_end" >&2
     ./setup-EET_end --force-uninstall 0 --no-exit-pause --noautoupdate </dev/null >/dev/null 2>&1 || true

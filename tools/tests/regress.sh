@@ -47,7 +47,11 @@ guard() { (cd "$SRC" && ls -lR . 2>&1 | shasum -a 1 | cut -d' ' -f1); }
 GUARD_BEFORE=$(guard)
 
 CLONE=$(mktemp -d "$SCRATCH/regress-clone.XXXXXX")
-trap 'rm -rf "$CLONE"' EXIT INT TERM
+# On INT/TERM: remove the clone and stop (130/143); the EXIT trap is cleared
+# first so the removal runs once.
+trap 'rm -rf "$CLONE"' EXIT
+trap 'trap - EXIT; rm -rf "$CLONE"; exit 130' INT
+trap 'trap - EXIT; rm -rf "$CLONE"; exit 143' TERM
 G="$CLONE/game"
 cp -cR "$SRC" "$G"
 cd "$G"
