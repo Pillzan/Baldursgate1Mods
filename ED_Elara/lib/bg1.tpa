@@ -27,6 +27,7 @@ COMPILE ~ED_Elara/bg1/baf/ED#ELARD.baf~
 // Order matters: ED#ELARA.d creates ED#ELARJ, which the others append to.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/ED#ELARA.d~
                         ~ED_Elara/bg1/dlg/talks.d~
+                        ~ED_Elara/bg1/dlg/talk9.d~
                         ~ED_Elara/bg1/dlg/banters.d~
                         ~ED_Elara/bg1/dlg/interjections.d~
 

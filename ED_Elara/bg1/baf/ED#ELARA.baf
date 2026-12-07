@@ -98,6 +98,54 @@ THEN
     IncrementGlobal("ED#ElaraTalk","GLOBAL",1)
 END
 
+// Talk 9 (v0.7.0, bg1/dlg/talk9.d): her answer to the Bhaal reveal, and the
+// peak of the flirt track. Chapter 7 only. It has its own timer
+// (ED#ElaraTalk9Timer, %ed_talk9_delay% s) that starts on her first pass in
+// the party in Chapter 7, because the ordinary delay is long and Chapter 7 is
+// short. Its start block comes before every other start block, so it goes
+// before a pending talk 7 or 8 and before the caravan quest close; those wait
+// while ED#ElaraTalk9 is 1 and resume afterwards.
+//   ED#ElaraTalk9  0 not ready, 1 ready, 2 done
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  Global("ED#ElaraTalk9","GLOBAL",0)
+  Global("ED#ElaraTalk9TimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#ElaraTalk9TimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("ED#ElaraTalk9Timer","GLOBAL",%ed_talk9_delay%)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  Global("ED#ElaraTalk9","GLOBAL",0)
+  Global("ED#ElaraTalk9TimerStarted","GLOBAL",1)
+  RealGlobalTimerExpired("ED#ElaraTalk9Timer","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#ElaraTalk9","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#ElaraTalk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // The caravan quest close (bg1/dlg/quest.d): Corvin Hask has been judged
 // (ED#E1Hask > 0) and no ordinary talk is ready. Started like the lead below,
 // when
@@ -115,6 +163,7 @@ IF
     Global("ED#E1Hask","GLOBAL",2)
     Global("ED#E1Hask","GLOBAL",3)
   Global("ED#E1Close","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
   NumDeadGT("ED#HASKM",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
@@ -139,6 +188,7 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   Global("ED#E1Hask","GLOBAL",1)
   Global("ED#E1Close","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
   Dead("ED#HASK")
   NumDeadGT("ED#HASKM",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
@@ -169,6 +219,7 @@ IF
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalLT("CHAPTER","GLOBAL",7)
   Global("ED#E1Quest","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",9)
   !Global("ED#ElaraTalk","GLOBAL",11)
   !Global("ED#ElaraTalk","GLOBAL",13)

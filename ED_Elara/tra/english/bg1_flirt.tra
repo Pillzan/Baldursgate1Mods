@@ -22,3 +22,23 @@
 @5030 = ~Maybe it was me. I sleep better with you near, too.~
 @5031 = ~(Color rises in her cheeks, but this time she does not look away.) Then perhaps we are both a little less alone than we were.~
 @5032 = ~I took my vows to protect others. I never thought anyone would make me want something for myself. I do not yet know what to do with that. But I am glad it was you.~
+
+// --- Talk 9 (Chapter 7): the Bhaal reveal ---
+@5050 = ~<CHARNAME>. I have been trying to find the right words since we left Candlekeep, and I have not found them, so you will have to make do with the wrong ones.~
+@5051 = ~What they say about you. About your father. The Lord of Murder. I have heard it, and I have prayed on it, and I wanted you to hear from me what I think, before you start wondering.~
+@5052 = ~Are you afraid of me now?~
+@5053 = ~If you want to leave, I'll understand.~
+@5054 = ~Does it matter to you?~
+@5055 = ~Afraid of you? No. Afraid for you, perhaps. Whatever runs in your blood will not leave you alone, and neither will the people who want to use it.~
+@5056 = ~Leave? (She almost laughs.) I swore an oath to stand beside the innocent. I have watched you for months now. If there is murder in you, you have done a remarkable job of spending it on people who deserved a fair hearing instead.~
+@5057 = ~It matters. It would be a lie to say otherwise. But not the way you fear.~
+@5058 = ~Torm teaches that we are judged by what we choose, not by what we are born of. Your father is a god of murder. You are the person who stopped to help a stranger on the road. I know which of those I follow.~
+@5059 = ~Whatever waits for us in that city, I will be at your side. That was true before I knew, and it is true now.~
+@5060 = ~(She hesitates, and then, carefully, as if afraid it might break, she takes your hand.) If we live through this... when we live through this... I would like there to be something after. For us. I do not know yet what it would look like.~
+@5061 = ~I am not good at this. I have only ever had the vows. But I would rather say it now, badly, than carry it into the dark unsaid.~
+@5062 = ~(Hold her hand.) I want that too. Whatever it turns out to be.~
+@5063 = ~Elara, you mean a great deal to me. But as a friend. I'm sorry.~
+@5064 = ~(Her fingers tighten around yours, and for a moment she simply breathes.) Then we will find out together. Afterwards.~
+@5065 = ~(She lets go, slowly, and picks up her shield.) Come. Sarevok will not wait on our account, and I find I have a great deal more reason to come home than I did this morning.~
+@5066 = ~(She lets go, gently.) Do not be sorry. You were honest with me, and that is worth more than you know.~
+@5067 = ~A friend who would walk into the dark for me, and whom I would follow into it. (A small, steady smile.) That is not a lesser thing, <CHARNAME>. Come. We have a city to save.~

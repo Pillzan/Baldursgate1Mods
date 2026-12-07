@@ -50,6 +50,9 @@ gate_all() {
   gate_blocks "$1/ED#ELARA.baf" 'StartDialog' "ED#ELARA.BCS talk start"
   gate_blocks "$1/ED#ELARA.baf" 'IncrementGlobal("ED#ElaraTalk"' "ED#ELARA.BCS talk raise" 'Global("SOD_fromimport","GLOBAL",0)'
   gate_blocks "$1/ED#ELARA.baf" 'StartDialog' "ED#ELARA.BCS talk start" 'Global("SOD_fromimport","GLOBAL",0)'
+  gate_blocks "$1/ED#ELARA.baf" 'ED#ElaraTalk9' "ED#ELARA.BCS talk 9 blocks"
+  gate_blocks "$1/ED#ELARA.baf" 'ED#ElaraTalk9' "ED#ELARA.BCS talk 9 blocks" 'Global("SOD_fromimport","GLOBAL",0)'
+  talk9_order "$1/ED#ELARA.baf"
   gate_blocks "$2" 'CreateCreature("ED#ELARA"' "Elara spawn block"
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
   gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d $4
@@ -114,6 +117,49 @@ gate_flirt() {
   n=${r% *}; bad=${r#* }
   [ "$n" = 4 ] || fail "flirt: found $n of 4 flirt replies in $(basename "$1")"
   [ "$bad" = 0 ] || fail "flirt: $bad flirt replies lack Global(\"ED#ElaraFlirtEnd\",\"GLOBAL\",0)"
+}
+
+# talk9_order FILE.baf: talk 9 (v0.7.0, Chapter 7) goes before a pending
+# ordinary talk and before the caravan quest's lead and close. Its start block
+# (ED#ElaraTalk9 1 + StartDialog) is the first StartDialog block of the
+# script, and every quest start block (it mentions ED#E1Quest or ED#E1Close)
+# waits while talk 9 is ready.
+talk9_order() {
+  [ -f "$1" ] || { fail "talk 9 order: $1 was not decompiled"; return; }
+  python3 -I - "$1" <<'EOT' || fail "talk 9 order: start block is not the first StartDialog block, or a quest start block lacks !Global(\"ED#ElaraTalk9\",\"GLOBAL\",1)"
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read().lower()
+blocks = re.findall(r"^if\n.*?^end", t, re.M | re.S)
+starts = [b for b in blocks if "startdialog" in b]
+ok = bool(starts) and 'global("ed#elaratalk9","global",1)' in starts[0] and '!global("ed#elaratalk9"' not in starts[0]
+for b in starts:
+    if ("ed#e1quest" in b or "ed#e1close" in b) and '!global("ed#elaratalk9","global",1)' not in b:
+        ok = False
+sys.exit(0 if ok else 1)
+EOT
+}
+
+# gate_talk9 FILE: talk 9's state in the join file (ED#ELARJ, or ED#E2J after
+# EET_end) carries both BG1 gates and is checked before every ordinary talk
+# state (WEIGHT #-1: with talk 9 and talk 7 or 8 ready, talk 9 plays; the
+# decompiler lists states in trigger order unless it prints a WEIGHT), its peak
+# is reached only with ED#ElaraFlirt 2 or more, and the peak sets
+# ED#ElaraFlirtEnd 1 (confirm) and 2 (friendship).
+gate_talk9() {
+  [ -f "$1" ] || { fail "talk 9: $1 was not decompiled"; return; }
+  python3 -I - "$1" <<'EOT' || fail "talk 9: state, gates, order before the talks, peak condition or ED#ElaraFlirtEnd 1/2 wrong in $(basename "$1")"
+import re, sys
+t = re.sub(r"\s+", " ", open(sys.argv[1], encoding="latin-1").read())
+st = re.findall(r"IF (WEIGHT #-?\d+ (?:/\*.*?\*/ )?)?~([^~]*)~ THEN BEGIN", t)
+i9 = [i for i, (w, s) in enumerate(st) if re.search(r'(?<!!)Global\("ED#ElaraTalk9","GLOBAL",1\)', s)]
+it = [i for i, (w, s) in enumerate(st) if re.search(r'(?<!!)Global\("ED#ElaraTalk","GLOBAL",\d+\)', s)]
+ok = len(i9) == 1 and it and i9[0] < min(it) and not any(w for w, s in st)
+s9 = st[i9[0]][1] if i9 else ""
+ok = ok and 'GlobalLT("CHAPTER","GLOBAL",8)' in s9 and 'Global("SOD_fromimport","GLOBAL",0)' in s9
+ok = ok and re.search(r'IF ~ ?GlobalGT\("ED#ElaraFlirt","GLOBAL",1\) ?~ THEN', t) is not None
+ok = ok and 'SetGlobal("ED#ElaraFlirtEnd","GLOBAL",1)' in t and 'SetGlobal("ED#ElaraFlirtEnd","GLOBAL",2)' in t
+sys.exit(0 if ok else 1)
+EOT
 }
 
 # gate_hask FILE.baf: Corvin Hask's own talk start (ED#HASK.BCS) needs the

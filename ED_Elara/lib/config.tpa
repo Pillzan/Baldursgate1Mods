@@ -24,6 +24,11 @@ OUTER_SPRINT ed_voice        ~FEMALE8~
 // 2700 = 45 minutes of play.
 OUTER_SET    ed_talk_delay   = 2700
 
+// Real-time seconds from Elara's first moment in the party in Chapter 7 until
+// talk 9 (bg1/dlg/talk9.d, her answer to the Bhaal reveal) is ready. Chapter 7
+// is short, so this is much shorter than ed_talk_delay. 600 = 10 minutes.
+OUTER_SET    ed_talk9_delay  = 600
+
 // Where she waits when the player sends her to the Friendly Arm Inn after
 // dismissing her (always offered; the only option inside Candlekeep, which
 // closes behind the player). Same spot as where the player first meets her.
