@@ -5,11 +5,22 @@
 # uninstall. regress.sh lists these only when they are present, so manifests
 # of games without SoD (BG:EE without it, BG2:EE) are unchanged.
 # BDBANTER.2DA is created: BG:EE's CAMPAIGN.2DA names it for SoD but the game
-# has no such file.
+# has no such file. BDCORWIB.DLG and BDGLINTB.DLG (Corwin's and Glint's SoD
+# banter files) are created: no SoD game ships them.
 
 BD0101.BCS
 BD3000.BCS
 BD7100.BCS
+BDBENCE.DLG
+BDCAELAR.DLG
+BDCORWIB.DLG
+BDCORWIJ.DLG
+BDGLINTB.DLG
+BDHEPHER.DLG
+BDLIIA.DLG
+BDMKHIIJ.DLG
+BDSTONEH.DLG
+BDVOGHIJ.DLG
 BDBANTER.2DA
 BDDIALOG.2DA
 
@@ -17,3 +28,11 @@ BDDIALOG.2DA
 # patched: BD3000.BCS
 # patched: BD7100.BCS
 # patched: BDDIALOG.2DA
+# patched: BDBENCE.DLG
+# patched: BDCAELAR.DLG
+# patched: BDCORWIJ.DLG
+# patched: BDHEPHER.DLG
+# patched: BDLIIA.DLG
+# patched: BDMKHIIJ.DLG
+# patched: BDSTONEH.DLG
+# patched: BDVOGHIJ.DLG

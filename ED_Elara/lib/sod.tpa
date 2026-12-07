@@ -1,7 +1,7 @@
 // Elara Dawnshield - Siege of Dragonspear: rejoin and dismissal. Included by
 // component 0 when SoD is present (ed_sod, BG:EE with SoD merged) and by
-// component 3 (EET), after lib/bg1.tpa has created ED#ELARP. Needs
-// lib/platform.tpa (which includes lib/config.tpa) first.
+// component 3 (EET), after lib/bg1.tpa has created ED#ELARP, ED#ELARJ and
+// ED#ELARB. Needs lib/platform.tpa (which includes lib/config.tpa) first.
 //
 // In SoD Elara can only be met again, never for the first time: a former
 // companion (BeenInParty) who is alive and out of the party is moved to the
@@ -12,10 +12,21 @@
 // SoD companions are. She has no quests or talks in SoD. Nothing brings her
 // back after the arrest (chapter 13). Points: lib/config.tpa (ed_sod_*).
 //
+// In the party she has five banters with SoD's own companions (Corwin, Glint,
+// Voghiln, M'Khiin) and six interjections in SoD scenes the party cannot miss
+// (bg1/dlg/sod_banters.d, bg1/dlg/sod_interjections.d). No talks or quests.
+//
 // Files:
 //   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
 //                           ARE header), extended with bg1/baf/sod_move.baf
 //   ED#ELARP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   ED#ELARB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d)
+//   ED#ELARJ.DLG            her SoD interjection lines
+//   BDCORWIB.DLG, BDGLINTB.DLG  Corwin's and Glint's banter files: created
+//                           empty when missing (no SoD game ships them), then
+//                           given the banters they open
+//   BDCORWIJ, BDVOGHIJ, BDMKHIIJ.DLG  the companions' lines in her banters
+//   BDLIIA, BDBENCE, BDSTONEH, BDCAELAR, BDHEPHER.DLG  the interjections
 //   BDDIALOG.2DA            her SoD rows (BG:EE; lib/eet.tpa writes them on
 //   BDBANTER.2DA            EET). BDBANTER.2DA is created on BG:EE.
 
@@ -69,6 +80,22 @@ END
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod.d~
 
 // -----------------------------------------------------------------------------
+// Banters and interjections in SoD
+// -----------------------------------------------------------------------------
+// BDBANTER.2DA names BDCORWIB and BDGLINTB as Corwin's and Glint's banter
+// files, but SoD's banters are scripted and no game ships these DLGs. An empty
+// one is created where missing, so the banters these two open can be CHAINed
+// into it, and the engine plays them when it picks Corwin or Glint for a
+// banter (the BDBANTER rows: EET's own; added below on BG:EE).
+ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BEGIN
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%ed_sod_bfile%.DLG~) BEGIN
+    COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_banter_file.d~
+  END
+END
+COMPILE ~ED_Elara/bg1/dlg/sod_banters.d~
+        ~ED_Elara/bg1/dlg/sod_interjections.d~
+
+// -----------------------------------------------------------------------------
 // SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
 // tables are the ones CAMPAIGN.2DA names for the SOD campaign (PDIALOG and
 // INTERDIA columns): BDDIALOG and BDBANTER in BG:EE. BG:EE ships no
@@ -108,4 +135,10 @@ ACTION_IF NOT ed_eet BEGIN
   END
   APPEND ~%ed_sod_interdia%.2DA~ ~ED#ELARA  ED#ELARB~
     UNLESS ~^ED#ELARA[ %TAB%]~
+  // Corwin's and Glint's banter files (see above), as EET's BDBANTER.2DA has
+  // them, so the banters they open with her are played on BG:EE too.
+  APPEND ~%ed_sod_interdia%.2DA~ ~CORWIN    BDCORWIB~
+    UNLESS ~^CORWIN[ %TAB%]~
+  APPEND ~%ed_sod_interdia%.2DA~ ~GLINT     BDGLINTB~
+    UNLESS ~^GLINT[ %TAB%]~
 END

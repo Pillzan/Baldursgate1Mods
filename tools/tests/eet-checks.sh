@@ -10,7 +10,7 @@
 # the script named by BG2304.ARE, ToB chapter numbers, and that "ED#E2" is
 # never used as a script name, and that BG1 talks, spawns and interjections stop
 # after chapter 7 (chapter-gate.sh), and the SoD rejoin blocks in BD0101/BD7100/BD3000
-# and ED#ELARP's SoD states (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>"
+# and ED#ELARP's SoD states, and her SoD banters and interjections (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>"
 # lines and exits 1. With ED_CHECK_KEEP=DIR the decompiled files are copied to
 # DIR for review.
 #
@@ -127,6 +127,11 @@ copy_up() { # SOURCE-PATH -> out/NAME in upper case
   cp "$1" "$WORK/out/$(basename "$1" | tr '[:lower:]' '[:upper:]')"
 }
 find "$OV" -maxdepth 1 -type f \( -iname 'ED#*.BCS' -o -iname 'ED#*.DLG' \) | while read -r f; do copy_up "$f"; done
+# Corwin's and Glint's SoD banter files, which the mod creates when missing.
+for f in BDCORWIB.DLG BDGLINTB.DLG; do
+  g=$(find "$OV" -maxdepth 1 -type f -iname "$f" | head -1)
+  [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
+done
 for f in $PATCHED; do
   [ -f "$OV/$f" ] && copy_up "$OV/$f" || fail "override/$f missing"
 done
@@ -200,6 +205,14 @@ sod_move_block "$O/BD0101.baf" BD0101 'Global("ED#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
+# Her SoD banters and interjections; BDBANTER.2DA must name Corwin's and
+# Glint's banter files as the ones the mod puts her banters in (EET core's
+# table has these rows; before EET_end it has CRLF line ends).
+sod_talks "$O" "$J1"
+for r in CORWIN:BDCORWIB GLINT:BDGLINTB; do
+  /usr/bin/awk -v k="${r%%:*}" -v v="${r#*:}" '{ sub(/\r$/, "") } NR > 3 && toupper($1) == k && toupper($2) == v { f = 1 } END { exit !f }' \
+    "$OV/BDBANTER.2DA" || fail "BDBANTER.2DA has no row '${r%%:*} ${r#*:}'"
+done
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"

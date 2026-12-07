@@ -7,9 +7,9 @@
 #
 # Runs bg1-checks.sh first, then asserts the SoD rejoin (lib/sod.tpa): her rows
 # in the SoD post-dialogue and banter tables that CAMPAIGN.2DA names (BDDIALOG,
-# BDBANTER), the rejoin blocks in the scripts of BD0101, BD7100 and BD3000
+# BDBANTER, plus Corwin's and Glint's banter files there), the rejoin blocks in the scripts of BD0101, BD7100 and BD3000
 # (read from their ARE headers), and ED#ELARP's reunion, camp and chapter 13
-# states (sod-gate.sh).
+# states, and her SoD banters and interjections (sod-gate.sh).
 # Decompiles into a temporary folder; the game folder is only read. With
 # ED_CHECK_KEEP=DIR the decompiled files are copied to DIR. Exit 0 = pass;
 # otherwise prints "check: <reason>" lines and exits 1.
@@ -53,15 +53,17 @@ try:
 except Exception as e:
     print(f"check: cannot read the SOD row of CAMPAIGN.2DA: {e}"); sys.exit(1)
 print(f"sod-checks: SoD tables {tables['PDIALOG']} and {tables['INTERDIA']} (CAMPAIGN.2DA)")
-for t, cols in ((tables["PDIALOG"], ["ED#ELARP", "ED#ELARJ", "ED#ELARD"]),
-                (tables["INTERDIA"], ["ED#ELARB"])):
+for t, key, cols in ((tables["PDIALOG"], "ED#ELARA", ["ED#ELARP", "ED#ELARJ", "ED#ELARD"]),
+                     (tables["INTERDIA"], "ED#ELARA", ["ED#ELARB"]),
+                     (tables["INTERDIA"], "CORWIN", ["BDCORWIB"]),
+                     (tables["INTERDIA"], "GLINT", ["BDGLINTB"])):
     p = os.path.join(ov, t + ".2DA")
     if not os.path.exists(p):
         print(f"check: override/{t}.2DA missing"); bad = 1; continue
     rows = [l.split() for l in open(p, encoding="latin-1").read().splitlines()[3:]]
-    mine = [r for r in rows if r and r[0].upper() == "ED#ELARA"]
+    mine = [r for r in rows if r and r[0].upper() == key]
     if len(mine) != 1 or [c.upper() for c in mine[0][1:len(cols) + 1]] != cols:
-        print(f"check: {t}.2DA rows for ED#ELARA: {mine}, want one 'ED#ELARA {' '.join(cols)}'"); bad = 1
+        print(f"check: {t}.2DA rows for {key}: {mine}, want one '{key} {' '.join(cols)}'"); bad = 1
 sys.exit(bad)
 PY
 
@@ -78,8 +80,14 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/nu
 }
 S0101=$(area_script BD0101); S7100=$(area_script BD7100); S3000=$(area_script BD3000)
 [ -n "$S0101" ] && [ -n "$S7100" ] && [ -n "$S3000" ] || fail "could not read the area scripts of BD0101 / BD7100 / BD3000"
-for f in ED#ELARP.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
+for f in ED#ELARP.DLG ED#ELARB.DLG BDCORWIB.DLG BDGLINTB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
+done
+# The SoD scenes with her interjections, from override/ or the merged BIFs.
+for r in BDLIIA BDBENCE BDSTONEH BDCAELAR BDHEPHER; do
+  if [ -f "$OV/$r.DLG" ]; then cp "$OV/$r.DLG" "$WORK/out/$r.DLG"
+  else (cd "$WORK" && "$WEIDU" --game . --noautoupdate --out out --biff-get "$r.DLG" >/dev/null 2>&1); fi
+  [ -f "$WORK/out/$r.DLG" ] || fail "$r.DLG not found"
 done
 for f in "$WORK"/out/*; do
   (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out "out/$(basename "$f")" >>"$WORK/decompile.log" 2>&1)
@@ -91,6 +99,7 @@ sod_move_block "$O/$S0101.baf" BD0101 'Global("ED#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/$S7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
+sod_talks "$O" ED#ELARJ
 
 [ "$FAILED" = 0 ] && echo "sod-checks: all checks passed"
 exit $FAILED

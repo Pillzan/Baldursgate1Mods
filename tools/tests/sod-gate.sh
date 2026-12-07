@@ -72,3 +72,52 @@ sod_dialogue() {
   echo "$r" | grep -q '^closed missing' || echo "$r" | grep -q '^order ok' ||
     fail "ED#ELARP: states that can join are evaluated before the chapter 13 state ($(echo "$r" | grep '^order'))"
 }
+
+# sod_talks DIR JOIN: Elara's SoD banters and interjections (bg1/dlg/sod_banters.d,
+# bg1/dlg/sod_interjections.d), read from the decompiled .d files in DIR.
+# JOIN is the file her interjection lines are spoken from: ED#ELARJ, or ED#E2J
+# once EET_end has merged her join files.
+#  - BDCORWIB and BDGLINTB (the banter files BDBANTER.2DA names for Corwin and
+#    Glint) each open a banter with her, with her lines in ED#ELARB;
+#  - ED#ELARB opens one banter from chapter 8 with each of Voghiln, M'Khiin and
+#    Corwin, with their lines in their SoD join files;
+#  - each of the six SoD scenes has a transfer to JOIN guarded by
+#    InParty("ED#ELARA") and IsValidForPartyDialogue("ED#ELARA").
+sod_talks() {
+  for b in BDCORWIB:CORWIN BDGLINTB:GLINT; do
+    f=${b%%:*}; dv=${b#*:}
+    if [ ! -f "$1/$f.d" ]; then fail "$f.DLG was not decompiled (missing?)"; continue; fi
+    perl -0777 -ne '
+      while (/^IF ~([^~]*)~ THEN BEGIN \S+(.*?)^END/msg) {
+        my ($t, $b) = ($1, $2);
+        exit 0 if $t =~ /IsValidForPartyDialogue\("ED#ELARA"\)/ && $b =~ /EXTERN ~ED#ELARB~/;
+      }
+      exit 1' "$1/$f.d" || fail "$f.DLG has no banter that opens with $dv and goes on in ED#ELARB"
+  done
+  if [ -f "$1/ED#ELARB.d" ]; then
+    for c in VOGHILN:BDVOGHIJ MKHIIN:BDMKHIIJ CORWIN:BDCORWIJ; do
+      dv=${c%%:*}; j=${c#*:}
+      DV=$dv J=$j perl -0777 -ne '
+        while (/^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN \S+(.*?)^END/msg) {
+          my ($t, $b) = ($1, $2);
+          exit 0 if $t =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ && $t =~ /IsValidForPartyDialogue\("$ENV{DV}"\)/i
+                 && $b =~ /EXTERN ~$ENV{J}~/i;
+        }
+        exit 1' "$1/ED#ELARB.d" || fail "ED#ELARB.DLG has no chapter 8+ banter with $dv going on in $j"
+    done
+  else
+    fail "ED#ELARB.DLG was not decompiled"
+  fi
+  for s in BDLIIA:9 BDBENCE:32 BDSTONEH:16 BDCAELAR:46 BDHEPHER:16 BDBENCE:68; do
+    f=${s%%:*}; n=${s#*:}
+    if [ ! -f "$1/$f.d" ]; then fail "$f.DLG was not decompiled"; continue; fi
+    N=$n J=$2 perl -0777 -ne '
+      /^IF ~[^~]*~ THEN BEGIN $ENV{N}\b[^\n]*\n(.*?)^END/ms or exit 1;
+      my $b = $1;
+      while ($b =~ /IF ~([^~]*)~ THEN (?:REPLY #\d+ \/\*.*?\*\/ )?(?:DO ~[^~]*~ )?EXTERN ~([^~]+)~/gs) {
+        my ($t, $to) = ($1, $2);
+        exit 0 if uc($to) eq uc($ENV{J}) && $t =~ /InParty\("ED#ELARA"\)/ && $t =~ /IsValidForPartyDialogue\("ED#ELARA"\)/;
+      }
+      exit 1' "$1/$f.d" || fail "$f.DLG state $n has no $2 interjection guarded by InParty(\"ED#ELARA\") and IsValidForPartyDialogue(\"ED#ELARA\")"
+  done
+}
