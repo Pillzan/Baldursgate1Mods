@@ -9,6 +9,10 @@
 //             bg1/baf/camp.baf); she found the signet ring herself.
 // ED#E1HaskMute 1 = Corvin Hask died before his dialogue (set by the
 //             fallback in bg1/baf/hideout.baf): no confession, journal @613.
+// ED#E1Step   0 none, 1 hook heard (talk 4 ends in it in Chapter 3, journal opened),
+//             2-3 the earlier steps (lib/bg1_quest.tpa, later tasks). The lead below,
+//             the camp and Peldvale never require it: old saves and skipped steps
+//             work as before; the lead text varies with it (0, 1, 2 or more).
 // ED#E1Close  1 = her closing words after Corvin Hask's judgment (ED#E1Hask
 //             1/2/3, bg1/dlg/hask.d) have been said; ED#E1Quest is then 2.
 
@@ -17,20 +21,43 @@ APPEND ~ED#ELARJ~
 // She found the ring herself.
 IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",7) Global("ED#E1Camp","GLOBAL",1)~ THEN BEGIN e1_signet
   SAY @500
-  IF ~~ THEN REPLY @502 GOTO e1_signet_oren
+  IF ~Global("ED#E1Step","GLOBAL",0)~ THEN REPLY @502 GOTO e1_signet_oren
+  IF ~Global("ED#E1Step","GLOBAL",1)~ THEN REPLY @502 GOTO e1_signet_trail
+  IF ~GlobalGT("ED#E1Step","GLOBAL",1)~ THEN REPLY @502 GOTO e1_signet_known
 END
 
 // It was in the party's share of the plunder.
 IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",7) Global("ED#E1Camp","GLOBAL",0)~ THEN BEGIN e1_signet_share
   SAY @501
-  IF ~~ THEN REPLY @503 GOTO e1_signet_oren
+  IF ~Global("ED#E1Step","GLOBAL",0)~ THEN REPLY @503 GOTO e1_signet_oren
+  IF ~Global("ED#E1Step","GLOBAL",1)~ THEN REPLY @503 GOTO e1_signet_trail
+  IF ~GlobalGT("ED#E1Step","GLOBAL",1)~ THEN REPLY @503 GOTO e1_signet_known
 END
 
+// ED#E1Step 0 (v0.7.0 saves, steps skipped): the note reveals Hask's name.
 IF ~~ THEN BEGIN e1_signet_oren
   SAY @504 = @505 = @506
   IF ~~ THEN REPLY @507 DO ~SetGlobal("ED#E1Quest","GLOBAL",1)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go1
   IF ~~ THEN REPLY @508 DO ~SetGlobal("ED#E1Quest","GLOBAL",1)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go2
   IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
+END
+
+// ED#E1Step 1 (she asked to find where the goods went, nothing found yet): the
+// note answers that. The hook's journal entry (@5402) is replaced by @520.
+IF ~~ THEN BEGIN e1_signet_trail
+  SAY @504 = @5410 = @506
+  IF ~~ THEN REPLY @507 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go1
+  IF ~~ THEN REPLY @508 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go2
+  IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
+END
+
+// ED#E1Step 2 or more (the order on the dead bandit already named Hask): the
+// note confirms the name.
+IF ~~ THEN BEGIN e1_signet_known
+  SAY @504 = @5411 = @506
+  IF ~~ THEN REPLY @507 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go1
+  IF ~~ THEN REPLY @508 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go2
+  IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
 END
 
 IF ~~ THEN BEGIN e1_signet_go1

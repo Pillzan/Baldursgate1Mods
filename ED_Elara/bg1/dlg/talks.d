@@ -104,16 +104,32 @@ END
 
 IF ~~ THEN BEGIN talk4_story
   SAY @234 = @235 = @236 = @239
+  IF ~GlobalLT("CHAPTER","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) Global("ED#E1Quest","GLOBAL",0) Global("ED#E1Step","GLOBAL",0)~ THEN DO ~SetGlobal("ED#E1Step","GLOBAL",1)~ UNSOLVED_JOURNAL @5402 GOTO talk4_hook_story
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN talk4_count
   SAY @237
+  IF ~GlobalLT("CHAPTER","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) Global("ED#E1Quest","GLOBAL",0) Global("ED#E1Step","GLOBAL",0)~ THEN DO ~SetGlobal("ED#E1Step","GLOBAL",1)~ UNSOLVED_JOURNAL @5402 GOTO talk4_hook
   IF ~~ THEN EXIT
 END
 
 IF ~~ THEN BEGIN talk4_move
   SAY @238
+  IF ~GlobalLT("CHAPTER","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0) Global("ED#E1Quest","GLOBAL",0) Global("ED#E1Step","GLOBAL",0)~ THEN DO ~SetGlobal("ED#E1Step","GLOBAL",1)~ UNSOLVED_JOURNAL @5402 GOTO talk4_hook
+  IF ~~ THEN EXIT
+END
+
+// The hook (v0.8.0, Chapter 3 only): she wants to find where the bandits took
+// what they stole. ED#E1Step 1 opens the journal; the first fight is Task 3's.
+// Chapter 4+ (the bandit camp is behind the party) plays the plain endings.
+IF ~~ THEN BEGIN talk4_hook_story
+  SAY @5400
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk4_hook
+  SAY @5401
   IF ~~ THEN EXIT
 END
 

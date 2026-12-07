@@ -218,6 +218,7 @@ gate_talk_states "$O/$J1.d"
 gate_flirt "$O/$J1.d"
 gate_talk9 "$O/$J1.d"
 gate_hask "$O/ED#HASK.baf"
+gate_ravine "$O/$J1.d" "$O/ED#ELARA.baf" "$O/BG1900.baf" "$O/$HASK_SCRIPT.baf"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC_.d" "$O/BVICON.d" "$O/BEDWIN_.d"
 
 # --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------

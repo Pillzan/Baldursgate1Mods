@@ -46,6 +46,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#SoDFlirt` | SoD | 1 once her SoD follow-up to the flirt track has played |
 | `ED#E1Quest` | BG1 | Her quest, act 1: 0 none, 1 lead given, 2 done |
 | `ED#E1Hask` | BG1 | Outcome: 0 none yet, 1 killed, 2 handed to the Flaming Fist, 3 spared |
+| `ED#E1Step` | BG1 | Progress of the expanded quest, before the camp: 0 none, 1 hook heard (journal open, Chapter 3), 2-3 the earlier steps. The camp and Peldvale never require it |
 | `ED#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
 | `ED#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
 | `ED#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |

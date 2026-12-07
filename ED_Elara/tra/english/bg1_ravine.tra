@@ -1,0 +1,19 @@
+// The Ravine Road, expanded (BG:EE, v0.8.0). @5400-@5599 (the first free range;
+// @5400-@5499 is in use here, @5500-@5599 is reserved for the later steps).
+// The camp, Peldvale and the close are still in bg1_quest.tra (@500-@699).
+
+// --- Step 1: the hook, the end of talk 4 (@5400-@5409) ---
+// After she has told the story (@234-@239).
+@5400 = ~(She is quiet for a moment, then straightens.) There is one more thing I have turned over since that night, <CHARNAME>. Wagons that heavy do not vanish. Whoever took them had to carry the goods somewhere and sell them, and men who do that leave a trail. I want to find where they took what they stole. I do not know yet what I will do when I find it. I only know that I cannot leave it lying in the dirt.~
+// After she has said less (@237, @238).
+@5401 = ~(She hesitates, then shakes her head.) Forgive me, one thing more, and then I will leave it for a while. Wagons that heavy do not vanish, <CHARNAME>. Whoever took them carried the goods somewhere and sold them, and that leaves a trail. I want to find where they took what they stole. When the road allows it, I would like to follow it.~
+// Journal
+@5402 = ~The Ravine Road
+
+Elara cannot forget the caravan she lost to bandits on the ravine road south of Elturel. The wagons were not simply burned: the goods were carried off to be sold. She wants to find where the bandits took what they stole, and she asks that we watch for any sign of it on the roads.~
+
+// --- The lead at the camp, when the earlier steps were played (@5410-@5419) ---
+// ED#E1Step 1: she asked to follow the trail; the note answers it.
+@5410 = ~I told you that I wanted to find where they took what they stole, <CHARNAME>. I think this is the end of that trail. There was a note folded in with the ring, in a rough hand, and it names the man who took the ring from the body: Corvin Hask. He led the ambush. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~
+// ED#E1Step 2 or more: the order on the dead bandit already named him.
+@5411 = ~There was a note folded in with it, and I knew the hand before I had read a word, <CHARNAME>. It is the hand that signed the order we found. It names the man who took the ring from the body, and I had hoped I was wrong: Corvin Hask. He led the ambush. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~

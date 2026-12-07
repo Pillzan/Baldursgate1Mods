@@ -175,3 +175,74 @@ EOT
 gate_hask() {
   gate_blocks "$1" 'StartDialog' "ED#HASK.BCS talk start"
 }
+
+# gate_ravine JOIN.d ELARA.baf CAMP.baf HIDEOUT.baf: the first steps of the
+# expanded caravan quest (Ravine Road, v0.8.0) and the old flow they must not
+# break. JOIN.d is the join file (ED#ELARJ, or ED#E2J after EET_end); CAMP.baf
+# and HIDEOUT.baf are the decompiled scripts of the bandit camp (AR1900) and
+# Peldvale (AR2400).
+#   - Talk 4 ends in the hook in all three of its endings (story, count, move):
+#     a transition into a hook state that sets ED#E1Step 1 and opens the
+#     journal, offered only in Chapter 3 (CHAPTER below 4, and below 8 with
+#     SOD_fromimport 0 as every BG1 state) while ED#E1Quest and ED#E1Step are 0.
+#   - The lead talk (the signet) is still given at the camp: its start block in
+#     ED#ELARA.BCS and its two entry states never read ED#E1Step, so old saves
+#     and skipped steps work as before; the lead has a reply for ED#E1Step 0,
+#     1 and 2 or more.
+#   - The camp flag block and the Peldvale spawn block never read ED#E1Step.
+gate_ravine() {
+  for f in "$1" "$2" "$3" "$4"; do
+    [ -f "$f" ] || { fail "ravine: $f was not decompiled"; return; }
+  done
+  python3 -I - "$@" <<'EOT' || FAILED=1
+import re, sys
+join, elara, camp, hide = sys.argv[1:5]
+flat = lambda p: re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", open(p, encoding="latin-1").read(), flags=re.S))
+bad = []
+def need(ok, msg):
+    if not ok: bad.append(msg)
+
+t = flat(join)
+# --- the hook at the end of talk 4 -------------------------------------------
+hooks = [(m.group(1), m.group(3)) for m in
+         re.finditer(r'IF ~([^~]*)~ THEN (?:REPLY #\d+ )?DO ~([^~]*)~ ([^~]*?)(?:GOTO|EXIT)', t)
+         if 'SetGlobal("ED#E1Step","GLOBAL",1)' in m.group(2)]
+need(len(hooks) == 3, "talk 4 has %d transitions that set ED#E1Step 1 (want 3: story, count, move)" % len(hooks))
+atoms = ['GlobalLT("CHAPTER","GLOBAL",4)', 'GlobalLT("CHAPTER","GLOBAL",8)',
+         'Global("SOD_fromimport","GLOBAL",0)', 'Global("ED#E1Quest","GLOBAL",0)',
+         'Global("ED#E1Step","GLOBAL",0)']
+for trig, jr in hooks:
+    miss = [a for a in atoms if a not in trig]
+    need(not miss, "an ED#E1Step 1 transition lacks %s" % ", ".join(miss))
+    need("UNSOLVED_JOURNAL" in jr, "an ED#E1Step 1 transition does not open the journal")
+# --- the lead talk is not tied to ED#E1Step ----------------------------------
+states = re.split(r'(?=IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/ )?)?~[^~]*~ THEN BEGIN )', t)
+lead = [s for s in states if re.match(r'IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/ )?)?~[^~]*~ THEN BEGIN ', s)
+        and re.match(r'[^~]*~[^~]*Global\("ED#E1Quest","GLOBAL",0\)[^~]*Global\("ED#E1Camp"', s)]
+need(len(lead) == 2, "found %d lead entry states (signet, signet_share), want 2" % len(lead))
+for s in lead:
+    head = s.split("THEN BEGIN", 1)[0]
+    need("ED#E1Step" not in head, "a lead entry state requires ED#E1Step")
+    reps = re.findall(r'IF ~([^~]*ED#E1Step[^~]*)~ THEN REPLY', s)
+    need(any('Global("ED#E1Step","GLOBAL",0)' in r for r in reps), "a lead entry state has no reply for ED#E1Step 0")
+    need(any('Global("ED#E1Step","GLOBAL",1)' in r for r in reps), "a lead entry state has no reply for ED#E1Step 1")
+    need(any('GlobalGT("ED#E1Step","GLOBAL",1)' in r for r in reps), "a lead entry state has no reply for ED#E1Step 2 or more")
+# --- the scripts of the old flow ---------------------------------------------
+def blocks(p):
+    return re.findall(r"^IF\n.*?^END", open(p, encoding="latin-1").read(), re.M | re.S)
+lb = [b for b in blocks(elara) if "StartDialog" in b and 'Global("ED#E1Quest","GLOBAL",0)' in b]
+need(len(lb) == 1, "ED#ELARA.BCS has %d lead start blocks (ED#E1Quest 0 and StartDialog), want 1" % len(lb))
+for b in lb:
+    need("ED#E1Step" not in b, "the lead start block requires ED#E1Step")
+    need('GlobalGT("CHAPTER","GLOBAL",3)' in b and 'GlobalLT("CHAPTER","GLOBAL",7)' in b and 'GlobalGT("ED#ElaraTalk","GLOBAL",7)' in b,
+         "the lead start block lost its gates (talk 4 done, CHAPTER 4-6)")
+cb = [b for b in blocks(camp) if "ED#E1Camp" in b]
+need(len(cb) >= 1, "the camp script has no ED#E1Camp block")
+need(all("ED#E1Step" not in b for b in cb), "the camp flag block requires ED#E1Step")
+hb = [b for b in blocks(hide) if 'CreateCreature("ED#HASK"' in b]
+need(len(hb) >= 1, "the Peldvale script has no ED#HASK spawn block")
+need(all("ED#E1Step" not in b for b in hb), "the Peldvale spawn block requires ED#E1Step")
+for m in bad: print("check: ravine: " + m)
+sys.exit(1 if bad else 0)
+EOT
+}
