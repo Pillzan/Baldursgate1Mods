@@ -392,3 +392,105 @@ for m in bad: print("check: ravine fights: " + m)
 sys.exit(1 if bad else 0)
 EOT
 }
+
+# gate_peldvale JOIN.d ELARA.baf HIDE.baf HASKM.baf OVERRIDE_DIR: the bigger
+# Peldvale fight (Ravine Road, v0.8.0).
+#   - The Peldvale script creates two more archers (ED#HASKB) on the rim of the
+#     high ground and, in one block that fires once (ED#E1Reinf), three more
+#     men (ED#HASKR) at the north entry when the fight starts (the outcome is
+#     set, or Hask or his men are hostile). Both groups share the death
+#     variable ED#HASKR; ED#HASKM keeps counting the first four.
+#   - Every close (the two start blocks of ED#ELARA.BCS and the three close
+#     states) needs the first four dead and the new group dead or gone
+#     (NumDeadGT or !Exists, so a missing man cannot block it), after the
+#     reinforcements were created, and gives 2500 XP.
+#   - The outcomes and the fallback of Hask's dialogue are unchanged: the
+#     Dead("ED#HASK") blocks still set ED#E1Hask 1 and ED#E1HaskMute 1.
+#   - The new men are copies of the old: level 4, 30 HP, 120 XP, ED#HASKM.BCS as
+#     override script; the archers neutral, the reinforcements hostile.
+gate_peldvale() {
+  for f in "$1" "$2" "$3" "$4"; do
+    [ -f "$f" ] || { fail "peldvale: $f was not decompiled"; return; }
+  done
+  python3 -I - "$@" <<'EOT' || FAILED=1
+import os, re, struct, sys
+join, elara, hide, haskm, ov = sys.argv[1:6]
+raw = lambda p: open(p, encoding="latin-1").read()
+flat = lambda p: re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", raw(p), flags=re.S))
+bad = []
+def need(ok, msg):
+    if not ok: bad.append(msg)
+def blocks(p):
+    return re.findall(r"^IF\n.*?^END", raw(p), re.M | re.S)
+def trig(b):
+    return b.split("\nTHEN", 1)[0]
+GATES = ['GlobalLT("CHAPTER","GLOBAL",8)']
+RIM = {"[1592.1578]", "[1768.1650]", "[2184.1650]", "[2632.1386]"}
+ENTRY = {"[1800.170]", "[1880.170]", "[1840.230]", "[1920.230]"}
+DEAD = ['NumDeadGT("ED#HASKM",3)']
+NEW = r'OR\(2\) NumDeadGT\("ED#HASKR",4\) !Exists\("ED#HASKR"\)'
+
+# --- the Peldvale script --------------------------------------------------------
+hb = blocks(hide)
+sp = [b for b in hb if 'CreateCreature("ED#HASK"' in b]
+need(len(sp) == 1, "the Peldvale script has %d Hask spawn blocks, want 1" % len(sp))
+for b in sp:
+    arch = re.findall(r'CreateCreature\("ED#HASKB",(\[\d+\.\d+\])', b)
+    need(len(arch) == 2 and len(set(arch)) == 2 and set(arch) <= RIM, "the spawn block creates the rim archers at %s, want two different of %s" % (arch, sorted(RIM)))
+    need(len(re.findall(r'CreateCreature\("ED#HASK[MA]"', b)) == 4, "the spawn block lost the four first men")
+re_ = [b for b in hb if 'CreateCreature("ED#HASKR"' in b]
+need(len(re_) == 1, "the Peldvale script has %d reinforcement blocks, want 1" % len(re_))
+for b in re_:
+    t = trig(b)
+    for a in GATES + ['Global("ED#E1Spawned","GLOBAL",1)', 'Global("ED#E1Reinf","GLOBAL",0)']:
+        need(a in t, "the reinforcement block lacks %s" % a)
+    need('SetGlobal("ED#E1Reinf","GLOBAL",1)' in b, "the reinforcement block does not set ED#E1Reinf")
+    need('GlobalGT("ED#E1Hask","GLOBAL",0)' in t, "the reinforcement block does not start on ED#E1Hask > 0")
+    need('Allegiance("ED#HASKM",ENEMY)' in t, "the reinforcement block does not start when his men are hostile")
+    need("ED#E1Step" not in b, "the reinforcement block requires ED#E1Step")
+    pts = re.findall(r'CreateCreature\("ED#HASKR",(\[\d+\.\d+\])', b)
+    need(len(pts) == 3 and len(set(pts)) == 3 and set(pts) <= ENTRY, "the reinforcements are at %s, want three different of %s" % (pts, sorted(ENTRY)))
+th = flat(hide)
+need(len(re.findall(r'Dead\("ED#HASK"\) Global\("ED#E1Hask","GLOBAL",0\) THEN RESPONSE #100 SetGlobal\("ED#E1Hask","GLOBAL",1\) SetGlobal\("ED#E1HaskMute","GLOBAL",1\)', th)) == 1
+     or len(re.findall(r'SetGlobal\("ED#E1HaskMute","GLOBAL",1\)', raw(hide))) == 1, "the Dead(ED#HASK) fallback (ED#E1Hask 1, ED#E1HaskMute 1) changed")
+need(len(re.findall(r'SetGlobal\("ED#E1Hask","GLOBAL",1\)', raw(hide))) == 2, "the Peldvale script does not set ED#E1Hask 1 exactly twice (fallback and late kill)")
+need(len(re.findall(r'SetGlobal\("ED#E1Hask","GLOBAL",[023]\)', raw(hide))) == 0, "the Peldvale script sets another ED#E1Hask outcome")
+
+# --- the closes -------------------------------------------------------------------
+cb = [b for b in blocks(elara) if "StartDialog" in b and "NumDeadGT(\"ED#HASKM\",3)" in b]
+need(len(cb) == 2, "ED#ELARA.BCS has %d close start blocks, want 2" % len(cb))
+for b in cb:
+    t = re.sub(r"\s+", " ", trig(b))
+    need(re.search(NEW, t) is not None, "a close start block lacks OR(2) NumDeadGT(ED#HASKR,4) !Exists(ED#HASKR)")
+    need('Global("ED#E1Reinf","GLOBAL",1)' in t, "a close start block does not wait for ED#E1Reinf 1")
+    need('Global("ED#E1Close","GLOBAL",0)' in t, "a close start block lost ED#E1Close 0")
+t = flat(join)
+cs = [h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', t) if 'Global("ED#E1Close","GLOBAL",0)' in h]
+need(len(cs) == 3, "the join file has %d close states, want 3" % len(cs))
+for h in cs:
+    need(re.search(NEW, h) is not None, "a close state lacks OR(2) NumDeadGT(ED#HASKR,4) !Exists(ED#HASKR)")
+    need('Global("ED#E1Reinf","GLOBAL",1)' in h, "a close state does not wait for ED#E1Reinf 1")
+    need('NumDeadGT("ED#HASKM",3)' in h, "a close state lost NumDeadGT(ED#HASKM,3)")
+xp = re.findall(r'AddexperienceParty\((\d+)\)', t)
+# On EET the join file also holds the SoA and ToB talks (other amounts).
+need(xp.count("2500") == 4 and "1500" not in xp, "the close gives XP %s, want four times 2500 and no 1500" % xp)
+
+# --- the men ----------------------------------------------------------------------
+def cre(name):
+    for f in os.listdir(ov):
+        if f.upper() == name + ".CRE": return open(os.path.join(ov, f), "rb").read()
+def cstr(d, o, n): return d[o:o + n].split(b"\0", 1)[0].decode("latin-1")
+for n, ea in (("ED#HASKM", 128), ("ED#HASKA", 128), ("ED#HASKB", 128), ("ED#HASKR", 255)):
+    d = cre(n)
+    if d is None:
+        need(False, "override/%s.CRE is missing" % n); continue
+    var = "ED#HASKM" if n in ("ED#HASKM", "ED#HASKA") else "ED#HASKR"
+    got = (d[0x234], struct.unpack_from("<H", d, 0x26)[0], struct.unpack_from("<i", d, 0x14)[0], cstr(d, 0x280, 32), d[0x270], cstr(d, 0x248, 8))
+    need(got == (4, 30, 120, var, ea, "ED#HASKM"), "%s: level/HP/XP/death variable/EA/script %s, want %s" % (n, got, (4, 30, 120, var, ea, "ED#HASKM")))
+# --- the men come at the party ------------------------------------------------------
+need(re.search(r'Allegiance\(Myself,ENEMY\)[^\n]*\n(?:  [^\n]*\n)*?THEN\n(?:  [^\n]*\n)*?    MoveToObject\(NearestEnemyOf\(Myself\)\)', raw(haskm)) is not None,
+     "ED#HASKM.BCS has no hostile block that moves toward the nearest enemy")
+for m in bad: print("check: peldvale: " + m)
+sys.exit(1 if bad else 0)
+EOT
+}

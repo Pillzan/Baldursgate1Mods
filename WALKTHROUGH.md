@@ -49,7 +49,7 @@ If Elara can't take part in the talk, Hask still confesses and you still choose.
 
 Once the fight is over, Elara speaks one last time about the outcome. You get:
 
-- **1500 XP** for the party.
+- **2500 XP** for the party.
 - **The Seven Names**, a plain silver amulet with the names of the seven dead cut into the back. +1 to all saving throws and immunity to fear. Anyone in the party can wear it.
 
 The journal entry is closed. In Baldur's Gate, the quest is over here.
@@ -173,4 +173,4 @@ The journal entry is closed. When your road ends, the epilogue tells that the sh
 | Where | Peldvale | The Docks, Varrel's warehouse | Abazigal's Lair, east of Amkethran |
 | Enemy | Corvin Hask and four bandits | Ammon Varrel, four hired swords and a mage | Ishaq yn Dalaar and a band of six |
 | Choices | Kill / Flaming Fist / let go | Kill / Council's guard / take the shield and let him go | Kill / Torm's temple / let him go |
-| Reward | 1500 XP, The Seven Names | 15,000 XP, The Bulwark of Elturel | 50,000 XP, The Awakened Bulwark of Elturel, The Morning Sunburst |
+| Reward | 2500 XP, The Seven Names | 15,000 XP, The Bulwark of Elturel | 50,000 XP, The Awakened Bulwark of Elturel, The Morning Sunburst |

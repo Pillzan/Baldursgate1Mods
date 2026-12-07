@@ -170,7 +170,11 @@ END
 // when
 //   - the Flaming Fist (2) or spared (3): his four men (shared death variable
 //     ED#HASKM) are dead;
-//   - kill (1): he and his four men are dead.
+//   - kill (1): he and his four men are dead;
+// and in all three the reinforcements were created (ED#E1Reinf 1) and the
+// two archers on the high ground and the three reinforcements (death variable
+// ED#HASKR) are dead or gone (!Exists, so a missing man cannot block the
+// close).
 // Leaving Peldvale does not close the quest: the close never describes a
 // fight that has not happened. If he is killed after outcome 2 or 3, the
 // Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
@@ -184,6 +188,10 @@ IF
   Global("ED#E1Close","GLOBAL",0)
   !Global("ED#ElaraTalk9","GLOBAL",1)
   NumDeadGT("ED#HASKM",3)
+  Global("ED#E1Reinf","GLOBAL",1)
+  OR(2)
+    NumDeadGT("ED#HASKR",4)
+    !Exists("ED#HASKR")
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)
@@ -210,6 +218,10 @@ IF
   !Global("ED#ElaraTalk9","GLOBAL",1)
   Dead("ED#HASK")
   NumDeadGT("ED#HASKM",3)
+  Global("ED#E1Reinf","GLOBAL",1)
+  OR(2)
+    NumDeadGT("ED#HASKR",4)
+    !Exists("ED#HASKR")
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)

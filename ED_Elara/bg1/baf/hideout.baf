@@ -21,6 +21,27 @@ THEN
     CreateCreature("ED#HASKM",[1950.1270],S)
     CreateCreature("ED#HASKA",[1760.1120],S)
     CreateCreature("ED#HASKA",[1960.1120],S)
+    CreateCreature("ED#HASKB",[1592.1578],N)
+    CreateCreature("ED#HASKB",[2184.1650],NW)
+END
+
+// The fight starts (Hask's choice is made, or he or his men are hostile, for
+// example because they were attacked first): three more men arrive, once. They
+// are created hostile and walk to the nearest enemy (haskm.baf).
+IF
+  Global("ED#E1Spawned","GLOBAL",1)
+  Global("ED#E1Reinf","GLOBAL",0)
+  OR(3)
+    GlobalGT("ED#E1Hask","GLOBAL",0)
+    Allegiance("ED#HASK",ENEMY)
+    Allegiance("ED#HASKM",ENEMY)
+  GlobalLT("CHAPTER","GLOBAL",8)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Reinf","GLOBAL",1)
+    CreateCreature("ED#HASKR",[1800.170],S)
+    CreateCreature("ED#HASKR",[1880.170],S)
+    CreateCreature("ED#HASKR",[1840.230],S)
 END
 
 // Hask died before the choice (for example to an area spell): the quest

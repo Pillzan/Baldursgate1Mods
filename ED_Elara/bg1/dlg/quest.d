@@ -111,31 +111,31 @@ END
 // The same conditions sit on the states, so clicking Elara mid-fight does not
 // close the quest early. The reward, ED#SEVEN, goes into her own inventory.
 
-IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0) Dead("ED#HASK") NumDeadGT("ED#HASKM",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_kill
+IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0) Dead("ED#HASK") NumDeadGT("ED#HASKM",3) Global("ED#E1Reinf","GLOBAL",1) OR(2) NumDeadGT("ED#HASKR",4) !Exists("ED#HASKR") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_kill
   SAY @600
   IF ~!Global("ED#E1HaskMute","GLOBAL",1)~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
-AddexperienceParty(1500)
+AddexperienceParty(2500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @610 GOTO e1_close_amulet
   IF ~Global("ED#E1HaskMute","GLOBAL",1)~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
-AddexperienceParty(1500)
+AddexperienceParty(2500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @613 GOTO e1_close_amulet
 END
 
-IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_fist
+IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3) Global("ED#E1Reinf","GLOBAL",1) OR(2) NumDeadGT("ED#HASKR",4) !Exists("ED#HASKR") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_fist
   SAY @601
   IF ~~ THEN REPLY @604 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
-AddexperienceParty(1500)
+AddexperienceParty(2500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @611 GOTO e1_close_amulet
 END
 
-IF ~Global("ED#E1Hask","GLOBAL",3) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_spare
+IF ~Global("ED#E1Hask","GLOBAL",3) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3) Global("ED#E1Reinf","GLOBAL",1) OR(2) NumDeadGT("ED#HASKR",4) !Exists("ED#HASKR") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_close_spare
   SAY @602
   IF ~~ THEN REPLY @605 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
-AddexperienceParty(1500)
+AddexperienceParty(2500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @612 GOTO e1_close_amulet
 END
 
