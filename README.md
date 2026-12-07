@@ -130,9 +130,9 @@ All of her dialogue is written text in the style of the original game. She speak
 
 You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, the Enhanced Edition Trilogy (EET), or several of them. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this. For EET, install EET first.
 
-The same download works for every game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
+The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download `ED_Elara-v0.6.0.zip` from the [releases page](../../releases).
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.6.0-windows.zip` or `ED_Elara-v0.6.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:

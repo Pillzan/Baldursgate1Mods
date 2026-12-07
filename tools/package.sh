@@ -1,8 +1,10 @@
 #!/bin/sh
-# Build a distributable zip in dist/: the mod folder, README, CROSSMOD.md and
-# the setup launchers: setup-ED_Elara (macOS WeiDU binary),
-# setup-ED_Elara.command (macOS double-click) and setup-ED_Elara.exe (Windows
-# WeiDU binary), all copies of the binaries in tools/weidu/.
+# Build the two distributable zips in dist/, each with the mod folder, README,
+# CROSSMOD.md and the setup launcher for its system:
+#   ED_Elara-VERSION-windows.zip  setup-ED_Elara.exe (Windows WeiDU binary)
+#   ED_Elara-VERSION-macos.zip    setup-ED_Elara (macOS WeiDU binary) and
+#                                 setup-ED_Elara.command (double-click)
+# The binaries are copies of those in tools/weidu/.
 #
 # Linux players use their own WeiDU, renamed to setup-ED_Elara. See README.md.
 set -eu
@@ -27,7 +29,12 @@ EOF
 chmod +x "$STAGE/setup-ED_Elara" "$STAGE/setup-ED_Elara.command"
 
 mkdir -p "$REPO_DIR/dist"
-OUT="$REPO_DIR/dist/ED_Elara-$VERSION.zip"
-rm -f "$OUT"
-(cd "$STAGE" && zip -qr -X "$OUT" ED_Elara setup-ED_Elara setup-ED_Elara.command setup-ED_Elara.exe WeiDU-COPYING)
-echo "$OUT"
+build() { # SYSTEM LAUNCHER...
+  OUT="$REPO_DIR/dist/ED_Elara-$VERSION-$1.zip"
+  shift
+  rm -f "$OUT"
+  (cd "$STAGE" && zip -qr -X "$OUT" ED_Elara WeiDU-COPYING "$@")
+  echo "$OUT"
+}
+build windows setup-ED_Elara.exe
+build macos setup-ED_Elara setup-ED_Elara.command
