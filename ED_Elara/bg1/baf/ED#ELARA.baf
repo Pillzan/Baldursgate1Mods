@@ -139,14 +139,12 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
-// The caravan quest lead: talk 4 is done and its interval has passed, the
-// bandit camp is behind the party, Peldvale can still be reached (not in
+// The caravan quest lead: talk 4 is done, the bandit camp is behind the party, Peldvale can still be reached (not in
 // Chapter 7), and no ordinary talk is ready. Placed above the ordinary talk
 // block.
 IF
   InParty(Myself)
   GlobalGT("ED#ElaraTalk","GLOBAL",7)
-  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalLT("CHAPTER","GLOBAL",7)
   Global("ED#E1Quest","GLOBAL",0)
