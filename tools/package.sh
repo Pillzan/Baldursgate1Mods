@@ -1,9 +1,10 @@
 #!/bin/sh
-# Build a distributable zip in dist/: the mod folder, README and a macOS
-# setup-ED_Elara launcher (a copy of the WeiDU binary in tools/weidu/).
+# Build a distributable zip in dist/: the mod folder, README, CROSSMOD.md and
+# the setup launchers: setup-ED_Elara (macOS WeiDU binary),
+# setup-ED_Elara.command (macOS double-click) and setup-ED_Elara.exe (Windows
+# WeiDU binary), all copies of the binaries in tools/weidu/.
 #
-# Windows/Linux players replace setup-ED_Elara with their platform's WeiDU
-# binary, renamed to setup-ED_Elara(.exe). See README.md.
+# Linux players use their own WeiDU, renamed to setup-ED_Elara. See README.md.
 set -eu
 
 REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,7 +15,9 @@ trap 'rm -rf "$STAGE"' EXIT
 cp -R "$REPO_DIR/ED_Elara" "$STAGE/ED_Elara"
 cp "$REPO_DIR/README.md" "$STAGE/ED_Elara/README.md"
 cp "$REPO_DIR/WALKTHROUGH.md" "$STAGE/ED_Elara/WALKTHROUGH.md"
+cp "$REPO_DIR/CROSSMOD.md" "$STAGE/ED_Elara/CROSSMOD.md"
 cp "$REPO_DIR/tools/weidu/weidu" "$STAGE/setup-ED_Elara"
+cp "$REPO_DIR/tools/weidu/weidu.exe" "$STAGE/setup-ED_Elara.exe"
 cp "$REPO_DIR/tools/weidu/COPYING" "$STAGE/WeiDU-COPYING"
 cat > "$STAGE/setup-ED_Elara.command" <<'EOF'
 #!/bin/sh
@@ -26,5 +29,5 @@ chmod +x "$STAGE/setup-ED_Elara" "$STAGE/setup-ED_Elara.command"
 mkdir -p "$REPO_DIR/dist"
 OUT="$REPO_DIR/dist/ED_Elara-$VERSION.zip"
 rm -f "$OUT"
-(cd "$STAGE" && zip -qr -X "$OUT" ED_Elara setup-ED_Elara setup-ED_Elara.command WeiDU-COPYING)
+(cd "$STAGE" && zip -qr -X "$OUT" ED_Elara setup-ED_Elara setup-ED_Elara.command setup-ED_Elara.exe WeiDU-COPYING)
 echo "$OUT"

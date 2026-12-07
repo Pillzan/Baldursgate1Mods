@@ -59,11 +59,11 @@ ActionOverride(Player3,DestroyItem("ED#BULWK"))
 ActionOverride(Player4,DestroyItem("ED#BULWK"))
 ActionOverride(Player5,DestroyItem("ED#BULWK"))
 ActionOverride(Player6,DestroyItem("ED#BULWK"))
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
 END
 
 IF ~~ THEN BEGIN ed_tcc_kill_hask
@@ -77,11 +77,11 @@ ActionOverride(Player3,DestroyItem("ED#BULWK"))
 ActionOverride(Player4,DestroyItem("ED#BULWK"))
 ActionOverride(Player5,DestroyItem("ED#BULWK"))
 ActionOverride(Player6,DestroyItem("ED#BULWK"))
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
 END
 
 IF ~~ THEN BEGIN ed_tcc_kill_none
@@ -95,11 +95,11 @@ ActionOverride(Player3,DestroyItem("ED#BULWK"))
 ActionOverride(Player4,DestroyItem("ED#BULWK"))
 ActionOverride(Player5,DestroyItem("ED#BULWK"))
 ActionOverride(Player6,DestroyItem("ED#BULWK"))
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_found
 END
 
 // --- Handed to Torm's temple (ED#E2Coll 2) ------------------------------------
@@ -117,12 +117,12 @@ ActionOverride(Player3,DestroyItem("ED#BULWK"))
 ActionOverride(Player4,DestroyItem("ED#BULWK"))
 ActionOverride(Player5,DestroyItem("ED#BULWK"))
 ActionOverride(Player6,DestroyItem("ED#BULWK"))
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4721 GOTO ed_tcc_wake
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4721 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
 GiveItemCreate("ED#COLLI",Player1,1,0,0)
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4721 GOTO ed_tcc_found
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4721 GOTO ed_tcc_found
 END
 
 // --- Let go without his relics (ED#E2Coll 3) ----------------------------------
@@ -140,12 +140,12 @@ ActionOverride(Player3,DestroyItem("ED#BULWK"))
 ActionOverride(Player4,DestroyItem("ED#BULWK"))
 ActionOverride(Player5,DestroyItem("ED#BULWK"))
 ActionOverride(Player6,DestroyItem("ED#BULWK"))
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4722 GOTO ed_tcc_wake
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4722 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
 GiveItemCreate("ED#COLLI",Player1,1,0,0)
-GiveItemCreate("ED#BULW3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4722 GOTO ed_tcc_found
+GiveItemCreate("ED#BULW3","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @4722 GOTO ed_tcc_found
 END
 
 // --- The Bulwark wakes --------------------------------------------------------

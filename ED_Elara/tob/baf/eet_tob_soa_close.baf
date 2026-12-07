@@ -1,0 +1,94 @@
+// EET only: added to the top of her ToB override script ED#E225.BCS by
+// lib/tob.tpa (EXTEND_TOP, before the fix-up and the XP floor, so it sits
+// below them and above all of ED#E225's own blocks).
+//
+// EET_end makes ED#E2J her join file in ToB as well (it merges ED#E25J into
+// it and points 25DIALOG.2DA's join column at it). A player who clicks her in
+// ToB therefore gets the SoA talk states of ED#E2J first. On BG2:EE ToB uses
+// ED#E25J and they never play there. An SoA talk left ready (odd counter) when
+// SoA ended is closed here, as BG2:EE effectively does: the counter goes back
+// to even (nothing in ToB raises it again) and the one-off notes are marked as
+// said. ED#E2Caravan is left alone: ED#E225 closes its SoA values itself, and 7
+// is the ToB names talk (bg2/dlg/caravan.d's SoA state is SoA-only on EET).
+// Every block continues, so nothing below waits a pass.
+
+IF
+  OR(10)
+    Global("ED#E2Friend","GLOBAL",1)
+    Global("ED#E2Friend","GLOBAL",3)
+    Global("ED#E2Friend","GLOBAL",5)
+    Global("ED#E2Friend","GLOBAL",7)
+    Global("ED#E2Friend","GLOBAL",9)
+    Global("ED#E2Friend","GLOBAL",11)
+    Global("ED#E2Friend","GLOBAL",13)
+    Global("ED#E2Friend","GLOBAL",15)
+    Global("ED#E2Friend","GLOBAL",17)
+    Global("ED#E2Friend","GLOBAL",19)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Friend","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  OR(18)
+    Global("ED#E2Rom","GLOBAL",1)
+    Global("ED#E2Rom","GLOBAL",3)
+    Global("ED#E2Rom","GLOBAL",5)
+    Global("ED#E2Rom","GLOBAL",7)
+    Global("ED#E2Rom","GLOBAL",9)
+    Global("ED#E2Rom","GLOBAL",11)
+    Global("ED#E2Rom","GLOBAL",13)
+    Global("ED#E2Rom","GLOBAL",15)
+    Global("ED#E2Rom","GLOBAL",17)
+    Global("ED#E2Rom","GLOBAL",19)
+    Global("ED#E2Rom","GLOBAL",21)
+    Global("ED#E2Rom","GLOBAL",23)
+    Global("ED#E2Rom","GLOBAL",25)
+    Global("ED#E2Rom","GLOBAL",27)
+    Global("ED#E2Rom","GLOBAL",29)
+    Global("ED#E2Rom","GLOBAL",31)
+    Global("ED#E2Rom","GLOBAL",33)
+    Global("ED#E2Rom","GLOBAL",35)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Rom","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  OR(3)
+    Global("ED#E2After","GLOBAL",1)
+    Global("ED#E2After","GLOBAL",3)
+    Global("ED#E2After","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2After","GLOBAL",-1)
+    Continue()
+END
+
+IF
+  Global("ED#E2RomBye","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomBye","GLOBAL",2)
+    Continue()
+END
+
+IF
+  Global("ED#E2AccuDead","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2AccuDead","GLOBAL",2)
+    Continue()
+END
+
+IF
+  OR(2)
+    Global("ED#E2PrelateDead","GLOBAL",1)
+    Global("ED#E2PrelateDead","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2PrelateDead","GLOBAL",2)
+    Continue()
+END

@@ -41,9 +41,12 @@ THEN
 END
 
 // The party comes into sight with Elara: he speaks first, once. If the talk
-// is cut short, the player can still click him (ED#E1Hask stays 0).
+// is cut short, the player can still click him (ED#E1Hask stays 0). BG1 only
+// (CHAPTER below 8): on EET the party can come back to Peldvale later, and
+// InParty("ED#ELARA") is then true for the SoA Elara too.
 IF
   Global("ED#HaskTalk","LOCALS",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
   Global("ED#E1Hask","GLOBAL",0)
   Allegiance(Myself,NEUTRAL)
   See([PC])

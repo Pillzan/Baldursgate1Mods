@@ -1,0 +1,147 @@
+// Elara Dawnshield - Siege of Dragonspear: rejoin and dismissal. Included by
+// component 0 when SoD is present (ed_sod, BG:EE with SoD merged) and by
+// component 3 (EET), after lib/bg1.tpa has created ED#ELARP, ED#ELARJ and
+// ED#ELARB (and on EET after lib/bg2.tpa and lib/tob.tpa have built ED#E2J). Needs lib/platform.tpa (which includes lib/config.tpa) first.
+//
+// In SoD Elara can only be met again, never for the first time: a former
+// companion (BeenInParty) who is alive and out of the party is moved to the
+// Ducal Palace (BD0101) when the party first enters it in SoD, or to the
+// camps of the march (BD7100, chapter 9; BD3000, chapters 10-12) as the
+// party reaches them, and greets the party once. Dismissed in SoD she can be
+// sent to the Ducal Palace (chapter 7) or to the current camp, as the vanilla
+// SoD companions are. She has no quests or talks in SoD. Nothing brings her
+// back after the arrest (chapter 13). Points: lib/config.tpa (ed_sod_*).
+//
+// In the party she has five banters with SoD's own companions (Corwin, Glint,
+// Voghiln, M'Khiin) and six interjections in SoD scenes the party cannot miss
+// (bg1/dlg/sod_banters.d, bg1/dlg/sod_interjections.d). No talks or quests.
+//
+// Files:
+//   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
+//                           ARE header), extended with bg1/baf/sod_move.baf
+//   ED#ELARP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   ED#ELARB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d)
+//   ED#ELARJ.DLG            her SoD interjection lines (BG:EE; on EET they
+//                           go into ED#E2J, her SoD join file there, so
+//                           component 3 includes this file after lib/bg2.tpa
+//                           and lib/tob.tpa have built ED#E2J)
+//   BDCORWIB.DLG, BDGLINTB.DLG  Corwin's and Glint's banter files: created
+//                           empty when missing (no SoD game ships them), then
+//                           given the banters they open
+//   BDCORWIJ, BDVOGHIJ, BDMKHIIJ.DLG  the companions' lines in her banters
+//   BDLIIA, BDBENCE, BDSTONEH, BDCAELAR, BDHEPHER.DLG  the interjections
+//   BDDIALOG.2DA            her SoD rows (BG:EE; lib/eet.tpa writes them on
+//   BDBANTER.2DA            EET). BDBANTER.2DA is created on BG:EE.
+
+// -----------------------------------------------------------------------------
+// Rejoin points: one block set per area, in the script named by its ARE header.
+// -----------------------------------------------------------------------------
+DEFINE_ACTION_FUNCTION ED_SOD_MOVE
+  INT_VAR x = 0 y = 0 face = 0 value = 1
+  STR_VAR area = ~~ guard = ~~
+BEGIN
+  OUTER_SPRINT ed_m_area  ~%area%~
+  OUTER_SET    ed_m_x     = x
+  OUTER_SET    ed_m_y     = y
+  OUTER_SET    ed_m_face  = face
+  OUTER_SET    ed_m_value = value
+  OUTER_SPRINT ed_m_guard ~%guard%~
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_m_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_m_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another SoD point in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_m_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_m_script%.BCS~ ~ED_Elara/bg1/baf/sod_move.baf~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/sod_move.baf~ ~override/%ed_m_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_x y = ed_sod_y face = ed_sod_face value = 1
+  STR_VAR area = EVAL ~%ed_sod_area%~
+          guard = ~Global("ED#SoDMoved","GLOBAL",0)~
+END
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_camp3_x y = ed_sod_camp3_y face = ed_sod_camp3_face value = 3
+  STR_VAR area = EVAL ~%ed_sod_camp3_area%~
+          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",3)~
+END
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_camp_x y = ed_sod_camp_y face = ed_sod_camp_face value = 4
+  STR_VAR area = EVAL ~%ed_sod_camp_area%~
+          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",4)~
+END
+
+// -----------------------------------------------------------------------------
+// Reunion and dismissal in SoD
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod.d~
+
+// -----------------------------------------------------------------------------
+// Banters and interjections in SoD
+// -----------------------------------------------------------------------------
+// BDBANTER.2DA names BDCORWIB and BDGLINTB as Corwin's and Glint's banter
+// files, but SoD's banters are scripted and no game ships these DLGs. An empty
+// one is created where missing, so the banters these two open can be CHAINed
+// into it, and the engine plays them when it picks Corwin or Glint for a
+// banter (the BDBANTER rows: EET's own; added below on BG:EE).
+ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BEGIN
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%ed_sod_bfile%.DLG~) BEGIN
+    COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_banter_file.d~
+  END
+END
+COMPILE ~ED_Elara/bg1/dlg/sod_banters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_interjections.d~
+
+// -----------------------------------------------------------------------------
+// SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
+// tables are the ones CAMPAIGN.2DA names for the SOD campaign (PDIALOG and
+// INTERDIA columns): BDDIALOG and BDBANTER in BG:EE. BG:EE ships no
+// BDBANTER.2DA although the campaign names it, so the installer creates it
+// (bg1/sod_banter.2da, header only) and adds her row, so that ED#ELARB is her
+// banter file in SoD as INTERDIA.2DA makes it in BG1.
+// -----------------------------------------------------------------------------
+ACTION_IF NOT ed_eet BEGIN
+  OUTER_SPRINT ed_sod_pdialog  ~~
+  OUTER_SPRINT ed_sod_interdia ~~
+  COPY_EXISTING ~CAMPAIGN.2DA~ ~override~
+    // Data rows have one entry more than the column header row (the row
+    // label); READ_2DA_ENTRY counts only lines with at least that many.
+    COUNT_2DA_COLS ed_c_cols
+    COUNT_2DA_ROWS ed_c_cols ed_c_rows
+    FOR (r = 0; r < ed_c_rows; ++r) BEGIN
+      READ_2DA_ENTRY r 0 ed_c_cols ed_c_name
+      PATCH_IF (~%ed_c_name%~ STRING_EQUAL_CASE ~SOD~) BEGIN
+        FOR (c = 0; c < ed_c_cols - 1; ++c) BEGIN
+          READ_2DA_ENTRY 0 c (ed_c_cols - 1) ed_c_hdr
+          READ_2DA_ENTRY r (c + 1) ed_c_cols ed_c_val
+          PATCH_IF (~%ed_c_hdr%~ STRING_EQUAL_CASE ~PDIALOG~)  BEGIN SPRINT ed_sod_pdialog  ~%ed_c_val%~ END
+          PATCH_IF (~%ed_c_hdr%~ STRING_EQUAL_CASE ~INTERDIA~) BEGIN SPRINT ed_sod_interdia ~%ed_c_val%~ END
+        END
+      END
+    END
+    BUT_ONLY
+  ACTION_IF (~%ed_sod_pdialog%~ STRING_EQUAL ~~ OR ~%ed_sod_interdia%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~CAMPAIGN.2DA has no SOD row with PDIALOG and INTERDIA tables.~
+  END
+
+  APPEND ~%ed_sod_pdialog%.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+    UNLESS ~^ED#ELARA[ %TAB%]~
+
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%ed_sod_interdia%.2DA~) BEGIN
+    COPY ~ED_Elara/bg1/sod_banter.2da~ ~override/%ed_sod_interdia%.2DA~
+  END
+  APPEND ~%ed_sod_interdia%.2DA~ ~ED#ELARA  ED#ELARB~
+    UNLESS ~^ED#ELARA[ %TAB%]~
+  // Corwin's and Glint's banter files (see above), as EET's BDBANTER.2DA has
+  // them, so the banters they open with her are played on BG:EE too.
+  APPEND ~%ed_sod_interdia%.2DA~ ~CORWIN    BDCORWIB~
+    UNLESS ~^CORWIN[ %TAB%]~
+  APPEND ~%ed_sod_interdia%.2DA~ ~GLINT     BDGLINTB~
+    UNLESS ~^GLINT[ %TAB%]~
+END

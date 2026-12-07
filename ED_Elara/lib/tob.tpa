@@ -14,6 +14,13 @@
 // Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (her row, added by
 // component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, BKELDO25.DLG,
 // BIMOEN25.DLG; and component 1's ED#E2.BCS.
+//
+// On EET (component 3) the Fate Spirit and the pocket plane use
+// tob/dlg/eet_fatesp.d and tob/baf/eet_ar4500.baf (the Elara who exists is
+// moved; ED#E2T only if she was never created), ED#E225.BCS gets
+// tob/baf/eet_tob_xp.baf on top, and the ToB rows go into 25DIALOG.2DA and
+// 25BANTER.2DA (lib/eet.tpa). ED#E2T.CRE is copied from ED#E2.CRE, so its
+// script name is ED#ELARA there.
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -22,33 +29,65 @@
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/ED#E25.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/aldric.d~
-COMPILE ~ED_Elara/tob/dlg/banters.d~
-COMPILE ~ED_Elara/tob/dlg/fatesp.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters.d~
+// The Fate Spirit's reply and the pocket plane's summoning block. On EET the
+// Elara who already exists is moved instead (tob/dlg/eet_fatesp.d,
+// tob/baf/eet_ar4500.baf); on BG2:EE ED#E2T is always created.
+ACTION_IF ed_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/eet_fatesp.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/fatesp.d~
+END
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/baf/ED#E225.baf~
+// EET: the ToB XP floor, the hold while AR4500 has not yet seen a moved
+// Elara, her own fix-up (shared with SoA's, bg2/baf/eet_fixup.baf), and the
+// close of SoA talks left ready (tob/baf/eet_tob_soa_close.baf: EET_end makes
+// ED#E2J, with its SoA talk states, her ToB join file), in that order on top
+// (each EXTEND_TOP goes above the one before).
+ACTION_IF ed_eet BEGIN
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/eet_tob_soa_close.baf~
+  OUTER_SPRINT ed_fx_flag  ~ED#EETTobMoved~
+  OUTER_SPRINT ed_fx_dlg   ~ED#E25P~
+  OUTER_SPRINT ed_fx_extra ~SetGlobal("ED#E2Spawned","GLOBAL",1)~
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/bg2/baf/eet_fixup.baf~ EVALUATE_BUFFER
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/eet_tob_xp.baf~
+END
 COPY ~ED_Elara/tob/baf/acct.baf~ ~override/ED#ACCT.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
-// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
-EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked
+// (on EET: moves her if she exists, else creates ED#E2T).
+ACTION_IF ed_eet BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/eet_ar4500.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
+END
 // Epilogue: on top, so the vanilla EndCredits block cannot run first.
-EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~
+EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~ EVALUATE_BUFFER
 // Safety net: an Elara carried over from SoA gets the ToB override script
-// even if the engine did not set it from PDIALOG.2DA.
-EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~
+// even if the engine did not set it from PDIALOG.2DA. On EET this block is the
+// mechanism, not a safety net: EET's 25DIALOG.2DA has no override column
+// (POST, JOIN and DREAM only), and EET's AR4000 sets the ToB override script
+// only for its own NPCs. It switches at chapter 19 there (%ed_ch_7%).
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------
 // NPC registration: component 1 added her rows with the SoA columns only.
 // Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
 // the 25 banter file).
 // -----------------------------------------------------------------------------
-COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^ED#E2 .*$~
-    ~ED#E2        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
-  BUT_ONLY
+// On EET the ToB rows go into 25DIALOG.2DA and 25BANTER.2DA (lib/eet.tpa).
+ACTION_IF NOT ed_eet BEGIN
+  COPY_EXISTING ~PDIALOG.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%ed_dv% .*$~
+      ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
+    BUT_ONLY
 
-COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^ED#E2 .*$~ ~ED#E2     ED#E2B    ED#E25B~
-  BUT_ONLY
+  COPY_EXISTING ~INTERDIA.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%ed_dv% .*$~ ~%ed_dv%     ED#E2B    ED#E25B~
+    BUT_ONLY
+END
 
 // -----------------------------------------------------------------------------
 // Creature for the Fate Spirit: ED#E2 raised to ToB the way vanilla raises
@@ -98,6 +137,9 @@ COPY_EXISTING ~ED#ACCU.CRE~ ~override/ED#ACCT.CRE~
   WRITE_ASCII 0x248 ~ED#ACCT~ #8     // override script
   WRITE_ASCII 0x280 ~ED#ACCT~ #32    // script name / death variable
   WRITE_ASCII 0x2cc ~ED#ACCT~ #8     // dialogue
+  // Component 1's portraits (lib/bg2.tpa copies ED#ACCUL/M/S.BMP)
+  WRITE_ASCII 0x34 ~ED#ACCUS~ #8    // small portrait
+  WRITE_ASCII 0x3c ~ED#ACCUL~ #8    // large portrait (dialogue window)
   BUT_ONLY
 
 // -----------------------------------------------------------------------------

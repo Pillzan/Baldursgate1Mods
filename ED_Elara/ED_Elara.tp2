@@ -15,6 +15,9 @@
 //   bandit lieutenant), ED#HASKA.CRE  his archers, ED#HASKM.CRE  his
 //   swordsmen, ED#HASKM.BCS  their shared script (archers and swordsmen),
 //   ED#SEVEN.ITM  The Seven Names (an amulet), plus the quest scenes in ED#ELARJ.DLG
+//   With Siege of Dragonspear merged (lib/sod.tpa): rejoin in SoD's Ducal
+//   Palace (BD0101) or the camps of the march (BD7100, BD3000), and SoD
+//   dismissal in ED#ELARP
 //
 // Component 1, BG2:EE SoA (Paladin level 9; lib/bg2.tpa, bg2/):
 //   ED#E2.CRE     creature          ED#E2.DLG     first meeting / reunion
@@ -38,14 +41,40 @@
 //   ED#COLLM.BCS  their shared script, ED#BULW3.ITM  The Awakened Bulwark of
 //   Elturel (Large Shield +3), ED#COLLI.ITM  The Morning Sunburst (an amulet)
 //
+// Component 3, EET (v0.6.0): the BG1 Elara, her SoD part, the SoA Elara and the
+// ToB Elara in one install (GAME_IS eet; refused if EET_end is installed). It is
+// components 0, 1 and 2 in one, compiled with the EET values
+// of lib/platform.tpa (script name ED#ELARA throughout), plus lib/eet.tpa for
+// the NPC tables (BGDIALOG, BDDIALOG, PDIALOG, 25DIALOG and their banter
+// tables). Install it before EET_end. On EET it also patches SoD's arrest
+// cutscene BDCUT61.BCS and EET's SoD-to-SoA script K#TELBGT.BCS, and AR0903's
+// spawn moves her from SoD instead of creating her (bg2/baf/eet_*.baf).
+//
+// Version v0.6.0 added component 3 and the SoD part of component 0. Component 3
+// installs only on EET and must be installed before EET_end. For crossmod
+// authors: CROSSMOD.md.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
-// Patched vanilla resources, all in place and restored on uninstall:
+// Quest NPC portraits (large/medium/small BMPs, written into each CRE's small
+// 0x34 and large 0x3c portrait fields; the large one shows in the EE dialogue
+// window), copied by the component that builds the creature:
+//   ED#HASKL/M/S  Corvin Hask (ED#HASK; components 0 and 3, lib/bg1_quest.tpa)
+//   ED#ACCUL/M/S  Ser Aldric Vane (ED#ACCU, components 1 and 3, lib/bg2.tpa;
+//                 also ED#ACCT in ToB, components 2 and 3, lib/tob.tpa)
+//   ED#VARRL/M/S  Ammon Varrel (ED#VARR; components 1 and 3, lib/bg2_caravan.tpa)
+//   ED#COLLL/M/S  Ishaq yn Dalaar (ED#COLL; components 2 and 3,
+//                 lib/tob_collector.tpa)
+//
+// Patched vanilla resources, all in place and restored on uninstall (lists:
+// tools/tests/bg1-files.txt, sod-files.txt, eet-files.txt):
 //   BG:EE:  PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2304.BCS,
 //           created, since vanilla has none), the caravan's area scripts
 //           (AR1900.BCS, AR2400.BCS), seven companion banter files
 //           and eight vanilla dialogues (one interjection each).
+//           With SoD: BDDIALOG.2DA, BD0101.BCS, BD7100.BCS and BD3000.BCS;
+//           BDBANTER.2DA is created (BG:EE names it for SoD but has none).
 //   BG2:EE: PDIALOG.2DA, INTERDIA.2DA, AR0903.BCS, HPRELATE.DLG, KELDORJ.DLG,
 //           the warehouse script (AR0318.BCS, created, since vanilla has
 //           none), the Docks script (AR0300.BCS: a map note), eight companion banter files and eight vanilla dialogues
@@ -53,12 +82,23 @@
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
 //           AR6200.BCS, AR6000.BCS (Abazigal's Lair), BKELDO25.DLG,
 //           BIMOEN25.DLG, and component 1's ED#E2.BCS.
+//   SoD (component 0 with SoD merged, v0.6.0; also in component 3): BD0101.BCS,
+//           BD3000.BCS, BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA (created on BG:EE),
+//           BDCORWIB.DLG and BDGLINTB.DLG (created) and eight SoD dialogues:
+//           BDBENCE, BDCAELAR, BDCORWIJ, BDHEPHER, BDLIIA, BDMKHIIJ, BDSTONEH,
+//           BDVOGHIJ.
+//   EET (component 3, v0.6.0): the BG1 resources under EET's names (BG1900.BCS,
+//           BG2304.BCS, BG2400.BCS, BGDIALOG.2DA, BGBANTER.2DA, NEB_.DLG,
+//           TAZOK_.DLG, BEDWIN_.DLG, BMINSC_.DLG and so on), the NPC tables
+//           25DIALOG.2DA and 25BANTER.2DA, BDCUT61.BCS (the SoD arrest) and
+//           K#TELBGT.BCS (SoD to SoA), in addition to the SoD, SoA and ToB
+//           files above.
 // All added text is text only: no sounds are added.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.5.0~
+VERSION ~v0.6.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
@@ -82,6 +122,8 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg1_banters.tra~
   ~ED_Elara/tra/english/bg1_interjections.tra~
   ~ED_Elara/tra/english/bg1_quest.tra~
+  ~ED_Elara/tra/english/sod.tra~
+  ~ED_Elara/tra/english/bg2_eet.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1
@@ -89,13 +131,18 @@ DESIGNATED 0
 LABEL ~ED_Elara_Core~
 REQUIRE_PREDICATE GAME_IS ~bgee~ @2
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#ELARA~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~ED_Elara/lib/shared.tpa~
 
 LAF ED_DAWN_ITEM END
 
 INCLUDE ~ED_Elara/lib/bg1.tpa~
 INCLUDE ~ED_Elara/lib/bg1_quest.tpa~
+// Siege of Dragonspear, when merged into BG:EE: rejoin and dismissal.
+ACTION_IF ed_sod BEGIN
+  INCLUDE ~ED_Elara/lib/sod.tpa~
+END
 
 // -----------------------------------------------------------------------------
 BEGIN @30
@@ -103,10 +150,11 @@ DESIGNATED 1
 LABEL ~ED_Elara_SoA~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#E2~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~ED_Elara/lib/shared.tpa~
 
-LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#E2~ END
+LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = EVAL ~%ed_dv%~ END
 
 INCLUDE ~ED_Elara/lib/bg2.tpa~
 INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
@@ -118,6 +166,37 @@ LABEL ~ED_Elara_ToB~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 REQUIRE_COMPONENT ~ED_Elara/ED_Elara.tp2~ 1 @33
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#E2~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 
 INCLUDE ~ED_Elara/lib/tob.tpa~
+
+// -----------------------------------------------------------------------------
+// Component 3, EET (BG1, SoD, SoA and ToB in one BG2:EE install): the BG1,
+// SoA and ToB code above, compiled with the EET values of lib/platform.tpa
+// (one script name, ED#ELARA, for every game), then lib/eet.tpa for the NPC
+// tables. EET_end must be installed after this component.
+// -----------------------------------------------------------------------------
+BEGIN @34
+DESIGNATED 3
+LABEL ~ED_Elara_EET~
+REQUIRE_PREDICATE GAME_IS ~eet~ @35
+// EET_end must be the last mod: install this component before it.
+REQUIRE_PREDICATE !MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~ @36
+
+OUTER_SPRINT ed_dv ~ED#ELARA~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
+INCLUDE ~ED_Elara/lib/shared.tpa~
+
+LAF ED_DAWN_ITEM STR_VAR owner = ~ED#ELARA~ END
+LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#ELARA~ END
+
+INCLUDE ~ED_Elara/lib/bg1.tpa~
+INCLUDE ~ED_Elara/lib/bg1_quest.tpa~
+INCLUDE ~ED_Elara/lib/bg2.tpa~
+INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
+INCLUDE ~ED_Elara/lib/tob.tpa~
+// After bg2/tob: her SoD interjections go into ED#E2J on EET (lib/eet.tpa).
+INCLUDE ~ED_Elara/lib/sod.tpa~
+
+INCLUDE ~ED_Elara/lib/eet.tpa~

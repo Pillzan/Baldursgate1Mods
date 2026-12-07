@@ -7,6 +7,9 @@
 @31   = ~This component requires Baldur's Gate II: Enhanced Edition.~
 @32   = ~Elara Dawnshield in Throne of Bhaal (BG2:EE)~
 @33   = ~This component requires "Elara Dawnshield in Shadows of Amn".~
+@34   = ~Elara Dawnshield in the Enhanced Edition Trilogy (EET)~
+@35   = ~This component requires the Enhanced Edition Trilogy (EET).~
+@36   = ~This component must be installed before EET_end. Uninstall EET_end, install this component, then reinstall EET_end.~
 
 // Creature
 @10   = ~Elara~

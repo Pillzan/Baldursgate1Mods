@@ -16,8 +16,8 @@ BEGIN ~ED#E2B~
 
 // --- Keldorn 1: the road and the fourth Tenet (Keldorn opens) ----------------
 // While she is still a paladin (not fallen).
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 !Global("ED#E2Quest","GLOBAL",3)
 Global("ED#E2BKeldorn1","GLOBAL",0)~ THEN ~BKELDOR~ ed_keldorn1
   @2500 DO ~SetGlobal("ED#E2BKeldorn1","GLOBAL",1)~
@@ -50,8 +50,8 @@ EXIT
 // --- Keldorn 3: after the hearing (Keldorn opens) ------------------------------
 // Only if the hearing was held (not ended by Ser Aldric's or the Prelate's
 // death). Won (ED#E2Quest 2) and fallen (3) take different lines.
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 GlobalGT("ED#E2Quest","GLOBAL",1)
 Global("ED#E2AccuDead","GLOBAL",0)
 Global("ED#E2PrelateDead","GLOBAL",0)
@@ -69,8 +69,8 @@ Global("ED#E2BKeldorn3","GLOBAL",0)~ THEN ~BKELDOR~ ed_keldorn3
 EXIT
 
 // --- Jaheira: orders and leashes (Jaheira opens) ------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 Global("ED#E2BJaheira","GLOBAL",0)~ THEN ~BJAHEIR~ ed_jaheira
   @2560 DO ~SetGlobal("ED#E2BJaheira","GLOBAL",1)~
   == ~ED#E2B~ @2561
@@ -96,8 +96,8 @@ Global("ED#E2BMinsc","GLOBAL",0)~ THEN ~ED#E2B~ ed_minsc
 EXIT
 
 // --- Imoen: the same blood (Imoen opens) --------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 Global("ED#E2BImoen","GLOBAL",0)~ THEN ~BIMOEN2~ ed_imoen
   @2600 DO ~SetGlobal("ED#E2BImoen","GLOBAL",1)~
   == ~ED#E2B~ @2601
@@ -126,8 +126,8 @@ EXIT
 
 // --- Anomen: the knighthood (Anomen opens) ------------------------------------
 // Before his test (AnomenIsKnight 0) and while she is still a squire.
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 Global("AnomenIsKnight","GLOBAL",0)
 !Global("ED#E2Quest","GLOBAL",3)
 Global("ED#E2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ ed_anomen
@@ -141,8 +141,8 @@ Global("ED#E2BAnomen","GLOBAL",0)~ THEN ~BANOMEN~ ed_anomen
 EXIT
 
 // --- Viconia: kneeling (Viconia opens) ----------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 Global("ED#E2BViconia","GLOBAL",0)~ THEN ~BVICONI~ ed_viconia
   @2660 DO ~SetGlobal("ED#E2BViconia","GLOBAL",1)~
   == ~ED#E2B~ @2661
@@ -155,8 +155,8 @@ Global("ED#E2BViconia","GLOBAL",0)~ THEN ~BVICONI~ ed_viconia
 EXIT
 
 // --- Edwin: charity (Edwin opens) ---------------------------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
-See("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
+See("%ed_dv%")
 Global("ED#E2BEdwin","GLOBAL",0)~ THEN ~BEDWIN~ ed_edwin
   @2680 DO ~SetGlobal("ED#E2BEdwin","GLOBAL",1)~
   == ~ED#E2B~ @2681

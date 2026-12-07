@@ -29,7 +29,7 @@
 APPEND ~ED#E25J~
 
 IF ~Global("ED#E2TobCar","GLOBAL",1)
-Global("Chapter","GLOBAL",9)~ THEN BEGIN ed_tcl
+Global("Chapter","GLOBAL",%ed_ch_9%)~ THEN BEGIN ed_tcl
   SAY @4602
   IF ~PartyHasItem("ED#BULWK") Global("ED#E2Varrel","GLOBAL",1)~ THEN GOTO ed_tcl_s1
   IF ~PartyHasItem("ED#BULWK") Global("ED#E2Varrel","GLOBAL",2)~ THEN GOTO ed_tcl_s2

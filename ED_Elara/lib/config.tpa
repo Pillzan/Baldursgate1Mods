@@ -78,3 +78,66 @@ OUTER_SET    ed_bg2_quest_delay = 300
 // Real-time seconds between Elara's ToB talks. ToB is shorter than SoA, so the
 // delay is shorter too. 1800 = 30 minutes.
 OUTER_SET    ed_tob_talk_delay = 1800
+
+// -----------------------------------------------------------------------------
+// Siege of Dragonspear (component 0 on BG:EE with SoD, and component 3 on EET;
+// lib/sod.tpa)
+// -----------------------------------------------------------------------------
+// Both points were checked against the area's search map (BDxxxxSR.BMP: no
+// impassable cell within 4 cells, 64x48 px), its actors, regions, entrances,
+// doors and containers, and a flood fill from the entrance (path exists).
+
+// Where she waits for the party in SoD's Baldur's Gate (chapter 7, before the
+// march north): the Ducal Palace ground floor (BD0101), where vanilla SoD
+// places the returning BG1 companions (Safana [904.645], Dynaheir [595.645],
+// Minsc [620.680], Viconia [550.800]), north of them. Besides the ARE actors,
+// check the creatures and points of the area's scripts here: BD0101.BCS creates
+// a block of 15 Flaming Fist soldiers [465.995]-[865.1095] on first entry, which
+// march south (BDFISTEX, BDCUT08). Nearest ARE actor 93 px (Flaming Fist
+// Sergeant), Rayphus 95 px, nearest scripted point 104 px (Corwin's saved spot
+// [840.555]), nearest companion spot 165 px (Dynaheir), soldier block 435 px;
+// the only travel region TranBD0102 [776.135-938.342], entrance ExitBD0102
+// [844.433] 167 px away; no doors or containers. A former companion who is not
+// in the party is moved here when the party first enters this area in SoD.
+OUTER_SPRINT ed_sod_area      ~BD0101~
+OUTER_SET    ed_sod_x         = 736
+OUTER_SET    ed_sod_y         = 560
+OUTER_SET    ed_sod_face      = 8      // 8 = N (DIR.IDS)
+
+// The camps of the march, as SoD's bd_npc_camp_chapter names them (BDPARTY
+// sends the vanilla companions to the current one): 2 = Coast Way Crossing
+// (BD1000, chapter 8), 3 = Troll Claw Woods (BD7100, chapter 9), 4 = the
+// coalition camp (BD3000, chapters 10-12). A dismissed Elara can be sent to
+// the current one. Each point lies inside the area's ff_camp region, at least
+// 250 px from every entrance and 200 px from travel regions.
+
+// Coast Way Crossing (BD1000): north of the vanilla companion spots (nearest
+// [495.3205], 183 px). Nearest ARE actor 259 px (a Flaming Fist Mercenary),
+// container Container009 [509.3220] 202 px, nearest entrance ExitSW
+// [373.3705] 558 px; the only travel region Tranbd1100 is across the map; no
+// doors. Reachable from ExitSW.
+OUTER_SPRINT ed_sod_camp2_area ~BD1000~
+OUTER_SET    ed_sod_camp2_x    = 320
+OUTER_SET    ed_sod_camp2_y    = 3150
+OUTER_SET    ed_sod_camp2_face = 0     // 0 = S (DIR.IDS)
+
+// Troll Claw Woods (BD7100): east of the vanilla companion spots (nearest
+// [775.3530], 161 px). Nearest ARE actor 170 px (Bence Duncan), container
+// Container003 [545.3616] 327 px, nearest entrance ExitSW [458.3511] 333 px;
+// the travel region TransBD7110 is far north; no doors. Reachable from ExitSW.
+OUTER_SPRINT ed_sod_camp3_area ~BD7100~
+OUTER_SET    ed_sod_camp3_x    = 760
+OUTER_SET    ed_sod_camp3_y    = 3370
+OUTER_SET    ed_sod_camp3_face = 0     // 0 = S (DIR.IDS)
+
+// The coalition camp (BD3000), inside the
+// ff_camp region [0.1-2559.1918] that SoD's camp checks use, 47 px south of the
+// Central_lane region. Nearest ARE actor 182 px (a camp follower), nearest
+// vanilla camp spots 209 px [1509.1490] and 222 px [1385.1685], container
+// Container005 [1240.1213] 274 px, entrance ExitN [1520.104] 1393 px; doors
+// Door01-Door03 have empty bounding boxes. Also the fallback rejoin point
+// (chapters 10-12) if she was never placed in Baldur's Gate.
+OUTER_SPRINT ed_sod_camp_area ~BD3000~
+OUTER_SET    ed_sod_camp_x    = 1300
+OUTER_SET    ed_sod_camp_y    = 1480
+OUTER_SET    ed_sod_camp_face = 0      // 0 = S (DIR.IDS)

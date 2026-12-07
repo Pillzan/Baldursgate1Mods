@@ -31,7 +31,7 @@ Global("ED#E2TJaheira","GLOBAL",0)~ THEN ~ED#E25B~ ed_jaheira
 EXIT
 
 // --- Keldorn: the order's verdict (Keldorn opens; after the verdict talk) ----
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
 Global("ED#E2Verdict","GLOBAL",2)
 Global("ED#E2TKeldorn","GLOBAL",0)~ THEN ~BKELDO25~ ed_keldorn_tob
   @4520 DO ~SetGlobal("ED#E2TKeldorn","GLOBAL",1)~
@@ -42,7 +42,7 @@ Global("ED#E2TKeldorn","GLOBAL",0)~ THEN ~BKELDO25~ ed_keldorn_tob
 EXIT
 
 // --- Imoen: the sister who asked first (Imoen opens) -------------------------
-CHAIN IF ~IsValidForPartyDialogue("ED#E2")
+CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
 Global("ED#E2TImoen","GLOBAL",0)~ THEN ~BIMOEN25~ ed_imoen_tob
   @4530 DO ~SetGlobal("ED#E2TImoen","GLOBAL",1)~
   == ~ED#E25B~ @4531

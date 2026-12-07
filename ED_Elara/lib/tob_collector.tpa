@@ -66,6 +66,13 @@ DEFINE_PATCH_MACRO ~ed_coll_no_removal~ BEGIN
   END
 END
 
+// The collector's portraits (tools/make_portraits.py): small ED#COLLS in the CRE's
+// small portrait field, large ED#COLLL in the large one (character record and
+// the EE dialogue window); ED#COLLM is copied for completeness.
+COPY ~ED_Elara/portraits/ED#COLLL.bmp~ ~override/ED#COLLL.BMP~
+     ~ED_Elara/portraits/ED#COLLM.bmp~ ~override/ED#COLLM.BMP~
+     ~ED_Elara/portraits/ED#COLLS.bmp~ ~override/ED#COLLS.BMP~
+
 COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   SAY NAME1 @4630
   SAY NAME2 @4630
@@ -90,6 +97,8 @@ COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#COLL~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#COLL~ #8    // dialogue
+  WRITE_ASCII 0x34 ~ED#COLLS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~ED#COLLL~ #8   // large portrait (dialogue window)
   LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   // His own gear (TOBPAR01's) is undroppable (item flag bit 3), so a kill
   // earns no more than mercy. ED#COLLI, added further down, stays droppable.
@@ -375,12 +384,13 @@ CREATE SPL ~ED#COLLS~
   WRITE_BYTE  0xdc 100
 
 COPY ~ED_Elara/tob/baf/coll.baf~  ~override/ED#COLL.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/tob/baf/collm.baf~ ~override/ED#COLLM.BCS~
   COMPILE_BAF_TO_BCS
 
 // His dialogue (needs ED#E25J, created in lib/tob.tpa).
-COMPILE ~ED_Elara/tob/dlg/collector.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector.d~
 
 // Act 3, the close (ED#E25J): XP, the Awakened Bulwark, the hoard item, the
 // journal closed, ED#E2TobCar 3. Started by tob/baf/ED#E225.baf.
@@ -396,9 +406,10 @@ ACTION_IF (~%ed_lair_script%~ STRING_EQUAL ~~) BEGIN
   FAIL ~AR6000.ARE has no area script name.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_lair_script%.BCS~) BEGIN
-  EXTEND_TOP ~%ed_lair_script%.BCS~ ~ED_Elara/tob/baf/ar6000.baf~
+  EXTEND_TOP ~%ed_lair_script%.BCS~ ~ED_Elara/tob/baf/ar6000.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   COPY ~ED_Elara/tob/baf/ar6000.baf~ ~override/%ed_lair_script%.BCS~
+    EVALUATE_BUFFER
     COMPILE_BAF_TO_BCS
 END
 

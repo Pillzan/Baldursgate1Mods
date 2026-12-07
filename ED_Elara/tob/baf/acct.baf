@@ -7,7 +7,7 @@
 IF
   OR(2)
     Global("ED#E2Aldric","GLOBAL",0)
-    !InMyArea("ED#E2")
+    !InMyArea("%ed_dv%")
   !Allegiance(Myself,ENEMY)
 THEN
   RESPONSE #100
@@ -28,8 +28,8 @@ END
 IF
   Global("ED#E2Aldric","GLOBAL",1)
   See(Player1)
-  InParty("ED#E2")
-  IsValidForPartyDialogue("ED#E2")
+  InParty("%ed_dv%")
+  IsValidForPartyDialogue("%ed_dv%")
   CombatCounter(0)
 THEN
   RESPONSE #100

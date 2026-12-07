@@ -12,7 +12,15 @@
 //   ED#BULWK.ITM        the Bulwark of Elturel, given by her close
 // Text: bg2_caravan.tra.
 
-COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+// On EET bg2/dlg/caravan_eet.d replaces the opener's Hask question with
+// BG1's answer (ED#E1Hask); it uses caravan.d's state labels, so both are
+// compiled together.
+ACTION_IF ed_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+                          ~ED_Elara/bg2/dlg/caravan_eet.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+END
 
 // -----------------------------------------------------------------------------
 // Ammon Varrel and his men, copies of vanilla creatures with their own name,
@@ -22,6 +30,13 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
 // Varrel: AMSMUG01 (the Docks smuggler: human thief, Long Sword +1, leather
 // armour) made a level 7 thief. Neutral until his dialogue.
 // THAC0 17; saves SAVEROG.2DA at level 7 (12/12/11/15/13).
+// Varrel's portraits (tools/make_portraits.py): small ED#VARRS in the CRE's
+// small portrait field, large ED#VARRL in the large one (character record and
+// the EE dialogue window); ED#VARRM is copied for completeness.
+COPY ~ED_Elara/portraits/ED#VARRL.bmp~ ~override/ED#VARRL.BMP~
+     ~ED_Elara/portraits/ED#VARRM.bmp~ ~override/ED#VARRM.BMP~
+     ~ED_Elara/portraits/ED#VARRS.bmp~ ~override/ED#VARRS.BMP~
+
 COPY_EXISTING ~AMSMUG01.CRE~ ~override/ED#VARR.CRE~
   SAY NAME1 @3400
   SAY NAME2 @3400
@@ -45,6 +60,8 @@ COPY_EXISTING ~AMSMUG01.CRE~ ~override/ED#VARR.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#VARR~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#VARR~ #8    // dialogue
+  WRITE_ASCII 0x34 ~ED#VARRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~ED#VARRL~ #8   // large portrait (dialogue window)
   BUT_ONLY
 
 // His men: four fighters and a mage, created neutral (bg2/baf/varrelm.baf).
@@ -107,12 +124,13 @@ COPY_EXISTING ~MAGE8A.CRE~ ~override/ED#VARRW.CRE~
   BUT_ONLY
 
 COPY ~ED_Elara/bg2/baf/varrel.baf~  ~override/ED#VARR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/varrelm.baf~ ~override/ED#VARRM.BCS~
   COMPILE_BAF_TO_BCS
 
 // His dialogue (needs ED#E2J, compiled in lib/bg2.tpa).
-COMPILE ~ED_Elara/bg2/dlg/varrel.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/varrel.d~
 
 // The warehouse (AR0318, Docks): Varrel and his men are created by the area's
 // own script, as named in the ARE header (vanilla AR0318 names ar0318 but
@@ -124,9 +142,10 @@ ACTION_IF (~%ed_warehouse_script%~ STRING_EQUAL ~~) BEGIN
   FAIL ~AR0318.ARE has no area script name.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_warehouse_script%.BCS~) BEGIN
-  EXTEND_TOP ~%ed_warehouse_script%.BCS~ ~ED_Elara/bg2/baf/warehouse.baf~
+  EXTEND_TOP ~%ed_warehouse_script%.BCS~ ~ED_Elara/bg2/baf/warehouse.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   COPY ~ED_Elara/bg2/baf/warehouse.baf~ ~override/%ed_warehouse_script%.BCS~
+    EVALUATE_BUFFER
     COMPILE_BAF_TO_BCS
 END
 
@@ -195,7 +214,7 @@ COPY_EXISTING ~SHLD05.ITM~ ~override/ED#BULWK.ITM~
     parameter2 = 11              // actor's script name, held in resource
     power = 1
     special = RESOLVE_STR_REF(@3472)
-  STR_VAR resource = ~ED#E2~
+  STR_VAR resource = EVAL ~%ed_dv%~
   END
   // Once per day: Remove Fear on the party. A magical item ability used from
   // the equipment slot, aimed at the bearer, with one charge that recharges

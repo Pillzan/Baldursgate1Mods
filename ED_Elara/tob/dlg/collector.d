@@ -19,16 +19,16 @@
 // describes no living men. While a fight remains, the outcome updates the
 // journal entry "The Collector" with what is left to do. The rewards (shield,
 // hoard item) come only from Elara's close in ED#E25J. Every line of Elara's
-// here needs IsValidForPartyDialogue("ED#E2").
+// here needs IsValidForPartyDialogue("%ed_dv%").
 
 BEGIN ~ED#COLL~
 
 // --- Opening: the shield in the party, he wants to buy it --------------------
 CHAIN IF ~Global("ED#E2Coll","GLOBAL",0)
-IsValidForPartyDialogue("ED#E2")
+IsValidForPartyDialogue("%ed_dv%")
 PartyHasItem("ED#BULWK")~ THEN ~ED#COLL~ c_open_buy
   @4640
-  == ~ED#E25J~ IF ~IsValidForPartyDialogue("ED#E2")~ THEN @4641
+  == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @4641
   == ~ED#COLL~ @4642
 END
   IF ~~ THEN REPLY @4647 EXTERN ~ED#COLL~ c_buy
@@ -36,10 +36,10 @@ END
 
 // --- Opening: the shield in his baggage, he offers to sell it back -----------
 CHAIN IF ~Global("ED#E2Coll","GLOBAL",0)
-IsValidForPartyDialogue("ED#E2")
+IsValidForPartyDialogue("%ed_dv%")
 !PartyHasItem("ED#BULWK")~ THEN ~ED#COLL~ c_open_sell
   @4643
-  == ~ED#E25J~ IF ~IsValidForPartyDialogue("ED#E2")~ THEN @4644
+  == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @4644
   == ~ED#COLL~ @4645
 END
   IF ~~ THEN REPLY @4647 EXTERN ~ED#COLL~ c_sell
@@ -79,7 +79,7 @@ APPEND ~ED#COLL~
 
 // Opening when Elara cannot talk (the player clicks him without her).
 IF ~Global("ED#E2Coll","GLOBAL",0)
-!IsValidForPartyDialogue("ED#E2")~ THEN BEGIN c_open_alone
+!IsValidForPartyDialogue("%ed_dv%")~ THEN BEGIN c_open_alone
   SAY @4646
   IF ~PartyHasItem("ED#BULWK")~ THEN REPLY @4647 GOTO c_buy
   IF ~PartyHasItem("ED#BULWK")~ THEN REPLY @4648 GOTO c_buy
@@ -91,22 +91,22 @@ END
 // both offer states).
 IF ~~ THEN BEGIN c_buy
   SAY @4650 = @4651
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",1)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel1
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",2)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel2
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",3)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel3
-  IF ~IsValidForPartyDialogue("ED#E2") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_hask
-  IF ~IsValidForPartyDialogue("ED#E2") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) !GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_none
-  IF ~!IsValidForPartyDialogue("ED#E2")~ THEN GOTO c_choice
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",1)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel1
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",2)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel2
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",3)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel3
+  IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_hask
+  IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) !GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_none
+  IF ~!IsValidForPartyDialogue("%ed_dv%")~ THEN GOTO c_choice
 END
 
 IF ~~ THEN BEGIN c_sell
   SAY @4652 = @4653
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",1)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel1
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",2)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel2
-  IF ~IsValidForPartyDialogue("ED#E2") Global("ED#E2Varrel","GLOBAL",3)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel3
-  IF ~IsValidForPartyDialogue("ED#E2") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_hask
-  IF ~IsValidForPartyDialogue("ED#E2") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) !GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_none
-  IF ~!IsValidForPartyDialogue("ED#E2")~ THEN GOTO c_choice
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",1)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel1
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",2)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel2
+  IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Varrel","GLOBAL",3)~ THEN EXTERN ~ED#E25J~ ed_cl_varrel3
+  IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_hask
+  IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Varrel","GLOBAL",1) !Global("ED#E2Varrel","GLOBAL",2) !Global("ED#E2Varrel","GLOBAL",3) !GlobalGT("ED#E2Hask","GLOBAL",0)~ THEN EXTERN ~ED#E25J~ ed_cl_none
+  IF ~!IsValidForPartyDialogue("%ed_dv%")~ THEN GOTO c_choice
 END
 
 // The choice: every reply sets ED#E2Coll; each outcome has a band-alive and a
@@ -117,10 +117,10 @@ IF ~~ THEN BEGIN c_choice
   IF ~NumDeadGT("ED#COLLM",5)~ THEN REPLY @4663 DO ~SetGlobal("ED#E2Coll","GLOBAL",1)~ GOTO c_kill_nomen
   IF ~!NumDeadGT("ED#COLLM",5)~ THEN REPLY @4664 DO ~SetGlobal("ED#E2Coll","GLOBAL",2)~ GOTO c_temple
   IF ~NumDeadGT("ED#COLLM",5)~ THEN REPLY @4664 DO ~SetGlobal("ED#E2Coll","GLOBAL",2)~ GOTO c_temple_nomen
-  IF ~IsValidForPartyDialogue("ED#E2") !NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ EXTERN ~ED#E25J~ ed_cl_spare
-  IF ~IsValidForPartyDialogue("ED#E2") NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ EXTERN ~ED#E25J~ ed_cl_spare_nomen
-  IF ~!IsValidForPartyDialogue("ED#E2") !NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ GOTO c_spare
-  IF ~!IsValidForPartyDialogue("ED#E2") NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ GOTO c_spare_nomen
+  IF ~IsValidForPartyDialogue("%ed_dv%") !NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ EXTERN ~ED#E25J~ ed_cl_spare
+  IF ~IsValidForPartyDialogue("%ed_dv%") NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ EXTERN ~ED#E25J~ ed_cl_spare_nomen
+  IF ~!IsValidForPartyDialogue("%ed_dv%") !NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ GOTO c_spare
+  IF ~!IsValidForPartyDialogue("%ed_dv%") NumDeadGT("ED#COLLM",5)~ THEN REPLY @4665 DO ~SetGlobal("ED#E2Coll","GLOBAL",3)~ GOTO c_spare_nomen
 END
 
 // --- The outcomes while his band lives: a fight remains ----------------------

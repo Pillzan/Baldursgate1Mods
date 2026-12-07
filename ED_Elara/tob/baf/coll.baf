@@ -135,7 +135,7 @@ IF
   Global("ED#E2Coll","GLOBAL",0)
   Allegiance(Myself,NEUTRAL)
   See([PC])
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
 THEN

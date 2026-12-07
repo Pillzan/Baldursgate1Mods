@@ -19,6 +19,10 @@
 //   4 she found him alone                             (ED#E2Reunion not 1)
 // In every case she knows that a man in Amn paid for the ambush.
 // Every branch is chosen by mutually exclusive triggers.
+//
+// On EET BG1's ED#E1Hask is known in SoA: bg2/dlg/caravan_eet.d adds an opener
+// with a lower WEIGHT that takes ED#E2Hask from it and never asks (ed_c1 and
+// ed_c1_ask do not run there).
 
 APPEND ~ED#E2J~
 
@@ -145,7 +149,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",1) Dead("ED#
   IF ~~ THEN REPLY @3303 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
 END
 
 IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2) NumDeadGT("ED#VARRM",4)~ THEN BEGIN ed_c4_guard
@@ -153,7 +157,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2) NumDeadGT
   IF ~~ THEN REPLY @3304 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3293 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3293 GOTO ed_c4_shield
 END
 
 IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",3)~ THEN BEGIN ed_c4_spare
@@ -161,7 +165,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",3)~ THEN BEG
   IF ~~ THEN REPLY @3305 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3294 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3294 GOTO ed_c4_shield
 END
 
 IF ~~ THEN BEGIN ed_c4_shield
@@ -171,7 +175,10 @@ END
 
 // --- Last talk: the seven names (ED#E2Caravan 7) ----------------------------
 // After the warehouse encounter (6, set by its close). Ends the track (8).
-IF ~Global("ED#E2Caravan","GLOBAL",7)~ THEN BEGIN ed_c7
+// On EET SoA only (ed_soa_only, lib/platform.tpa; empty on BG2:EE): EET_end
+// makes ED#E2J her ToB join file too, and ToB's own names talk
+// (tob/dlg/caravan_tob.d) uses the same value 7 and restarts the ToB timer.
+IF ~Global("ED#E2Caravan","GLOBAL",7)%ed_soa_only%~ THEN BEGIN ed_c7
   SAY @3260
   IF ~~ THEN REPLY @3261 GOTO ed_c7_names
   IF ~~ THEN REPLY @3262 GOTO ed_c7_sure

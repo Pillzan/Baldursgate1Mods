@@ -1,0 +1,70 @@
+// Siege of Dragonspear: reunion and dismissal (ED#ELARP; bg1/dlg/sod.d). Text only.
+// The dismissal states reuse @130-@136 of bg1_elara.tra.
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@700 = ~<CHARNAME>. Torm be thanked, you are well. When I heard you were still in the thick of it, I came to find you. If you have need of a sword at your side again, mine is yours.~
+@701 = ~It is good to see you, Elara. Join me again.~
+@702 = ~Not yet. Wait for me here.~
+@703 = ~Then I shall wait. Seek me out when you are ready.~
+
+// --- Dismissal in SoD ---
+@710 = ~Yes. Go to the Ducal Palace and wait for me there.~
+@711 = ~The palace, then. I shall wait there until you return. May Torm watch over you.~
+@712 = ~Yes. Go back to the camp and wait for me there.~
+@713 = ~The camp, then. I shall wait for you there. Be careful on the road, <CHARNAME>.~
+// Dismissed in chapter 12 in an area that closes behind the party (sod.d ed_sod_dismissed_closed): she refuses and stays.
+@714 = ~Leave you? Not here, <CHARNAME>, where there is no road back. I stay with you.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@720 = ~They mean to take you from us, and I cannot follow where you are going. I will not abandon you, <CHARNAME>. I will go south and find what help I can. Torm keep you until we meet again.~
+
+// --- SoD banters (bg1/dlg/sod_banters.d) ---
+// Corwin opens (BDCORWIB): fathers and daughters
+@800 = ~Dawnshield. You keep watch like a soldier, not a temple knight. Who trained you?~
+@801 = ~My father's forge, first, Captain. A hammer teaches patience. The knights of Torm taught me the rest, and the road north taught me what they left out.~
+@802 = ~The road does that. I've a daughter in Baldur's Gate. Rohma. Every mile north, I wonder whether I should have stayed with her.~
+@803 = ~You march so that she need not. My father said much the same when I took my vows. I did not understand him until I stood where you stand now.~
+@804 = ~Hm. Don't let the Fist hear you talking sense. They'll make you a sergeant.~
+
+// Glint opens (BDGLINTB): armour
+@810 = ~Lady Elara, I've been meaning to ask. Does all that plate ever itch? Because I would itch. I would itch terribly. I itch just thinking about it.~
+@811 = ~Every hour of every day, Glint. Torm teaches endurance. Wool under steel teaches it faster.~
+@812 = ~Ha! And here I thought paladins didn't joke. Baravar would like you. He likes anyone who can tell the truth with a straight face.~
+@813 = ~Then we would get along, he and I. Though I suspect he would steal one of my gauntlets to prove a point.~
+@814 = ~Only the left one. He's not a monster.~
+
+// Elara opens with Voghiln: the song
+@820 = ~Voghiln, you sang until the sentries begged for mercy last night. Do you never tire?~
+@821 = ~Tire? Voghiln? Ha! A song is like mead, little paladin. The more you pour, the more there is! I shall compose one for you. "Elara of the Shining Shield"!~
+@822 = ~Please do not. Torm would forgive me. The sentries would not.~
+@823 = ~Too late, it is already in my head! The first verse rhymes "Dawnshield" with "brawn-field". It is magnificent.~
+@824 = ~...Torm, grant me patience.~
+
+// Elara opens with M'Khiin: the stares
+@830 = ~M'Khiin, the soldiers in camp stare at you as you pass. I am sorry for it.~
+@831 = ~Stare is fine. Stare is not stab. M'Khiin only counts the ones who stab.~
+@832 = ~If any of them try, they will have to go through me first. That is a promise.~
+@833 = ~Paladin promise. Hm. M'Khiin has heard of those. Not sure they work on goblins.~
+@834 = ~Mine do.~
+
+// Elara opens with Corwin: the crusaders
+@840 = ~Captain, the crusaders we fought today were farmers a season ago. Some of them were praying as they fell.~
+@841 = ~I know. I've stopped looking at their faces. It's the only way I know to keep going.~
+@842 = ~Look at them, Captain. Torm asks that of me, and I ask it of you. If we stop seeing them, we become what Caelar's followers believe we are.~
+@843 = ~...You're a hard woman to argue with, Dawnshield.~
+@844 = ~So my father always said.~
+
+// --- SoD interjections (bg1/dlg/sod_interjections.d; spoken from ED#ELARJ on
+// BG:EE with SoD, from ED#E2J on EET: ed_sod_join, lib/platform.tpa) ---
+// BDLIIA 9 - the dukes' briefing in the Ducal Palace
+@850 = ~(Elara bows to the dukes.) Your Graces. I am Elara Dawnshield, of Torm. I have walked the road with <CHARNAME>, and I stand with <PRO_HIMHER> still. Whatever you ask of <PRO_HIMHER>, you ask of me.~
+// BDBENCE 32 - Boareskyr Bridge, after Bridgefort
+@851 = ~Bridgefort held because people we will never meet chose to stand. Let us cross this bridge worthy of them, <CHARNAME>.~
+// BDSTONEH 16 - the coalition camp: the symbol burned on Boareskyr Bridge
+@852 = ~I have travelled with <CHARNAME>, General. I know what <PRO_HESHE> is, and what <PRO_HESHE> is not. Whatever burned on that bridge was not of <PRO_HISHER> making.~
+// BDCAELAR 46 - Caelar's parley before Dragonspear Castle
+@853 = ~(Elara speaks quietly, but her voice carries.) I believe you mean it, Caelar. That is what frightens me. Good intentions have dug more graves on this road than any army of devils.~
+// BDHEPHER 16 - Hephernaan opens the portal to Avernus
+@854 = ~Torm, give me strength... <CHARNAME>, stay close to me! Whatever comes through that gate will have to pass my shield first.~
+// BDBENCE 68 - the arrest for Skie's murder
+@855 = ~Corporal, <CHARNAME> did not murder that girl. I will swear it before any court in Baldur's Gate, and before Torm himself.~

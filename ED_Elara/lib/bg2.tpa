@@ -17,7 +17,14 @@
 COMPILE ~ED_Elara/bg2/baf/ED#E2D.baf~
 
 // Order matters: ED#E2.d creates ED#E2J, which later files append to.
-COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/ED#E2.d~
+// On EET bg2/dlg/eet_reunion.d adds the reunion after SoD to ED#E2; it is
+// compiled together with ED#E2.d because it uses that file's state labels.
+ACTION_IF ed_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/ED#E2.d~
+                          ~ED_Elara/bg2/dlg/eet_reunion.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/ED#E2.d~
+END
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
 // The order's hearing: creates ED#MSGR and ED#ACCU, appends states to ED#E2J,
 // HPRELATE and KELDORJ (vanilla states are left untouched).
@@ -26,13 +33,15 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
 // Banters: creates ED#E2B and appends CHAIN states to the companions' banter
 // files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
-COMPILE ~ED_Elara/bg2/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters.d~
 // Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
 // target state gains one transition into them.
-COMPILE ~ED_Elara/bg2/dlg/interjections.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
 // Override script: schedules the friendship, romance and aftermath talks.
@@ -133,7 +142,7 @@ CREATE CRE ~ED#E2~
   WRITE_BYTE  0x273 6           // CLASS: PALADIN
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
   WRITE_BYTE  0x27b 0x11        // ALIGNMENT: LAWFUL_GOOD
-  WRITE_ASCII 0x280 ~ED#E2~ #32    // script name / death variable
+  WRITE_ASCIIE 0x280 ~%ed_dv%~ #32   // script name / death variable (E: evaluated)
   WRITE_ASCII 0x2cc ~ED#E2~ #8     // dialogue
 
   // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id).
@@ -180,6 +189,14 @@ COPY_EXISTING ~HMELVIN.CRE~ ~override/ED#MSGR.CRE~   // Page Tomas
   WRITE_ASCII 0x2cc ~ED#MSGR~ #8     // dialogue
   BUT_ONLY
 
+// Ser Aldric's portraits (tools/make_portraits.py): small ED#ACCUS in the CRE's
+// small portrait field, large ED#ACCUL in the large one (character record and
+// the EE dialogue window); ED#ACCUM is copied for completeness. ED#ACCT (ToB)
+// shares them.
+COPY ~ED_Elara/portraits/ED#ACCUL.bmp~ ~override/ED#ACCUL.BMP~
+     ~ED_Elara/portraits/ED#ACCUM.bmp~ ~override/ED#ACCUM.BMP~
+     ~ED_Elara/portraits/ED#ACCUS.bmp~ ~override/ED#ACCUS.BMP~
+
 COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
   SAY NAME1 @1316
   SAY NAME2 @1316
@@ -192,6 +209,8 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#ACCU~ #32    // script name / death variable
   WRITE_ASCII 0x2cc ~ED#ACCU~ #8     // dialogue
+  WRITE_ASCII 0x34 ~ED#ACCUS~ #8    // small portrait
+  WRITE_ASCII 0x3c ~ED#ACCUL~ #8    // large portrait (dialogue window)
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
@@ -199,12 +218,15 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~ED#E2        ED#E2P             ED#E2J            ED#E2D~
-  UNLESS ~^ED#E2[ %TAB%]~
+// On EET, lib/eet.tpa adds every table row instead.
+ACTION_IF NOT ed_eet BEGIN
+  APPEND ~PDIALOG.2DA~ ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D~
+    UNLESS ~^%ed_dv%[ %TAB%]~
 
-// Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~ED#E2      ED#E2B~
-  UNLESS ~^ED#E2[ %TAB%]~
+  // Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
+  APPEND ~INTERDIA.2DA~ ~%ed_dv%      ED#E2B~
+    UNLESS ~^%ed_dv%[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by ED#E2Spawned)
@@ -212,6 +234,14 @@ APPEND ~INTERDIA.2DA~ ~ED#E2      ED#E2B~
 // The block goes on top of the area's own script, as named in the ARE header
 // (vanilla AR0903.BCS exists); if the script is missing it is created from the
 // spawn block alone, as in lib/bg1.tpa.
+// On EET bg2/baf/eet_spawn.baf is used instead: it moves the creature she was
+// in BG1 and SoD here if she has been in the party, and only creates ED#E2.CRE
+// (script name ED#ELARA) if she has not.
+ACTION_IF ed_eet BEGIN
+  OUTER_SPRINT ed_bg2_spawn_baf ~ED_Elara/bg2/baf/eet_spawn.baf~
+END ELSE BEGIN
+  OUTER_SPRINT ed_bg2_spawn_baf ~ED_Elara/bg2/baf/spawn.baf~
+END
 COPY_EXISTING ~%ed_bg2_area%.ARE~ ~override~
   READ_ASCII 0x94 ed_area_script (8) NULL
   BUT_ONLY
@@ -219,9 +249,9 @@ ACTION_IF (~%ed_area_script%~ STRING_EQUAL ~~) BEGIN
   FAIL ~%ed_bg2_area%.ARE has no area script name; choose another area in lib/config.tpa.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_area_script%.BCS~) BEGIN
-  EXTEND_TOP ~%ed_area_script%.BCS~ ~ED_Elara/bg2/baf/spawn.baf~ EVALUATE_BUFFER
+  EXTEND_TOP ~%ed_area_script%.BCS~ ~%ed_bg2_spawn_baf%~ EVALUATE_BUFFER
 END ELSE BEGIN
-  COPY ~ED_Elara/bg2/baf/spawn.baf~ ~override/%ed_area_script%.BCS~
+  COPY ~%ed_bg2_spawn_baf%~ ~override/%ed_area_script%.BCS~
     EVALUATE_BUFFER
     COMPILE_BAF_TO_BCS
 END

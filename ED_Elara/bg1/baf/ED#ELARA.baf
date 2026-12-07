@@ -13,6 +13,36 @@
 // Its close starts the same way once Corvin Hask has been judged.
 //
 // Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, 7-8 CHAPTER 5+.
+//
+// Every block that raises or starts a talk also needs CHAPTER below 8: on EET
+// the party can return to BG1 areas in SoD, SoA and ToB, and BG1 content
+// closes after chapter 7. Without SoD the chapter never passes 7 and the
+// gate changes nothing. They also need SOD_fromimport 0: SoD begins in
+// chapter 7 (Korlasz's tomb, the Ducal Palace), and the BG1 to SoD transition
+// (BDSODTRN, on BG:EE with SoD and on EET) sets SOD_fromimport 1. She has no
+// talks in SoD.
+
+// A BG1 Elara who never joined the party leaves once BG1 is over (CHAPTER 8
+// on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
+// BG1 areas, and SoA creates an Elara of its own (bg2/baf/eet_spawn.baf, case
+// 2) with the same script name: without this block the one left waiting in
+// the spawn area would be a second copy. An Elara who was ever in the party
+// is never touched: that one is the Elara SoD and SoA move on.
+// "Never joined" is ED#ElaraTalkTimerStarted 0: only this script sets it, in
+// the block below, on her first pass in the party. BeenInParty cannot be used:
+// it takes a script name, not an object (BeenInParty(Myself) would test a
+// creature named "Myself"), and BeenInParty("ED#ELARA") is also true when the
+// SoA Elara of that name has joined.
+// On BG:EE without SoD the chapter never passes 7; with SoD the BG1 areas
+// cannot be reached after chapter 7 and nothing moves a never-recruited Elara.
+IF
+  !InPartyAllowDead(Myself)
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
 
 // Start the first timer when she first joins.
 IF
@@ -27,6 +57,8 @@ END
 // Timer expired: mark the next talk as ready, if the chapter allows it.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   OR(3)
     Global("ED#ElaraTalk","GLOBAL",0)
@@ -39,6 +71,8 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",2)
   OR(3)
@@ -52,6 +86,8 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",4)
   OR(2)
@@ -73,6 +109,8 @@ END
 // Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   OR(2)
     Global("ED#E1Hask","GLOBAL",2)
     Global("ED#E1Hask","GLOBAL",3)
@@ -97,6 +135,8 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   Global("ED#E1Hask","GLOBAL",1)
   Global("ED#E1Close","GLOBAL",0)
   Dead("ED#HASK")
@@ -123,6 +163,8 @@ END
 // block.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   GlobalGT("ED#ElaraTalk","GLOBAL",7)
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalLT("CHAPTER","GLOBAL",7)
@@ -143,6 +185,8 @@ END
 // A talk is ready: start it once it is safe to talk.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   OR(8)
     Global("ED#ElaraTalk","GLOBAL",1)
     Global("ED#ElaraTalk","GLOBAL",3)

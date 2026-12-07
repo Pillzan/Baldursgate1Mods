@@ -10,6 +10,8 @@
 // Globals:
 //   ED#E2Met        0 = never spoken to, 1 = first conversation done
 //   ED#E2Reunion    1 = the player said they travelled with her in BG1
+//                   (on EET: set by the spawn when she has been in the party;
+//                   bg2/dlg/eet_reunion.d then greets by ED#EETParting)
 //   ED#E2KickedOut  0 = in party (or never joined), 1 = dismissed and waiting
 //   ED#E2Quest      read only here: 3 = cast out by the order, so she waits
 //                   in the Temple District instead of the order's hall
@@ -21,9 +23,13 @@
 // ---------------------------------------------------------------------------
 BEGIN ~ED#E2~
 
+// On EET the "we travelled together" reply needs ed_e2_not_met_bg1
+// (lib/platform.tpa; empty on BG2:EE): an Elara who joined in BG1 is moved
+// here and greeted by bg2/dlg/eet_reunion.d, so this stranger never travelled
+// with the player if BG1 spawned her.
 IF ~Global("ED#E2Met","GLOBAL",0)~ THEN BEGIN first_meeting
   SAY @1100
-  IF ~~ THEN REPLY @1101 DO ~SetGlobal("ED#E2Met","GLOBAL",1)
+  IF ~%ed_e2_not_met_bg1%~ THEN REPLY @1101 DO ~SetGlobal("ED#E2Met","GLOBAL",1)
 SetGlobal("ED#E2Reunion","GLOBAL",1)~ GOTO reunion
   IF ~~ THEN REPLY @1102 DO ~SetGlobal("ED#E2Met","GLOBAL",1)~ GOTO introduction
   IF ~~ THEN REPLY @1103 DO ~SetGlobal("ED#E2Met","GLOBAL",1)~ GOTO rebuffed
@@ -110,8 +116,8 @@ BEGIN ~ED#E2P~
 IF ~Global("ED#E2KickedOut","GLOBAL",0)~ THEN BEGIN dismissed
   SAY @1130
   IF ~~ THEN REPLY @1131 GOTO stay_in_party
-  IF ~!Global("Chapter","GLOBAL",4)
-!Global("Chapter","GLOBAL",5)~ THEN REPLY @1132 GOTO wait_here
+  IF ~!Global("Chapter","GLOBAL",%ed_ch_4%)
+!Global("Chapter","GLOBAL",%ed_ch_5%)~ THEN REPLY @1132 GOTO wait_here
   IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN REPLY @1133 GOTO go_to_hall
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN REPLY @1134 GOTO go_to_district
 END
