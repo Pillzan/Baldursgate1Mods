@@ -106,7 +106,9 @@ gate_talk_states() {
 
 # gate_flirt FILE: the BG1 flirt track (v0.7.0). Talks 3, 5, 6 and 8 each
 # have one flirt reply that increments ED#ElaraFlirt, and each of the four is
-# hidden once talk 9 has settled the track (ED#ElaraFlirtEnd not 0).
+# hidden once talk 9 has played (ED#ElaraTalk9 2), whether it reached the
+# peak or ended as friendship, and once the track is settled (ED#ElaraFlirtEnd
+# not 0).
 # FILE is the join file: ED#ELARJ, or ED#E2J after EET_end.
 gate_flirt() {
   [ -f "$1" ] || { fail "flirt: $1 was not decompiled"; return; }
@@ -114,12 +116,13 @@ gate_flirt() {
     while (/IF ~([^~]*)~ THEN REPLY [^\n]*?DO ~([^~]*)~/g) {
       my ($t, $a) = ($1, $2);
       next unless $a =~ /IncrementGlobal\("ED#ElaraFlirt","GLOBAL",1\)/i;
-      $n++; $bad++ unless $t =~ /(?<!!)Global\("ED#ElaraFlirtEnd","GLOBAL",0\)/i;
+      $n++; $bad++ unless $t =~ /(?<!!)Global\("ED#ElaraFlirtEnd","GLOBAL",0\)/i
+                       && $t =~ /GlobalLT\("ED#ElaraTalk9","GLOBAL",2\)/i;
     }
     END { printf "%d %d\n", $n, $bad }' "$1" 2>&1)
   n=${r% *}; bad=${r#* }
   [ "$n" = 4 ] || fail "flirt: found $n of 4 flirt replies in $(basename "$1")"
-  [ "$bad" = 0 ] || fail "flirt: $bad flirt replies lack Global(\"ED#ElaraFlirtEnd\",\"GLOBAL\",0)"
+  [ "$bad" = 0 ] || fail "flirt: $bad flirt replies lack Global(\"ED#ElaraFlirtEnd\",\"GLOBAL\",0) or GlobalLT(\"ED#ElaraTalk9\",\"GLOBAL\",2)"
 }
 
 # talk9_order FILE.baf: talk 9 (v0.7.0, Chapter 7) goes before a pending
