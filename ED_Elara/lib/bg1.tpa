@@ -146,12 +146,15 @@ CREATE CRE ~ED#ELARA~
 // The engine reads missing trailing columns as empty, as with vanilla rows
 // such as TTXAN.
 // -----------------------------------------------------------------------------
-APPEND ~%ed_bg1_pdialog%.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
-  UNLESS ~^ED#ELARA[ %TAB%]~
+// On EET, lib/eet.tpa adds every table row instead.
+ACTION_IF NOT ed_eet BEGIN
+  APPEND ~%ed_bg1_pdialog%.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+    UNLESS ~^ED#ELARA[ %TAB%]~
 
-// Banter file, keyed by script name.
-APPEND ~%ed_bg1_interdia%.2DA~ ~ED#ELARA        ED#ELARB~
-  UNLESS ~^ED#ELARA[ %TAB%]~
+  // Banter file, keyed by script name.
+  APPEND ~%ed_bg1_interdia%.2DA~ ~ED#ELARA        ED#ELARB~
+    UNLESS ~^ED#ELARA[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by ED#ElaraSpawned)

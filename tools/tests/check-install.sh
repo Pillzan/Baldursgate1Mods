@@ -18,7 +18,8 @@
 #   saved after the first uninstall (WeiDU never removes strings on uninstall);
 # - install leftovers (ED_Elara/, setup-ED_Elara, setup-ED_Elara.debug,
 #   weidu.conf, weidu_external/, WeiDU.log, an empty override/) that did not
-#   exist at the start are removed;
+#   exist at the start are removed; EET/, EET_end/, setup-EET_end,
+#   setup-EET_end.debug and WeiDU-BGEE.log are never removed;
 # - if the mod was installed at the start it is reinstalled from the current
 #   repo; if that fails the script fails.
 # If any of this fails the script says exactly what is left.
@@ -49,8 +50,18 @@ grep -qi '^~ED_ELARA/ED_ELARA.TP2~' "$GAME_DIR/WeiDU.log" 2>/dev/null && WAS_INS
 
 # Install leftovers that are absent now; only these are removed at the end.
 LEFTOVERS="ED_Elara setup-ED_Elara setup-ED_Elara.debug weidu.conf weidu_external WeiDU.log"
+# Never removed, whatever happens: other mods' files that the EET run touches
+# (dev-install.sh uninstalls and reinstalls EET_end there).
+NEVER_REMOVE="EET EET_end setup-EET_end setup-EET_end.debug WeiDU-BGEE.log"
+never_remove() { # NAME -> 0 if NAME (any case) is in NEVER_REMOVE
+  for n in $NEVER_REMOVE; do
+    [ "$(echo "$1" | tr '[:upper:]' '[:lower:]')" = "$(echo "$n" | tr '[:upper:]' '[:lower:]')" ] && return 0
+  done
+  return 1
+}
 NEW_LEFTOVERS=""
 for x in $LEFTOVERS; do
+  never_remove "$x" && continue
   [ -e "$GAME_DIR/$x" ] || NEW_LEFTOVERS="$NEW_LEFTOVERS $x"
 done
 OVERRIDE_EXISTED=0
@@ -71,7 +82,7 @@ cleanup() {
     fi
   fi
   if [ "$WAS_INSTALLED" = 0 ] && [ "$ok" = 0 ]; then
-    for x in $NEW_LEFTOVERS; do rm -rf "$GAME_DIR/$x"; done
+    for x in $NEW_LEFTOVERS; do never_remove "$x" || rm -rf "$GAME_DIR/$x"; done
     if [ "$OVERRIDE_EXISTED" = 0 ] && [ -d "$OVERRIDE" ]; then
       rmdir "$OVERRIDE" 2>/dev/null ||
         { echo "LEFT: override/ is not empty: $(ls "$OVERRIDE" | tr '\n' ' ')"; ok=1; }

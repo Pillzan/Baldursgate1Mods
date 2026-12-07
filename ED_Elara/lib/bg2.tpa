@@ -201,12 +201,15 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D~
-  UNLESS ~^%ed_dv%[ %TAB%]~
+// On EET, lib/eet.tpa adds every table row instead.
+ACTION_IF NOT ed_eet BEGIN
+  APPEND ~PDIALOG.2DA~ ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D~
+    UNLESS ~^%ed_dv%[ %TAB%]~
 
-// Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~%ed_dv%      ED#E2B~
-  UNLESS ~^%ed_dv%[ %TAB%]~
+  // Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
+  APPEND ~INTERDIA.2DA~ ~%ed_dv%      ED#E2B~
+    UNLESS ~^%ed_dv%[ %TAB%]~
+END
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by ED#E2Spawned)

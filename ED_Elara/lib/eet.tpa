@@ -1,0 +1,37 @@
+// Elara Dawnshield - EET component: NPC tables. Runs last in component 3,
+// after lib/bg1.tpa, lib/bg2.tpa and lib/tob.tpa, which leave these tables
+// alone on EET (ACTION_IF NOT ed_eet).
+//
+// On EET one creature row key, ED#ELARA, serves every campaign. The engine
+// picks the table of the current campaign (CAMPAIGN.2DA):
+//
+//   Table      Post       Join       Dream
+//   BGDIALOG   ED#ELARP   ED#ELARJ   ED#ELARD   (BG1)
+//   BDDIALOG   ED#ELARP   ED#ELARJ   ED#ELARD   (SoD)
+//   PDIALOG    ED#E2P     ED#E2J     ED#E2D     (SoA)
+//   25DIALOG   ED#E25P    ED#E25J    ED#E2D     (ToB)
+//
+//   Banters: BGBANTER and BDBANTER -> ED#ELARB, INTERDIA -> ED#E2B,
+//            25BANTER -> ED#E25B.
+//
+// The engine reads missing trailing columns as empty (PDIALOG's ToB columns,
+// INTERDIA's 25FILE). EET_end, installed after this mod, merges the join files
+// of the row key into ED#E2J and fills in missing rows.
+
+APPEND ~BGDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~BDDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~PDIALOG.2DA~  ~ED#ELARA          ED#E2P            ED#E2J            ED#E2D~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~25DIALOG.2DA~ ~ED#ELARA          ED#E25P           ED#E25J           ED#E2D~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+
+APPEND ~BGBANTER.2DA~ ~ED#ELARA  ED#ELARB~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~BDBANTER.2DA~ ~ED#ELARA  ED#ELARB~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~INTERDIA.2DA~ ~ED#ELARA  ED#E2B~
+  UNLESS ~^ED#ELARA[ %TAB%]~
+APPEND ~25BANTER.2DA~ ~ED#ELARA  ED#E25B~
+  UNLESS ~^ED#ELARA[ %TAB%]~

@@ -42,14 +42,17 @@ EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~ EVALUATE_BUFFER
 // Rewrite them with the ToB columns (25POST, 25JOIN, 25DREAM, 25OVERRIDE and
 // the 25 banter file).
 // -----------------------------------------------------------------------------
-COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^%ed_dv% .*$~
-    ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
-  BUT_ONLY
+// On EET the ToB rows go into 25DIALOG.2DA and 25BANTER.2DA (lib/eet.tpa).
+ACTION_IF NOT ed_eet BEGIN
+  COPY_EXISTING ~PDIALOG.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%ed_dv% .*$~
+      ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
+    BUT_ONLY
 
-COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^%ed_dv% .*$~ ~%ed_dv%     ED#E2B    ED#E25B~
-  BUT_ONLY
+  COPY_EXISTING ~INTERDIA.2DA~ ~override~
+    REPLACE_TEXTUALLY ~^%ed_dv% .*$~ ~%ed_dv%     ED#E2B    ED#E25B~
+    BUT_ONLY
+END
 
 // -----------------------------------------------------------------------------
 // Creature for the Fate Spirit: ED#E2 raised to ToB the way vanilla raises

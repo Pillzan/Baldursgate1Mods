@@ -38,6 +38,11 @@
 //   ED#COLLM.BCS  their shared script, ED#BULW3.ITM  The Awakened Bulwark of
 //   Elturel (Large Shield +3), ED#COLLI.ITM  The Morning Sunburst (an amulet)
 //
+// Component 3, EET: components 0, 1 and 2 in one, compiled with the EET values
+// of lib/platform.tpa (script name ED#ELARA throughout), plus lib/eet.tpa for
+// the NPC tables (BGDIALOG, BDDIALOG, PDIALOG, 25DIALOG and their banter
+// tables). Install it before EET_end.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -124,3 +129,29 @@ OUTER_SPRINT ed_dv ~ED#E2~
 INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 
 INCLUDE ~ED_Elara/lib/tob.tpa~
+
+// -----------------------------------------------------------------------------
+// Component 3, EET (BG1, SoD, SoA and ToB in one BG2:EE install): the BG1,
+// SoA and ToB code above, compiled with the EET values of lib/platform.tpa
+// (one script name, ED#ELARA, for every game), then lib/eet.tpa for the NPC
+// tables. EET_end must be installed after this component.
+// -----------------------------------------------------------------------------
+BEGIN @34
+DESIGNATED 3
+LABEL ~ED_Elara_EET~
+REQUIRE_PREDICATE GAME_IS ~eet~ @35
+
+OUTER_SPRINT ed_dv ~ED#ELARA~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
+INCLUDE ~ED_Elara/lib/shared.tpa~
+
+LAF ED_DAWN_ITEM STR_VAR owner = ~ED#ELARA~ END
+LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#ELARA~ END
+
+INCLUDE ~ED_Elara/lib/bg1.tpa~
+INCLUDE ~ED_Elara/lib/bg1_quest.tpa~
+INCLUDE ~ED_Elara/lib/bg2.tpa~
+INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
+INCLUDE ~ED_Elara/lib/tob.tpa~
+
+INCLUDE ~ED_Elara/lib/eet.tpa~
