@@ -259,8 +259,13 @@ END
 // DestroyItem on a creature does not reach. Once the act is done (3), and a
 // round after the close so that the in-place destroys have run, any copy
 // still in the party is pulled to Elara (TakePartyItem searches bags) and
-// destroyed. The block fires again whenever a copy turns up (one that
-// dropped at her feet because her pack was full, and was picked up again).
+// destroyed. ED#E2BulwkSweep (LOCALS): 0 not armed, 1 armed, 2-4 tries made
+// on the copy now in the party. At most three tries, each re-arming the 6 s
+// timer: if TakePartyItem cannot reach a copy that PartyHasItem sees, the
+// block must not fire every time her queue empties, or, as the first true
+// block, it would starve every block below it. Once no copy is left the
+// count starts over, so a copy that turns up later (one that dropped at her
+// feet because her pack was full, and was picked up again) is swept too.
 IF
   Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2BulwkSweep","LOCALS",0)
@@ -273,13 +278,25 @@ END
 IF
   InParty(Myself)
   Global("ED#E2TobCar","GLOBAL",3)
-  Global("ED#E2BulwkSweep","LOCALS",1)
+  GlobalGT("ED#E2BulwkSweep","LOCALS",0)
+  GlobalLT("ED#E2BulwkSweep","LOCALS",4)
   GlobalTimerExpired("ED#E2BulwkSweepT","LOCALS")
   PartyHasItem("ED#BULWK")
 THEN
   RESPONSE #100
+    IncrementGlobal("ED#E2BulwkSweep","LOCALS",1)
+    SetGlobalTimer("ED#E2BulwkSweepT","LOCALS",6)
     TakePartyItem("ED#BULWK")
     DestroyItem("ED#BULWK")
+END
+
+IF
+  Global("ED#E2TobCar","GLOBAL",3)
+  GlobalGT("ED#E2BulwkSweep","LOCALS",1)
+  !PartyHasItem("ED#BULWK")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2BulwkSweep","LOCALS",1)
 END
 
 // =============================================================================

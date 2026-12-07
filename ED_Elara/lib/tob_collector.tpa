@@ -12,7 +12,7 @@
 //
 // Act 3 track ED#E2TobCar: 0 none, 1 lead ready (raised by ED#E225), 2 lead
 // heard (the band waits in AR6000, Abazigal's Lair), 3 done (Elara's close,
-// tob/dlg/collector_close.d: XP, ED#BULWK3 and the hoard item ED#COLLI), 4
+// tob/dlg/collector_close.d: XP, ED#BULW3 and the hoard item ED#COLLI), 4
 // the trail ended unfinished in Chapter 10 (ED#E225 closes the journal; no
 // way back to AR6000 from the Throne).
 //
@@ -277,14 +277,14 @@ COPY_EXISTING ~ED#COLL.CRE~ ~override~
   ADD_CRE_ITEM ~ED#COLLI~ #0 #0 #0 ~IDENTIFIED&UNSTEALABLE~ ~INV1 INV2 INV3 INV4 INV5 INV6 INV7 INV8 INV9 INV10 INV11 INV12 INV13 INV14 INV15 INV16~
   BUT_ONLY
 
-// The Awakened Bulwark (ED#BULWK3): ED#BULWK (lib/bg2_caravan.tpa, component
+// The Awakened Bulwark (ED#BULW3): ED#BULWK (lib/bg2_caravan.tpa, component
 // 1, required by this component) made +3: enchantment 3, AC +3 -> +4 (+5 vs.
 // missile). Kept: save vs. death +1, the daily Remove Fear on the party (its
 // first ability), usable only by Elara (opcode 319 to ED#E2). New: a second
 // ability, once per day (recharges after resting): Protection from Evil, 10'
 // Radius (SPPR408) cast instantly at caster level 10 around the bearer, as
 // the shield of Torm's first knight would ward those who stand behind it.
-COPY_EXISTING ~ED#BULWK.ITM~ ~override/ED#BULWK3.ITM~
+COPY_EXISTING ~ED#BULWK.ITM~ ~override/ED#BULW3.ITM~
   SAY NAME1 @4730
   SAY NAME2 @4730
   SAY UNIDENTIFIED_DESC @4731
@@ -305,7 +305,7 @@ COPY_EXISTING ~ED#BULWK.ITM~ ~override/ED#BULWK3.ITM~
   READ_SHORT 0x68 ed_ab_num
   READ_LONG  0x6a ed_fx_off
   PATCH_IF (ed_ab_num != 1) BEGIN
-    PATCH_FAIL ~ED#BULWK.ITM does not have exactly one ability header; check ED#BULWK3.~
+    PATCH_FAIL ~ED#BULWK.ITM does not have exactly one ability header; check ED#BULW3.~
   END
   READ_SHORT (ed_ab_off + 0x1e) ed_ab1_num
   READ_SHORT (ed_ab_off + 0x20) ed_ab1_idx

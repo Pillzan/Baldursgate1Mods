@@ -839,7 +839,7 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
   { echo "check: ED#E225: the close start blocks are not exactly three, or one checks AreaCheck, raises a counter, lacks the dead band, or (kill) the dead collector"; FAILED=1; }
 # ED#E25J: one close state per outcome, with the start block's conditions; each
 # path through a close sets ED#E2TobCar 3, restarts the ToB timer, gives the
-# XP, closes the journal and gives ED#BULWK3 exactly once: after destroying
+# XP, closes the journal and gives ED#BULW3 exactly once: after destroying
 # ED#BULWK on Player1-6 in place (ActionOverride, never TakePartyItem) when
 # the party has it, straight otherwise (a copy in a bag of holding is swept up
 # by ED#E225 afterwards, checked below). The kill close opens with one line and then
@@ -871,29 +871,29 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
     if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) { intr = 0
       if (index(t, "TakePartyItem(\"ED#BULWK\")")) bad = "ED#BULWK is taken with TakePartyItem (dropped at her feet if her pack is full)"
       if (index(t, "DestroyItem(\"ED#BULWK\")") && !unneg(t, "PartyHasItem(\"ED#BULWK\")")) bad = "ED#BULWK is destroyed without PartyHasItem"
-      n = count(t, "GiveItemCreate(\"ED#BULWK3\"")
+      n = count(t, "GiveItemCreate(\"ED#BULW3\"")
       if (n) { gives += n
-        if (n != 1) bad = "a transition gives ED#BULWK3 more than once"
-        g = index(t, "GiveItemCreate(\"ED#BULWK3\",\"ED#E2\",1,0,0)"); de = index(t, "DestroyItem(\"ED#BULWK\")")
-        if (!g) bad = "ED#BULWK3 is not given to ED#E2"
+        if (n != 1) bad = "a transition gives ED#BULW3 more than once"
+        g = index(t, "GiveItemCreate(\"ED#BULW3\",\"ED#E2\",1,0,0)"); de = index(t, "DestroyItem(\"ED#BULWK\")")
+        if (!g) bad = "ED#BULW3 is not given to ED#E2"
         else if (unneg(t, "PartyHasItem(\"ED#BULWK\")")) { takes++
-          for (pn = 1; pn <= 6; pn++) { dp = index(t, "ActionOverride(Player" pn ",DestroyItem(\"ED#BULWK\"))"); if (!dp || dp > g) bad = "the shield branch does not destroy ED#BULWK on Player1-6 (ActionOverride) before giving ED#BULWK3" } }
+          for (pn = 1; pn <= 6; pn++) { dp = index(t, "ActionOverride(Player" pn ",DestroyItem(\"ED#BULWK\"))"); if (!dp || dp > g) bad = "the shield branch does not destroy ED#BULWK on Player1-6 (ActionOverride) before giving ED#BULW3" } }
         else if (index(t, "!PartyHasItem(\"ED#BULWK\")")) { if (de) bad = "the no-shield branch destroys ED#BULWK" }
-        else bad = "a transition gives ED#BULWK3 without checking PartyHasItem(\"ED#BULWK\")"
+        else bad = "a transition gives ED#BULW3 without checking PartyHasItem(\"ED#BULWK\")"
       }
       if (isclose && !index(t, " DO ~") && match(t, /THEN GOTO [0-9]+/)) {
         g2 = substr(t, RSTART + 10, RLENGTH - 10); inherit[g2] = v
       } else if (isclose) { paths++
         if (!index(t, "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",3)") || !index(t, "RealSetGlobalTimer(\"ED#E2TobTimer\",\"GLOBAL\",") ||
-            !index(t, "AddexperienceParty(50000)") || !index(t, "SOLVED_JOURNAL") || n != 1) bad = "a close path does not set ED#E2TobCar 3, restart the timer, give 50000 XP, close the journal and give ED#BULWK3"
+            !index(t, "AddexperienceParty(50000)") || !index(t, "SOLVED_JOURNAL") || n != 1) bad = "a close path does not set ED#E2TobCar 3, restart the timer, give 50000 XP, close the journal and give ED#BULW3"
         h = count(t, "GiveItemCreate(\"ED#COLLI\"")
         if (v == 1 && h) bad = "the kill close gives ED#COLLI (it is on his body)"
         if (v > 1 && h != 1) bad = "a close for ED#E2Coll 2 or 3 does not give ED#COLLI once"
-      } else if (n) bad = "ED#BULWK3 is given outside the close states"
+      } else if (n) bad = "ED#BULW3 is given outside the close states"
     }
   }
   END { if (!bad && (states != 3 || got[1] != 1 || got[2] != 1 || got[3] != 1)) bad = "want exactly one close state per outcome (ED#E2Coll 1, 2, 3)"
-        if (!bad && (paths != 10 || gives != 10 || takes != 5)) bad = "want two paths (with and without ED#BULWK) per close state and per kill callback state, each giving ED#BULWK3"
+        if (!bad && (paths != 10 || gives != 10 || takes != 5)) bad = "want two paths (with and without ED#BULWK) per close state and per kill callback state, each giving ED#BULW3"
         if (bad) print bad; exit (bad != "") }' "$T/ED#E25J.d" > "$WORK/close.txt" ||
   { echo "check: ED#E25J close: $(cat "$WORK/close.txt")"; FAILED=1; }
 /usr/bin/grep -q 'take it from his body' "$GAME_DIR/lang/en_US/dialog.tlk" ||
@@ -916,7 +916,7 @@ block_has_all "$CB" "ED#COLL.BCS: he keeps ED#COLLI when the act closes before h
 # The Awakened Bulwark: ED#BULWK made +3, AC one higher (+4), save vs. death
 # +1, the daily Remove Fear on the party kept, a second daily power (Protection
 # from Evil 10' Radius, cast from the shield), ED#E2 only, movable.
-python3 - "$GAME_DIR/override/ED#BULWK3.ITM" <<'PY' || { echo "check: ED#BULWK3.ITM is not the designed shield (+3, AC +4, save vs. death, daily Remove Fear, daily Protection from Evil 10', ED#E2 only, movable)"; FAILED=1; }
+python3 - "$GAME_DIR/override/ED#BULW3.ITM" <<'PY' || { echo "check: ED#BULW3.ITM is not the designed shield (+3, AC +4, save vs. death, daily Remove Fear, daily Protection from Evil 10', ED#E2 only, movable)"; FAILED=1; }
 import struct, sys
 try:
     d = open(sys.argv[1], 'rb').read()
@@ -1071,6 +1071,62 @@ trans_exists "$T/ED#E25J.d" "ED#E25J: the lead retells the story to a player who
   '!Global("ED#E2CarLeadHeard","GLOBAL",1)' 'Global("ED#E2Caravan","GLOBAL",9)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)'
 trans_exists "$T/ED#E25J.d" "ED#E25J: the lead has no short variant for a player who heard the SoA lead (ED#E2CarLeadHeard 1, ED#E2Varrel 0)" \
   '=Global("ED#E2CarLeadHeard","GLOBAL",1)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)' '!PartyHasItem("ED#BULWK")'
+
+# --- Resource names: at most 8 characters (re-review of v0.5.0) --------------
+# The engine reads a resref as 8 bytes: a longer name is cut short and points
+# at another resource (ED#BULWK3 would have been read as the old ED#BULWK).
+# Every file the mod puts in override/, and every resref a .d or .baf of the
+# mod names (items, creatures, spells, scripts, dialogues, areas, 2DAs),
+# must fit. Globals and script or death-variable names may be longer.
+python3 - "$REPO_DIR" <<'PY4' || FAILED=1
+import os, re, sys
+repo = sys.argv[1]
+bad = []
+for lst in ('bg1-files.txt', 'bg2-files.txt'):
+    for line in open(os.path.join(repo, 'tools', 'tests', lst)):
+        line = line.strip()
+        if line.startswith('# patched:'):
+            line = line.split(':', 1)[1].strip()
+        elif not line or line.startswith('#'):
+            continue
+        if len(line.rsplit('.', 1)[0]) > 8:
+            bad.append('%s: override/%s' % (lst, line))
+funcs = ('GiveItemCreate CreateItem GiveItem DestroyItem TakePartyItem TakePartyItemAll '
+         'TakePartyItemNum TakePartyItemRange PartyHasItem PartyHasItemIdentified HasItem '
+         'HasItemEquiped HasItemEquipedReal HasItemSlot NumItemsParty NumItemsPartyGT '
+         'NumItemsPartyLT NumItems NumItemsGT NumItemsLT DropItem EquipItem UseItem '
+         'CreateCreature CreateCreatureImpassable CreateCreatureObject CreateCreatureObjectOffScreen '
+         'CreateCreatureOffScreen CreateCreatureAtLocation CreateCreatureDoor ApplySpellRES '
+         'ReallyForceSpellRES ForceSpellRES SpellRES SpellNoDecRES ChangeAIScript StartCutScene '
+         'TextScreen StartStore PlaySound StartMovie SetDialog ChangeDialog CreateVisualEffect '
+         'CreateVisualEffectObject AreaCheck RevealAreaOnMap').split()
+call = re.compile(r'\b(%s)\(\s*"([^"]*)"' % '|'.join(funcs))
+dlg = re.compile(r'~([A-Za-z0-9#_]+)~')
+for root, _, files in os.walk(os.path.join(repo, 'ED_Elara')):
+    for f in files:
+        if not f.endswith(('.d', '.baf')):
+            continue
+        path = os.path.join(root, f)
+        text = re.sub(r'//[^\n]*', '', open(path, encoding='latin-1').read())
+        refs = [m.group(2) for m in call.finditer(text)]
+        if f.endswith('.d'):
+            refs += dlg.findall(text)
+        for r in refs:
+            if '%' not in r and len(r) > 8:
+                bad.append('%s: %s' % (os.path.relpath(path, repo), r))
+for b in bad:
+    print('check: resref longer than 8 characters:', b)
+sys.exit(1 if bad else 0)
+PY4
+
+# The bag-of-holding sweep after the close is bounded: at most three tries
+# (each re-arms the 6 s timer, so it never fires back to back and starves
+# the blocks below it), and the count starts over once no copy is left.
+block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep is not bounded (three tries, each counted and re-arming the timer)" \
+  'TakePartyItem("ED#BULWK")' 'GlobalLT("ED#E2BulwkSweep","LOCALS",4)' 'IncrementGlobal("ED#E2BulwkSweep","LOCALS",1)' \
+  'SetGlobalTimer("ED#E2BulwkSweepT","LOCALS",' 'GlobalTimerExpired("ED#E2BulwkSweepT","LOCALS")'
+block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start over once no copy is left" \
+  '!PartyHasItem("ED#BULWK")' 'GlobalGT("ED#E2BulwkSweep","LOCALS",1)' 'SetGlobal("ED#E2BulwkSweep","LOCALS",1)'
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

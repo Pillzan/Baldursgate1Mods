@@ -161,7 +161,7 @@ We let Ishaq yn Dalaar go with empty hands, and his hired band died below Abazig
 We never settled the matter of the Bulwark with Ishaq yn Dalaar. Now the road has led us on to the Throne of Bhaal, and there is no road back to Abazigal's Lair, east of Amkethran. Elara has let it go. What becomes of the shield now is in Torm's hands, she says, and she still speaks seven names after her prayers.~
 
 // --- The rewards (lib/tob_collector.tpa) ---
-// The Awakened Bulwark (ED#BULWK3.ITM).
+// The Awakened Bulwark (ED#BULW3.ITM).
 @4730 = ~The Awakened Bulwark of Elturel~
 @4731 = ~The Awakened Bulwark of Elturel
 
