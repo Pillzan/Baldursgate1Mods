@@ -29,6 +29,37 @@ SetGlobal("ED#SoDMet","GLOBAL",1)
 SetGlobal("bd_joined","LOCALS",0)~ EXIT
 END
 
+// Dismissed in chapter 12 in an area that closes behind the party: Avernus
+// and the descent (BD4400-BD4700, entered and left only by cutscenes) and,
+// after Avernus, the undercroft and keep of Dragonspear Castle (BD4300,
+// BD4100; BDCUT59B and BDCUT60 switch their ways out off for good). In
+// chapters 10-11 the party still comes back to BD4300 and BD4100 (BDCUT59B,
+// BDCUT60), so "wait here" stays there. No camp script collects her from
+// bd_npc_camp_chapter 4 on, so "wait here" would leave her behind for the rest
+// of SoD: she can only go to the current camp, or stay. In chapter 12 that is
+// the coalition camp (bd_npc_camp_chapter 6; any value but 2 and 3 means
+// BD3000, the last camp of the march). The party does not travel back to it
+// from chapter 11 on (BD4000 sets NOTRAVEL), so she waits there until the move
+// to SoA, at a known point for AR0903's MoveGlobal on EET. The list and how it was found:
+// DEVELOPMENT.md, "SoD areas that close behind the party".
+IF WEIGHT #-9 ~Global("ED#ElaraKickedOut","GLOBAL",0)
+GlobalGT("CHAPTER","GLOBAL",11)
+OR(7)
+  AreaCheck("BD4100")
+  AreaCheck("BD4300")
+  AreaCheck("BD4400")
+  AreaCheck("BD4500")
+  AreaCheck("BD4600")
+  AreaCheck("BD4601")
+  AreaCheck("BD4700")~ THEN BEGIN ed_sod_dismissed_closed
+  SAY @130
+  IF ~~ THEN REPLY @131 GOTO ed_sod_stay
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",2)~ THEN REPLY @712 GOTO ed_sod_go_to_camp2
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @712 GOTO ed_sod_go_to_camp3
+  IF ~!Global("bd_npc_camp_chapter","GLOBAL",2)
+!Global("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @712 GOTO ed_sod_go_to_camp
+END
+
 // Dismissed from chapter 8 on: as the vanilla SoD companions (BDGLINT,
 // BDPARTY), she can go to the current camp of the march, which SoD tracks in
 // bd_npc_camp_chapter (2 = BD1000, Coast Way Crossing; 3 = BD7100, Troll Claw

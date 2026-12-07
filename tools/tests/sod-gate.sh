@@ -30,7 +30,11 @@ sod_move_block() {
 #  - the state that closes the rejoin from CHAPTER 13 has no JoinParty() and is
 #    evaluated before every state that can lead to JoinParty();
 #  - the chapter 8+ dismissal offers the camp of each bd_npc_camp_chapter
-#    (2 BD1000, 3 BD7100, 4 BD3000) and moves her there.
+#    (2 BD1000, 3 BD7100, 4 BD3000) and moves her there;
+#  - in chapter 12 in the SoD areas that close behind the party (BD4100,
+#    BD4300, BD4400-BD4700) one earlier state offers no "wait here": every
+#    reply rejoins or moves her to a camp (BD3000 for any bd_npc_camp_chapter
+#    but 2 and 3).
 sod_dialogue() {
   [ -f "$1" ] || { fail "ED#ELARP: $1 was not decompiled"; return; }
   r=$(perl -0777 -ne '
@@ -56,7 +60,7 @@ sod_dialogue() {
     # order; without one, the weight is the state number.
     my $w = sub { defined $_[0]->{w} ? $_[0]->{w} : $_[0]->{n} };
     my @before = grep { $_ != $closed && $w->($_) <= $w->($closed) && joins($_->{n}, {}) } @trig;
-    my ($march) = grep { $_->{t} =~ /Global\("ED#ElaraKickedOut","GLOBAL",0\)/ && $_->{t} =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ } @trig;
+    my ($march) = grep { $_->{t} =~ /Global\("ED#ElaraKickedOut","GLOBAL",0\)/ && $_->{t} =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ && $_->{t} !~ /AreaCheck/i } @trig;
     my $camps = "ok";
     for my $c ([2, "BD1000"], [3, "BD7100"], [4, "BD3000"]) {
       my ($n, $a) = @$c;
@@ -65,10 +69,38 @@ sod_dialogue() {
     }
     print "camps $camps\n";
     print "order ", (@before ? "bad " . join(",", map { $_->{n} } @before) : "ok"), "\n";
+    # Areas that close behind the party in chapter 12 (DEVELOPMENT.md, "SoD
+    # areas that close behind the party"): one dismissal state for exactly
+    # these, with CHAPTER > 11 (in chapters 10-11 the party comes back to
+    # BD4100/BD4300, so "wait here" stays there), before
+    # the chapter 8+ dismissal, whose every reply rejoins or sends her to a
+    # camp (MoveGlobal), never "wait here"; the coalition camp for any
+    # bd_npc_camp_chapter but 2 and 3.
+    my @shut = qw(BD4100 BD4300 BD4400 BD4500 BD4600 BD4601 BD4700);
+    my @cs = grep { $_->{t} =~ /Global\("ED#ElaraKickedOut","GLOBAL",0\)/ && $_->{t} =~ /GlobalGT\("CHAPTER","GLOBAL",11\)/
+                    && $_->{t} =~ /AreaCheck\(/i } @trig;
+    my $shut = "ok";
+    if (@cs != 1) { $shut = "want one closed-area dismissal state, found " . scalar(@cs) }
+    else {
+      my $c = $cs[0];
+      my @got = sort map { uc } $c->{t} =~ /AreaCheck\("([^"]+)"\)/gi;
+      my ($or) = $c->{t} =~ /OR\((\d+)\)/;
+      $shut = "areas " . join(",", @got) unless join(",", @got) eq join(",", sort @shut) && defined $or && $or == @shut && $c->{t} !~ /!AreaCheck/i;
+      $shut = "not before the chapter 8+ dismissal" if $shut eq "ok" && !($march && $w->($c) < $w->($march));
+      for my $g ($c->{b} =~ /GOTO (\d+)/g) {
+        my $b = $byn{$g} ? $byn{$g}{b} : "";
+        $shut = "reply to state $g neither rejoins nor moves her" if $shut eq "ok" && $b !~ /JoinParty\(\)|MoveGlobal\(/;
+      }
+      $shut = "an EXIT reply" if $shut eq "ok" && $c->{b} =~ /\bEXIT\b/;
+      my ($g3) = $c->{b} =~ /IF ~\s*!Global\("bd_npc_camp_chapter","GLOBAL",2\)\s*!Global\("bd_npc_camp_chapter","GLOBAL",3\)\s*~ THEN REPLY #\d+[^\n]*GOTO (\d+)/i;
+      $shut = "no coalition camp reply for bd_npc_camp_chapter other than 2 and 3" if $shut eq "ok" && !(defined $g3 && $byn{$g3} && $byn{$g3}{b} =~ /MoveGlobal\("BD3000",Myself,/i);
+    }
+    print "shut $shut\n";
   ' "$1")
   echo "$r" | grep -q '^reunion ok' || fail "ED#ELARP: no reunion state (ED#SoDMet 0, CHAPTER > 7) that offers JoinParty()"
   echo "$r" | grep -q '^closed ok' || fail "ED#ELARP: no chapter 13 state without JoinParty() ($(echo "$r" | grep '^closed'))"
   echo "$r" | grep -q '^camps ok' || fail "ED#ELARP: chapter 8+ dismissal does not send her to each camp ($(echo "$r" | grep '^camps'))"
+  echo "$r" | grep -q '^shut ok' || fail "ED#ELARP: dismissal in SoD areas that close behind the party ($(echo "$r" | grep '^shut'))"
   echo "$r" | grep -q '^closed missing' || echo "$r" | grep -q '^order ok' ||
     fail "ED#ELARP: states that can join are evaluated before the chapter 13 state ($(echo "$r" | grep '^order'))"
 }
