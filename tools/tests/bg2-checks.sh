@@ -317,6 +317,105 @@ trans_check "$J" "ED#E2J: a reply of the last caravan talk does not restart the 
 # The retold ravine for players who have not heard friendship talk 5.
 has "$J" 'GlobalLT("ED#E2Friend","GLOBAL",10)' "ED#E2J: the opener never retells the ravine (ED#E2Friend < 10)"
 
+# --- Caravan quest, act 2: Ammon Varrel, the warehouse and the Bulwark --------
+# Decompiled like the files above. A missing file fails its own assertions
+# (an empty stand-in is used) instead of stopping the run.
+mkdir "$WORK/car"
+for f in ED#VARR.DLG ED#VARR.BCS ED#VARRM.BCS AR0318.BCS; do
+  if cp "$GAME_DIR/override/$f" "$WORK/car/" 2>/dev/null; then :; else
+    echo "check: override/$f missing"; FAILED=1
+  fi
+done
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+  $(cd "$WORK/car" && for f in *; do printf 'car/%s ' "$f"; done) --out car >/dev/null 2>&1 </dev/null)
+V="$WORK/car/ED#VARR.d"; VB="$WORK/car/ED#VARR.baf"; VM="$WORK/car/ED#VARRM.baf"
+WH="$WORK/car/AR0318.baf"
+for f in "$V" "$VB" "$VM" "$WH"; do [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; FAILED=1; : > "$f"; }; done
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$V" "$VB" "$VM" "$WH" "$ED_CHECK_KEEP"/ 2>/dev/null
+# The choice: three player replies set ED#E2Varrel 1 (kill), 2 (the Council's
+# guard) and 3 (spared for the shield).
+for v in 1 2 3; do
+  trans_check "$V" "ED#VARR: no player reply sets ED#E2Varrel $v" \
+    "" "SetGlobal(\"ED#E2Varrel\",\"GLOBAL\",$v)" 'REPLY'
+done
+# Every line of Elara's in his dialogue is reached only while she can talk.
+trans_check "$V" "ED#VARR: a transition into Elara's lines (ED#E2J) does not check IsValidForPartyDialogue(\"ED#E2\")" \
+  "" 'EXTERN ~ED#E2J~' 'IsValidForPartyDialogue("ED#E2")'
+# Her line before the choice has one variant per ED#E2Hask value 1-5.
+for v in 1 2 3 4 5; do
+  trans_check "$V" "ED#VARR: no pre-choice line of Elara's for ED#E2Hask $v" \
+    "" "Global(\"ED#E2Hask\",\"GLOBAL\",$v)" 'IsValidForPartyDialogue("ED#E2")' 'EXTERN ~ED#E2J~'
+done
+# The shield is given only by her close (ED#E2J), never by his dialogue.
+hasnot "$V" 'GiveItemCreate(' "ED#VARR: his dialogue gives an item (the shield comes from Elara's close only)"
+# The warehouse (AR0318) creates Varrel and his men once, while the lead is
+# heard and Elara is in the party, and closes the choice if he dies first.
+block_has_all "$WH" "AR0318.BCS: no one-time spawn of Varrel on ED#E2Caravan 4 with Elara in the party" \
+  'Global("ED#E2CarSpawned","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' 'InParty("ED#E2")' \
+  'SetGlobal("ED#E2CarSpawned","GLOBAL",1)' 'CreateCreature("ED#VARR",' 'CreateCreature("ED#VARRM",' 'CreateCreature("ED#VARRW",'
+block_has_all "$WH" "AR0318.BCS: Varrel's death before the choice does not set ED#E2Varrel 1" \
+  'Dead("ED#VARR")' 'Global("ED#E2Varrel","GLOBAL",0)' 'SetGlobal("ED#E2Varrel","GLOBAL",1)'
+# Varrel waits for his men (shared death variable ED#VARRM, five men) on 2 and
+# leaves at once on 3; his men turn hostile on 1 and 2 and leave on 3.
+block_has_all "$VB" "ED#VARR.BCS: on ED#E2Varrel 2 he does not leave once his five men are dead" \
+  'Global("ED#E2Varrel","GLOBAL",2)' 'NumDeadGT("ED#VARRM",4)' 'EscapeArea()'
+block_has_all "$VB" "ED#VARR.BCS: on ED#E2Varrel 3 he does not leave" \
+  'Global("ED#E2Varrel","GLOBAL",3)' 'EscapeArea()'
+block_has_all "$VM" "ED#VARRM.BCS: his men do not turn hostile on ED#E2Varrel 1 and 2" \
+  'Global("ED#E2Varrel","GLOBAL",1)' 'Global("ED#E2Varrel","GLOBAL",2)' 'Enemy()'
+block_has_all "$VM" "ED#VARRM.BCS: his men do not leave on ED#E2Varrel 3" \
+  'Global("ED#E2Varrel","GLOBAL",3)' 'EscapeArea()'
+# Her close (ED#E2J): one entry state per outcome, each setting ED#E2Caravan
+# 4 -> 6 (nothing else), closing the journal, giving XP and the shield.
+for v in 1 2 3; do
+  # The decompiler writes one trigger per line: the state's first trigger line
+  # is Caravan 4 and its next line Varrel $v.
+  c=$(/usr/bin/awk -v v="Global(\"ED#E2Varrel\",\"GLOBAL\",$v)" '
+    p && index($0, v) == 1 { n++ }
+    { p = ($0 ~ /^IF ~ *Global\("ED#E2Caravan","GLOBAL",4\)$/) }
+    END { print n + 0 }' "$J")
+  [ "$c" = 1 ] || { echo "check: ED#E2J has $c close states for ED#E2Varrel $v (want 1)"; FAILED=1; }
+done
+trans_check "$J" "ED#E2J: a close reply does not restart the timer, close the journal, give XP and the shield" \
+  "" 'SetGlobal("ED#E2Caravan","GLOBAL",6)' 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",' 'SOLVED_JOURNAL' \
+  'AddexperienceParty(15000)' 'GiveItemCreate("ED#BULWK","ED#E2",1,0,0)'
+SHIELD=$(/usr/bin/grep -c 'GiveItemCreate("ED#BULWK"' "$J")
+[ "$SHIELD" = 3 ] || { echo "check: ED#E2J gives the shield $SHIELD times (want 3: once per outcome)"; FAILED=1; }
+hasnot "$J" 'SetGlobal("ED#E2Caravan","GLOBAL",5)' "ED#E2J: something sets the unused ED#E2Caravan 5"
+# Her override script starts the close: a start block (no raise), safe to talk.
+block_has_all "$E2" "ED#E2.BCS: no safe start block for the caravan close (Caravan 4, Varrel > 0)" \
+  'Global("ED#E2Caravan","GLOBAL",4)' 'GlobalGT("ED#E2Varrel","GLOBAL",0)' 'IsValidForPartyDialogue(Myself)' \
+  'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
+blocks_with_need "$E2" "ED#E2.BCS: the caravan close block raises a counter" \
+  'GlobalGT("ED#E2Varrel","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' 'StartDialogNoSet(Player1)'
+# The Bulwark: SHLD05 (Large Shield) made +2, save vs. death +1, Remove Fear
+# on the party once per day, usable only by ED#E2; flags keep it movable.
+python3 - "$GAME_DIR/override/ED#BULWK.ITM" <<'PY' || { echo "check: ED#BULWK.ITM is not the designed shield (+2, AC, save vs. death, daily Remove Fear on the party, ED#E2 only, movable)"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+fx = u(0x6a)
+eff = lambda i: (u(fx + i * 0x30, '<H'), d[fx + i * 0x30 + 2], u(fx + i * 0x30 + 4, '<i'), u(fx + i * 0x30 + 8),
+                 d[fx + i * 0x30 + 0x14:fx + i * 0x30 + 0x1c].rstrip(b'\0'))
+eq = [eff(u(0x6e, '<H') + k) for k in range(u(0x70, '<H'))]
+ok = u(0x60) == 2 and u(0x1c, '<H') == 12 and (u(0x18) & 0x4c) == 0x4c and not (u(0x18) & 0x13)
+ok = ok and (0, 1, 3, 0, b'') in [(o, t, p1, p2, b'') for (o, t, p1, p2, r) in eq]      # AC +3
+ok = ok and any(o == 33 and p1 == 1 and p2 == 0 for (o, t, p1, p2, r) in eq)            # save vs. death +1
+ok = ok and any(o == 319 and p2 == 11 and r == b'ED#E2' for (o, t, p1, p2, r) in eq)    # ED#E2 only
+ab = u(0x64)
+heads = [ab + k * 0x38 for k in range(u(0x68, '<H'))]
+def daily_party_fear(h):
+    if d[h] != 3 or u(h + 0x22, '<H') != 1 or u(h + 0x24, '<H') != 3 or not (u(h + 0x26) & 0x800):
+        return False
+    hx = [eff(u(h + 0x20, '<H') + k) for k in range(u(h + 0x1e, '<H'))]
+    return any(o == 161 and t == 3 for (o, t, p1, p2, r) in hx)
+ok = ok and any(daily_party_fear(h) for h in heads)
+sys.exit(0 if ok else 1)
+PY
+
 # Her CRE has no default script. DPLAYER2 there would start the leave-party
 # dialogue (ED#E2P) as soon as she is created, before she ever joined.
 python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_script= >/dev/null ||

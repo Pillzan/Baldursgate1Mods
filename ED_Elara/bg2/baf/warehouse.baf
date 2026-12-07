@@ -1,0 +1,36 @@
+// Varrel's warehouse in the Docks (AR0318): prepended to the area's own script
+// by lib/bg2_caravan.tpa (vanilla AR0318 has none, so the script is created).
+//
+// AR0318 is a small storehouse entered from the Docks (AR0300) through
+// Door0318. No vanilla actor, script or dialogue uses it (AR0304, the plan's
+// first pick, is used by Edwin's scripts; AR0311 is Gaelan Bayle's house). Once Elara has
+// given the lead (ED#E2Caravan 4) and the party enters with her, Ammon Varrel,
+// four fighters and a mage are created once (ED#E2CarSpawned) in the back
+// room around [530.225]: walkable on AR0318SR.BMP with a clear 3x3 cell
+// neighbourhood, 289-380 px from the entrance [439.568], and at least 169 px from
+// the area's two random spawn points ([677.482], [285.329]).
+
+IF
+  Global("ED#E2Caravan","GLOBAL",4)
+  Global("ED#E2CarSpawned","GLOBAL",0)
+  InParty("ED#E2")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2CarSpawned","GLOBAL",1)
+    CreateCreature("ED#VARR",[530.225],S)
+    CreateCreature("ED#VARRM",[440.260],S)
+    CreateCreature("ED#VARRM",[500.285],S)
+    CreateCreature("ED#VARRM",[570.265],S)
+    CreateCreature("ED#VARRM",[630.255],S)
+    CreateCreature("ED#VARRW",[480.190],S)
+END
+
+// Varrel died before the choice (for example to an area spell): the quest
+// closes as if he had been killed. His own script stops running at death.
+IF
+  Dead("ED#VARR")
+  Global("ED#E2Varrel","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Varrel","GLOBAL",1)
+END

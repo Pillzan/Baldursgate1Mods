@@ -1,0 +1,67 @@
+// Ammon Varrel (ED#VARR.CRE), compiled to ED#VARR.BCS. Created in his
+// warehouse in the Docks (AR0318) by warehouse.baf. Neutral until the player
+// decides (bg2/dlg/varrel.d):
+//   ED#E2Varrel 1  he turned hostile (Enemy() in the dialogue) and fights
+//   ED#E2Varrel 2  the Council's guard: waits until his five men (shared death
+//                  variable ED#VARRM) are dead, then walks out to give himself up
+//   ED#E2Varrel 3  spared for the shield: walks out at once, his men with him
+// Leaving works as for Corvin Hask in BG1 (bg1/baf/hask.baf). If he dies
+// first, warehouse.baf sets ED#E2Varrel to 1 (a dead creature's own script no
+// longer runs).
+
+// Attacked before the talk: he fights (his men follow, varrelm.baf).
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#E2Varrel","GLOBAL",0)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// The Council's guard: leave once no man of his is left.
+IF
+  Global("ED#E2Varrel","GLOBAL",2)
+  NumDeadGT("ED#VARRM",4)
+  Global("ED#VarrLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#VarrLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+// Spared for the shield: leave at once.
+IF
+  Global("ED#E2Varrel","GLOBAL",3)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#VarrLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#VarrLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+// Hostile: fight.
+IF
+  Allegiance(Myself,ENEMY)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+// The party comes into sight with Elara: he speaks first, once. If the talk
+// is cut short, the player can still click him (ED#E2Varrel stays 0).
+IF
+  Global("ED#VarrTalk","LOCALS",0)
+  Global("ED#E2Varrel","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  See([PC])
+  InParty("ED#E2")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#VarrTalk","LOCALS",1)
+    StartDialogueNoSet(Player1)
+END

@@ -6,6 +6,8 @@
 // ED#E2Caravan is the caravan track of the talk engine (bg2/baf/ED#E2.baf):
 //   0 none, 1 opener ready, 2 opener heard, 3 lead ready, 4 lead heard (the
 //   warehouse encounter is armed), 6 encounter done, 7 last talk ready, 8 done.
+// Her close after the warehouse (ED#E2Varrel > 0, bg2/dlg/varrel.d) is started
+// by its own block in the override script and sets 4 -> 6; 5 is unused.
 // The override script makes it odd and starts the dialogue; every reply of a
 // talk makes it even again and restarts ED#E2TalkTimer.
 //
@@ -120,6 +122,41 @@ END
 
 IF ~~ THEN BEGIN ed_c3_c
   SAY @3239
+  IF ~~ THEN EXIT
+END
+
+// --- Close: after the warehouse (ED#E2Caravan 4, ED#E2Varrel 1-3) -----------
+// Started by ED#E2.baf once Ammon Varrel has been judged (bg2/dlg/varrel.d)
+// and his men are dead, he was spared, or the party has left the warehouse.
+// One line per outcome. Her answer sets ED#E2Caravan 4 -> 6 (the last talk
+// follows one delay later), closes the journal, gives the XP and puts the
+// Bulwark (ED#BULWK) into her own inventory: in every outcome, and only here.
+IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",1)~ THEN BEGIN ed_c4_kill
+  SAY @3300
+  IF ~~ THEN REPLY @3303 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
+RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+AddexperienceParty(15000)
+GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
+END
+
+IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2)~ THEN BEGIN ed_c4_guard
+  SAY @3301
+  IF ~~ THEN REPLY @3304 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
+RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+AddexperienceParty(15000)
+GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3293 GOTO ed_c4_shield
+END
+
+IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",3)~ THEN BEGIN ed_c4_spare
+  SAY @3302
+  IF ~~ THEN REPLY @3305 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
+RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+AddexperienceParty(15000)
+GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3294 GOTO ed_c4_shield
+END
+
+IF ~~ THEN BEGIN ed_c4_shield
+  SAY @3306
   IF ~~ THEN EXIT
 END
 

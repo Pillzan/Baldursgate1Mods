@@ -736,3 +736,26 @@ THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
 END
+
+// Her close after the warehouse (bg2/dlg/caravan.d): Ammon Varrel has been
+// judged (ED#E2Varrel > 0, bg2/dlg/varrel.d) and his five men are dead
+// (shared death variable ED#VARRM), he was spared for the shield (no fight),
+// or the party has left the warehouse (AR0318). A start block only: it raises
+// no counter, so the one-talk-ready rule of the timer blocks is untouched; its
+// state needs ED#E2Caravan 4, which no other track's talk uses.
+IF
+  InParty(Myself)
+  Global("ED#E2Caravan","GLOBAL",4)
+  GlobalGT("ED#E2Varrel","GLOBAL",0)
+  OR(3)
+    NumDeadGT("ED#VARRM",4)
+    Global("ED#E2Varrel","GLOBAL",3)
+    !AreaCheck("AR0318")
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END

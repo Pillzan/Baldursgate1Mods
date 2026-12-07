@@ -1,5 +1,6 @@
 // What the Wagons Carried, act 2 of Elara's caravan quest (SoA). @3200-@3499.
-// Her talks (ED#E2J, bg2/dlg/caravan.d): @3200-@3399.
+// Her talks (ED#E2J, bg2/dlg/caravan.d): @3200-@3399. Ammon Varrel (ED#VARR,
+// bg2/dlg/varrel.d): @3400-@3469. The Bulwark (ED#BULWK.ITM): @3470-@3472.
 
 // --- Opener (ED#E2Caravan 1, @3200-@3229) ---
 @3200 = ~(Elara has been quiet for some time, turning something over in her mind. At last she comes to stand beside you.) <CHARNAME>, now that the hearing is behind us, there is an old debt I can no longer put off. It concerns the caravan.~
@@ -65,3 +66,80 @@ Elara told me that the ambush on her caravan, years ago on the ravine road south
 @3291 = ~What the Wagons Carried
 
 Elara found a name in the Council of Six's toll records: Ammon Varrel, a merchant of Athkatla, paid the toll on the dead merchant's spices two months after the ambush. The caravan also carried the Bulwark, a reliquary shield of Torm's temple in Elturel, which never appeared in the records. Varrel keeps a warehouse in the Docks.~
+@3292 = ~What the Wagons Carried
+
+We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's silence with gold; instead he died there with his hired swords. Elara recovered the Bulwark, the reliquary shield of Torm's temple in Elturel, and will carry it until it can go home.~
+@3293 = ~What the Wagons Carried
+
+We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's silence with gold. We refused, and once his hired swords had fallen he gave himself up to the Council's guard. Elara recovered the Bulwark, the reliquary shield of Torm's temple in Elturel, and will carry it until it can go home.~
+@3294 = ~What the Wagons Carried
+
+We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's silence with gold. We let him go free in exchange for the Bulwark, the reliquary shield of Torm's temple in Elturel, which he handed over without a fight. Elara will carry it until it can go home.~
+
+// --- Close after the warehouse (ED#E2Caravan 4 -> 6, @3300-@3309) ---
+// One line per ED#E2Varrel outcome, her answer, then the shield.
+@3300 = ~(Elara kneels beside an overturned crate and draws out a long bundle wrapped in sailcloth. Under it lies the Bulwark: Torm's gauntlet on a field of white, still scarred from the ravine.) It ended in blood. I will pray for him tonight, <CHARNAME>, as I pray for the seven. It is not the ending I wanted, but it is an ending.~
+@3301 = ~(Elara lifts a long bundle wrapped in sailcloth out of a crate. Under it lies the Bulwark: Torm's gauntlet on a field of white, still scarred from the ravine.) He went to the Council's guard on his own feet, and Amn will hear his crime read aloud. That is what I wanted for the seven: not his blood, but the truth said where everyone can hear it.~
+@3302 = ~(Elara unwraps the bundle Varrel left her. Under the sailcloth lies the Bulwark: Torm's gauntlet on a field of white, still scarred from the ravine.) He walked away richer than he deserves. I will carry that. But the shield is in Torm's keeping again, and the seven did not die so that I could have a man's head.~
+@3303 = ~It's over, Elara.~
+@3304 = ~Justice, then.~
+@3305 = ~The shield is what mattered.~
+@3306 = ~Brother Hollis carried this shield until he died. (She fits it to her arm, and for a moment she simply stands there.) I will bring it home to Elturel when I can. Until then I think Torm will forgive me for carrying it a little longer. It was made to stand between the innocent and harm, <CHARNAME>. That is still its work.~
+
+// Ammon Varrel (ED#VARR, bg2/dlg/varrel.d): @3400-@3469.
+@3400 = ~Ammon Varrel~
+// Opening: with Elara, and without her.
+@3401 = ~(A soft-handed man in a fur-trimmed coat looks up from a ledger. Rings glitter on every finger.) Ah. The paladin from the toll house. My clerk told me someone had been reading my seals with great interest. Dawnshield, is it? I confess I thought you had died in that ravine.~
+@3402 = ~Seven people did. Oren Talvesk and his two sons. Maera Dunholt. Garrow Fenn and Tamsin Reed. Brother Hollis of Torm. You paid for every one of them, Ammon Varrel.~
+@3403 = ~I paid for a cargo. What Tazok's animals did with their swords was never in the contract. (He closes the ledger.) But let us not quarrel in front of my men. Quarrels are bad for business.~
+@3404 = ~Where is the shield, Varrel?~
+@3405 = ~You will answer for what you did.~
+@3406 = ~(A soft-handed man in a fur-trimmed coat looks up from a ledger. Rings glitter on every finger.) Visitors. My clerk told me someone had been asking about my seals at the toll house. You have the look of people who came to make trouble. Ammon Varrel, at your service.~
+// The buy-off.
+@3410 = ~The shield? Yes, I still have it. A collector in Calimport has offered more for it than the rest of that caravan was worth. (He spreads his ringed hands.) Which is why I can afford to be generous.~
+@3411 = ~Ten thousand gold, here and now, and a letter of credit with any house in Athkatla. Rebuild a chapel. Feed some orphans. Tell yourselves the ledger was wrong. The dead will not mind, and the living will be richer.~
+// Elara before the choice, one line per ED#E2Hask.
+@3412 = ~We gave Hask a sword's end in Peldvale, and I told myself it was justice. (She looks at Varrel's rings.) I would rather this one stood before a court, <CHARNAME>. But you led us then, and I will stand with you now. I will not take his gold.~
+@3413 = ~We gave Hask to the Flaming Fist, and the names of the seven were read aloud in a court. That was right, <CHARNAME>. Amn has courts too. Let this man hear his crime read aloud as Hask did. His gold stays in his purse.~
+@3414 = ~We let Hask walk away, and I have argued with myself about it ever since. (She looks at the crates behind Varrel.) If mercy is the price of bringing the shield home, I can pay it again. But I would rather he answered for it. And I will not take his gold.~
+@3415 = ~It comes down to the same choice I had on the road with Hask, <CHARNAME>: the sword, a court, or letting him go. This time it is yours as much as mine. Only do not ask me to take his gold.~
+@3416 = ~The Fist hanged Hask far from us, and all I ever had of it was a letter. This time we are here. Whatever we do with him, <CHARNAME>, let it be done in the open, and let the shield go home. His gold stays in his purse.~
+// The choice.
+@3418 = ~Well? I am a patient man, but my men are paid by the hour.~
+@3420 = ~Enough. You die here, Varrel.~
+@3421 = ~Keep your gold. You will answer to the Council's guard.~
+@3422 = ~Hand over the shield, and you can walk out of here.~
+@3423 = ~Pity. I had hoped you were practical people. (He steps back behind his men.) Kill them.~
+@3424 = ~The Council's guard? (He laughs, not quite steadily.) My men will not hang for my ledgers, and they know it. Gentlemen, earn your pay. I will be here when it is over, one way or the other.~
+@3425 = ~(Elara is silent for a long moment.) I do not like it. He will count his coins tonight as if nothing had happened. But the shield goes home to Torm, and that is what I swore. Let him go.~
+@3426 = ~Sensible. (He snaps his fingers, and his men lower their weapons. From a crate he lifts a long bundle wrapped in sailcloth and lays it at Elara's feet.) The Bulwark of Elturel. I never could find a buyer who did not ask questions. Good day to you.~
+@3427 = ~Sensible. (He snaps his fingers, and his men lower their weapons. From a crate he lifts a long bundle wrapped in sailcloth and sets it on the floor.) The Bulwark of Elturel. Give it to your paladin with my compliments. Good day.~
+// Talked to again after the choice.
+@3428 = ~I said I would go to the guard, and I will. Once my men have stopped dying for me.~
+@3429 = ~We are done. Take your relic and leave me my ledgers.~
+// His men's names.
+@3430 = ~Varrel's Hired Sword~
+@3431 = ~Varrel's Hired Mage~
+
+// The Bulwark of Elturel (ED#BULWK.ITM, lib/bg2_caravan.tpa): @3470-@3472.
+@3470 = ~The Bulwark of Elturel~
+@3471 = ~The Bulwark of Elturel
+
+This large shield was borne by the first knight of Torm's temple in Elturel and was kept there as a relic for generations. It was on its way to the temple when bandits, paid with Amnian gold, ambushed the caravan in a ravine south of the city. Brother Hollis of Torm died holding it. Years later Elara Dawnshield recovered it from the Athkatlan merchant who had paid for the ambush.
+
+STATISTICS:
+
+Equipped abilities:
+- Armor Class: +3 (+4 vs. missile)
+- Save vs. Death: +1
+
+Charge abilities:
+- Remove Fear once per day
+  Area of Effect: the whole party
+  Duration: 1 hour
+  Every member of the party is freed from fear and cannot be made afraid for 1 hour.
+
+Enchantment: +2
+Weight: 15
+Usable only by Elara Dawnshield~
+@3472 = ~Only Elara may bear the Bulwark of Elturel.~
