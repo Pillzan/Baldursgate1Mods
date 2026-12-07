@@ -33,6 +33,9 @@
 @3219 = ~And now I am in Amn. (She almost smiles.) I did not come south for this. But Torm has a way of putting the road under your feet.~
 @3220 = ~No. Not revenge. I want him found, and I want him to answer for it, before a judge and not in the dark.~
 @3221 = ~I tried. For years I told myself it was done when Hask was taken. (She shakes her head.) It is not done while the man who paid for it sits in a counting house, counting what he made.~
+// Act 1 ended with Hask dead before he said a word.
+@3222 = ~We killed him, before he could say a word.~
+@3223 = ~Yes. He fell before he could speak, and I thought whatever he knew had died with him. (She takes a folded letter from her pack.) But he had talked in Tazok's camp, and one of Tazok's men talked to the Flaming Fist before the rope. The temple in Elturel sent me what he said.~
 
 // --- Lead (ED#E2Caravan 3, @3230-@3259) ---
 @3230 = ~(Elara's fingers are stained with ink, and there is dust in her hair.) <CHARNAME>, I have him. Three evenings in the Council's toll house and a clerk who would rather have been anywhere else, but I have him.~
@@ -121,6 +124,12 @@ We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's sil
 // His men's names.
 @3430 = ~Varrel's Hired Sword~
 @3431 = ~Varrel's Hired Mage~
+
+// The choice when all five of his men are already dead.
+@3432 = ~Pity. I had hoped you were practical people. (He glances at the bodies of his hired swords and draws a slim blade from his belt.) It seems I must see to this myself.~
+@3433 = ~The Council's guard? (He looks at the bodies of his hired swords and laughs, not quite steadily.) It seems I have no one left to pay. Very well. I will go to the guard myself, and my lawyers will meet me there.~
+@3434 = ~Sensible. (He steps carefully around the bodies of his hired swords. From a crate he lifts a long bundle wrapped in sailcloth and lays it at Elara's feet.) The Bulwark of Elturel. I never could find a buyer who did not ask questions. Good day to you.~
+@3435 = ~Sensible. (He steps carefully around the bodies of his hired swords. From a crate he lifts a long bundle wrapped in sailcloth and sets it on the floor.) The Bulwark of Elturel. Give it to your paladin with my compliments. Good day.~
 
 // The Bulwark of Elturel (ED#BULWK.ITM, lib/bg2_caravan.tpa): @3470-@3472.
 @3470 = ~The Bulwark of Elturel~

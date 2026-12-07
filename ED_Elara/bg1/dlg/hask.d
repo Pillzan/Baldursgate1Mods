@@ -28,17 +28,22 @@ CHAIN ~ED#HASK~ h_confess
   = @549
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN @550
 END
-  IF ~~ THEN REPLY @551 EXTERN ~ED#HASK~ h_kill
-  IF ~~ THEN REPLY @552 EXTERN ~ED#HASK~ h_fist
+  IF ~!NumDeadGT("ED#HASKM",3)~ THEN REPLY @551 EXTERN ~ED#HASK~ h_kill
+  IF ~NumDeadGT("ED#HASKM",3)~ THEN REPLY @551 EXTERN ~ED#HASK~ h_kill_nomen
+  IF ~!NumDeadGT("ED#HASKM",3)~ THEN REPLY @552 EXTERN ~ED#HASK~ h_fist
+  IF ~NumDeadGT("ED#HASKM",3)~ THEN REPLY @552 EXTERN ~ED#HASK~ h_fist_nomen
   IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN REPLY @553 EXTERN ~ED#ELARJ~ h_spare
-  IF ~!IsValidForPartyDialogue("ED#ELARA")~ THEN REPLY @553 EXTERN ~ED#HASK~ h_spare_go
+  IF ~!IsValidForPartyDialogue("ED#ELARA") !NumDeadGT("ED#HASKM",3)~ THEN REPLY @553 EXTERN ~ED#HASK~ h_spare_go
+  IF ~!IsValidForPartyDialogue("ED#ELARA") NumDeadGT("ED#HASKM",3)~ THEN REPLY @553 EXTERN ~ED#HASK~ h_spare_go_nomen
 
 // --- Spare: Elara objects, then accepts --------------------------------------
 CHAIN ~ED#ELARJ~ h_spare
   @556
   == ~ED#HASK~ @557
   == ~ED#ELARJ~ @558
-EXTERN ~ED#HASK~ h_spare_go
+END
+  IF ~!NumDeadGT("ED#HASKM",3)~ THEN EXTERN ~ED#HASK~ h_spare_go
+  IF ~NumDeadGT("ED#HASKM",3)~ THEN EXTERN ~ED#HASK~ h_spare_go_nomen
 
 APPEND ~ED#HASK~
 
@@ -75,6 +80,26 @@ END
 
 IF ~~ THEN BEGIN h_spare_go
   SAY @559
+  IF ~~ THEN DO ~SetGlobal("ED#E1Hask","GLOBAL",3)~ EXIT
+END
+
+// The same three outcomes when the party has already killed all four of his
+// men (they turn hostile on their own when attacked, haskm.baf): the lines
+// do not describe men drawing steel.
+IF ~~ THEN BEGIN h_kill_nomen
+  SAY @562
+  IF ~~ THEN DO ~SetGlobal("ED#E1Hask","GLOBAL",1)
+Enemy()~ EXIT
+END
+
+IF ~~ THEN BEGIN h_fist_nomen
+  SAY @563
+  IF ~~ THEN DO ~SetGlobal("ED#E1Hask","GLOBAL",2)
+ReputationInc(1)~ EXIT
+END
+
+IF ~~ THEN BEGIN h_spare_go_nomen
+  SAY @564
   IF ~~ THEN DO ~SetGlobal("ED#E1Hask","GLOBAL",3)~ EXIT
 END
 

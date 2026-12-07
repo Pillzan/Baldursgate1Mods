@@ -51,8 +51,9 @@ EXTERN ~ED#VARR~ v_choice
 // --- Spare: Elara objects, then accepts; he hands the shield over -----------
 CHAIN ~ED#E2J~ ed_v_spare
   @3425
-  == ~ED#VARR~ @3426
-EXIT
+END
+  IF ~!NumDeadGT("ED#VARRM",4)~ THEN EXTERN ~ED#VARR~ v_spare_give
+  IF ~NumDeadGT("ED#VARRM",4)~ THEN EXTERN ~ED#VARR~ v_spare_give_nomen
 
 APPEND ~ED#VARR~
 
@@ -81,10 +82,13 @@ END
 // The choice: every reply sets ED#E2Varrel.
 IF ~~ THEN BEGIN v_choice
   SAY @3418
-  IF ~~ THEN REPLY @3420 DO ~SetGlobal("ED#E2Varrel","GLOBAL",1)~ GOTO v_kill
-  IF ~~ THEN REPLY @3421 DO ~SetGlobal("ED#E2Varrel","GLOBAL",2)~ GOTO v_guard
+  IF ~!NumDeadGT("ED#VARRM",4)~ THEN REPLY @3420 DO ~SetGlobal("ED#E2Varrel","GLOBAL",1)~ GOTO v_kill
+  IF ~NumDeadGT("ED#VARRM",4)~ THEN REPLY @3420 DO ~SetGlobal("ED#E2Varrel","GLOBAL",1)~ GOTO v_kill_nomen
+  IF ~!NumDeadGT("ED#VARRM",4)~ THEN REPLY @3421 DO ~SetGlobal("ED#E2Varrel","GLOBAL",2)~ GOTO v_guard
+  IF ~NumDeadGT("ED#VARRM",4)~ THEN REPLY @3421 DO ~SetGlobal("ED#E2Varrel","GLOBAL",2)~ GOTO v_guard_nomen
   IF ~IsValidForPartyDialogue("ED#E2")~ THEN REPLY @3422 DO ~SetGlobal("ED#E2Varrel","GLOBAL",3)~ EXTERN ~ED#E2J~ ed_v_spare
-  IF ~!IsValidForPartyDialogue("ED#E2")~ THEN REPLY @3422 DO ~SetGlobal("ED#E2Varrel","GLOBAL",3)~ GOTO v_spare_go
+  IF ~!IsValidForPartyDialogue("ED#E2") !NumDeadGT("ED#VARRM",4)~ THEN REPLY @3422 DO ~SetGlobal("ED#E2Varrel","GLOBAL",3)~ GOTO v_spare_go
+  IF ~!IsValidForPartyDialogue("ED#E2") NumDeadGT("ED#VARRM",4)~ THEN REPLY @3422 DO ~SetGlobal("ED#E2Varrel","GLOBAL",3)~ GOTO v_spare_go_nomen
 END
 
 IF ~~ THEN BEGIN v_kill
@@ -95,6 +99,35 @@ END
 IF ~~ THEN BEGIN v_guard
   SAY @3424
   IF ~~ THEN DO ~ReputationInc(1)~ EXIT
+END
+
+// Spared, Elara present: he hands the shield to her.
+IF ~~ THEN BEGIN v_spare_give
+  SAY @3426
+  IF ~~ THEN EXIT
+END
+
+// The outcomes when the party has already killed all five of his men (they
+// turn hostile on their own when attacked, varrelm.baf): the lines do not
+// describe men he can call off or send in.
+IF ~~ THEN BEGIN v_kill_nomen
+  SAY @3432
+  IF ~~ THEN DO ~Enemy()~ EXIT
+END
+
+IF ~~ THEN BEGIN v_guard_nomen
+  SAY @3433
+  IF ~~ THEN DO ~ReputationInc(1)~ EXIT
+END
+
+IF ~~ THEN BEGIN v_spare_give_nomen
+  SAY @3434
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN v_spare_go_nomen
+  SAY @3435
+  IF ~~ THEN EXIT
 END
 
 // Spared while Elara cannot talk: he leaves the shield for her.

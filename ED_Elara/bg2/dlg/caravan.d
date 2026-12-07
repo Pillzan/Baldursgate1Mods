@@ -42,6 +42,7 @@ END
 IF ~~ THEN BEGIN ed_c1_ask
   SAY @3203
   IF ~Global("ED#E2Reunion","GLOBAL",1)~ THEN REPLY @3204 DO ~SetGlobal("ED#E2Hask","GLOBAL",1) SetGlobal("ED#E2Caravan","GLOBAL",2) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ UNSOLVED_JOURNAL @3290 GOTO ed_c1_killed
+  IF ~Global("ED#E2Reunion","GLOBAL",1)~ THEN REPLY @3222 DO ~SetGlobal("ED#E2Hask","GLOBAL",1) SetGlobal("ED#E2Caravan","GLOBAL",2) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ UNSOLVED_JOURNAL @3290 GOTO ed_c1_killed_mute
   IF ~Global("ED#E2Reunion","GLOBAL",1)~ THEN REPLY @3205 DO ~SetGlobal("ED#E2Hask","GLOBAL",2) SetGlobal("ED#E2Caravan","GLOBAL",2) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ UNSOLVED_JOURNAL @3290 GOTO ed_c1_fist
   IF ~Global("ED#E2Reunion","GLOBAL",1)~ THEN REPLY @3206 DO ~SetGlobal("ED#E2Hask","GLOBAL",3) SetGlobal("ED#E2Caravan","GLOBAL",2) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ UNSOLVED_JOURNAL @3290 GOTO ed_c1_spared
   IF ~Global("ED#E2Reunion","GLOBAL",1)~ THEN REPLY @3207 DO ~SetGlobal("ED#E2Hask","GLOBAL",5) SetGlobal("ED#E2Caravan","GLOBAL",2) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ UNSOLVED_JOURNAL @3290 GOTO ed_c1_letter
@@ -49,6 +50,13 @@ END
 
 IF ~~ THEN BEGIN ed_c1_killed
   SAY @3208
+  IF ~~ THEN GOTO ed_c1_amn
+END
+
+// Hask died before he could speak (act 1, ED#E1HaskMute): the confession
+// reached her later, through the Flaming Fist.
+IF ~~ THEN BEGIN ed_c1_killed_mute
+  SAY @3223
   IF ~~ THEN GOTO ed_c1_amn
 END
 

@@ -57,6 +57,11 @@ Elara found the signet ring of Oren Talvesk, the spice merchant killed in the am
 @560 = ~When this is over I'll walk to the Fist on my own feet. You have my word, for what it's worth.~
 @561 = ~When this is over I'll go, and you won't see me again.~
 
+// The choice when all four of his men are already dead.
+@562 = ~(He looks at the bodies of his men, then at Elara, and draws his sword, slowly, like a man who has waited a long time for permission.) Aye. I thought it would come to this. At least it's you.~
+@563 = ~The Fist. A trial, and a rope at the end of it. (He looks at the bodies of his men and takes his hand off his sword.) Fair enough. There's no one left to stop me. I'll walk to the Fist on my own feet.~
+@564 = ~(He looks at the bodies of his men for a long moment.) They would never have let me go. Maybe it's better that they can't stop me now. (He backs away a step.) I'm done fighting. You won't see me again.~
+
 // --- Elara's closing words (@600-@629) ---
 @600 = ~It is done. (She cleans her blade and looks at it for a long while.) I thought it would feel like something. It does not. He was a tired man who did a terrible thing, and now he is a dead one. The seven are no less dead. But no one else will ride into a ravine he chose for them.~
 @601 = ~He will stand before a judge, and the judge will hear what he did, and the names of the seven will be read aloud in a court in Baldur's Gate. (She lets out a long breath.) That is what I wanted. I did not know how much until now.~

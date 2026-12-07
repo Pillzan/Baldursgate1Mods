@@ -75,6 +75,7 @@ What she asks depends on whether she was with you in Baldur's Gate. When she rej
 
 - **You travelled together.** She asks how it ended with Hask, and you answer:
   - "We killed him." / "We handed him to the Flaming Fist." / "We let him go." She remembers it with you, the way it went.
+  - "We killed him, before he could say a word." For when Hask died before he confessed. The confession reached Elara later, through one of Tazok's men and the Flaming Fist.
   - "We never went after him." She doesn't blame you. The Flaming Fist caught him later, and a letter from Elturel brought her his confession from the gallows.
 - **You didn't travel together.** She tells you she hunted Hask down herself after Tazok's camp fell and walked him to the Flaming Fist. He told her about Amn on the road.
 
