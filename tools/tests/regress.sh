@@ -18,14 +18,16 @@
 set -eu
 
 [ $# -eq 4 ] || { echo "Usage: $0 SRC_GAME REPO_DIR \"COMPONENTS\" OUT_MANIFEST" >&2; exit 2; }
-SRC=$1; REPO=$(cd "$2" && pwd); COMPONENTS=$3; OUT=$4
+SRC=$1; REPO=$(cd "$2" && pwd -P); COMPONENTS=$3
+mkdir -p "$(dirname "$4")"
+OUT=$(cd "$(dirname "$4")" && pwd -P)/$(basename "$4")
 HERE=$(cd "$(dirname "$0")" && pwd)
 SCRATCH=${TMPDIR:-/tmp}
 SCRATCH=${REGRESS_SCRATCH:-$SCRATCH}
 
 [ -f "$SRC/chitin.key" ] || { echo "SRC_GAME has no chitin.key: $SRC" >&2; exit 2; }
-SRC=$(cd "$SRC" && pwd)
-mkdir -p "$SCRATCH"; SCRATCH=$(cd "$SCRATCH" && pwd)
+SRC=$(cd "$SRC" && pwd -P)
+mkdir -p "$SCRATCH"; SCRATCH=$(cd "$SCRATCH" && pwd -P)
 case "$SRC/" in "$SCRATCH"/*) echo "SRC_GAME is inside the scratch folder: $SRC" >&2; exit 2 ;; esac
 [ -d "$REPO/ED_Elara" ] || { echo "no ED_Elara in $REPO" >&2; exit 2; }
 WEIDU="$REPO/tools/weidu/weidu"
