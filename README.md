@@ -15,10 +15,11 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **A front-line Paladin from level 1.** Lawful Good, with strong STR, CON and CHA. She has Lay on Hands, Detect Evil and Protection from Evil, and levels up like any Paladin.
 - **Her own sword.** Dawn's Promise +1 is a long sword that deals extra damage to undead. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
-- **Eight personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game.
+- **Nine personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game. In the last one she answers what you learn about your own blood.
+- **A little flirting.** In four of her talks you can answer with a flirt. She is shy about it, but she warms to it, and in Chapter 7 she says what it means to her. You can keep it as friendship. In Siege of Dragonspear she remembers, and in the Enhanced Edition Trilogy it carries into her romance in Shadows of Amn.
 - **A personal quest** about that caravan, in three acts, in Baldur's Gate, Shadows of Amn and Throne of Bhaal. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
-- **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
+- **Sixteen interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn and the Cloakwood mines to the Iron Throne in Candlekeep, Sarevok's coronation and the Undercity.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
 - **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. The main characters of her quest have their own portraits too, shown when they speak. All her dialogue is written text.
 - **Safe to install.** WeiDU patches the game files instead of replacing them, and you can uninstall her cleanly.
@@ -132,7 +133,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.6.0-windows.zip` or `ED_Elara-v0.6.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.7.0-windows.zip` or `ED_Elara-v0.7.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:

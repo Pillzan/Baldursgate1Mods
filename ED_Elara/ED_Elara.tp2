@@ -54,6 +54,12 @@
 // installs only on EET and must be installed before EET_end. For crossmod
 // authors: CROSSMOD.md.
 //
+// Version v0.7.0 added the BG1 flirt track (flirt replies in talks 3, 5, 6 and
+// 8; talk 9 on the Bhaal reveal, bg1/dlg/talk9.d; the SoD follow-up,
+// bg1/dlg/sod_flirt.d; the SoA lines on EET) and eight main-plot
+// interjections (SCAR, SLYTHE, RIELTA, KOVERA, TETHTO, BELT, SAREVO, TAMOKO,
+// patched in place). Text: tra/english/bg1_flirt.tra.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -98,7 +104,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.6.0~
+VERSION ~v0.7.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 

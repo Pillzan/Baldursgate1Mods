@@ -40,6 +40,10 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#ElaraMet` | BG1 | 1 after the first conversation |
 | `ED#ElaraKickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
 | `ED#ElaraTalk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
+| `ED#ElaraTalk9` | BG1 | Talk 9 (Chapter 7, the Bhaal reveal): 0 not ready, 1 ready, 2 done |
+| `ED#ElaraFlirt` | BG1 | Flirt replies the player picked in her talks: 0-4 |
+| `ED#ElaraFlirtEnd` | BG1 | The BG1 flirt track: 0 not reached, 1 confirmed (she took the player's hand), 2 kept as friendship. On EET it is still set in SoD, SoA and ToB |
+| `ED#SoDFlirt` | SoD | 1 once her SoD follow-up to the flirt track has played |
 | `ED#E1Quest` | BG1 | Her quest, act 1: 0 none, 1 lead given, 2 done |
 | `ED#E1Hask` | BG1 | Outcome: 0 none yet, 1 killed, 2 handed to the Flaming Fist, 3 spared |
 | `ED#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
