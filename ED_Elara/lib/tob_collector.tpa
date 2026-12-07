@@ -30,8 +30,10 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
 // Act 3, the encounter: Ishaq yn Dalaar and his band, copies of vanilla ToB
 // creatures with their own name, level, saves, scripts and dialogue. Every
 // vanilla script slot is cleared (their own scripts belong to vanilla
-// encounters) except one vanilla ToB combat script. Tuned below the vanilla
-// set pieces (Yaga-Shura's lieutenants are level 20): levels 14-17, THAC0 and
+// encounters) except vanilla combat scripts: one for each band member, two for
+// the war mage (MAGE16B and WTASIGHT), and none for the collector, who gets
+// CTHIE20B only once hostile. Tuned below the vanilla set pieces (Yaga-Shura's
+// lieutenants are level 20): levels 14-17, THAC0 and
 // saves from THAC0.2DA and SAVE*.2DA at their level. All neutral until his
 // dialogue (tob/dlg/collector.d). The hoard item ED#COLLI is put in his
 // inventory by the close (Task 4), not here.

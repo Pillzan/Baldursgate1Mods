@@ -705,6 +705,8 @@ trans_exists "$CD" "ED#COLL: no pre-choice line of Elara's without a callback (E
 # He offers to buy the shield, or to sell it back.
 has "$CD" '!PartyHasItem("ED#BULWK")' "ED#COLL: no opening for a party without the shield"
 trans_exists "$CD" "ED#COLL: the kill outcome does not turn him hostile" 'Enemy()'
+trans_check "$CD" "ED#COLL: a kill exit turns him hostile without the thief combat AI in the same response" \
+  "" 'Enemy()' 'ChangeAIScript("CTHIE20B",DEFAULT)'
 c=$(/usr/bin/grep -c 'ReputationInc(1)' "$CD")
 [ "$c" = 2 ] || { echo "check: ED#COLL has $c ReputationInc(1) (want 2: the temple outcome, with and without the band)"; FAILED=1; }
 # The journal says what is left to do after the choice while a fight remains:
@@ -716,8 +718,8 @@ c=$(/usr/bin/grep -c 'UNSOLVED_JOURNAL' "$CD")
 hasnot "$CD" 'GiveItemCreate(' "ED#COLL: his dialogue gives an item (the rewards come from Elara's close)"
 # His script: hostile if attacked before the talk, the thief AI once hostile,
 # leaves after the band on 2 and at once on 3, starts the talk once.
-block_has_all "$CB" "ED#COLL.BCS: attacked before the talk, he does not turn hostile" \
-  'Global("ED#E2Coll","GLOBAL",0)' 'AttackedBy(' 'Enemy()'
+block_has_all "$CB" "ED#COLL.BCS: attacked before the talk, he does not turn hostile with the thief combat AI" \
+  'Global("ED#E2Coll","GLOBAL",0)' 'AttackedBy(' 'Enemy()' 'ChangeAIScript("CTHIE20B",DEFAULT)'
 block_has_all "$CB" "ED#COLL.BCS: no thief combat script once hostile" \
   'Allegiance(Myself,ENEMY)' 'ChangeAIScript("CTHIE20B",DEFAULT)'
 block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 2 he does not leave once the band is dead" \

@@ -50,10 +50,10 @@ We left Athkatla before the matter of Ammon Varrel's warehouse in the Docks was 
 // Journal: "The Collector" (UNSOLVED_JOURNAL), with the shield and without it.
 @4626 = ~The Collector
 
-A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collector of holy relics from Calimport, wants the Bulwark of Elturel, the shield Elara carries, and his hired men have been watching us. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map (Elara has marked the place on our map). He came there to bargain for the dragon's hoard. Elara wants to face him there before his men come for the shield. She must be in the party when we go.~
+A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collector of holy relics from Calimport, wants the Bulwark of Elturel, the shield Elara carries, and his hired men have been watching us. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard. Elara wants to face him there before his men come for the shield. She must be in the party when we go.~
 @4627 = ~The Collector
 
-A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map (Elara has marked the place on our map). He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go.~
+A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go.~
 
 // --- The collector and his band (tob/dlg/collector.d, lib/tob_collector.tpa) ---
 // Names.

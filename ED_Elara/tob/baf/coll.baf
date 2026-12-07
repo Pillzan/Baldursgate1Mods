@@ -21,9 +21,11 @@ IF
 THEN
   RESPONSE #100
     Enemy()
+    ChangeAIScript("CTHIE20B",DEFAULT)
 END
 
-// Hostile (attacked, or the kill outcome): the thief combat AI, once.
+// Backstop: hostile by any other route (the attack block and the kill outcome
+// set the thief combat AI together with Enemy()), once.
 IF
   Allegiance(Myself,ENEMY)
   Global("ED#CollAI","LOCALS",0)

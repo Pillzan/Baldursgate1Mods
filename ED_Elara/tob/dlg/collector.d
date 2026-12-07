@@ -126,7 +126,7 @@ END
 // --- The outcomes while his band lives: a fight remains ----------------------
 IF ~~ THEN BEGIN c_kill
   SAY @4666
-  IF ~~ THEN DO ~Enemy()~ UNSOLVED_JOURNAL @4680 EXIT
+  IF ~~ THEN DO ~Enemy() ChangeAIScript("CTHIE20B",DEFAULT)~ UNSOLVED_JOURNAL @4680 EXIT
 END
 
 IF ~~ THEN BEGIN c_temple
@@ -144,7 +144,7 @@ END
 // living men. Only the kill leaves a fight, against him.
 IF ~~ THEN BEGIN c_kill_nomen
   SAY @4670
-  IF ~~ THEN DO ~Enemy()~ UNSOLVED_JOURNAL @4681 EXIT
+  IF ~~ THEN DO ~Enemy() ChangeAIScript("CTHIE20B",DEFAULT)~ UNSOLVED_JOURNAL @4681 EXIT
 END
 
 IF ~~ THEN BEGIN c_temple_nomen
