@@ -552,8 +552,8 @@ for v in 1 3 5 7 9; do TOB_EXCL="$TOB_EXCL !Global(\"ED#E2TobRom\",\"GLOBAL\",$v
 block_has_all "$T/ED#E225.baf" "ED#E225: no raise block 6 -> 7 for the names talk on ED#E2TobTimer that waits for every ready ToB talk" \
   'Global("ED#E2Caravan","GLOBAL",6)' 'InParty(Myself)' 'RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")' \
   'SetGlobal("ED#E2Caravan","GLOBAL",7)' '!Global("ED#E2Verdict","GLOBAL",1)' $TOB_EXCL
-block_has_all "$T/ED#E225.baf" "ED#E225: the start block does not start the names talk (ED#E2Caravan 7, OR(15))" \
-  'Global("ED#E2Caravan","GLOBAL",7)' 'OR(15)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' 'StartDialogNoSet(Player1)'
+block_has_all "$T/ED#E225.baf" "ED#E225: the start block does not start the names talk (ED#E2Caravan 7, OR(16))" \
+  'Global("ED#E2Caravan","GLOBAL",7)' 'OR(16)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' 'StartDialogNoSet(Player1)'
 /usr/bin/awk '
   /^IF/ { raise = 0; c7 = 0 }
   index($0, "IncrementGlobal(\"ED#E2Tob\",\"GLOBAL\",1)") || index($0, "IncrementGlobal(\"ED#E2TobRom\",\"GLOBAL\",1)") { raise = 1 }
@@ -567,6 +567,58 @@ c=$(/usr/bin/grep -c '^IF ~ *Global("ED#E2Caravan","GLOBAL",7)' "$T/ED#E25J.d")
 trans_check "$T/ED#E25J.d" "ED#E25J: a names talk reply does not end the track (8) and restart ED#E2TobTimer" \
   "" 'SetGlobal("ED#E2Caravan","GLOBAL",8)' 'RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",'
 hasnot "$T/ED#E25J.d" 'ED#E2TalkTimer' "ED#E25J: restarts the SoA timer ED#E2TalkTimer"
+
+# --- The collector, act 3: the lead talk (v0.5.0, Task 2) ---------------------
+# ED#E2TobCar 0 -> 1 on the ToB timer in Chapter 9-10 outside the pocket plane,
+# only while nothing else is ready (every odd ToB talk, the verdict, a pending
+# caravan close or names talk: ED#E2Caravan 4, 6, 7).
+# shellcheck disable=SC2086
+block_has_all "$T/ED#E225.baf" "ED#E225: no lead raise block ED#E2TobCar 0 -> 1 (InParty, ToB timer, Chapter 9-10, not AR4500, nothing else ready, no pending caravan talk)" \
+  'Global("ED#E2TobCar","GLOBAL",0)' 'InParty(Myself)' 'RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")' \
+  'GlobalGT("Chapter","GLOBAL",8)' '!AreaCheck("AR4500")' '!Global("ED#E2Verdict","GLOBAL",1)' \
+  '!Global("ED#E2Caravan","GLOBAL",4)' '!Global("ED#E2Caravan","GLOBAL",6)' '!Global("ED#E2Caravan","GLOBAL",7)' \
+  'SetGlobal("ED#E2TobCar","GLOBAL",1)' $TOB_EXCL
+# The lead ranks above the romance and friendship talks: its raise block comes
+# before the first romance raise block.
+/usr/bin/awk '
+  index($0, "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",1)") && !lead { lead = NR }
+  index($0, "IncrementGlobal(\"ED#E2TobRom\",\"GLOBAL\",1)") && !rom { rom = NR }
+  END { exit !(lead && rom && lead < rom) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the lead raise block is not above the romance raise blocks"; FAILED=1; }
+# Every other raise block (friendship, romance, the names talk 6 -> 7) waits
+# while the lead is ready.
+/usr/bin/awk '
+  /^IF/ { raise = 0; c1 = 0 }
+  index($0, "IncrementGlobal(\"ED#E2Tob\",\"GLOBAL\",1)") || index($0, "IncrementGlobal(\"ED#E2TobRom\",\"GLOBAL\",1)") ||
+    index($0, "SetGlobal(\"ED#E2Caravan\",\"GLOBAL\",7)") { raise = 1 }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "!Global(\"ED#E2TobCar\",\"GLOBAL\",1)") c1 = 1 }
+  /^END/ { if (raise) { seen++; if (!c1) bad = 1 } }
+  END { exit (bad || seen < 7) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: a raise block does not wait for the ready lead (!Global(\"ED#E2TobCar\",\"GLOBAL\",1))"; FAILED=1; }
+block_has_all "$T/ED#E225.baf" "ED#E225: the start block does not start the lead (ED#E2TobCar 1, OR(16))" \
+  'Global("ED#E2TobCar","GLOBAL",1)' 'OR(16)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' 'StartDialogNoSet(Player1)'
+# ED#E25J: one entry state; the shield, warehouse and retold variants; the
+# Varrel lines; every reply ends the lead (2), records the shield, restarts the
+# timer, reveals the area and adds the journal entry.
+c=$(/usr/bin/grep -c '^IF ~ *Global("ED#E2TobCar","GLOBAL",1)' "$T/ED#E25J.d")
+[ "$c" = 1 ] || { echo "check: ED#E25J has $c entry states for ED#E2TobCar 1 (want 1)"; FAILED=1; }
+has "$T/ED#E25J.d" 'PartyHasItem("ED#BULWK")' "ED#E25J: the lead has no shield-in-party branch"
+has "$T/ED#E25J.d" '!PartyHasItem("ED#BULWK")' "ED#E25J: the lead has no shield-lost branch"
+has "$T/ED#E25J.d" '!GlobalGT("ED#E2Caravan","GLOBAL",2)' "ED#E25J: the lead has no self-contained variant for a player who never heard of the Bulwark"
+for v in 1 2 3; do
+  has "$T/ED#E25J.d" "Global(\"ED#E2Varrel\",\"GLOBAL\",$v)" "ED#E25J: the lead has no line for ED#E2Varrel $v"
+done
+has "$T/ED#E25J.d" '!GlobalGT("ED#E2Varrel","GLOBAL",0)' "ED#E25J: the lead has no line for ED#E2Varrel 0 (Varrel sold it)"
+trans_check "$T/ED#E25J.d" "ED#E25J: a lead reply does not end the lead (2), set ED#E2TobCarShield, restart ED#E2TobTimer, reveal Abazigal's Lair and add the journal entry" \
+  "" 'SetGlobal("ED#E2TobCar","GLOBAL",2)' 'SetGlobal("ED#E2TobCarShield","GLOBAL",' \
+  'RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",' 'RevealAreaOnMap("AR6000")' 'UNSOLVED_JOURNAL'
+trans_check "$T/ED#E25J.d" "ED#E25J: a lead reply with the shield does not record it (ED#E2TobCarShield 1)" \
+  "" 'SetGlobal("ED#E2TobCarShield","GLOBAL",1)' 'SetGlobal("ED#E2TobCar","GLOBAL",2)'
+for s in 'The Collector' "Abazigal's Lair, east of Amkethran"; do
+  /usr/bin/grep -q "$s" "$GAME_DIR/lang/en_US/dialog.tlk" ||
+    { echo "check: dialog.tlk lacks the lead's journal text \"$s\""; FAILED=1; }
+done
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

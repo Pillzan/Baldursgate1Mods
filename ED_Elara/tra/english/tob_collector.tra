@@ -1,5 +1,6 @@
 // Strings of act 3 of Elara's caravan quest in ToB, "The Collector"
-// (lib/tob_collector.tpa, tob/dlg/caravan_tob.d, tob/baf/ED#E225.baf).
+// (lib/tob_collector.tpa, tob/dlg/caravan_tob.d, tob/dlg/collector_lead.d,
+// tob/baf/ED#E225.baf).
 // Range @4600-@4899 is reserved for this file.
 
 // --- The SoA quest closed in ToB (ED#E225, ED#E2Caravan 1-4 -> 9) ---
@@ -11,3 +12,45 @@ The trail of the man in Amn who paid for the ambush on Elara's caravan went cold
 @4601 = ~What the Wagons Carried
 
 We left Athkatla before the matter of Ammon Varrel's warehouse in the Docks was settled. When Elara later sent word to the city for the Bulwark, the shield was gone from the warehouse, and no one there could say who had taken it.~
+
+// --- The lead (tob/dlg/collector_lead.d, ED#E2TobCar 1) ---
+// Opening: the priest from Elturel.
+@4602 = ~<CHARNAME>, a word, before we move on. A priest of Torm found me at our last camp, a brother from my own temple in Elturel. He has walked all the way south to bring me a letter from the keeper of the temple's reliquary.~
+// She has the shield (PartyHasItem("ED#BULWK")).
+@4603 = ~(She rests a hand on the rim of the Bulwark.) It is about this. A collector in Calimport has been asking after the Bulwark, in Athkatla and in every port between there and here. The priest says men have been watching us since we came south: hired men, with Calishite gold in their purses.~
+@4604 = ~His name is Ishaq yn Dalaar. When the Council seized Varrel's ledgers after his death, that name was in them, with the price he had offered for the shield. Someone in the Council's counting-house sold him the rest: who killed Varrel, and who carries the Bulwark now.~
+@4605 = ~His name is Ishaq yn Dalaar. Varrel named him at his trial to save his own neck: a buyer of stolen relics in Calimport. The trial was public, and so was the name of the paladin who brought Varrel in. It did not take the collector long to learn who carries the Bulwark now.~
+@4606 = ~His name is Ishaq yn Dalaar. We let Varrel go, and the first thing he did with his freedom was write to Calimport, to say who now carries the shield he never sold. (She shakes her head.) I am not sorry we spared him. But I will not pretend he was grateful.~
+@4607 = ~His name is Ishaq yn Dalaar. How he learned that I carry the shield, the priest could not say.~
+// The shield was left in Varrel's warehouse (ED#E2Caravan 9, ED#E2Varrel 1-3).
+@4608 = ~It is about the Bulwark. We never carried it out of Varrel's warehouse, and it did not stay there either. It passed to a collector in Calimport, the very man Varrel boasted of.~
+@4609 = ~His name is Ishaq yn Dalaar. When Varrel died, the Council seized his ledgers, and the collector's name was in them. His agents emptied the warehouse before the Council's clerks ever reached it.~
+@4610 = ~His name is Ishaq yn Dalaar. Varrel named him at his trial to save his own neck. By the time the Council's guard went to the warehouse, the collector's agents had already come and gone, and the shield with them.~
+@4611 = ~His name is Ishaq yn Dalaar. We let Varrel go, and the first thing he did with his freedom was write to Calimport. The collector's agents were in the warehouse before I could send for the shield.~
+// The shield left the party after the close (ED#E2Varrel 1-3, not ED#E2Caravan 9).
+@4612 = ~It is about the Bulwark. It left our keeping, <CHARNAME>, and it did not go home. It went south from hand to hand, to a collector in Calimport: Ishaq yn Dalaar, the very man Varrel boasted of.~
+// Varrel was never judged (ED#E2Varrel 0). The retelling, for a player who
+// never heard of the Bulwark (ED#E2Caravan 0, or closed in ToB as 9).
+@4613 = ~Years ago I led a caravan south from Elturel, and it was ambushed on a ravine road. Seven people died there. It carried more than spices and cloth: the Bulwark, the shield of the first knight of Torm's temple, sent south in my keeping.~
+@4614 = ~The letter says the men who ambushed us sold it on, to a merchant of Athkatla named Ammon Varrel. He had paid for the ambush, and he kept the shield for a buyer who would not ask where it came from.~
+@4615 = ~He found his buyer: a collector in Calimport named Ishaq yn Dalaar. Varrel sold him the Bulwark and left Athkatla before anyone came looking for him. (Her jaw tightens.) That is what the priest walked all this way to tell me.~
+// Without the retelling (the lead was heard in SoA).
+@4616 = ~It is about the Bulwark. Varrel found a buyer after all: a collector in Calimport named Ishaq yn Dalaar. Varrel sold him the shield and left Athkatla before we could find him.~
+// Where he is: with the shield, and without it.
+@4617 = ~And he is not in Calimport now. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran. He came to bargain with the dragon's servants for whatever holy things lie in that hoard, and to wait while his men bring him the Bulwark. (She lifts her chin.) I would rather not wait for them, <CHARNAME>. I would rather go to him.~
+@4618 = ~And he is not in Calimport now. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran. He came to bargain with the dragon's servants for whatever holy things lie in that hoard, and he carries his treasures with him. The Bulwark is in his baggage.~
+@4619 = ~I mean to bring it home, <CHARNAME>. I will ask him for it to his face. But I will not leave without it.~
+// Replies, shared by both.
+@4620 = ~Then we go to him. He will learn that Torm's things are not for sale.~
+@4621 = ~A man who hires killers will not hand it over for the asking. Be ready for a fight.~
+@4622 = ~We have a great deal else to do, Elara. But we will go when we can.~
+@4623 = ~Thank you, <CHARNAME>. I will not draw my sword first. But I will not let him buy his way past Torm, either.~
+@4624 = ~I know. Men who pay for holy things in blood rarely stop at gold. I will be ready.~
+@4625 = ~I understand. The world is coming apart around us, and I am asking you to chase a shield. (A faint smile.) But it is not only a shield. It is seven names, and a promise. When we can, then.~
+// Journal: "The Collector" (UNSOLVED_JOURNAL), with the shield and without it.
+@4626 = ~The Collector
+
+A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collector of holy relics from Calimport, wants the Bulwark of Elturel, the shield Elara carries, and his hired men have been watching us. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map (Elara has marked the place on our map). He came there to bargain for the dragon's hoard. Elara wants to face him there before his men come for the shield. She must be in the party when we go.~
+@4627 = ~The Collector
+
+A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map (Elara has marked the place on our map). He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go.~

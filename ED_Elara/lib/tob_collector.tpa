@@ -9,6 +9,13 @@
 //               SoA journal entry erased and a closing entry added
 //   6           raised to 7 by ED#E225 on ED#E2TobTimer
 //   7           the names talk, appended to ED#E25J here (sets 8)
+//
+// Act 3 track ED#E2TobCar: 0 none, 1 lead ready (raised by ED#E225), 2 lead
+// heard (the band waits in AR6000, Abazigal's Lair), 3 done.
 
 // The names talk left pending in SoA (ED#E2Caravan 7).
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/caravan_tob.d~
+
+// Act 3, the lead (ED#E2TobCar 1, raised by ED#E225): the collector is camped
+// below Abazigal's Lair (AR6000).
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
