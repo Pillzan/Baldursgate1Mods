@@ -11,7 +11,8 @@
 //   7           the names talk, appended to ED#E25J here (sets 8)
 //
 // Act 3 track ED#E2TobCar: 0 none, 1 lead ready (raised by ED#E225), 2 lead
-// heard (the band waits in AR6000, Abazigal's Lair), 3 done.
+// heard (the band waits in AR6000, Abazigal's Lair), 3 done (Elara's close,
+// tob/dlg/collector_close.d: XP, ED#BULWK3 and the hoard item ED#COLLI).
 //
 // Act 3, the encounter (below): ED#E2TobCarSpawned 1 once the band is created
 // (tob/baf/ar6000.baf, also the map note: ED#E2TobCarNote); ED#E2Coll, set by
@@ -35,8 +36,8 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
 // CTHIE20B only once hostile. Tuned below the vanilla set pieces (Yaga-Shura's
 // lieutenants are level 20): levels 14-17, THAC0 and
 // saves from THAC0.2DA and SAVE*.2DA at their level. All neutral until his
-// dialogue (tob/dlg/collector.d). The hoard item ED#COLLI is put in his
-// inventory by the close (Task 4), not here.
+// dialogue (tob/dlg/collector.d). The hoard item ED#COLLI is added to his
+// inventory with the rewards, further down.
 // -----------------------------------------------------------------------------
 // The collector (ED#COLL): TOBPAR01 (Eler Had, ToB human thief level 16: Short
 // Sword +3, Dagger +3, Leather Armor +3, potions). No class or default script
@@ -188,6 +189,112 @@ COPY_EXISTING ~YARMY02.CRE~ ~override/ED#COLLB.CRE~
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
   BUT_ONLY
 
+// -----------------------------------------------------------------------------
+// The rewards of the close (tob/dlg/collector_close.d).
+// -----------------------------------------------------------------------------
+// The hoard item (ED#COLLI): the Morning Sunburst, stolen from the Song of the
+// Morning (Lathander's temple in Beregost). A copy of the vanilla amulet
+// AMUL14 (The Protector +1: AC +1, every save +1), made AC +2 and every save
+// +2, with protection from level drain (opcode 101 against opcode 216).
+// Usable by anyone: no class, race, alignment or kit restriction. He carries
+// it (added to ED#COLL.CRE below, droppable): on a kill it drops from his
+// body; on outcomes 2 and 3 the close gives it.
+COPY_EXISTING ~AMUL14.ITM~ ~override/ED#COLLI.ITM~
+  SAY NAME1 @4733
+  SAY NAME2 @4733
+  SAY UNIDENTIFIED_DESC @4734
+  SAY IDENTIFIED_DESC @4734
+  // Flags: keep AMUL14's, clear critical (bit 0), two-handed (1) and cursed
+  // (4); make sure movable (2), displayable (3) and magical (6) are set.
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x13)) BOR 0x4c)
+  WRITE_LONG 0x1e 0                // usable by every class, race and alignment
+  WRITE_BYTE 0x29 0                // and every kit
+  WRITE_BYTE 0x2b 0
+  WRITE_BYTE 0x2d 0
+  WRITE_BYTE 0x2f 0
+  WRITE_LONG 0x34 7500             // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  // AC +1 -> +2, saves +1 -> +2 (AMUL14's six equipped effects).
+  PATCH_FOR_EACH ed_op IN 0 33 34 35 36 37 BEGIN
+    LPF ALTER_EFFECT INT_VAR
+      check_globals = 1
+      check_headers = 0
+      match_opcode = ed_op
+      parameter1 = 2
+    END
+  END
+  // Protection from level drain while equipped.
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 101
+    target = 1
+    timing = 2
+    parameter2 = 216
+    probability1 = 100
+  END
+  BUT_ONLY
+
+// The collector carries it in his inventory, droppable (no undroppable flag).
+COPY_EXISTING ~ED#COLL.CRE~ ~override~
+  ADD_CRE_ITEM ~ED#COLLI~ #0 #0 #0 ~IDENTIFIED~ ~INV1 INV2 INV3 INV4 INV5 INV6 INV7 INV8 INV9 INV10 INV11 INV12 INV13 INV14 INV15 INV16~
+  BUT_ONLY
+
+// The Awakened Bulwark (ED#BULWK3): ED#BULWK (lib/bg2_caravan.tpa, component
+// 1, required by this component) made +3: enchantment 3, AC +3 -> +4 (+5 vs.
+// missile). Kept: save vs. death +1, the daily Remove Fear on the party (its
+// first ability), usable only by Elara (opcode 319 to ED#E2). New: a second
+// ability, once per day (recharges after resting): Protection from Evil, 10'
+// Radius (SPPR408) cast instantly at caster level 10 around the bearer, as
+// the shield of Torm's first knight would ward those who stand behind it.
+COPY_EXISTING ~ED#BULWK.ITM~ ~override/ED#BULWK3.ITM~
+  SAY NAME1 @4730
+  SAY NAME2 @4730
+  SAY UNIDENTIFIED_DESC @4731
+  SAY IDENTIFIED_DESC @4731
+  WRITE_LONG 0x34 10000            // price
+  WRITE_LONG 0x60 3                // enchantment +3
+  // AC +3 -> +4 against everything (the +1 vs. missile effect is kept).
+  LPF ALTER_EFFECT INT_VAR
+    check_globals = 1
+    check_headers = 0
+    match_opcode = 0
+    match_parameter2 = 0
+    parameter1 = 4
+  END
+  // The second ability header (0x38 bytes) goes after the first; its effect
+  // index points past the first ability's effects (the last in the file).
+  READ_LONG  0x64 ed_ab_off
+  READ_SHORT 0x68 ed_ab_num
+  READ_LONG  0x6a ed_fx_off
+  PATCH_IF (ed_ab_num != 1) BEGIN
+    PATCH_FAIL ~ED#BULWK.ITM does not have exactly one ability header; check ED#BULWK3.~
+  END
+  READ_SHORT (ed_ab_off + 0x1e) ed_ab1_num
+  READ_SHORT (ed_ab_off + 0x20) ed_ab1_idx
+  SET ed_ab2 = ed_ab_off + 0x38
+  INSERT_BYTES ed_ab2 0x38
+  WRITE_SHORT 0x68 2
+  PATCH_IF (ed_fx_off >= ed_ab2) BEGIN
+    WRITE_LONG 0x6a (ed_fx_off + 0x38)
+  END
+  WRITE_BYTE  (ed_ab2 + 0x00) 3          // type: magical
+  WRITE_BYTE  (ed_ab2 + 0x02) 3          // location: item slot
+  WRITE_ASCII (ed_ab2 + 0x04) ~SPPR408B~ #8   // icon: Protection from Evil 10'
+  WRITE_BYTE  (ed_ab2 + 0x0c) 5          // target: caster
+  WRITE_SHORT (ed_ab2 + 0x0e) 1          // range
+  WRITE_SHORT (ed_ab2 + 0x1e) 0          // effects: none yet
+  WRITE_SHORT (ed_ab2 + 0x20) (ed_ab1_idx + ed_ab1_num) // first effect index
+  WRITE_SHORT (ed_ab2 + 0x22) 1          // charges
+  WRITE_SHORT (ed_ab2 + 0x24) 3          // depletion: recharges
+  WRITE_LONG  (ed_ab2 + 0x26) 0x800      // recharge after resting
+  WRITE_SHORT (ed_ab2 + 0x2a) 1          // projectile: none
+  // Cast spell (146) SPPR408 on the bearer, instantly (parameter 2 = 1), at
+  // caster level 10 (parameter 1): the spell's own area reaches the party
+  // around her, for 10 turns.
+  LPF ADD_ITEM_EFFECT INT_VAR header = 2 type = 3 opcode = 146 target = 1 timing = 1
+    parameter1 = 10 parameter2 = 1 probability1 = 100 STR_VAR resource = ~SPPR408~ END
+  BUT_ONLY
+
 COPY ~ED_Elara/tob/baf/coll.baf~  ~override/ED#COLL.BCS~
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/tob/baf/collm.baf~ ~override/ED#COLLM.BCS~
@@ -195,6 +302,10 @@ COPY ~ED_Elara/tob/baf/collm.baf~ ~override/ED#COLLM.BCS~
 
 // His dialogue (needs ED#E25J, created in lib/tob.tpa).
 COMPILE ~ED_Elara/tob/dlg/collector.d~
+
+// Act 3, the close (ED#E25J): XP, the Awakened Bulwark, the hoard item, the
+// journal closed, ED#E2TobCar 3. Started by tob/baf/ED#E225.baf.
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_close.d~
 
 // Abazigal's Lair (AR6000): the map note, the one-time spawn and the death
 // fallbacks, on top of the area's own script as named in the ARE header

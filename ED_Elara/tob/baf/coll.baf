@@ -73,3 +73,16 @@ THEN
     SetGlobal("ED#CollTalk","LOCALS",1)
     StartDialogueNoSet(Player1)
 END
+
+// Elara's close played while he was still walking out (ED#E2TobCar 3 on
+// outcome 2 or 3; a kill needs him dead): the close has already given the
+// party his hoard item, so he leaves without it and his body can never drop a
+// second copy. EscapeArea() again, as this block replaces his queued actions.
+IF
+  Global("ED#E2TobCar","GLOBAL",3)
+  HasItem("ED#COLLI",Myself)
+THEN
+  RESPONSE #100
+    DestroyItem("ED#COLLI")
+    EscapeArea()
+END

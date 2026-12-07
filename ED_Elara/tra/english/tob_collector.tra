@@ -1,6 +1,7 @@
 // Strings of act 3 of Elara's caravan quest in ToB, "The Collector"
 // (lib/tob_collector.tpa, tob/dlg/caravan_tob.d, tob/dlg/collector_lead.d,
-// tob/dlg/collector.d, tob/baf/ED#E225.baf, tob/baf/ar6000.baf).
+// tob/dlg/collector.d, tob/dlg/collector_close.d, tob/baf/ED#E225.baf,
+// tob/baf/ar6000.baf).
 // Range @4600-@4899 is reserved for this file.
 
 // --- The SoA quest closed in ToB (ED#E225, ED#E2Caravan 1-4 -> 9) ---
@@ -120,3 +121,69 @@ We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east o
 We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east of Amkethran. We let him go on condition that he leave behind every relic he carried. His hired band was promised a share of that hoard and will not walk away: they must be defeated there before Elara can settle the matter of the Bulwark.~
 // Map note at his camp (tob/baf/ar6000.baf).
 @4685 = ~Ishaq yn Dalaar's camp~
+
+// --- The close (tob/dlg/collector_close.d, ED#E25J) ---
+// Killed (ED#E2Coll 1): Elara, then the hoard item on his body.
+@4700 = ~(Elara stands over Ishaq yn Dalaar's body for a long moment, then kneels and closes his eyes.) Hask on the ravine road, Varrel in Athkatla, and now the man who paid them both. That is the end of the chain, <CHARNAME>. I thought I would feel more than tired.~
+@4701 = ~(She looks at the dead man's purse and the silk bundle at his belt.) He carried one of his purchases to the end: a sunburst pendant of rose-gold, stolen from the Song of the Morning, Lathander's house in Beregost. I know it. The high priest there blessed travellers with it on feast days. If you have not already, take it from his body, <CHARNAME>. The Morninglord's priests would rather it stand against the dark than lie on a dead man, and I will write to Beregost and tell them who carries it.~
+// Handed to Torm's temple (ED#E2Coll 2).
+@4702 = ~(Elara looks toward the road Ishaq yn Dalaar took, toward Torm's temple and whatever judgement waits for him there.) He kept his word. I did not expect that. Perhaps even a man who has bought everything can learn that some debts are not paid in gold. (She turns to his abandoned chests.) His relics stay with us. I will send each one home to the temple it was taken from.~
+// Let go without his relics (ED#E2Coll 3).
+@4703 = ~(Elara looks toward the road Ishaq yn Dalaar took, empty-handed.) I still do not like it. But his hired swords are dead, his gold bought nothing, and he leaves the desert with less than he brought into it. Mercy is not wrong because it is wasted. (She turns to his abandoned chests.) His relics stay with us. I will send each one home to the temple it was taken from.~
+// The hoard item given (2 and 3).
+@4704 = ~(She lifts a sunburst pendant of rose-gold from one of the chests.) All but this one, for now. It was stolen from the Song of the Morning, Lathander's house in Beregost; the high priest there blessed travellers with it on feast days. The Morninglord's priests would rather it stand against the dark than sit in a chest while we walk toward the Throne. Wear it, <CHARNAME>, or give it to whoever needs it most. I will write to Beregost and tell them who carries it.~
+// The Bulwark wakes: she carried it here, or it was in his baggage.
+@4705 = ~(Elara takes the Bulwark of Elturel from her arm and holds it up before her. The old iron, dull and scarred, grows warm under her hands, and a pale gold light runs along its rim like dawn along a hill.) Brother Hollis died holding this on the ravine road.~
+@4706 = ~(Among Ishaq's chests Elara finds a long shape wrapped in silk: the Bulwark of Elturel. As she takes it onto her arm, the old iron, dull and scarred, grows warm, and a pale gold light runs along its rim like dawn along a hill.) Brother Hollis died holding this on the ravine road.~
+@4707 = ~I think Torm has judged the debt paid, <CHARNAME>. Not by me, and not by any one of us: by the whole road, and everyone who walked it. When our own road ends, I will carry it home to Elturel, and it will hang in the reliquary again with seven names cut beneath it. (She smiles, a little unsteadily.) Until then, it will stand between you and whatever comes.~
+// Journal: "The Collector" closed (SOLVED_JOURNAL), one per outcome.
+@4720 = ~The Collector
+
+Ishaq yn Dalaar is dead, and his hired band with him, on the open ground below Abazigal's Lair, east of Amkethran. The chain that began with the ambush on the ravine road is broken. When the fight was over, the Bulwark of Elturel woke in Elara's hands, stronger than before. She will carry it home to Torm's temple in Elturel when our road ends, and send the other relics he had bought back to the temples they were stolen from. One of them, a sunburst pendant stolen from the Song of the Morning, Lathander's temple in Beregost, was still on him: if we have not done so yet, we should take it from his body below Abazigal's Lair.~
+@4721 = ~The Collector
+
+Ishaq yn Dalaar's hired band lies dead on the open ground below Abazigal's Lair, east of Amkethran, and he has gone to give himself up to Torm's temple, as he promised. He left his relics behind. When the fight was over, the Bulwark of Elturel woke in Elara's hands, stronger than before. She will carry it home to Torm's temple in Elturel when our road ends, and send the other relics back to the temples they were stolen from. One of them, a sunburst pendant stolen from the Song of the Morning, Lathander's temple in Beregost, she gave to us to carry against the dark.~
+@4722 = ~The Collector
+
+We let Ishaq yn Dalaar go with empty hands, and his hired band died below Abazigal's Lair, east of Amkethran, for a hoard none of them will spend. When the fight was over, the Bulwark of Elturel woke in Elara's hands, stronger than before. She will carry it home to Torm's temple in Elturel when our road ends, and send the relics he left behind back to the temples they were stolen from. One of them, a sunburst pendant stolen from the Song of the Morning, Lathander's temple in Beregost, she gave to us to carry against the dark.~
+
+// --- The rewards (lib/tob_collector.tpa) ---
+// The Awakened Bulwark (ED#BULWK3.ITM).
+@4730 = ~The Awakened Bulwark of Elturel~
+@4731 = ~The Awakened Bulwark of Elturel
+
+This large shield was borne by the first knight of Torm's temple in Elturel and was kept there as a relic for generations. Bandits paid with Amnian gold took it from Elara Dawnshield's caravan in a ravine south of the city, where Brother Hollis of Torm died holding it. It passed from the Athkatlan merchant who paid for the ambush to Ishaq yn Dalaar, a collector of holy relics from Calimport. When the last link in that chain was broken below Abazigal's Lair, the old iron woke in Elara's hands. A pale gold light now runs along its rim, and those who stand behind it feel the Loyal Fury's watch upon them.
+
+STATISTICS:
+
+Equipped abilities:
+- Armor Class: +4 (+5 vs. missile)
+- Save vs. Death: +1
+
+Charge abilities:
+- Remove Fear once per day
+  Area of Effect: the whole party
+  Duration: 1 hour
+  Every member of the party is freed from fear and cannot be made afraid for 1 hour.
+- Protection from Evil, 10' Radius once per day
+  Area of Effect: the bearer and everyone within 10 ft.
+  Duration: 10 turns
+  Cast as the priest spell by a 10th-level caster: +2 to Armor Class and saving throws against the attacks of evil creatures.
+
+Enchantment: +3
+Weight: 15
+Usable only by Elara Dawnshield~
+// The hoard item (ED#COLLI.ITM).
+@4733 = ~The Morning Sunburst~
+@4734 = ~The Morning Sunburst
+
+This pendant of rose-gold, shaped as Lathander's rising sun, was kept on the altar of the Song of the Morning, the Morninglord's temple in Beregost on the Sword Coast, and worn by its high priest when he blessed travellers on feast days. A thief took it from the altar, and it passed through many hands before Ishaq yn Dalaar, a collector of holy relics from Calimport, bought it for his hoard. It is warm to the touch even at night, and the undead that feed on the life of the living find nothing to take from its wearer.
+
+STATISTICS:
+
+Equipped abilities:
+- Armor Class: +2
+- Saving Throws: +2
+- Immunity to level drain
+
+Weight: 1~

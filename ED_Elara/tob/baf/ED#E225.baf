@@ -31,6 +31,8 @@
 //                     names talk (tob/dlg/caravan_tob.d), which sets 8
 //   ED#E2TobCar       act 3, the collector: 0 none, 1 lead ready
 //                     (tob/dlg/collector_lead.d), 2 lead heard, 3 done
+//                     (the close, tob/dlg/collector_close.d, started
+//                     below once the fight is won)
 //   ED#E2TobCarShield 1 = the party had ED#BULWK when the lead played
 //
 // As in SoA, a counter is only raised while nothing else is ready, romance
@@ -426,6 +428,57 @@ IF
     Global("ED#E2TobRom","GLOBAL",5)
     Global("ED#E2TobRom","GLOBAL",7)
     Global("ED#E2TobRom","GLOBAL",9)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The collector's close (act 3, tob/dlg/collector_close.d): his band is all
+// dead (shared death variable ED#COLLM, six of them), and on a kill (ED#E2Coll
+// 1) he is dead too. Start blocks only, as for the SoA close in
+// bg2/baf/ED#E2.baf: they raise no counter, and their states need ED#E2TobCar
+// 2 with ED#E2Coll set, which no other talk uses. A close waiting beside a
+// raised talk plays after it. Leaving Abazigal's Lair does not close the act
+// (no AreaCheck): the close plays wherever the party is once the fight is won.
+// If he is killed after outcome 2 or 3, tob/baf/ar6000.baf turns it into 1.
+IF
+  InParty(Myself)
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2Coll","GLOBAL",2)
+  NumDeadGT("ED#COLLM",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2Coll","GLOBAL",3)
+  NumDeadGT("ED#COLLM",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2Coll","GLOBAL",1)
+  Dead("ED#COLL")
+  NumDeadGT("ED#COLLM",5)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

@@ -744,5 +744,144 @@ for c in ED#COLLC:17 ED#COLLW:16 ED#COLLP:16 ED#COLLB:14; do
     { echo "check: ${c%%:*}.CRE differs from the design (level ${c##*:}, neutral, death variable and override script ED#COLLM, no dialogue)"; FAILED=1; }
 done
 
+# --- The collector, act 3: the close and the rewards (v0.5.0, Task 4) --------
+# Her override script starts the close (start blocks only, no raise): the band
+# all dead (shared death variable ED#COLLM), and on a kill (ED#E2Coll 1) the
+# collector too. Leaving the area does not close the act: no AreaCheck.
+for v in 2 3; do
+  block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for ED#E2Coll $v once the band is dead" \
+    "Global(\"ED#E2Coll\",\"GLOBAL\",$v)" 'InParty(Myself)' 'Global("ED#E2TobCar","GLOBAL",2)' 'NumDeadGT("ED#COLLM",5)' \
+    'IsValidForPartyDialogue(Myself)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
+done
+block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill (ED#E2Coll 1, the collector and his band dead)" \
+  'Dead("ED#COLL")' 'InParty(Myself)' 'Global("ED#E2TobCar","GLOBAL",2)' 'Global("ED#E2Coll","GLOBAL",1)' 'NumDeadGT("ED#COLLM",5)' \
+  'IsValidForPartyDialogue(Myself)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
+/usr/bin/awk '
+  /^IF/ { c = area = raise = nd = k = kd = 0 }
+  index($0, "Global(\"ED#E2Coll\",\"GLOBAL\",") { c = 1 }
+  index($0, "AreaCheck(") { area = 1 }
+  index($0, "SetGlobal(") || index($0, "IncrementGlobal(") { raise = 1 }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "NumDeadGT(\"ED#COLLM\",5)") nd = 1
+    if (t == "Global(\"ED#E2Coll\",\"GLOBAL\",1)") k = 1
+    if (t == "Dead(\"ED#COLL\")") kd = 1 }
+  /^END/ { if (c) { seen++; if (area || raise || !nd || (k && !kd)) bad = 1 } }
+  END { exit (bad || seen != 3) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the close start blocks are not exactly three, or one checks AreaCheck, raises a counter, lacks the dead band, or (kill) the dead collector"; FAILED=1; }
+# ED#E25J: one close state per outcome, with the start block's conditions; each
+# path through a close sets ED#E2TobCar 3, restarts the ToB timer, gives the
+# XP, closes the journal and gives ED#BULWK3 exactly once: after taking and
+# destroying ED#BULWK when the party has it, straight otherwise. The hoard item
+# ED#COLLI is given on 2 and 3 (he walked out with his), never on the kill
+# (it is on his body).
+/usr/bin/awk '
+  function unneg(s, x,   p, q, hit) { p = index(s, x); hit = 0
+    while (p) { if (p == 1 || substr(s, p - 1, 1) != "!") hit = 1; q = index(substr(s, p + 1), x); p = q ? p + q : 0 }
+    return hit }
+  function count(s, x,   n, p) { n = 0; while ((p = index(s, x))) { n++; s = substr(s, p + length(x)) } return n }
+  /^IF ~/ { intrig = 1; trig = ""; v = 0; isclose = 0 }
+  intrig { trig = trig $0 "\n"
+    if (index($0, "THEN BEGIN")) { intrig = 0
+      # A state reached only by a plain "IF ~~ THEN GOTO" from a close state
+      # (the second half of SAY @a = @b) is part of that close.
+      st = $0; sub(/.*THEN BEGIN /, "", st); sub(/[^0-9].*/, "", st)
+      if (trig ~ /^IF ~~/ && (st in inherit)) { isclose = 1; v = inherit[st] }
+      if (index(trig, "Global(\"ED#E2TobCar\",\"GLOBAL\",2)") && index(trig, "Global(\"ED#E2Coll\",\"GLOBAL\",")) {
+        isclose = 1; states++
+        for (i = 1; i <= 3; i++) if (unneg(trig, "Global(\"ED#E2Coll\",\"GLOBAL\"," i ")")) { v = i; got[i]++ }
+        if (!v || !unneg(trig, "NumDeadGT(\"ED#COLLM\",5)")) bad = "a close state lacks its outcome or the dead band"
+        if (v == 1 && !unneg(trig, "Dead(\"ED#COLL\")")) bad = "the kill close state does not need the collector dead"
+      }
+    }
+  }
+  /^  IF ~/ { intr = 1; t = "" }
+  intr { t = t $0 "\n"
+    if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) { intr = 0
+      if (index(t, "TakePartyItem(\"ED#BULWK\")") && !unneg(t, "PartyHasItem(\"ED#BULWK\")")) bad = "ED#BULWK is taken without PartyHasItem"
+      n = count(t, "GiveItemCreate(\"ED#BULWK3\"")
+      if (n) { gives += n
+        if (n != 1) bad = "a transition gives ED#BULWK3 more than once"
+        g = index(t, "GiveItemCreate(\"ED#BULWK3\",\"ED#E2\",1,0,0)"); tk = index(t, "TakePartyItem(\"ED#BULWK\")"); de = index(t, "DestroyItem(\"ED#BULWK\")")
+        if (!g) bad = "ED#BULWK3 is not given to ED#E2"
+        else if (unneg(t, "PartyHasItem(\"ED#BULWK\")")) { takes++; if (!tk || !de || tk > g || de > g || tk > de) bad = "the shield branch does not take and destroy ED#BULWK before giving ED#BULWK3" }
+        else if (index(t, "!PartyHasItem(\"ED#BULWK\")")) { if (tk) bad = "the no-shield branch takes ED#BULWK" }
+        else bad = "a transition gives ED#BULWK3 without checking PartyHasItem(\"ED#BULWK\")"
+      }
+      if (isclose && !index(t, " DO ~") && match(t, /THEN GOTO [0-9]+/)) {
+        g2 = substr(t, RSTART + 10, RLENGTH - 10); inherit[g2] = v
+      } else if (isclose) { paths++
+        if (!index(t, "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",3)") || !index(t, "RealSetGlobalTimer(\"ED#E2TobTimer\",\"GLOBAL\",") ||
+            !index(t, "AddexperienceParty(50000)") || !index(t, "SOLVED_JOURNAL") || n != 1) bad = "a close path does not set ED#E2TobCar 3, restart the timer, give 50000 XP, close the journal and give ED#BULWK3"
+        h = count(t, "GiveItemCreate(\"ED#COLLI\"")
+        if (v == 1 && h) bad = "the kill close gives ED#COLLI (it is on his body)"
+        if (v > 1 && h != 1) bad = "a close for ED#E2Coll 2 or 3 does not give ED#COLLI once"
+      } else if (n) bad = "ED#BULWK3 is given outside the close states"
+    }
+  }
+  END { if (!bad && (states != 3 || got[1] != 1 || got[2] != 1 || got[3] != 1)) bad = "want exactly one close state per outcome (ED#E2Coll 1, 2, 3)"
+        if (!bad && (paths != 6 || gives != 6 || takes != 3)) bad = "want two paths per close state (with and without ED#BULWK), each giving ED#BULWK3"
+        if (bad) print bad; exit (bad != "") }' "$T/ED#E25J.d" > "$WORK/close.txt" ||
+  { echo "check: ED#E25J close: $(cat "$WORK/close.txt")"; FAILED=1; }
+/usr/bin/grep -q 'take it from his body' "$GAME_DIR/lang/en_US/dialog.tlk" ||
+  { echo "check: dialog.tlk lacks the kill close's pointer to the hoard item on his body (\"take it from his body\")"; FAILED=1; }
+# His hoard item is in his inventory (dropped on death), and he loses it if the
+# act closes while he is still walking out (no second copy from his body).
+python3 - "$GAME_DIR/override/ED#COLL.CRE" <<'PY' || { echo "check: ED#COLL.CRE does not carry a droppable ED#COLLI"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+off, n = u(0x2bc), u(0x2c0)
+items = [(d[off + k * 20:off + k * 20 + 8].rstrip(b'\0').upper(), u(off + k * 20 + 0x10)) for k in range(n)]
+sys.exit(0 if any(r == b'ED#COLLI' and not (f & 8) for r, f in items) else 1)
+PY
+block_has_all "$CB" "ED#COLL.BCS: he keeps ED#COLLI when the act closes before he has left" \
+  'Global("ED#E2TobCar","GLOBAL",3)' 'HasItem("ED#COLLI",Myself)' 'DestroyItem("ED#COLLI")' 'EscapeArea()'
+# The Awakened Bulwark: ED#BULWK made +3, AC one higher (+4), save vs. death
+# +1, the daily Remove Fear on the party kept, a second daily power (Protection
+# from Evil 10' Radius, cast from the shield), ED#E2 only, movable.
+python3 - "$GAME_DIR/override/ED#BULWK3.ITM" <<'PY' || { echo "check: ED#BULWK3.ITM is not the designed shield (+3, AC +4, save vs. death, daily Remove Fear, daily Protection from Evil 10', ED#E2 only, movable)"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+fx = u(0x6a)
+eff = lambda i: (u(fx + i * 0x30, '<H'), d[fx + i * 0x30 + 2], u(fx + i * 0x30 + 4, '<i'), u(fx + i * 0x30 + 8),
+                 d[fx + i * 0x30 + 0x14:fx + i * 0x30 + 0x1c].rstrip(b'\0'))
+eq = [eff(u(0x6e, '<H') + k) for k in range(u(0x70, '<H'))]
+ok = u(0x60) == 3 and u(0x1c, '<H') == 12 and (u(0x18) & 0x4c) == 0x4c and not (u(0x18) & 0x13)
+ok = ok and (0, 1, 4, 0) in [(o, t, p1, p2) for (o, t, p1, p2, r) in eq]               # AC +4
+ok = ok and any(o == 33 and p1 == 1 and p2 == 0 for (o, t, p1, p2, r) in eq)            # save vs. death +1
+ok = ok and any(o == 319 and p2 == 11 and r == b'ED#E2' for (o, t, p1, p2, r) in eq)    # ED#E2 only
+ab = u(0x64)
+heads = [ab + k * 0x38 for k in range(u(0x68, '<H'))]
+daily = lambda h: d[h] == 3 and u(h + 0x22, '<H') == 1 and u(h + 0x24, '<H') == 3 and (u(h + 0x26) & 0x800)
+hx = lambda h: [eff(u(h + 0x20, '<H') + k) for k in range(u(h + 0x1e, '<H'))]
+fear = [h for h in heads if daily(h) and any(o == 161 and t == 3 for (o, t, p1, p2, r) in hx(h))]
+pfe = [h for h in heads if daily(h) and [o for (o, t, p1, p2, r) in hx(h)] == [146] and hx(h)[0][4] == b'SPPR408']
+ok = ok and len(heads) == 2 and len(fear) == 1 and len(pfe) == 1
+sys.exit(0 if ok else 1)
+PY
+# The hoard item: an amulet anyone can wear (no class, race, alignment or kit
+# restriction), movable, AC +2, every save +2, protection from level drain.
+python3 - "$GAME_DIR/override/ED#COLLI.ITM" <<'PY' || { echo "check: ED#COLLI.ITM is not the designed amulet (usable by anyone, AC +2, saves +2, no level drain, movable)"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+fx = u(0x6a)
+eq = [(u(fx + i * 0x30, '<H'), u(fx + i * 0x30 + 4, '<i'), u(fx + i * 0x30 + 8)) for i in range(u(0x6e, '<H'), u(0x6e, '<H') + u(0x70, '<H'))]
+ok = u(0x1c, '<H') == 1 and u(0x1e) == 0 and d[0x29] == d[0x2b] == d[0x2d] == d[0x2f] == 0
+ok = ok and (u(0x18) & 0x44) == 0x44 and not (u(0x18) & 0x10)
+ok = ok and (0, 2, 0) in eq and all((op, 2, 0) in eq for op in (33, 34, 35, 36, 37)) and (101, 0, 216) in eq
+sys.exit(0 if ok else 1)
+PY
+
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"
