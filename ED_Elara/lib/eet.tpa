@@ -62,3 +62,7 @@ APPEND ~25BANTER.2DA~ ~ED#ELARA  ED#E25B~
 // -----------------------------------------------------------------------------
 EXTEND_TOP ~BDCUT61.BCS~  ~ED_Elara/bg2/baf/eet_arrest.baf~  EVALUATE_BUFFER
 EXTEND_TOP ~K#TELBGT.BCS~ ~ED_Elara/bg2/baf/eet_parting.baf~ EVALUATE_BUFFER
+
+// The XP floor of the SoA move (bg2/baf/eet_xp.baf): in her own override
+// script, which lib/bg2.tpa compiled earlier in this component.
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/bg2/baf/eet_xp.baf~

@@ -5,16 +5,43 @@
 // EET_end later puts its own item blocks above these.
 //
 // Safety net: her SoD rejoin is closed from CHAPTER 13 (lib/sod.tpa), so she
-// should never be in the party here. If she is, she leaves it before the
-// destroy blocks run: this block has no Continue(), so the rest of the script
-// waits until she is out (she stays alive and global, and AR0903's move finds
-// her in SoA: bg2/baf/eet_spawn.baf, case 1). Her AI is switched on first,
-// as K#TELBGT's own first pass does for Player1-6, so she can carry out the
-// LeaveParty() even if this block runs before that pass.
+// should never be in the party here. If she is, she must leave it before the
+// destroy blocks run, and K#TELBGT must still always finish.
+//
+// EET's K#TELBGT counts its own LOCALS K#FrameDelay over its first passes:
+// 0 -> 1 (AI back on for Player1-6), 1 -> 2 (items to K#ImportContainer),
+// 2 -> 3 (rest), and on the pass at 3 its LeaveParty()+DestroySelf() blocks
+// run on Player2-6 (EET/compile/baf/K#TELBGT.baf).
+//   A  K#FrameDelay below 3, once (ED#EETLeave): her AI on, LeaveParty(),
+//      Continue(), so K#TELBGT goes on as usual. Normally she is out of the
+//      party long before the pass at 3.
+//   B  K#FrameDelay 3, last resort: holds the pass (no Continue()) and asks
+//      again, at most 30 passes (ED#EETWait). After that K#TELBGT goes on:
+//      only if she has still not left the party after 31 requests over 34
+//      passes would she be destroyed with the rest of the party.
+// While she leaves, ED#EETParting 3 (she was with the party when SoD ended);
+// she stays alive and global, and AR0903's move finds her in SoA
+// (bg2/baf/eet_spawn.baf, case 1).
 IF
   InParty("%ed_dv%")
+  GlobalLT("K#FrameDelay","LOCALS",3)
+  Global("ED#EETLeave","LOCALS",0)
 THEN
   RESPONSE #100
+    SetGlobal("ED#EETLeave","LOCALS",1)
+    SetGlobal("ED#EETParting","GLOBAL",3)
+    DisableAI("%ed_dv%",FALSE)
+    ActionOverride("%ed_dv%",LeaveParty())
+    Continue()
+END
+
+IF
+  InParty("%ed_dv%")
+  Global("K#FrameDelay","LOCALS",3)
+  GlobalLT("ED#EETWait","LOCALS",30)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#EETWait","LOCALS",1)
     SetGlobal("ED#EETParting","GLOBAL",3)
     DisableAI("%ed_dv%",FALSE)
     ActionOverride("%ed_dv%",LeaveParty())

@@ -5,13 +5,16 @@
 #
 # Prints "check: <reason>" lines and exits 1 on failure.
 #  - AR0903.BCS: the spawn blocks, all guarded by ED#E2Spawned 0 and setting
-#    it to 1: case 1 (BeenInParty, alive: MoveGlobal and reset, XP floor
-#    300000 in its own block, ED#DAWN swapped, ED#E2Reunion 1), case 2 (never
-#    in the party: CreateCreature("ED#E2")), case 3 (dead: nothing else).
+#    it to 1: case 1 (BeenInParty, alive: MoveGlobal only, ED#EETMoved 1),
+#    case 2 (never in the party: CreateCreature("ED#E2")), case 3 (dead:
+#    nothing else); then the fix-up block once she is in AR0903 (ED#EETMoved
+#    1 -> 2: scripts, dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1).
+#  - ED#E2.BCS: the XP floor (300000) with XPLT(Myself), once (LOCALS).
 #  - BDCUT61.BCS (the arrest): ED#EETParting 3 while she is in the party,
 #    before any block makes the party leave.
-#  - K#TELBGT.BCS (SoD to SoA): a block that makes her leave the party without
-#    Continue(), before the first DestroySelf block; ED#EETParting 1/2 when 0.
+#  - K#TELBGT.BCS (SoD to SoA): her leave-party blocks come before the first
+#    DestroySelf block and can never stall the script (Continue(), or a
+#    bounded counter); ED#EETParting 1/2 when 0.
 #  - ED#E2.DLG: three reunion states gated on ED#EETParting (below 2, 2, 3),
 #    ED#E2Met 0 and ED#E2Reunion 1, evaluated before the first meeting, that
 #    never lead to it ("have we met").
@@ -42,38 +45,62 @@ def low(xs): return [x.lower() for x in xs]
 def has(xs, s): return any(x.lower().startswith(s.lower()) for x in xs)
 
 # --- AR0903 ---------------------------------------------------------------
+# Case 1 only moves her (she may still be in an unloaded SoD area, where
+# object triggers and ActionOverride are not proven); the fix-ups wait for
+# her in a second block, guarded by ED#EETMoved 1 and AreaCheckObject.
 S0 = 'Global("ED#E2Spawned","GLOBAL",0)'
 S1 = 'SetGlobal("ED#E2Spawned","GLOBAL",1)'
 BIP, NBIP = 'BeenInParty("ED#ELARA")', '!BeenInParty("ED#ELARA")'
 ND, DEAD = '!Dead("ED#ELARA")', 'Dead("ED#ELARA")'
-XPLT, NXPLT = 'XPLT("ED#ELARA",300000)', '!XPLT("ED#ELARA",300000)'
+M1, M2 = 'Global("ED#EETMoved","GLOBAL",1)', 'SetGlobal("ED#EETMoved","GLOBAL",2)'
 t = read("AR0903.baf")
 if t is not None:
-    bl = [b for b in blocks(t) if S0.lower() in low(b[0])]
-    def find(trigs): return [b for b in bl if sorted(low(b[0])) == sorted(low(trigs))]
-    case1 = find([S0, BIP, ND, XPLT]) + find([S0, BIP, ND, NXPLT])
-    case2 = find([S0, NBIP, ND])
-    case3 = find([S0, DEAD])
-    if len(bl) != 4 or len(case1) != 2 or len(case2) != 1 or len(case3) != 1:
-        fail(f"AR0903.BCS: want 4 ED#E2Spawned blocks (case 1 with and without XPLT, "
-             f"case 2, case 3), found {len(bl)}: case 1 {len(case1)}, case 2 {len(case2)}, case 3 {len(case3)}")
+    allb = blocks(t)
+    bl = [b for b in allb if S0.lower() in low(b[0])]
+    def find(trigs, among): return [b for b in among if sorted(low(b[0])) == sorted(low(trigs))]
+    case1 = find([S0, BIP, ND], bl)
+    case2 = find([S0, NBIP, ND], bl)
+    case3 = find([S0, DEAD], bl)
+    if len(bl) != 3 or len(case1) != 1 or len(case2) != 1 or len(case3) != 1:
+        fail(f"AR0903.BCS: want 3 ED#E2Spawned blocks (cases 1, 2, 3), found {len(bl)}: "
+             f"case 1 {len(case1)}, case 2 {len(case2)}, case 3 {len(case3)}")
     for trig, acts in bl:
         if S1.lower() not in low(acts):
             fail(f"AR0903.BCS: block {trig} does not set ED#E2Spawned 1")
     for trig, acts in case1:
-        for a in ('MoveGlobal("AR0903","ED#ELARA",[', 'ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))',
+        for a in ('MoveGlobal("AR0903","ED#ELARA",[', 'SetGlobal("ED#EETMoved","GLOBAL",1)'):
+            if not has(acts, a): fail(f"AR0903.BCS: case 1 lacks {a}")
+        extra = [a for a in acts if not a.lower().startswith(("setglobal(", "moveglobal(", "continue("))]
+        if extra: fail(f"AR0903.BCS: case 1 does more than move her: {extra}")
+    fix = find([M1, 'AreaCheckObject("AR0903","ED#ELARA")'], allb)
+    if len(fix) != 1:
+        fail(f"AR0903.BCS: want one fix-up block (ED#EETMoved 1, AreaCheckObject(\"AR0903\",\"ED#ELARA\")), found {len(fix)}")
+    for trig, acts in fix:
+        for a in ('ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("",CLASS))', 'ActionOverride("ED#ELARA",ChangeAIScript("",RACE))',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("",GENERAL))', 'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))',
                   'ActionOverride("ED#ELARA",SetDialog', 'ActionOverride("ED#ELARA",LeaveParty())',
-                  'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))',
-                  'TakeItemReplace("ED#DAWN2","ED#DAWN","ED#ELARA")', 'SetGlobal("ED#E2Reunion","GLOBAL",1)'):
-            if not has(acts, a): fail(f"AR0903.BCS: case 1 block {trig} lacks {a}")
-        xp = has(acts, 'ChangeStat("ED#ELARA",XP,300000,SET)')
-        if xp != (XPLT.lower() in low(trig)):
-            fail(f"AR0903.BCS: case 1 block {trig}: XP floor only where XPLT 300000 (has ChangeStat: {xp})")
+                  'ChangeEnemyAlly("ED#ELARA",NEUTRAL)', 'ChangeSpecifics("ED#ELARA",',
+                  'TakeItemReplace("ED#DAWN2","ED#DAWN","ED#ELARA")', 'SetGlobal("ED#E2Reunion","GLOBAL",1)', M2):
+            if not has(acts, a): fail(f"AR0903.BCS: the fix-up block lacks {a}")
+    if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix]:
+        fail("AR0903.BCS: another block reads ED#EETMoved")
     for trig, acts in case2:
         if not has(acts, 'CreateCreature("ED#E2",'): fail("AR0903.BCS: case 2 does not CreateCreature(\"ED#E2\")")
     for trig, acts in case3:
         if [a for a in low(acts) if a not in (S1.lower(), "continue()")]:
             fail(f"AR0903.BCS: case 3 (dead) does more than set ED#E2Spawned: {acts}")
+    if [b for b in allb if any("xplt" in x for x in low(b[0]))]:
+        fail("AR0903.BCS: an area-script XPLT is used (the XP floor belongs in ED#E2.BCS, XPLT(Myself))")
+
+# --- ED#E2.BCS: XP floor in her own script ---------------------------------
+t = read("ED#E2.baf")
+if t is not None:
+    hit = [b for b in blocks(t) if sorted(low(b[0])) == sorted(low(['Global("ED#EETXPFloor","LOCALS",0)', 'XPLT(Myself,300000)']))
+           and has(b[1], "ChangeStat(Myself,XP,300000,SET)") and has(b[1], 'SetGlobal("ED#EETXPFloor","LOCALS",1)')
+           and "continue()" in low(b[1])]
+    if len(hit) != 1:
+        fail(f"ED#E2.BCS: want one XP floor block (ED#EETXPFloor LOCALS 0, XPLT(Myself,300000) -> ChangeStat SET, LOCALS 1, Continue()), found {len(hit)}")
 
 # --- BDCUT61: ED#EETParting 3 at the arrest ---------------------------------
 t = read("BDCUT61.baf")
@@ -90,22 +117,41 @@ if t is not None:
         fail("BDCUT61.BCS: the ED#EETParting 3 block has no CutSceneId(Player1)")
 
 # --- K#TELBGT: she never reaches the destroy blocks ------------------------
+# EET's K#TELBGT counts K#FrameDelay 0 -> 1 -> 2 -> 3 over its first passes
+# (DisableAI off; items; rest) and destroys Player2-6 on the pass at 3. Her
+# blocks must never stall it: block A (K#FrameDelay below 3, once) asks her to
+# leave and lets the pass go on; block B (K#FrameDelay 3, last resort) holds
+# the pass back, but only for a bounded number of passes (ED#EETWait).
 t = read("K#TELBGT.baf")
 if t is not None:
     bl = blocks(t)
+    IP = 'InParty("ED#ELARA")'.lower()
     destroy = [i for i, (tr, ac) in enumerate(bl) if any("destroyself()" in a for a in low(ac))]
-    safe = [i for i, (tr, ac) in enumerate(bl) if 'InParty("ED#ELARA")'.lower() in low(tr)
-            and 'ActionOverride("ED#ELARA",LeaveParty())'.lower() in low(ac)]
-    if len(safe) != 1:
-        fail(f"K#TELBGT.BCS: want one InParty(\"ED#ELARA\") block that makes her leave the party, found {len(safe)}")
+    mine = [i for i, (tr, ac) in enumerate(bl) if IP in low(tr)]
+    A = [i for i in mine if sorted(low(bl[i][0])) == sorted([IP, 'GlobalLT("K#FrameDelay","LOCALS",3)'.lower(), 'Global("ED#EETLeave","LOCALS",0)'.lower()])]
+    B = [i for i in mine if IP in low(bl[i][0]) and 'Global("K#FrameDelay","LOCALS",3)'.lower() in low(bl[i][0])
+         and any(x.startswith('globallt("ed#eetwait","locals",') for x in low(bl[i][0]))]
+    if len(A) != 1:
+        fail(f"K#TELBGT.BCS: want one block A (InParty, K#FrameDelay < 3, ED#EETLeave 0), found {len(A)}")
     else:
-        tr, ac = bl[safe[0]]
-        if not destroy or safe[0] > destroy[0]:
-            fail("K#TELBGT.BCS: her leave-party block is not before the first DestroySelf block")
-        if "continue()" in low(ac) or any("destroyself" in a for a in low(ac)):
-            fail("K#TELBGT.BCS: her leave-party block must stop the pass (no Continue(), no DestroySelf())")
-        if 'SetGlobal("ED#EETParting","GLOBAL",3)'.lower() not in low(ac):
-            fail("K#TELBGT.BCS: her leave-party block does not set ED#EETParting 3")
+        ac = low(bl[A[0]][1])
+        for a in ('ActionOverride("ED#ELARA",LeaveParty())', 'SetGlobal("ED#EETLeave","LOCALS",1)',
+                  'SetGlobal("ED#EETParting","GLOBAL",3)', "Continue()"):
+            if a.lower() not in ac: fail(f"K#TELBGT.BCS: block A lacks {a}")
+    if len(B) != 1:
+        fail(f"K#TELBGT.BCS: want one block B (InParty, K#FrameDelay 3, ED#EETWait below a limit), found {len(B)}")
+    else:
+        ac = low(bl[B[0]][1])
+        for a in ('ActionOverride("ED#ELARA",LeaveParty())', 'IncrementGlobal("ED#EETWait","LOCALS",1)'):
+            if a.lower() not in ac: fail(f"K#TELBGT.BCS: block B lacks {a}")
+    for i in mine:
+        if destroy and i > destroy[0]:
+            fail("K#TELBGT.BCS: one of her blocks is after the first DestroySelf block")
+        tr, ac = bl[i]
+        if "continue()" not in low(ac) and not any(x.startswith('globallt("ed#eetwait"') for x in low(tr)):
+            fail(f"K#TELBGT.BCS: block {tr} stops the pass without a bounded counter (softlock)")
+        if any("destroyself" in a for a in low(ac)):
+            fail(f"K#TELBGT.BCS: block {tr} destroys her")
     P0 = 'Global("ED#EETParting","GLOBAL",0)'.lower()
     for v, met in ((2, 'Global("ED#SoDMet","GLOBAL",1)'), (1, '!Global("ED#SoDMet","GLOBAL",1)')):
         hit = [b for b in bl if sorted(low(b[0])) == sorted([P0, met.lower()])

@@ -3,60 +3,50 @@
 // EXTEND_TOP and EVALUATE_BUFFER (%ed_dv% is ED#ELARA on EET; %ed_bg2_*% come
 // from lib/config.tpa).
 //
-// On EET the creature she was in BG1 and SoD may still exist. Every block is
-// guarded by ED#E2Spawned 0 and sets it to 1, so there is never a second copy:
-//   case 1  she has been in the party and is alive: she is moved here and
-//           made the SoA Elara (scripts, dialogue, XP floor, Dawn's Promise);
-//           ED#E2Reunion 1 makes ED#E2 greet the player by the way they parted
-//           (ED#EETParting, bg2/dlg/eet_reunion.d) instead of asking "have we
-//           met". Two blocks, so the XP floor only ever raises her XP.
+// On EET the creature she was in BG1 and SoD may still exist. Every spawn
+// block is guarded by ED#E2Spawned 0 and sets it to 1, so there is never a
+// second copy:
+//   case 1  she has been in the party and is alive: she is moved here
+//           (ED#EETMoved 1). Nothing else, because she may still be in an
+//           unloaded SoD area, where object triggers and ActionOverride are
+//           not proven to reach her.
 //   case 2  never in the party, alive: the level 9 creature ED#E2.CRE (script
 //           name ED#ELARA on EET) is created, as on BG2:EE.
 //   case 3  dead: nothing.
+// Then, once she stands in this area (ED#EETMoved 1, AreaCheckObject), one
+// block makes her the SoA Elara (scripts, dialogue, EA, Dawn's Promise) and
+// sets ED#E2Reunion 1, so ED#E2 greets the player by the way they parted
+// (ED#EETParting, bg2/dlg/eet_reunion.d) instead of asking "have we met";
+// ED#EETMoved 2. The XP floor (level 9 Paladin, 300000 in EET's XPLEVEL.2DA)
+// is in her own override script, with XPLT(Myself) as EET's own transition
+// code does it (bg2/baf/eet_xp.baf, added to ED#E2.BCS by lib/eet.tpa).
 //
 // The resets undo what SoD's party AI (EET's DPLAYER2 gives an NPC out of the
 // party BDPARTY, which sets CULTIST, NEUTRAL, a GENERAL and RACE script and
 // bd_joined) and the BG1 creature left behind, as EET's AR0602 does for
-// Imoen. 300000 is the level 9 Paladin XP of EET's XPLEVEL.2DA.
+// Imoen.
 
-// Case 1, below level 9: as below, plus the XP floor.
+// Case 1: move her here.
 IF
   Global("ED#E2Spawned","GLOBAL",0)
   BeenInParty("%ed_dv%")
   !Dead("%ed_dv%")
-  XPLT("%ed_dv%",300000)
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Spawned","GLOBAL",1)
-    SetGlobal("ED#E2Reunion","GLOBAL",1)
+    SetGlobal("ED#EETMoved","GLOBAL",1)
     MoveGlobal("%ed_bg2_area%","%ed_dv%",[%ed_bg2_x%.%ed_bg2_y%])
-    ActionOverride("%ed_dv%",LeaveParty())
-    ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
-    ActionOverride("%ed_dv%",ChangeAIScript("",CLASS))
-    ActionOverride("%ed_dv%",ChangeAIScript("",RACE))
-    ActionOverride("%ed_dv%",ChangeAIScript("",GENERAL))
-    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
-    ActionOverride("%ed_dv%",SetDialogue("ED#E2"))
-    ActionOverride("%ed_dv%",SetGlobal("bd_joined","LOCALS",0))
-    ChangeSpecifics("%ed_dv%",NONE)
-    ChangeEnemyAlly("%ed_dv%",NEUTRAL)
-    ChangeStat("%ed_dv%",XP,300000,SET)
-    TakeItemReplace("ED#DAWN2","ED#DAWN","%ed_dv%")
-    ActionOverride("%ed_dv%",Face(%ed_bg2_face%))
     Continue()
 END
 
-// Case 1, level 9 or above.
+// Case 1, once she is here: make her the SoA Elara.
 IF
-  Global("ED#E2Spawned","GLOBAL",0)
-  BeenInParty("%ed_dv%")
-  !Dead("%ed_dv%")
-  !XPLT("%ed_dv%",300000)
+  Global("ED#EETMoved","GLOBAL",1)
+  AreaCheckObject("%ed_bg2_area%","%ed_dv%")
 THEN
   RESPONSE #100
-    SetGlobal("ED#E2Spawned","GLOBAL",1)
+    SetGlobal("ED#EETMoved","GLOBAL",2)
     SetGlobal("ED#E2Reunion","GLOBAL",1)
-    MoveGlobal("%ed_bg2_area%","%ed_dv%",[%ed_bg2_x%.%ed_bg2_y%])
     ActionOverride("%ed_dv%",LeaveParty())
     ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
     ActionOverride("%ed_dv%",ChangeAIScript("",CLASS))
