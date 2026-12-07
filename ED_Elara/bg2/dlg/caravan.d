@@ -128,7 +128,12 @@ END
 IF ~Global("ED#E2Caravan","GLOBAL",7)~ THEN BEGIN ed_c7
   SAY @3260
   IF ~~ THEN REPLY @3261 GOTO ed_c7_names
-  IF ~~ THEN REPLY @3262 GOTO ed_c7_names
+  IF ~~ THEN REPLY @3262 GOTO ed_c7_sure
+END
+
+IF ~~ THEN BEGIN ed_c7_sure
+  SAY @3271
+  IF ~~ THEN GOTO ed_c7_names
 END
 
 IF ~~ THEN BEGIN ed_c7_names

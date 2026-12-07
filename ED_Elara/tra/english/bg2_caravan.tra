@@ -2,9 +2,9 @@
 // Her talks (ED#E2J, bg2/dlg/caravan.d): @3200-@3399.
 
 // --- Opener (ED#E2Caravan 1, @3200-@3229) ---
-@3200 = ~(Elara has been turning something over in her mind all morning. At last she falls into step beside you.) <CHARNAME>, now that the hearing is behind us, there is an old debt I can no longer put off. It concerns the caravan.~
+@3200 = ~(Elara has been quiet for some time, turning something over in her mind. At last she comes to stand beside you.) <CHARNAME>, now that the hearing is behind us, there is an old debt I can no longer put off. It concerns the caravan.~
 // The ravine retold, for a player who has not heard friendship talk 5.
-@3201 = ~You may not know all of it. Years ago I guarded a caravan out of Elturel. Bandits caught us in a ravine on the coast road, a place I had judged too narrow for horses. Seven people died. A spice merchant, Oren Talvesk, and his two sons were among them. The younger boy was eleven.~
+@3201 = ~You may not know all of it. Years ago I guarded a caravan out of Elturel. Bandits caught us in a ravine south of Elturel, a place I had judged too narrow for horses. Seven people died. A spice merchant, Oren Talvesk, and his two sons were among them. The younger boy was eleven.~
 @3202 = ~I say their names every night after my prayers. For a long time I thought that was all I could do for them.~
 
 // Reunion 1: she asks how it ended with Hask.
@@ -18,7 +18,7 @@
 @3210 = ~Yes. You let him go, and I let you. (A small, tired smile.) I argued, and then I accepted it, and I have not quite stopped arguing with myself since. But before he walked away, he told us the one thing that mattered.~
 @3211 = ~No. We did not, and I do not hold it against you. There was Sarevok, and the Iron Throne, and a hundred things that would not wait. (She takes a folded letter from her pack.) But the Flaming Fist caught him after we had moved on. This came to the hall from the temple in Elturel: a copy of his confession, made before they hanged him.~
 // Common: what Hask confessed (Reunion 1).
-@3212 = ~He swore the ambush was no chance raid. A man came to Tazok with Amnian gold and paid for that caravan, that one and only that one. Soft hands, an Athkatla voice, rings on every finger. (She looks out over the rooftops of the city.) A man in Amn, <CHARNAME>. And here we are, in Amn.~
+@3212 = ~He swore the ambush was no chance raid. A man came to Tazok with Amnian gold and paid for that caravan, that one and only that one. Soft hands, an Athkatla voice, rings on every finger. (She is silent for a moment.) A man in Amn, <CHARNAME>. And here we are, in Amn.~
 // Common ending of the opener.
 @3213 = ~I am not asking for blood. I had my fill of that in the ravine. But someone bought seven lives like a bolt of cloth, and he has never answered for it. I mean to find out who he is. I will start with the Council's toll records: every crate that comes into this city leaves a trace there. When I know more, I will tell you.~
 
@@ -56,11 +56,12 @@
 @3268 = ~I hope so. I will keep remembering them, <CHARNAME>. It is not a debt any more. It is only love, and that I can carry.~
 @3269 = ~We did, you and I. (She lets out a long breath.) The man who paid for that ravine had to face what he did, and the shield is back in Torm's keeping. That was all I ever wanted.~
 @3270 = ~Every night, after my prayers. Not because I owe it. Because they were people, and someone ought to.~
+@3271 = ~I am sure. I have said them alone for years. I would like, just once, to say them to someone.~
 
 // --- Journal (@3290-@3299) ---
 @3290 = ~What the Wagons Carried
 
-Elara told me that the ambush on her caravan, years ago on the coast road out of Elturel, was no chance raid. A man in Amn paid for it: soft hands, an Athkatla voice, rings on every finger. She means to find him and see him answer for it, and will start with the Council of Six's toll records.~
+Elara told me that the ambush on her caravan, years ago on the ravine road south of Elturel, was no chance raid. A man in Amn paid for it: soft hands, an Athkatla voice, rings on every finger. She means to find him and see him answer for it, and will start with the Council of Six's toll records.~
 @3291 = ~What the Wagons Carried
 
 Elara found a name in the Council of Six's toll records: Ammon Varrel, a merchant of Athkatla, paid the toll on the dead merchant's spices two months after the ambush. The caravan also carried the Bulwark, a reliquary shield of Torm's temple in Elturel, which never appeared in the records. Varrel keeps a warehouse in the Docks.~

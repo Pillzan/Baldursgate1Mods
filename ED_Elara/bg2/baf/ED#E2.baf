@@ -26,7 +26,9 @@
 //   ED#E2Caravan           caravan quest, act 2 (bg2/dlg/caravan.d): 0 none,
 //                          1 opener ready, 2 opener heard, 3 lead ready,
 //                          4 lead heard (warehouse encounter armed),
-//                          6 encounter done, 7 last talk ready, 8 done
+//                          6 encounter done, 7 last talk ready, 8 done.
+//                          Her closing line after the warehouse encounter
+//                          (bg2/dlg/caravan.d) sets 4 -> 6 only; 5 is unused
 //   ED#E2Hask              set by the opener: what became of Corvin Hask
 //                          (1 killed, 2 Flaming Fist, 3 spared, 4 she found
 //                          him alone, 5 the Fist caught him later)
