@@ -8,9 +8,13 @@
 // with the start block's conditions: ED#E2TobCar 2, ED#E2Coll set and all six
 // of his band dead (shared death variable ED#COLLM), and on a kill (1) Ishaq
 // dead too. Each state has two paths, mutually exclusive on the shield:
-//   PartyHasItem("ED#BULWK")   the old shield is taken from the party and
-//                              destroyed, then ED#BULWK3 is given: the
-//                              Bulwark wakes in her hands (ed_tcc_wake)
+//   PartyHasItem("ED#BULWK")   the old shield is destroyed wherever it is in
+//                              the party (ActionOverride(PlayerN,
+//                              DestroyItem), which also removes an equipped
+//                              copy; TakePartyItem would drop it at her feet
+//                              if her pack were full), then ED#BULWK3 is
+//                              given: the Bulwark wakes in her hands
+//                              (ed_tcc_wake)
 //   !PartyHasItem("ED#BULWK")  ED#BULWK3 is given straight: she takes the
 //                              shield from his baggage and it wakes there
 //                              (ed_tcc_found)
@@ -33,8 +37,12 @@ NumDeadGT("ED#COLLM",5)~ THEN BEGIN ed_tcc_kill
   IF ~PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
-TakePartyItem("ED#BULWK")
-DestroyItem("ED#BULWK")
+ActionOverride(Player1,DestroyItem("ED#BULWK"))
+ActionOverride(Player2,DestroyItem("ED#BULWK"))
+ActionOverride(Player3,DestroyItem("ED#BULWK"))
+ActionOverride(Player4,DestroyItem("ED#BULWK"))
+ActionOverride(Player5,DestroyItem("ED#BULWK"))
+ActionOverride(Player6,DestroyItem("ED#BULWK"))
 GiveItemCreate("ED#BULWK3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4720 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
@@ -51,8 +59,12 @@ NumDeadGT("ED#COLLM",5)~ THEN BEGIN ed_tcc_temple
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
 GiveItemCreate("ED#COLLI",Player1,1,0,0)
-TakePartyItem("ED#BULWK")
-DestroyItem("ED#BULWK")
+ActionOverride(Player1,DestroyItem("ED#BULWK"))
+ActionOverride(Player2,DestroyItem("ED#BULWK"))
+ActionOverride(Player3,DestroyItem("ED#BULWK"))
+ActionOverride(Player4,DestroyItem("ED#BULWK"))
+ActionOverride(Player5,DestroyItem("ED#BULWK"))
+ActionOverride(Player6,DestroyItem("ED#BULWK"))
 GiveItemCreate("ED#BULWK3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4721 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
@@ -70,8 +82,12 @@ NumDeadGT("ED#COLLM",5)~ THEN BEGIN ed_tcc_spare
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
 AddexperienceParty(50000)
 GiveItemCreate("ED#COLLI",Player1,1,0,0)
-TakePartyItem("ED#BULWK")
-DestroyItem("ED#BULWK")
+ActionOverride(Player1,DestroyItem("ED#BULWK"))
+ActionOverride(Player2,DestroyItem("ED#BULWK"))
+ActionOverride(Player3,DestroyItem("ED#BULWK"))
+ActionOverride(Player4,DestroyItem("ED#BULWK"))
+ActionOverride(Player5,DestroyItem("ED#BULWK"))
+ActionOverride(Player6,DestroyItem("ED#BULWK"))
 GiveItemCreate("ED#BULWK3","ED#E2",1,0,0)~ SOLVED_JOURNAL @4722 GOTO ed_tcc_wake
   IF ~!PartyHasItem("ED#BULWK")~ THEN DO ~SetGlobal("ED#E2TobCar","GLOBAL",3)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)

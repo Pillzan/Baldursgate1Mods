@@ -770,8 +770,9 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
   { echo "check: ED#E225: the close start blocks are not exactly three, or one checks AreaCheck, raises a counter, lacks the dead band, or (kill) the dead collector"; FAILED=1; }
 # ED#E25J: one close state per outcome, with the start block's conditions; each
 # path through a close sets ED#E2TobCar 3, restarts the ToB timer, gives the
-# XP, closes the journal and gives ED#BULWK3 exactly once: after taking and
-# destroying ED#BULWK when the party has it, straight otherwise. The hoard item
+# XP, closes the journal and gives ED#BULWK3 exactly once: after destroying
+# ED#BULWK on Player1-6 (ActionOverride, never TakePartyItem) when the party
+# has it, straight otherwise. The hoard item
 # ED#COLLI is given on 2 and 3 (he walked out with his), never on the kill
 # (it is on his body).
 /usr/bin/awk '
@@ -797,14 +798,16 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
   /^  IF ~/ { intr = 1; t = "" }
   intr { t = t $0 "\n"
     if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) { intr = 0
-      if (index(t, "TakePartyItem(\"ED#BULWK\")") && !unneg(t, "PartyHasItem(\"ED#BULWK\")")) bad = "ED#BULWK is taken without PartyHasItem"
+      if (index(t, "TakePartyItem(\"ED#BULWK\")")) bad = "ED#BULWK is taken with TakePartyItem (dropped at her feet if her pack is full)"
+      if (index(t, "DestroyItem(\"ED#BULWK\")") && !unneg(t, "PartyHasItem(\"ED#BULWK\")")) bad = "ED#BULWK is destroyed without PartyHasItem"
       n = count(t, "GiveItemCreate(\"ED#BULWK3\"")
       if (n) { gives += n
         if (n != 1) bad = "a transition gives ED#BULWK3 more than once"
-        g = index(t, "GiveItemCreate(\"ED#BULWK3\",\"ED#E2\",1,0,0)"); tk = index(t, "TakePartyItem(\"ED#BULWK\")"); de = index(t, "DestroyItem(\"ED#BULWK\")")
+        g = index(t, "GiveItemCreate(\"ED#BULWK3\",\"ED#E2\",1,0,0)"); de = index(t, "DestroyItem(\"ED#BULWK\")")
         if (!g) bad = "ED#BULWK3 is not given to ED#E2"
-        else if (unneg(t, "PartyHasItem(\"ED#BULWK\")")) { takes++; if (!tk || !de || tk > g || de > g || tk > de) bad = "the shield branch does not take and destroy ED#BULWK before giving ED#BULWK3" }
-        else if (index(t, "!PartyHasItem(\"ED#BULWK\")")) { if (tk) bad = "the no-shield branch takes ED#BULWK" }
+        else if (unneg(t, "PartyHasItem(\"ED#BULWK\")")) { takes++
+          for (pn = 1; pn <= 6; pn++) { dp = index(t, "ActionOverride(Player" pn ",DestroyItem(\"ED#BULWK\"))"); if (!dp || dp > g) bad = "the shield branch does not destroy ED#BULWK on Player1-6 (ActionOverride) before giving ED#BULWK3" } }
+        else if (index(t, "!PartyHasItem(\"ED#BULWK\")")) { if (de) bad = "the no-shield branch destroys ED#BULWK" }
         else bad = "a transition gives ED#BULWK3 without checking PartyHasItem(\"ED#BULWK\")"
       }
       if (isclose && !index(t, " DO ~") && match(t, /THEN GOTO [0-9]+/)) {
@@ -826,7 +829,7 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
   { echo "check: dialog.tlk lacks the kill close's pointer to the hoard item on his body (\"take it from his body\")"; FAILED=1; }
 # His hoard item is in his inventory (dropped on death), and he loses it if the
 # act closes while he is still walking out (no second copy from his body).
-python3 - "$GAME_DIR/override/ED#COLL.CRE" <<'PY' || { echo "check: ED#COLL.CRE does not carry a droppable ED#COLLI"; FAILED=1; }
+python3 - "$GAME_DIR/override/ED#COLL.CRE" <<'PY' || { echo "check: ED#COLL.CRE does not carry a droppable, unstealable ED#COLLI"; FAILED=1; }
 import struct, sys
 try:
     d = open(sys.argv[1], 'rb').read()
@@ -835,7 +838,7 @@ except OSError:
 u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
 off, n = u(0x2bc), u(0x2c0)
 items = [(d[off + k * 20:off + k * 20 + 8].rstrip(b'\0').upper(), u(off + k * 20 + 0x10)) for k in range(n)]
-sys.exit(0 if any(r == b'ED#COLLI' and not (f & 8) for r, f in items) else 1)
+sys.exit(0 if any(r == b'ED#COLLI' and (f & 2) and not (f & 8) for r, f in items) else 1)
 PY
 block_has_all "$CB" "ED#COLL.BCS: he keeps ED#COLLI when the act closes before he has left" \
   'Global("ED#E2TobCar","GLOBAL",3)' 'HasItem("ED#COLLI",Myself)' 'DestroyItem("ED#COLLI")' 'EscapeArea()'

@@ -234,9 +234,11 @@ COPY_EXISTING ~AMUL14.ITM~ ~override/ED#COLLI.ITM~
   END
   BUT_ONLY
 
-// The collector carries it in his inventory, droppable (no undroppable flag).
+// The collector carries it in his inventory, droppable (no undroppable flag)
+// but unstealable, so a pickpocket cannot take a copy before the close gives
+// one on outcomes 2 and 3.
 COPY_EXISTING ~ED#COLL.CRE~ ~override~
-  ADD_CRE_ITEM ~ED#COLLI~ #0 #0 #0 ~IDENTIFIED~ ~INV1 INV2 INV3 INV4 INV5 INV6 INV7 INV8 INV9 INV10 INV11 INV12 INV13 INV14 INV15 INV16~
+  ADD_CRE_ITEM ~ED#COLLI~ #0 #0 #0 ~IDENTIFIED&UNSTEALABLE~ ~INV1 INV2 INV3 INV4 INV5 INV6 INV7 INV8 INV9 INV10 INV11 INV12 INV13 INV14 INV15 INV16~
   BUT_ONLY
 
 // The Awakened Bulwark (ED#BULWK3): ED#BULWK (lib/bg2_caravan.tpa, component
