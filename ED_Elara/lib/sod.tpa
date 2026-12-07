@@ -1,0 +1,76 @@
+// Elara Dawnshield - Siege of Dragonspear: rejoin and dismissal. Included by
+// component 0 when SoD is present (ed_sod, BG:EE with SoD merged) and by
+// component 3 (EET), after lib/bg1.tpa has created ED#ELARP. Needs
+// lib/platform.tpa (which includes lib/config.tpa) first.
+//
+// In SoD Elara can only be met again, never for the first time: a former
+// companion (BeenInParty) who is alive and out of the party is moved to the
+// Ducal Palace (BD0101) when the party first enters it in SoD, or to the
+// coalition camp (BD3000) from chapter 10 on, and greets the party once. She
+// has no quests or talks in SoD. Nothing brings her back after the arrest
+// (chapter 13). Points: lib/config.tpa (ed_sod_*, ed_sod_camp_*).
+//
+// Files:
+//   BD0101.BCS, BD3000.BCS  the areas' own scripts (named in the ARE header),
+//                           extended with bg1/baf/sod_move.baf
+//   ED#ELARP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
+//   BDDIALOG.2DA            her SoD row (BG:EE; lib/eet.tpa writes it on EET)
+//   BDBANTER.2DA            her SoD banter row, only if the game has the file
+//                           (BG:EE has none and falls back on INTERDIA, which
+//                           already has her row; lib/eet.tpa on EET)
+
+// -----------------------------------------------------------------------------
+// Rejoin points: one block set per area, in the script named by its ARE header.
+// -----------------------------------------------------------------------------
+DEFINE_ACTION_FUNCTION ED_SOD_MOVE
+  INT_VAR x = 0 y = 0 face = 0 value = 1
+  STR_VAR area = ~~ guard = ~~
+BEGIN
+  OUTER_SPRINT ed_m_area  ~%area%~
+  OUTER_SET    ed_m_x     = x
+  OUTER_SET    ed_m_y     = y
+  OUTER_SET    ed_m_face  = face
+  OUTER_SET    ed_m_value = value
+  OUTER_SPRINT ed_m_guard ~%guard%~
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_m_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_m_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%area%.ARE has no area script name; choose another SoD point in lib/config.tpa.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_m_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_m_script%.BCS~ ~ED_Elara/bg1/baf/sod_move.baf~ EVALUATE_BUFFER
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/sod_move.baf~ ~override/%ed_m_script%.BCS~
+      EVALUATE_BUFFER
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_x y = ed_sod_y face = ed_sod_face value = 1
+  STR_VAR area = EVAL ~%ed_sod_area%~
+          guard = ~Global("ED#SoDMoved","GLOBAL",0)~
+END
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_camp_x y = ed_sod_camp_y face = ed_sod_camp_face value = 2
+  STR_VAR area = EVAL ~%ed_sod_camp_area%~
+          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",2)~
+END
+
+// -----------------------------------------------------------------------------
+// Reunion and dismissal in SoD
+// -----------------------------------------------------------------------------
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod.d~
+
+// -----------------------------------------------------------------------------
+// SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET)
+// -----------------------------------------------------------------------------
+ACTION_IF NOT ed_eet BEGIN
+  APPEND ~BDDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+    UNLESS ~^ED#ELARA[ %TAB%]~
+  ACTION_IF (FILE_EXISTS_IN_GAME ~BDBANTER.2DA~) BEGIN
+    APPEND ~BDBANTER.2DA~ ~ED#ELARA        ED#ELARB~
+      UNLESS ~^ED#ELARA[ %TAB%]~
+  END
+END

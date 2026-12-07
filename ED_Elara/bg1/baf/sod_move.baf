@@ -1,0 +1,43 @@
+// Siege of Dragonspear: places Elara for the SoD rejoin. lib/sod.tpa adds this
+// to the top of the script of two SoD areas (EXTEND_TOP, EVALUATE_BUFFER), each
+// time with its own values:
+//
+//   %ed_m_area%    BD0101 (Baldur's Gate, chapter 7)  BD3000 (coalition camp)
+//   %ed_m_value%   1                                  2
+//   %ed_m_guard%   Global("ED#SoDMoved","GLOBAL",0)   GlobalLT("ED#SoDMoved","GLOBAL",2)
+//
+// ED#SoDMoved: 0 = not placed for SoD, 1 = placed in Baldur's Gate (or in the
+// party when SoD reached it), 2 = placed at the coalition camp. The camp also
+// takes her when she is still waiting in Baldur's Gate, which the party leaves
+// for good in chapter 8.
+//
+// Only while CHAPTER is below 13: the arrest at the end of chapter 12 ends the
+// SoD party for good (on EET a script destroys party members at the move to
+// SoA), so nothing may bring her back after it.
+
+// With the party already: nothing to move, and no reunion greeting.
+IF
+  InParty("ED#ELARA")
+  Global("ED#SoDMoved","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#SoDMoved","GLOBAL",1)
+    SetGlobal("ED#SoDMet","GLOBAL",1)
+    Continue()
+END
+
+// Left behind (in BG1 or earlier in SoD): bring her here to wait.
+IF
+  BeenInParty("ED#ELARA")
+  !InParty("ED#ELARA")
+  !Dead("ED#ELARA")
+  %ed_m_guard%
+  GlobalLT("CHAPTER","GLOBAL",13)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#SoDMoved","GLOBAL",%ed_m_value%)
+    SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
+    MoveGlobal("%ed_m_area%","ED#ELARA",[%ed_m_x%.%ed_m_y%])
+    ActionOverride("ED#ELARA",Face(%ed_m_face%))
+    Continue()
+END

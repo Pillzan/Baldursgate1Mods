@@ -1,0 +1,17 @@
+// Siege of Dragonspear: reunion and dismissal (ED#ELARP; bg1/dlg/sod.d). Text only.
+// The dismissal states reuse @130-@136 of bg1_elara.tra.
+
+// --- Reunion: the first talk in SoD after she was moved to a rejoin point ---
+@700 = ~<CHARNAME>. Torm be thanked, you are well. When I heard you were still in the thick of it, I came to find you. If you have need of a sword at your side again, mine is yours.~
+@701 = ~It is good to see you, Elara. Join me again.~
+@702 = ~Not yet. Wait for me here.~
+@703 = ~Then I shall wait. Seek me out when you are ready.~
+
+// --- Dismissal in SoD ---
+@710 = ~Yes. Go to the Ducal Palace and wait for me there.~
+@711 = ~The palace, then. I shall wait there until you return. May Torm watch over you.~
+@712 = ~Yes. Go to the coalition camp and wait for me there.~
+@713 = ~I shall go on to the camp and wait for you there. Be careful on the road, <CHARNAME>.~
+
+// --- After the arrest (chapter 13): she cannot follow ---
+@720 = ~They mean to take you from us, and I cannot follow where you are going. I will not abandon you, <CHARNAME>. I will go south and find what help I can. Torm keep you until we meet again.~

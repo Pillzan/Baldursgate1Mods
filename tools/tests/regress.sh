@@ -13,7 +13,10 @@
 # COMPONENTS   e.g. "0" for BG:EE or "1 2" for BG2:EE
 # OUT_MANIFEST receives one "NAME SHA1" line per file: every override/ file
 #              listed in tools/tests/bg1-files.txt and bg2-files.txt (absent
-#              ones show as "absent"), plus lang/en_US/dialog.tlk as dialog.tlk
+#              ones show as "absent"), every override/ file listed in
+#              tools/tests/sod-files.txt that is present (absent ones are left
+#              out, so games without SoD get the same manifest as before), plus
+#              lang/en_US/dialog.tlk as dialog.tlk
 #
 # The clone is made with `cp -cR` (copy-on-write, no space used). If the source
 # already has ED_Elara installed (WeiDU.log), it is uninstalled in the clone
@@ -73,6 +76,11 @@ NAMES=$( { grep -hv '^#' "$HERE/bg1-files.txt" "$HERE/bg2-files.txt"
 {
   for n in $NAMES; do
     if [ -f "override/$n" ]; then echo "$n $(shasum -a 1 "override/$n" | cut -d' ' -f1)"; else echo "$n absent"; fi
+  done
+  SOD_NAMES=$( { grep -hv '^#' "$HERE/sod-files.txt"; sed -n 's/^# patched: *//p' "$HERE/sod-files.txt"; } | grep -v '^$' | sort -u)
+  for n in $SOD_NAMES; do
+    case " $(echo $NAMES) " in *" $n "*) continue ;; esac
+    [ -f "override/$n" ] && echo "$n $(shasum -a 1 "override/$n" | cut -d' ' -f1)"
   done
   echo "dialog.tlk $(shasum -a 1 lang/en_US/dialog.tlk | cut -d' ' -f1)"
 } >"$OUT"
