@@ -12,7 +12,15 @@
 //   ED#BULWK.ITM        the Bulwark of Elturel, given by her close
 // Text: bg2_caravan.tra.
 
-COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+// On EET bg2/dlg/caravan_eet.d replaces the opener's Hask question with
+// BG1's answer (ED#E1Hask); it uses caravan.d's state labels, so both are
+// compiled together.
+ACTION_IF ed_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+                          ~ED_Elara/bg2/dlg/caravan_eet.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~
+END
 
 // -----------------------------------------------------------------------------
 // Ammon Varrel and his men, copies of vanilla creatures with their own name,

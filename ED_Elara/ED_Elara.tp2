@@ -44,7 +44,9 @@
 // Component 3, EET: components 0, 1 and 2 in one, compiled with the EET values
 // of lib/platform.tpa (script name ED#ELARA throughout), plus lib/eet.tpa for
 // the NPC tables (BGDIALOG, BDDIALOG, PDIALOG, 25DIALOG and their banter
-// tables). Install it before EET_end.
+// tables). Install it before EET_end. On EET it also patches SoD's arrest
+// cutscene BDCUT61.BCS and EET's SoD-to-SoA script K#TELBGT.BCS, and AR0903's
+// spawn moves her from SoD instead of creating her (bg2/baf/eet_*.baf).
 //
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
@@ -93,6 +95,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg1_interjections.tra~
   ~ED_Elara/tra/english/bg1_quest.tra~
   ~ED_Elara/tra/english/sod.tra~
+  ~ED_Elara/tra/english/bg2_eet.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

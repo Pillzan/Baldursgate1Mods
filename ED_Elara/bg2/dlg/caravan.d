@@ -19,6 +19,10 @@
 //   4 she found him alone                             (ED#E2Reunion not 1)
 // In every case she knows that a man in Amn paid for the ambush.
 // Every branch is chosen by mutually exclusive triggers.
+//
+// On EET BG1's ED#E1Hask is known in SoA: bg2/dlg/caravan_eet.d adds an opener
+// with a lower WEIGHT that takes ED#E2Hask from it and never asks (ed_c1 and
+// ed_c1_ask do not run there).
 
 APPEND ~ED#E2J~
 

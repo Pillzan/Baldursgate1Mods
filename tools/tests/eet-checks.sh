@@ -10,7 +10,8 @@
 # the script named by BG2304.ARE, ToB chapter numbers, and that "ED#E2" is
 # never used as a script name, and that BG1 talks, spawns and interjections stop
 # after chapter 7 (chapter-gate.sh), and the SoD rejoin blocks in BD0101/BD7100/BD3000
-# and ED#ELARP's SoD states, and her SoD banters and interjections (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>"
+# and ED#ELARP's SoD states, and her SoD banters and interjections (sod-gate.sh),
+# and the SoD to SoA move (eet-soa-gate.py). Exit 0 = pass; otherwise prints "check: <reason>"
 # lines and exits 1. With ED_CHECK_KEEP=DIR the decompiled files are copied to
 # DIR for review.
 #
@@ -165,9 +166,9 @@ fi
 O="$WORK/out"
 
 # --- "ED#E2" only as a resource name ------------------------------------------
-# Allowed: ChangeAIScript("ED#E2", SetDialog("ED#E2", CreateCreature("ED#E2".
+# Allowed: ChangeAIScript("ED#E2", SetDialog(ue)("ED#E2", CreateCreature("ED#E2".
 for f in "$O"/*.baf "$O"/*.d; do
-  hits=$(perl -pe 's/(ChangeAIScript|SetDialog|CreateCreature)\("ED#E2"//gi' "$f" | grep -ci '"ED#E2"')
+  hits=$(perl -pe 's/(ChangeAIScript|SetDialog(?:ue)?|CreateCreature)\("ED#E2"//gi' "$f" | grep -ci '"ED#E2"')
   [ "$hits" = 0 ] || fail "$(basename "$f") uses \"ED#E2\" as a script name ($hits lines)"
 done
 
@@ -233,6 +234,9 @@ perl -e '
         print "check: $b: EXTERN ~$to~ $s, but $to has ", ($n{$to} // "no"), " states\n"; $bad = 1; } } }
   print "check: no EXTERN into her join files found\n" and $bad = 1 unless $seen;
   exit $bad' "$O"/*.d || FAILED=1
+
+# --- SoD to SoA (lib/eet.tpa): AR0903 spawn, arrest, K#TELBGT, reunion, caravan --
+python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"

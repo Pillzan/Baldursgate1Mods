@@ -209,3 +209,5 @@ TRANZI.DLG
 # patched: BDMKHIIJ.DLG
 # patched: BDSTONEH.DLG
 # patched: BDVOGHIJ.DLG
+# patched: BDCUT61.BCS
+# patched: K#TELBGT.BCS

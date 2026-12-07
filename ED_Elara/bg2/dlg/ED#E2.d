@@ -10,6 +10,8 @@
 // Globals:
 //   ED#E2Met        0 = never spoken to, 1 = first conversation done
 //   ED#E2Reunion    1 = the player said they travelled with her in BG1
+//                   (on EET: set by the spawn when she has been in the party;
+//                   bg2/dlg/eet_reunion.d then greets by ED#EETParting)
 //   ED#E2KickedOut  0 = in party (or never joined), 1 = dismissed and waiting
 //   ED#E2Quest      read only here: 3 = cast out by the order, so she waits
 //                   in the Temple District instead of the order's hall

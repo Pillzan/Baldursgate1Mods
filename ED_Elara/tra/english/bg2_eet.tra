@@ -1,0 +1,27 @@
+// Dialogue strings for Elara Dawnshield on EET only: the SoA reunion after
+// Siege of Dragonspear (bg2/dlg/eet_reunion.d, ED#E2) and the caravan opener
+// that already knows how act 1 ended (bg2/dlg/caravan_eet.d, ED#E2J).
+// Range @3500-@3599 is reserved for this file.
+//
+// Reunion variant 1 (ED#EETParting below 2, parted after BG1) reuses
+// bg2_elara.tra @1100 and @1104-@1110.
+
+// --- Reunion variant 2: left behind in SoD (ED#EETParting 2) ---
+@3500 = ~(A young woman in plate armor and the tabard of a squire kneels before the great statue of Torm. At the sound of your steps she turns, and rises so fast that her scabbard rings against the stone.) <CHARNAME>! Torm be thanked. I was still in the north when the news found me. They said the dukes had taken you for Skie Silvershield's death, and then that you had left the city in the night, and after that there was nothing. Not a word, for months.~
+@3501 = ~I was taken again, after I left the city. It is a long story, and not a pleasant one.~
+@3502 = ~I would rather not talk about it. What are you doing in Athkatla?~
+@3503 = ~Then I will not press you, not here. But I will listen, whenever you are ready to tell it. (She grips your forearm, gauntlet to wrist.) I should have been with you. I waited where you left me, as I promised, and by the time I heard, there was no one left to follow.~
+@3504 = ~When the news came, I did not know what to do with myself. Half the city said you had murdered Skie, and the other half said you had run. I knew neither was true, and I could prove neither. So I came south, to the Order of the Radiant Heart. They took me as a squire. A squire's oath keeps the hands busy, and I needed that.~
+
+// --- Reunion variant 3: with the party when SoD ended (ED#EETParting 3) ---
+@3510 = ~(A young woman in plate armor and the tabard of a squire kneels before the great statue of Torm. At the sound of your steps she turns, and the color leaves her face.) <CHARNAME>? By Torm's gauntlet... it is you. When the Fist took you at the camp, they would not let any of us follow. They marched us out of the other gate and told us to be grateful it was not a rope.~
+@3511 = ~I got out of Baldur's Gate, and then I was taken again. It is a long story, and not a pleasant one.~
+@3512 = ~I would rather not talk about it. Why did you come here?~
+@3513 = ~Then I will not press you, not here. But I will listen, whenever you are ready to tell it. (She takes your hand in both of hers, gauntlets and all.) I asked after you at every gate between the camp and the city. Nobody would tell me anything, and in the end there was nothing to ask.~
+@3514 = ~When they marched us off, I swore I would go south and find what help I could. The Order of the Radiant Heart is the strongest friend a paladin of Torm can have in Amn, so I came to them, and they took me as a squire. I meant to earn enough of their trust to ask for their help in finding you. It seems you found me first.~
+
+// --- Caravan opener on EET: she knows how it ended with Corvin Hask ---
+@3530 = ~You were there in Peldvale when it ended for Corvin Hask, the man who led that ambush. He drew his sword like a man who had waited a long time for permission. (She nods slowly.) I still do not know if that was justice or only an ending. But before he died, he told us the one thing that mattered.~
+@3531 = ~You were there in Peldvale when Corvin Hask, the man who led that ambush, fell before he could say a word. I thought whatever he knew had died with him. (She takes a folded letter from her pack.) But he had talked in Tazok's camp, and one of Tazok's men talked to the Flaming Fist before the rope. The temple in Elturel sent me what he said.~
+@3532 = ~You were there when Corvin Hask, the man who led that ambush, walked to the Flaming Fist on his own feet. The names of the seven were read aloud in a court in Baldur's Gate. That much was done right. And before we took him, he told us the one thing that mattered.~
+@3533 = ~You were there when we let Corvin Hask go, the man who led that ambush. You let him go, and I let you. (A small, tired smile.) I argued, and then I accepted it, and I have not quite stopped arguing with myself since. But before he walked away, he told us the one thing that mattered.~
