@@ -227,6 +227,63 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+// The Ravine Road, steps 2 and 3 (lib/bg1_quest.tpa, bg1/baf/ravine_cache.baf
+// and ravine_meet.baf): when the fight at the cache in Lion's Way (AR2700) is
+// won, her quiet scene at the graves of the seven (bg1/dlg/quest.d, raised by
+// ED#E1Say1); when the fight at High Hedge (AR3200) is won, her words about the
+// second note (ED#E1Say2). Each is said in its own area, once it is safe to
+// talk; the party leaving first leaves it for the next visit.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Say1","GLOBAL",1)
+  AreaCheck("%ed_ar%2700")
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Say2","GLOBAL",1)
+  AreaCheck("%ed_ar%3200")
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Chapter 7 reached with the lead never given: Peldvale can no longer be
+// reached, so the quest cannot go on. Its journal entries (the hook and the
+// two steps) are erased, once (ED#E1Erased).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("CHAPTER","GLOBAL",7)
+  Global("ED#E1Quest","GLOBAL",0)
+  GlobalGT("ED#E1Step","GLOBAL",0)
+  Global("ED#E1Erased","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Erased","GLOBAL",1)
+    EraseJournalEntry(@5402)
+    EraseJournalEntry(@5426)
+    EraseJournalEntry(@5446)
+END
+
 // The caravan quest lead: talk 4 is done, the bandit camp is behind the party, Peldvale can still be reached (not in
 // Chapter 7), and no ordinary talk is ready. Placed above the ordinary talk
 // block.

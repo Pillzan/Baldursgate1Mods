@@ -10,7 +10,8 @@
 // ED#E1HaskMute 1 = Corvin Hask died before his dialogue (set by the
 //             fallback in bg1/baf/hideout.baf): no confession, journal @613.
 // ED#E1Step   0 none, 1 hook heard (talk 4 ends in it in Chapter 3, journal opened),
-//             2-3 the earlier steps (lib/bg1_quest.tpa, later tasks). The lead below,
+//             2 the cache fight in Lion's Way is won (the order was found), 3 the fight
+//             at High Hedge is won (bg1/baf/ravine_cache.baf, ravine_meet.baf). The lead below,
 //             the camp and Peldvale never require it: old saves and skipped steps
 //             work as before; the lead text varies with it (0, 1, 2 or more).
 // ED#E1Close  1 = her closing words after Corvin Hask's judgment (ED#E1Hask
@@ -51,13 +52,14 @@ IF ~~ THEN BEGIN e1_signet_trail
   IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
 END
 
-// ED#E1Step 2 or more (the order on the dead bandit already named Hask): the
-// note confirms the name.
+// ED#E1Step 2 or more (the order found at the cache, signed with an H): the
+// note gives the H its name. Every journal entry of the steps (the hook @5402,
+// the cache @5426, High Hedge @5446) is replaced by @520.
 IF ~~ THEN BEGIN e1_signet_known
   SAY @504 = @5411 = @506
-  IF ~~ THEN REPLY @507 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go1
-  IF ~~ THEN REPLY @508 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go2
-  IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
+  IF ~~ THEN REPLY @507 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402) EraseJournalEntry(@5426) EraseJournalEntry(@5446)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go1
+  IF ~~ THEN REPLY @508 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402) EraseJournalEntry(@5426) EraseJournalEntry(@5446)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go2
+  IF ~~ THEN REPLY @509 DO ~SetGlobal("ED#E1Quest","GLOBAL",1) EraseJournalEntry(@5402) EraseJournalEntry(@5426) EraseJournalEntry(@5446)~ UNSOLVED_JOURNAL @520 GOTO e1_signet_go3
 END
 
 IF ~~ THEN BEGIN e1_signet_go1
@@ -72,6 +74,35 @@ END
 
 IF ~~ THEN BEGIN e1_signet_go3
   SAY @512
+  IF ~~ THEN EXIT
+END
+
+// --- Steps 2 and 3: Elara at the cache and at High Hedge --------------------
+// Raised by the area scripts (bg1/baf/ravine_cache.baf, ravine_meet.baf) when
+// the fight is won: ED#E1Say1 / ED#E1Say2 are set to 1, her override script
+// starts the talk in that area, and the reply clears the global and opens the
+// step's journal entry (replacing the previous one). Step 3's entry also
+// replaces step 2's.
+
+IF ~Global("ED#E1Say1","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_graves
+  SAY @5420 = @5421 = @5422
+  IF ~~ THEN REPLY @5423 DO ~SetGlobal("ED#E1Say1","GLOBAL",0) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @5426 GOTO e1_graves_end
+  IF ~~ THEN REPLY @5424 DO ~SetGlobal("ED#E1Say1","GLOBAL",0) EraseJournalEntry(@5402)~ UNSOLVED_JOURNAL @5426 GOTO e1_graves_end
+END
+
+IF ~~ THEN BEGIN e1_graves_end
+  SAY @5425
+  IF ~~ THEN EXIT
+END
+
+IF ~Global("ED#E1Say2","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_hedge
+  SAY @5440 = @5441
+  IF ~~ THEN REPLY @5442 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
+  IF ~~ THEN REPLY @5443 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
+END
+
+IF ~~ THEN BEGIN e1_hedge_end
+  SAY @5444
   IF ~~ THEN EXIT
 END
 

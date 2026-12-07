@@ -1,6 +1,7 @@
 // The Ravine Road, expanded (BG:EE, v0.8.0). @5400-@5599 (the first free range;
-// @5400-@5499 is in use here, @5500-@5599 is reserved for the later steps).
+// @5400-@5459 is in use here, @5460-@5599 is reserved for the later steps).
 // The camp, Peldvale and the close are still in bg1_quest.tra (@500-@699).
+// Step 1: @5400-@5419, step 2: @5420-@5439, step 3: @5440-@5459.
 
 // --- Step 1: the hook, the end of talk 4 (@5400-@5409) ---
 // After she has told the story (@234-@239).
@@ -16,4 +17,45 @@ Elara cannot forget the caravan she lost to bandits on the ravine road south of 
 // ED#E1Step 1: she asked to follow the trail; the note answers it.
 @5410 = ~I told you that I wanted to find where they took what they stole, <CHARNAME>. I think this is the end of that trail. There was a note folded in with the ring, in a rough hand, and it names the man who took the ring from the body: Corvin Hask. He led the ambush. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~
 // ED#E1Step 2 or more: the order on the dead bandit already named him.
-@5411 = ~There was a note folded in with it, and I knew the hand before I had read a word, <CHARNAME>. It is the hand that signed the order we found. It names the man who took the ring from the body, and I had hoped I was wrong: Corvin Hask. He led the ambush. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~
+@5411 = ~There was a note folded in with it, and I knew the hand before I had read a word, <CHARNAME>. It is the hand that signed the order we found, with only an H. Now it has a whole name. It names the man who took the ring from the body: Corvin Hask. He led the ambush. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~
+
+// --- Step 2: the cache in Lion's Way (@5420-@5439) ---
+// Her scene at the graves of the seven, once the scavengers are dead.
+@5420 = ~(The last of them falls. Elara lowers her blade but does not sheathe it. She is looking at a row of low, uneven mounds beside the broken wagon, seven of them, the earth barely turned.) <CHARNAME>. Wait. Do not walk across them.~
+@5421 = ~They did not even leave them in the ravine. They brought the dead here with the goods and put them in the ground like something to be hidden, and not one of them had a stone or a word said over it. (Her voice is quiet and steady.) I know this wagon. I stood beside it at the head of the line.~
+@5422 = ~(She kneels. For a while she says nothing, and her lips move: seven names, one after the other, and she does not hurry. Then she takes a stone the scavengers had kicked loose and sets it back on the nearest mound.)~
+@5423 = ~Take as long as you need, Elara.~
+@5424 = ~They will be remembered. We will see to it.~
+@5425 = ~Thank you. (She rises and wipes her hands, and what is left in her face is no longer grief but purpose.) One of them carried this. (She holds out a creased scrap of paper.) An order, <CHARNAME>, signed with a single letter: H. It tells the crew to bring what is left of the goods to High Hedge, south of here, and to wait there. Someone is still giving these men their orders, and I mean to know who. We go to High Hedge.~
+// Journal (replaces the hook entry @5402)
+@5426 = ~The Ravine Road
+
+In Lion's Way we found where the goods of Elara's caravan were hidden, and beside them the seven who died with it, buried in shallow graves. We drove off the scavengers who were picking over the plunder. One of them carried an order signed only with the letter H: the crew is to bring what is left of the goods to High Hedge, south of Lion's Way, and wait there. Elara wants to see who comes.~
+
+// The scavengers and bandits at the cache (creature names)
+@5430 = ~Scavenger~
+@5431 = ~Bandit~
+
+// The order (ED#E1ORD.ITM)
+@5432 = ~Crumpled Order~
+@5433 = ~A creased scrap of paper, smeared with road dust and written in a rough, hurried hand.
+
+"Bring what is left of the goods to High Hedge, below the old hedgerow on the road south of Lion's Way. Leave the wagons where they lie. Wait there until I come. Burn this.
+
+H."~
+
+// --- Step 3: the meeting place at High Hedge (@5440-@5459) ---
+// Her words once the sergeant and his scouts are dead.
+@5440 = ~(She wipes her blade on the grass and goes through the dead man's belongings, quickly and without distaste.) This one gave the orders here, and he was in no hurry to share them. (She holds up a second paper, newer than the first, and reads it twice.) It is not signed at all, <CHARNAME>. But it says that the goods have gone on to Tazok's camp, in the north, and that the men are to follow as soon as it is quiet.~
+@5441 = ~Tazok's camp. (A long breath.) I hoped the trail would end with a name, and instead it leads me into the very place we have been breaking. If the man who signs with an H is anywhere, he is there.~
+@5442 = ~Then we follow it to the camp.~
+@5443 = ~Whoever he is, he has been in this longer than we knew.~
+@5444 = ~(She nods, and sheathes her sword at last.) Then let us finish it. I will not sleep easily until I have read that hand in the light.~
+// Journal (replaces the entry of step 2)
+@5446 = ~The Ravine Road
+
+At High Hedge we met the sergeant who gave the orders and the scouts he led. A second paper on him says the goods have gone on to Tazok's camp, in the north. Elara wants to follow the trail there, and to learn who it is that signs with an H.~
+
+// The sergeant and his scouts at High Hedge (creature names)
+@5450 = ~Bandit Sergeant~
+@5451 = ~Bandit Scout~

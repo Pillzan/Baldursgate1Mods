@@ -1,0 +1,28 @@
+// The bandits and scavengers of the Ravine Road's first fights (ED#E1SCM,
+// ED#E1SCA, ED#E1LFT at Lion's Way; ED#E1SUB, ED#E1TSM, ED#E1TSA at High
+// Hedge), compiled to ED#E1FOE.BCS as their override script. Their default
+// script is the vanilla bandits' WDARSGT (bow at range, melee up close).
+//
+// They are created neutral, so that they stand where they were put until the
+// party comes into view. They turn hostile (and call the others, shout 98)
+// when one of them sees the party, is attacked, or hears the call.
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  OR(3)
+    See([PC])
+    AttackedBy([GOODCUTOFF],DEFAULT)
+    Heard([ANYONE],98)
+THEN
+  RESPONSE #100
+    Shout(98)
+    Enemy()
+END
+
+// Until then they stand where they are (the default script would wander).
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
+END

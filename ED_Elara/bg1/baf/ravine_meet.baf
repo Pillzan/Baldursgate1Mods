@@ -1,0 +1,44 @@
+// High Hedge (AR3200; BG3200 on EET): prepended to the area's own script by
+// lib/bg1_quest.tpa. Step 3 of the Ravine Road (ED#E1Step 2): Hask's crew was
+// ordered to meet here. A sergeant and four scouts wait for the goods.
+//
+// The party enters with Elara, the cache won (ED#E1Step 2), the lead not yet
+// given and the bandit camp not yet cleared (CHAPTER below 4): the five are
+// created once (ED#E1Spawned2). The sergeant stands at [3816.1914], the
+// scouts on the ring around it; the points were checked on AR3200SR.BMP:
+// walkable, 1170-1390 px from the exit pixels, 820 px or more from the
+// random spawn points, and 850 px or more from Permidion and the gnolls. They
+// are created neutral (ED#E1FOE.BCS turns them hostile when they see the
+// party). When the sergeant and all four scouts are dead the step is won and
+// Elara's words are raised (ED#E1Say2).
+
+IF
+  Global("ED#E1Step","GLOBAL",2)
+  Global("ED#E1Quest","GLOBAL",0)
+  Global("ED#E1Spawned2","GLOBAL",0)
+  InParty("ED#ELARA")
+  GlobalLT("CHAPTER","GLOBAL",4)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned2","GLOBAL",1)
+    CreateCreature("ED#E1SUB",[3816.1914],S)
+    CreateCreature("ED#E1TSM",[3926.1914],W)
+    CreateCreature("ED#E1TSA",[3871.1983],W)
+    CreateCreature("ED#E1TSA",[3761.1983],E)
+    CreateCreature("ED#E1TSM",[3706.1914],E)
+END
+
+IF
+  Global("ED#E1Step","GLOBAL",2)
+  Dead("ED#E1SUB")
+  NumDeadGT("ED#E1SCT",3)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Step","GLOBAL",3)
+    SetGlobal("ED#E1Say2","GLOBAL",1)
+    GivePartyGold(150)
+END

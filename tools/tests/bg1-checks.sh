@@ -6,7 +6,7 @@
 #
 # Decompiles from GAME_DIR/override into a temporary folder (the game folder is
 # only read) and asserts that BG1-only content closes after chapter 7: see
-# chapter-gate.sh. Exit 0 = pass; otherwise prints "check: <reason>" lines and
+# chapter-gate.sh. With ED_CHECK_KEEP=DIR the decompiled files are copied to DIR. Exit 0 = pass; otherwise prints "check: <reason>" lines and
 # exits 1.
 set -u
 
@@ -34,14 +34,17 @@ area_script() { # AREA -> upper-case name of the script in the ARE header (0x94)
 import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/null
 }
-S2304=$(area_script AR2304); S2400=$(area_script AR2400)
-[ -n "$S2304" ] && [ -n "$S2400" ] || fail "could not read the area scripts of AR2304 / AR2400"
-for f in ED#ELARA.BCS ED#ELARB.DLG ED#ELARJ.DLG ED#HASK.BCS BIMOEN.DLG BKHALI.DLG BJAHEI.DLG BAJANT.DLG BMINSC.DLG BVICON.DLG BEDWIN.DLG TARNES.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG NEB.DLG TRANZI.DLG TAZOK.DLG DAVAEO.DLG BELT.DLG KOVERA.DLG RIELTA.DLG SAREVO.DLG SCAR.DLG SLYTHE.DLG TAMOKO.DLG TETHTO.DLG "$S2304.BCS" "$S2400.BCS" AR1900.BCS; do
+S2304=$(area_script AR2304); S2400=$(area_script AR2400); S2700=$(area_script AR2700); S3200=$(area_script AR3200)
+[ -n "$S2304" ] && [ -n "$S2400" ] && [ -n "$S2700" ] && [ -n "$S3200" ] || fail "could not read the area scripts of AR2304 / AR2400 / AR2700 / AR3200"
+for f in ED#ELARA.BCS ED#ELARB.DLG ED#ELARJ.DLG ED#HASK.BCS BIMOEN.DLG BKHALI.DLG BJAHEI.DLG BAJANT.DLG BMINSC.DLG BVICON.DLG BEDWIN.DLG TARNES.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG NEB.DLG TRANZI.DLG TAZOK.DLG DAVAEO.DLG BELT.DLG KOVERA.DLG RIELTA.DLG SAREVO.DLG SCAR.DLG SLYTHE.DLG TAMOKO.DLG TETHTO.DLG "$S2304.BCS" "$S2400.BCS" "$S2700.BCS" "$S3200.BCS" ED#E1FOE.BCS AR1900.BCS; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 O="$WORK/out"
+if [ -n "${ED_CHECK_KEEP:-}" ]; then
+  mkdir -p "$ED_CHECK_KEEP" && cp "$O"/*.baf "$O"/*.d "$ED_CHECK_KEEP"/
+fi
 [ -f "$O/ED#ELARA.baf" ] || { fail "could not decompile ED#ELARA.BCS"; tail -5 "$WORK/decompile.log"; }
 
 gate_all "$O" "$O/$S2304.baf" "$O/$S2400.baf" "$O/NEB.d $O/TAZOK.d"
@@ -50,6 +53,7 @@ gate_flirt "$O/ED#ELARJ.d"
 gate_talk9 "$O/ED#ELARJ.d"
 gate_hask "$O/ED#HASK.baf"
 gate_ravine "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/AR1900.baf" "$O/$S2400.baf"
+gate_ravine_fights "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2700.baf" "$O/$S3200.baf" "$OV"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC.d" "$O/BVICON.d" "$O/BEDWIN.d"
 
 # A never-recruited BG1 Elara leaves once BG1 is over (chapter 8 on): her first

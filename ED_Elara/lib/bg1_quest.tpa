@@ -119,6 +119,124 @@ END ELSE BEGIN
 END
 
 // -----------------------------------------------------------------------------
+// The Ravine Road's first steps (bg1/baf/ravine_cache.baf, ravine_meet.baf,
+// ravine_foe.baf): the scavengers and bandits at the cache in Lion's Way
+// (AR2700) and the sergeant and scouts at High Hedge (AR3200), copies of the
+// vanilla bandit with their own name, level and scripts (the vanilla bandit
+// scripts are cleared, as for Hask's men). All are created NEUTRAL and run
+// ED#E1FOE.BCS, which turns them hostile; the default script is the vanilla
+// bandits' WDARSGT. Saves from SAVEWAR.2DA: levels 3-4 13/15/14/16/16, levels
+// 5-6 11/13/12/13/14. The creatures of a group share a death variable (the
+// script name field), which the area scripts count with NumDeadGT.
+//   ED#E1SCM  scavenger, sword, level 3, 22 HP, THAC0 18, XP 65   (cache, 3)
+//   ED#E1SCA  scavenger, bow,   level 3, 22 HP, THAC0 18, XP 65   (cache, 2)
+//   ED#E1LFT  bandit,   sword, level 5, 40 HP, THAC0 16, XP 175   (cache, 1)
+//   ED#E1SUB  sergeant, sword, level 5, 45 HP, THAC0 16, XP 650   (High Hedge)
+//   ED#E1TSM  scout,    sword, level 4, 30 HP, THAC0 17, XP 120   (High Hedge, 2)
+//   ED#E1TSA  scout,    bow,   level 4, 30 HP, THAC0 17, XP 120   (High Hedge, 2)
+// -----------------------------------------------------------------------------
+ACTION_FOR_EACH ed_foe IN ~ED#E1SCM~ ~ED#E1SCA~ ~ED#E1LFT~ ~ED#E1SUB~ ~ED#E1TSM~ ~ED#E1TSA~ BEGIN
+  COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_foe%.CRE~
+    // name, level, HP, THAC0, XP, saves (3: levels 3-4, 5: levels 5-6), bow kept (1), death variable
+    PATCH_MATCH ~%ed_foe%~ WITH
+      ~ED#E1SCM~ BEGIN
+        SAY NAME1 @5430 SAY NAME2 @5430
+        SET ed_lvl = 3 SET ed_hp = 22 SET ed_thac0 = 18 SET ed_xp = 65 SET ed_sv = 3 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1SCA~ BEGIN
+        SAY NAME1 @5430 SAY NAME2 @5430
+        SET ed_lvl = 3 SET ed_hp = 22 SET ed_thac0 = 18 SET ed_xp = 65 SET ed_sv = 3 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1LFT~ BEGIN
+        SAY NAME1 @5431 SAY NAME2 @5431
+        SET ed_lvl = 5 SET ed_hp = 40 SET ed_thac0 = 16 SET ed_xp = 175 SET ed_sv = 5 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1SUB~ BEGIN
+        SAY NAME1 @5450 SAY NAME2 @5450
+        SET ed_lvl = 5 SET ed_hp = 45 SET ed_thac0 = 16 SET ed_xp = 650 SET ed_sv = 5 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SUB~ #32   // script name / death variable
+      END
+      ~ED#E1TSM~ BEGIN
+        SAY NAME1 @5451 SAY NAME2 @5451
+        SET ed_lvl = 4 SET ed_hp = 30 SET ed_thac0 = 17 SET ed_xp = 120 SET ed_sv = 3 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCT~ #32   // script name / death variable
+      END
+      DEFAULT // ED#E1TSA
+        SAY NAME1 @5451 SAY NAME2 @5451
+        SET ed_lvl = 4 SET ed_hp = 30 SET ed_thac0 = 17 SET ed_xp = 120 SET ed_sv = 3 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1SCT~ #32   // script name / death variable
+    END
+    WRITE_LONG  0x14 ed_xp             // XP value when killed
+    WRITE_SHORT 0x24 ed_hp             // current HP
+    WRITE_SHORT 0x26 ed_hp             // maximum HP
+    WRITE_BYTE  0x52 ed_thac0          // THAC0
+    PATCH_IF (ed_sv = 3) BEGIN         // saves: death, wands, polymorph, breath, spells
+      WRITE_BYTE 0x54 13 WRITE_BYTE 0x55 15 WRITE_BYTE 0x56 14 WRITE_BYTE 0x57 16 WRITE_BYTE 0x58 16
+    END ELSE BEGIN
+      WRITE_BYTE 0x54 11 WRITE_BYTE 0x55 13 WRITE_BYTE 0x56 12 WRITE_BYTE 0x57 13 WRITE_BYTE 0x58 14
+    END
+    WRITE_BYTE  0x234 ed_lvl           // level
+    WRITE_BYTE  0x23f 15               // morale
+    WRITE_BYTE  0x240 0                // morale break: they fight to the end
+    WRITE_ASCII 0x248 ~ED#E1FOE~ #8    // override script
+    WRITE_ASCII 0x250 ~~ #8            // class script
+    WRITE_ASCII 0x258 ~~ #8            // race script
+    WRITE_ASCII 0x260 ~~ #8            // general script
+    WRITE_ASCII 0x268 ~WDARSGT~ #8     // default script: vanilla bandit combat
+    WRITE_BYTE  0x270 128              // EA: NEUTRAL (see ravine_foe.baf)
+    WRITE_ASCII 0x2cc ~~ #8            // dialogue: none
+    PATCH_IF (ed_bow = 0) BEGIN
+      REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+      READ_LONG 0x2b8 ed_slots
+      WRITE_SHORT (ed_slots + 0x4c) 0  // selected weapon: the sword (was the bow)
+    END
+    BUT_ONLY
+END
+
+COPY ~ED_Elara/bg1/baf/ravine_foe.baf~ ~override/ED#E1FOE.BCS~
+  COMPILE_BAF_TO_BCS
+
+// The order found at the cache (given to the party leader by ravine_cache.baf,
+// read to the party by Elara in bg1/dlg/quest.d): a copy of the scroll
+// SCRL2Z (Davaeorn's note to Tazok: a plain misc scroll with no effects and
+// no abilities) with its own name and text. Not critical, so it can be put
+// away or dropped.
+COPY_EXISTING ~SCRL2Z.ITM~ ~override/ED#E1ORD.ITM~
+  SAY NAME1 @5432
+  SAY NAME2 @5432
+  SAY UNIDENTIFIED_DESC @5433
+  SAY IDENTIFIED_DESC @5433
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x1)) BOR 0x4)  // not critical, movable
+  WRITE_LONG 0x34 0                // price
+  BUT_ONLY
+
+// The area scripts of Lion's Way (AR2700) and High Hedge (AR3200) create the
+// fights, as named in the ARE headers (as for Peldvale above).
+ACTION_FOR_EACH ed_rv_area IN ~2700~ ~3200~ BEGIN
+  ACTION_IF (~%ed_rv_area%~ STRING_EQUAL ~2700~) BEGIN
+    OUTER_SPRINT ed_rv_baf ~ravine_cache~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_rv_baf ~ravine_meet~
+  END
+  COPY_EXISTING ~%ed_ar%%ed_rv_area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_rv_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_rv_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%ed_ar%%ed_rv_area%.ARE has no area script name.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_rv_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_rv_script%.BCS~ ~ED_Elara/bg1/baf/%ed_rv_baf%.baf~
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/%ed_rv_baf%.baf~ ~override/%ed_rv_script%.BCS~
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+// -----------------------------------------------------------------------------
 // The Seven Names (reward, given by bg1/dlg/quest.d): a copy of the vanilla
 // amulet AMUL01 with its effects cleared. Equipped: +1 to all five saving
 // throws and immunity to fear and panic.
