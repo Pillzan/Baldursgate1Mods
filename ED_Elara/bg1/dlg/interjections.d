@@ -47,3 +47,55 @@ END
 I_C_T ~DAVAEO~ 0 ED#ElaraDavaeorn
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @470
 END
+
+// --- Main plot, Chapters 5-7 (v0.7.0) ---------------------------------------
+// State numbers checked against the decompiled dialogues of BG:EE (with SoD)
+// and of EET: same file names and same states on both.
+
+// Scar gives the party the Seven Suns task (Chapter 5).
+I_C_T ~SCAR~ 4 ED#ElaraScar
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @471
+END
+
+// Slythe's opening jibe, before he and Krystin attack.
+I_C_T ~SLYTHE~ 0 ED#ElaraSlythe
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @473
+END
+
+// Rieltar tells the party to leave the Iron Throne's meeting in Candlekeep
+// (state 1 has the player's replies: she speaks before them).
+I_C_T ~RIELTA~ 1 ED#ElaraRieltar
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @475
+END
+
+// Koveras offers the ring. States 3 and 9 are the two versions of the offer;
+// one global, so she speaks once.
+I_C_T ~KOVERA~ 3 ED#ElaraKoveras
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @477
+END
+
+I_C_T ~KOVERA~ 9 ED#ElaraKoveras
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @477
+END
+
+// Tethtoril visits the party in Candlekeep's prison.
+I_C_T ~TETHTO~ 2 ED#ElaraTethtoril
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @479
+END
+
+// Belt, after the evidence has unmasked Sarevok at the Ducal Palace.
+I_C_T ~BELT~ 11 ED#ElaraBelt
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @481
+END
+
+// Sarevok's coronation speech: war on Amn. Isolde Ashveil interjects in
+// SAREVO 11 (his escape), so the two do not share a state.
+I_C_T ~SAREVO~ 7 ED#ElaraSarevok
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @483
+END
+
+// Tamoko in the Undercity, before she takes up arms (state 20 has the
+// player's replies: she speaks before them).
+I_C_T ~TAMOKO~ 20 ED#ElaraTamoko
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @485
+END

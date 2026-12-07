@@ -156,6 +156,15 @@ TARNES.DLG
 TAZOK_.DLG
 TRANZI.DLG
 
+BELT.DLG
+KOVERA.DLG
+RIELTA.DLG
+SAREVO.DLG
+SCAR.DLG
+SLYTHE.DLG
+TAMOKO.DLG
+TETHTO.DLG
+
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
 # patched: BGDIALOG.2DA
@@ -223,3 +232,11 @@ TRANZI.DLG
 # patched: BDVOGHIJ.DLG
 # patched: BDCUT61.BCS
 # patched: K#TELBGT.BCS
+# patched: BELT.DLG
+# patched: KOVERA.DLG
+# patched: RIELTA.DLG
+# patched: SAREVO.DLG
+# patched: SCAR.DLG
+# patched: SLYTHE.DLG
+# patched: TAMOKO.DLG
+# patched: TETHTO.DLG

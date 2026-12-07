@@ -30,7 +30,8 @@ gate_blocks() {
 }
 
 # gate_ict_transitions FILE...: the vanilla transition into ED#ELARJ holds the
-# I_C_T trigger. Each of the eight BG1 interjections must be found, with the gate.
+# I_C_T trigger. Each of the sixteen BG1 interjections (eight since v0.7.0 in
+# the main plot) must be found, with the gate.
 gate_ict_transitions() {
   r=$(perl -0777 -ne '
     while (/IF ~([^~]*)~\s*THEN DO ~SetGlobal\("(ED#Elara\w+)","GLOBAL",1\)/gi) {
@@ -39,7 +40,7 @@ gate_ict_transitions() {
     }
     END { print scalar(keys %seen), " ", join(",", sort keys %bad), "\n" }' "$@" 2>&1)
   n=${r%% *}; bad=${r#* }
-  [ "$n" = 8 ] || fail "I_C_T: found $n of 8 BG1 interjection transitions"
+  [ "$n" = 16 ] || fail "I_C_T: found $n of 16 BG1 interjection transitions"
   [ -z "$bad" ] || fail "I_C_T transitions without GlobalLT(\"CHAPTER\",\"GLOBAL\",8): $bad"
 }
 
@@ -55,7 +56,7 @@ gate_all() {
   talk9_order "$1/ED#ELARA.baf"
   gate_blocks "$2" 'CreateCreature("ED#ELARA"' "Elara spawn block"
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
-  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d $4
+  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d "$1"/BELT.d "$1"/KOVERA.d "$1"/RIELTA.d "$1"/SAREVO.d "$1"/SCAR.d "$1"/SLYTHE.d "$1"/TAMOKO.d "$1"/TETHTO.d $4
 }
 
 # gate_banters FILE...: Elara's eight BG1 banters (globals ED#ElaraB*, in

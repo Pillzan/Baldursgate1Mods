@@ -24,3 +24,29 @@
 
 // DAVAEO 0 - Davaeorn in the Cloakwood mines
 @470 = ~Righteous punishment? You keep men in chains beneath the earth and call it efficiency. Yes, Davaeorn. That is precisely why we have come.~
+
+// --- Main plot, Chapters 5-7 (v0.7.0) ---
+
+// SCAR 4 - Scar asks the party to investigate the Seven Suns
+@471 = ~The Flaming Fist does not ask such things lightly. You have our discretion, Captain, and my word as a knight of Torm on it.~
+
+// SLYTHE 0 - the assassins Slythe and Krystin
+@473 = ~Blade fodder? You kill for coin and call it a trade. I offer most foes a chance to yield. Not today. You never offered one to anyone.~
+
+// RIELTA 1 - Rieltar and the Iron Throne leaders in Candlekeep
+@475 = ~So these are the men who starved the Sword Coast of iron, so they could sell it back in blood. He speaks of manners. I have seen the graves his manners filled.~
+
+// KOVERA 3 / 9 - Koveras offers the ring
+@477 = ~(Elara leans close, her voice low.) Careful, <CHARNAME>. A stranger who knows your father's friends, bearing gifts, in a keep full of Iron Throne agents? I do not like this.~
+
+// TETHTO 2 - Tethtoril visits the prison
+@479 = ~He is right, <CHARNAME>. Whatever they say we did, I will stand before Ulraunt and swear on my oath that it is a lie.~
+
+// BELT 11 - the dukes have seen the evidence against Sarevok
+@481 = ~Then the truth was heard, and the law held. (Quietly.) I had begun to fear it never would.~
+
+// SAREVO 7 - Sarevok's coronation speech
+@483 = ~(Elara's hand tightens on her sword hilt.) He speaks of war the way a merchant speaks of profit. This is the man behind the iron crisis, behind all of it. I am sure of it.~
+
+// TAMOKO 20 - Tamoko in the Undercity, before she fights
+@485 = ~<CHARNAME>, wait. She told us the truth when she had no need to. If there is a way to end this without her blood, I beg you, find it.~
