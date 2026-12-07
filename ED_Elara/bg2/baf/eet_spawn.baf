@@ -43,8 +43,9 @@ THEN
     Continue()
 END
 
-// Case 1, once she is here: give her the SoA override script. ED#EETMoved 3
-// at once, so this block fires once; her own ED#E2.BCS then makes her the SoA
+// Case 1, once she is here: give her the SoA override script (queued first).
+// ED#EETMoved 3 at once, so this block fires once (the retry below repeats the
+// script change while it stays 3); her own ED#E2.BCS then makes her the SoA
 // Elara and sets ED#EETMoved 2 as its last action (bg2/baf/eet_fixup.baf). The
 // DEFAULT slot is cleared first, so SoD's BDPARTY cannot act on her meanwhile.
 IF
@@ -53,10 +54,29 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#EETMoved","GLOBAL",3)
-    ActionOverride("%ed_dv%",LeaveParty())
-    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
-    ActionOverride("%ed_dv%",Face(%ed_bg2_face%))
+    RealSetGlobalTimer("ED#EETFixTimer","GLOBAL",3)
     ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
+    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
+    ActionOverride("%ed_dv%",LeaveParty())
+    ActionOverride("%ed_dv%",Face(%ed_bg2_face%))
+    Continue()
+END
+
+// Retry: if one of her old scripts replaced the queued actions before the
+// script change ran, ED#EETMoved would stay 3 for good. While it is 3, hand
+// her ED#E2 again, at most every 3 seconds (an ActionOverride on every pass
+// would itself clear her queue and could cut off her own fix-up, which then
+// simply runs again on her next pass).
+IF
+  Global("ED#EETMoved","GLOBAL",3)
+  AreaCheckObject("%ed_bg2_area%","%ed_dv%")
+  !Dead("%ed_dv%")
+  RealGlobalTimerExpired("ED#EETFixTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#EETFixTimer","GLOBAL",3)
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
+    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
     Continue()
 END
 

@@ -47,6 +47,34 @@ def blocks(txt):
 def low(xs): return [x.lower() for x in xs]
 def has(xs, s): return any(x.lower().startswith(s.lower()) for x in xs)
 
+def area_handover(fname, allb, fix, flag, area, script, timer):
+    """The area block that hands her over (flag 1 -> 3) queues
+    ChangeAIScript(<script>,OVERRIDE) first and starts the retry timer; one
+    retry block (flag 3, she stands in the area, alive, the real-time timer
+    expired) restarts the timer and re-issues the OVERRIDE and DEFAULT
+    changes, OVERRIDE first. Returns the retry blocks."""
+    ov = f'ActionOverride("ED#ELARA",ChangeAIScript("{script}",OVERRIDE))'.lower()
+    df = 'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))'.lower()
+    for trig, acts in fix:
+        ao = [a for a in low(acts) if a.startswith("actionoverride(")]
+        if not ao or ao[0] != ov: fail(f"{fname}: the hand-over block does not queue {ov} first")
+        if not any(a.startswith(f'realsetglobaltimer("{timer}","global",'.lower()) for a in low(acts)):
+            fail(f"{fname}: the hand-over block does not start the retry timer {timer}")
+    want = [f'Global("{flag}","GLOBAL",3)', f'AreaCheckObject("{area}","ED#ELARA")', '!Dead("ED#ELARA")',
+            f'RealGlobalTimerExpired("{timer}","GLOBAL")']
+    retry = [b for b in allb if sorted(low(b[0])) == sorted(low(want))]
+    if len(retry) != 1:
+        fail(f"{fname}: want one throttled retry block ({flag} 3, AreaCheckObject, !Dead, {timer} expired), found {len(retry)}")
+    for trig, acts in retry:
+        la = low(acts)
+        if not any(a.startswith(f'realsetglobaltimer("{timer}","global",'.lower()) for a in la):
+            fail(f"{fname}: the retry block does not restart {timer}")
+        ao = [a for a in la if a.startswith("actionoverride(")]
+        if not ao or ao[0] != ov or df not in ao:
+            fail(f"{fname}: the retry block must re-issue {ov} first and {df}")
+        if any(f'setglobal("{flag}",'.lower() in a for a in la): fail(f"{fname}: the retry block changes {flag}")
+    return retry
+
 # --- AR0903 ---------------------------------------------------------------
 # Case 1 only moves her (she may still be in an unloaded SoD area, where
 # object triggers and ActionOverride are not proven); the fix-ups wait for
@@ -87,7 +115,8 @@ if t is not None:
                   'ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))'):
             if not has(acts, a): fail(f"AR0903.BCS: the fix-up block lacks {a}")
         if has(acts, M2): fail("AR0903.BCS: the fix-up block sets ED#EETMoved 2 itself (her own script must, last)")
-    if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix]:
+    retry = area_handover("AR0903.BCS", allb, fix, "ED#EETMoved", "AR0903", "ED#E2", "ED#EETFixTimer")
+    if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix and b not in retry]:
         fail("AR0903.BCS: another block reads ED#EETMoved")
     for trig, acts in case2:
         if not has(acts, 'CreateCreature("ED#E2",'): fail("AR0903.BCS: case 2 does not CreateCreature(\"ED#E2\")")

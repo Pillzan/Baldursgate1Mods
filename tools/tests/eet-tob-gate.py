@@ -69,6 +69,34 @@ def self_fixup(fname, bl, flag, dlg, extra):
         fail(f"{fname}: the fix-up block's last action is not SetGlobal(\"{flag}\",\"GLOBAL\",2)")
     if "continue()" in low(acts): fail(f"{fname}: the fix-up block continues")
 
+def area_handover(fname, allb, fix, flag, area, script, timer):
+    """The area block that hands her over (flag 1 -> 3) queues
+    ChangeAIScript(<script>,OVERRIDE) first and starts the retry timer; one
+    retry block (flag 3, she stands in the area, alive, the real-time timer
+    expired) restarts the timer and re-issues the OVERRIDE and DEFAULT
+    changes, OVERRIDE first. Returns the retry blocks."""
+    ov = f'ActionOverride("ED#ELARA",ChangeAIScript("{script}",OVERRIDE))'.lower()
+    df = 'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))'.lower()
+    for trig, acts in fix:
+        ao = [a for a in low(acts) if a.startswith("actionoverride(")]
+        if not ao or ao[0] != ov: fail(f"{fname}: the hand-over block does not queue {ov} first")
+        if not any(a.startswith(f'realsetglobaltimer("{timer}","global",'.lower()) for a in low(acts)):
+            fail(f"{fname}: the hand-over block does not start the retry timer {timer}")
+    want = [f'Global("{flag}","GLOBAL",3)', f'AreaCheckObject("{area}","ED#ELARA")', '!Dead("ED#ELARA")',
+            f'RealGlobalTimerExpired("{timer}","GLOBAL")']
+    retry = [b for b in allb if sorted(low(b[0])) == sorted(low(want))]
+    if len(retry) != 1:
+        fail(f"{fname}: want one throttled retry block ({flag} 3, AreaCheckObject, !Dead, {timer} expired), found {len(retry)}")
+    for trig, acts in retry:
+        la = low(acts)
+        if not any(a.startswith(f'realsetglobaltimer("{timer}","global",'.lower()) for a in la):
+            fail(f"{fname}: the retry block does not restart {timer}")
+        ao = [a for a in la if a.startswith("actionoverride(")]
+        if not ao or ao[0] != ov or df not in ao:
+            fail(f"{fname}: the retry block must re-issue {ov} first and {df}")
+        if any(f'setglobal("{flag}",'.lower() in a for a in la): fail(f"{fname}: the retry block changes {flag}")
+    return retry
+
 E = "ED#ELARA"
 SUM0, SUM1 = 'Global("ED#E2Summoned","GLOBAL",0)', 'Global("ED#E2Summoned","GLOBAL",1)'
 SP0, SP1 = 'Global("ED#E2SpawnPlane","GLOBAL",0)', 'SetGlobal("ED#E2SpawnPlane","GLOBAL",1)'
@@ -132,7 +160,8 @@ if t is not None:
     if len(creature) != 1: fail(f"AR4500.BCS: want one creature-case block, found {len(creature)}")
     if len(stranger) != 1: fail(f"AR4500.BCS: want one stranger-case block, found {len(stranger)}")
     if len(fix) != 1: fail(f"AR4500.BCS: want one fix-up block (ED#EETTobMoved 1, AreaCheckObject), found {len(fix)}")
-    if len(mine) != 4: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 4")
+    area_handover("AR4500.BCS", allb, fix, "ED#EETTobMoved", "AR4500", "ED#E225", "ED#EETTobFixTimer")
+    if len(mine) != 5: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 5")
     for tr, ac in creature:
         for a in ('MoveGlobal("AR4500","ED#ELARA",[1999.1218])', SP1, 'SetGlobal("ED#EETTobMoved","GLOBAL",1)'):
             if not has(ac, a): fail(f"AR4500.BCS: the creature case lacks {a}")

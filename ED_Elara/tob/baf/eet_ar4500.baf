@@ -58,8 +58,9 @@ THEN
     Continue()
 END
 
-// Creature case, once she is here: give her the ToB override script.
-// ED#EETTobMoved 3 at once, so this block fires once; ED#E225 then makes her
+// Creature case, once she is here: give her the ToB override script (queued
+// first). ED#EETTobMoved 3 at once, so this block fires once (the retry below
+// repeats the script change while it stays 3); ED#E225 then makes her
 // the ToB Elara on herself and sets ED#EETTobMoved 2 as its last action
 // (bg2/baf/eet_fixup.baf, added by lib/tob.tpa). The DEFAULT slot is cleared
 // first, so SoD's BDPARTY (an Elara SoA never moved) cannot act meanwhile.
@@ -69,9 +70,27 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#EETTobMoved","GLOBAL",3)
+    RealSetGlobalTimer("ED#EETTobFixTimer","GLOBAL",3)
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
     ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
     ActionOverride("%ed_dv%",Face(S))
+END
+
+// Retry: if one of her old scripts replaced the queued actions before the
+// script change ran, ED#EETTobMoved would stay 3 for good (no greeting). While
+// it is 3, hand her ED#E225 again, at most every 3 seconds (an ActionOverride
+// on every pass would itself clear her queue and could cut off her own
+// fix-up, which then simply runs again on her next pass).
+IF
+  Global("ED#EETTobMoved","GLOBAL",3)
+  AreaCheckObject("AR4500","%ed_dv%")
+  !Dead("%ed_dv%")
+  RealGlobalTimerExpired("ED#EETTobFixTimer","GLOBAL")
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#EETTobFixTimer","GLOBAL",3)
     ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
+    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
 END
 
 // Stranger case: never created and never in the party.
