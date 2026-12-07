@@ -3,7 +3,7 @@
 // Range @4600-@4899 is reserved for this file.
 
 // --- The SoA quest closed in ToB (ED#E225, ED#E2Caravan 1-4 -> 9) ---
-// The lead was never followed (ED#E2Caravan 1, 2 or 3).
+// The lead was never followed (ED#E2Caravan 2 or 3; 1 closes silently).
 @4600 = ~What the Wagons Carried
 
 The trail of the man in Amn who paid for the ambush on Elara's caravan went cold when we left Athkatla, before we could follow it. Elara has let it go for now. She still prays for the seven who died on the ravine road.~

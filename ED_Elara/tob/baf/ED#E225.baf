@@ -25,8 +25,9 @@
 //                     3 dead, 4 fighting
 //   ED#E2Verdict      0 none, 1 verdict talk ready, 2 done
 //   ED#E2Caravan      SoA's caravan track (bg2/baf/ED#E2.baf) carried over:
-//                     1-4 (lead never followed, or the warehouse never
-//                     settled) are closed here (9); 6 is raised to 7, the
+//                     1-4 (opener or lead never played, or the warehouse
+//                     never settled) are closed here (9, 1 silently); 6 is
+//                     raised to 7, the
 //                     names talk (tob/dlg/caravan_tob.d), which sets 8
 //
 // As in SoA, a counter is only raised while nothing else is ready, romance
@@ -173,13 +174,22 @@ END
 // THE CARAVAN QUEST CARRIED OVER FROM SOA (act 2, bg2/dlg/caravan.d)
 // =============================================================================
 
-// The lead was never followed (1 opener ready, 2 waiting, 3 lead ready): the
-// trail went cold when the party left Athkatla. The SoA entry is replaced by
-// a closing one; act 3 takes the "no shield" path.
+// The opener was never played (1): the player never heard of the quest and
+// has no journal entry, so it is closed silently.
 IF
   InParty(Myself)
-  OR(3)
-    Global("ED#E2Caravan","GLOBAL",1)
+  Global("ED#E2Caravan","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Caravan","GLOBAL",9)
+END
+
+// The lead was never followed (2 waiting, 3 lead ready): the trail went cold
+// when the party left Athkatla. The SoA entry is replaced by a closing one;
+// act 3 takes the "no shield" path.
+IF
+  InParty(Myself)
+  OR(2)
     Global("ED#E2Caravan","GLOBAL",2)
     Global("ED#E2Caravan","GLOBAL",3)
 THEN

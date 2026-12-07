@@ -510,10 +510,21 @@ sys.exit(0 if ok else 1)
 PY
 
 # --- Caravan quest carried into ToB (v0.5.0, Task 1) ---------------------------
-# An unfinished SoA caravan track is closed in ToB: 1, 2 (and 3, the unplayed
-# lead) and 4 become 9 with the SoA journal entry erased and a closing entry
-# added; the trail-lost entry and the shield-gone entry are different strings.
-for v in 1 2 3 4; do
+# An unfinished SoA caravan track is closed in ToB: 2, 3 (the unplayed lead)
+# and 4 become 9 with the SoA journal entry erased and a closing entry added;
+# the trail-lost entry and the shield-gone entry are different strings. 1 (the
+# opener never played, no journal entry yet) becomes 9 silently.
+block_has_all "$T/ED#E225.baf" "ED#E225: ED#E2Caravan 1 is not closed in ToB (9)" \
+  'Global("ED#E2Caravan","GLOBAL",1)' 'InParty(Myself)' 'SetGlobal("ED#E2Caravan","GLOBAL",9)'
+/usr/bin/awk '
+  /^IF/ { c1 = j = 0 }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "Global(\"ED#E2Caravan\",\"GLOBAL\",1)") c1 = 1 }
+  /JournalEntry\(/ { j = 1 }
+  /^END/ { if (c1 && j) bad = 1 }
+  END { exit bad }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: closing ED#E2Caravan 1 in ToB touches the journal (want silent)"; FAILED=1; }
+for v in 2 3 4; do
   block_has_all "$T/ED#E225.baf" "ED#E225: ED#E2Caravan $v is not closed in ToB (9, SoA journal erased, closing entry added)" \
     "Global(\"ED#E2Caravan\",\"GLOBAL\",$v)" 'InParty(Myself)' 'SetGlobal("ED#E2Caravan","GLOBAL",9)' \
     'EraseJournalEntry(' 'AddJournalEntry(' 'QUEST_DONE'
