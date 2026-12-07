@@ -65,6 +65,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg1_talks.tra~
   ~ED_Elara/tra/english/bg1_banters.tra~
   ~ED_Elara/tra/english/bg1_interjections.tra~
+  ~ED_Elara/tra/english/bg1_quest.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1
@@ -78,6 +79,7 @@ INCLUDE ~ED_Elara/lib/shared.tpa~
 LAF ED_DAWN_ITEM END
 
 INCLUDE ~ED_Elara/lib/bg1.tpa~
+INCLUDE ~ED_Elara/lib/bg1_quest.tpa~
 
 // -----------------------------------------------------------------------------
 BEGIN @30

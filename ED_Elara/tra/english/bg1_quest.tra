@@ -1,0 +1,21 @@
+// The Ravine Road, act 1 of Elara's caravan quest (BG:EE). @500-@699.
+
+// --- The signet: Elara's lead (@500-@529) ---
+@500 = ~<CHARNAME>, a moment, please. I have carried something since the bandit camp and I can't carry it quietly any longer. (She opens her hand. A heavy signet ring lies on the palm, its seal worn smooth with use.) I found this among their plunder. I knew it the moment I saw it.~
+@501 = ~<CHARNAME>, a moment, please. Do you remember the ring in the bandits' share of the plunder, the heavy one with the worn seal? (She holds it out on her open palm.) I asked to look at it again tonight. I knew it the moment I saw it, and I have not been able to put it down since.~
+@502 = ~Whose ring is it?~
+@503 = ~Elara, what is it?~
+@504 = ~It belonged to Oren Talvesk, a spice merchant out of Elturel. He wore it on the road south, in the caravan I could not hold. He died in the ravine with his two sons. (She is quiet for a moment.) I say their names every night. His is one of the seven.~
+@505 = ~There was a note folded in with it, in a rough hand. It names the man who took the ring from the body: Corvin Hask. He led the ambush, <CHARNAME>. He was Tazok's lieutenant, and now it seems he is hiding in the wilderness with what is left of his crew, a long way from Tazok's camp.~
+@506 = ~I am not asking you to carry my vengeance. Vengeance is not what I want, and it would not give those seven anything. I want him found, and I want him to answer for it, before a judge and not in the dark. I would be glad of your help. I would rather not go alone.~
+@507 = ~We will find him, Elara. Where do we start?~
+@508 = ~If he is to answer for it, we will see that he does. Tell me where he hides.~
+@509 = ~I will not ask who this man was to you. Lead on.~
+@510 = ~Thank you. Truly. The note speaks of Peldvale, a stretch of wild country. That is where his crew has gone to ground. We will go when you are ready, <CHARNAME>. Not before.~
+@511 = ~Thank you. I know what I ask. The note speaks of Peldvale, a stretch of wild country, where his crew has gone to ground. We will go when you are ready, <CHARNAME>. Not before.~
+@512 = ~Then you have my gratitude, and my sword. The note speaks of Peldvale, a stretch of wild country, where his crew has gone to ground. We will go when you are ready.~
+
+// Journal
+@520 = ~The Ravine Road
+
+Elara found the signet ring of Oren Talvesk, the spice merchant killed in the ambush on the caravan she once guarded. A note with it names Corvin Hask, Tazok's lieutenant, who led the ambush and now hides with his crew in Peldvale. Elara asks that he be found and made to answer for what he did, before a judge and not in the dark.~

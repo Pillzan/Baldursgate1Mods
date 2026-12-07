@@ -1,0 +1,14 @@
+// Elara Dawnshield - BG:EE component, act 1 of the caravan quest ("The Ravine
+// Road"). Included after lib/bg1.tpa. Later quest tasks extend this file.
+
+// The bandit camp's area script gets the ED#E1Camp flag. EXTEND_TOP is used
+// when the script exists; otherwise it is created from the block alone.
+ACTION_IF (FILE_EXISTS_IN_GAME ~AR1900.BCS~) BEGIN
+  EXTEND_TOP ~AR1900.BCS~ ~ED_Elara/bg1/baf/camp.baf~
+END ELSE BEGIN
+  COPY ~ED_Elara/bg1/baf/camp.baf~ ~override/AR1900.BCS~
+    COMPILE_BAF_TO_BCS
+END
+
+// The lead talk (appended to ED#ELARJ; needs ED#ELARA.d compiled first).
+COMPILE ~ED_Elara/bg1/dlg/quest.d~

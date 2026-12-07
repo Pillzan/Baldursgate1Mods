@@ -1,0 +1,10 @@
+// Prepended to the bandit camp area script (AR1900). Marks that Elara was in
+// the party when it entered the camp, so her lead talk (bg1/dlg/quest.d)
+// knows whether she found the signet ring herself.
+IF
+  InParty("ED#ELARA")
+  Global("ED#E1Camp","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Camp","GLOBAL",1)
+END
