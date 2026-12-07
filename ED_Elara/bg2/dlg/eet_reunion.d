@@ -9,7 +9,8 @@
 // ED#EETParting, set at the arrest or the end of SoD (bg2/baf/eet_arrest.baf,
 // bg2/baf/eet_parting.baf):
 //   below 2  parted after BG1 (1), or not recorded (0): SoA's own reunion
-//   2        left behind in SoD: she heard the news in the north
+//   2        left behind in SoD (in the north, or at the Ducal Palace in
+//            chapter 7): she heard the news where she waited
 //   3        with the party when SoD ended: split up at the arrest, she went
 //            south to the Order
 // Each sets ED#E2Met 1. After that ED#E2's meet_again_reunion takes over.

@@ -1,6 +1,7 @@
 // Spawns Elara (SoA) once per game in the Order of the Radiant Heart's hall.
 // Added to the top of the area's script with EXTEND_TOP, with EVALUATE_BUFFER
-// (%ed_bg2_*% come from lib/config.tpa).
+// (%ed_bg2_*% come from lib/config.tpa). ED#E2 is the creature file
+// (ED#E2.CRE), not her script name.
 // The global guard prevents duplicates after save/load, area re-entry,
 // recruitment or death.
 IF
@@ -8,6 +9,6 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Spawned","GLOBAL",1)
-    CreateCreature("%ed_dv%",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
+    CreateCreature("ED#E2",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
     Continue()
 END

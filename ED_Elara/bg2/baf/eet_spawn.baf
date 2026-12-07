@@ -16,6 +16,20 @@
 //           pocket plane can MoveGlobal her (tob/baf/eet_ar4500.baf) even if
 //           she never joined.
 //   case 3  dead: nothing.
+//   in the party (only by console: K#TELBGT makes her leave the party at the
+//           move to SoA, bg2/baf/eet_parting.baf): she stays in the party.
+//           Case 1 would MoveGlobal a party member and its fix-up would make
+//           her leave. The out-of-party fix-up (bg2/baf/eet_fixup.baf) cannot
+//           be reused either: it clears her DEFAULT script (the engine's
+//           DPLAYER2 while she is in the party), sets NEUTRAL and gives her
+//           her post dialogue. So this block does only what applies to a
+//           party member: her SoA override script ED#E2 (talks, and the XP
+//           floor of bg2/baf/eet_xp.baf on its top), Dawn's Promise swapped
+//           for ED#DAWN2, ED#E2Met 1 and ED#E2Reunion 1 (no reunion greeting;
+//           the SoA talks know they travelled together), and ED#EETMoved 2,
+//           so the fix-up and lost-Elara blocks never run. Her join dialogue
+//           stays the engine's (ED#E2J once EET_end has merged her files);
+//           if she leaves later, the engine gives her ED#E2P.
 // Then, once she stands in this area (ED#EETMoved 1, AreaCheckObject), one
 // block gives her the SoA override script ED#E2 (ED#EETMoved 3), and her own
 // script makes her the SoA Elara (scripts, dialogue, EA, Dawn's Promise) and
@@ -43,10 +57,26 @@
 // bd_joined) and the BG1 creature left behind, as EET's AR0602 does for
 // Imoen.
 
+// In the party at SoA start: she stays in the party (see the header).
+IF
+  Global("ED#E2Spawned","GLOBAL",0)
+  InParty("%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Spawned","GLOBAL",1)
+    SetGlobal("ED#EETMoved","GLOBAL",2)
+    SetGlobal("ED#E2Met","GLOBAL",1)
+    SetGlobal("ED#E2Reunion","GLOBAL",1)
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
+    ActionOverride("%ed_dv%",TakeItemReplace("ED#DAWN2","ED#DAWN",Myself))
+    Continue()
+END
+
 // Case 1: move her here.
 IF
   Global("ED#E2Spawned","GLOBAL",0)
   BeenInParty("%ed_dv%")
+  !InParty("%ed_dv%")
   !Dead("%ed_dv%")
 THEN
   RESPONSE #100

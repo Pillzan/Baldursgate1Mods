@@ -7,7 +7,7 @@
 // bg2_elara.tra @1100 and @1104-@1110.
 
 // --- Reunion variant 2: left behind in SoD (ED#EETParting 2) ---
-@3500 = ~(A young woman in plate armor and the tabard of a squire kneels before the great statue of Torm. At the sound of your steps she turns, and rises so fast that her scabbard rings against the stone.) <CHARNAME>! Torm be thanked. I was still in the north when the news found me. They said the dukes had taken you for Skie Silvershield's death, and then that you had left the city in the night, and after that there was nothing. Not a word, for months.~
+@3500 = ~(A young woman in plate armor and the tabard of a squire kneels before the great statue of Torm. At the sound of your steps she turns, and rises so fast that her scabbard rings against the stone.) <CHARNAME>! Torm be thanked. I was still waiting for you when the news found me. They said the dukes had taken you for Skie Silvershield's death, and then that you had left the city in the night, and after that there was nothing. Not a word, for months.~
 @3501 = ~I was taken again, after I left the city. It is a long story, and not a pleasant one.~
 @3502 = ~I would rather not talk about it. What are you doing in Athkatla?~
 @3503 = ~Then I will not press you, not here. But I will listen, whenever you are ready to tell it. (She grips your forearm, gauntlet to wrist.) I should have been with you. I waited where you left me, as I promised, and by the time I heard, there was no one left to follow.~

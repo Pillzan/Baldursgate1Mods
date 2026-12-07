@@ -118,6 +118,13 @@ if "SHLD03A" not in items or "SHLD03" in items:
 sys.exit(bad)
 EOF
 
+# --- Source: CreateCreature names a CRE file, never the script name ---------
+# %ed_dv% is her script name (ED#E2 on BG2:EE, ED#ELARA on EET); the SoA
+# creature file is ED#E2.CRE on both. A CreateCreature("%ed_dv%",...) only
+# works by accident on BG2:EE.
+BAD_CC=$(grep -rn 'CreateCreature("%ed_dv%"' "$REPO_DIR/ED_Elara" 2>/dev/null)
+[ -z "$BAD_CC" ] || fail "CreateCreature uses the script name %ed_dv% as a CRE file: $BAD_CC"
+
 # --- Decompile the mod's and the patched vanilla BCS/DLG ----------------------
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT

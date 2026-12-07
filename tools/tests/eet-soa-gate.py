@@ -5,7 +5,10 @@
 #
 # Prints "check: <reason>" lines and exits 1 on failure.
 #  - AR0903.BCS: the spawn blocks, all guarded by ED#E2Spawned 0 and setting
-#    it to 1: case 1 (BeenInParty, alive: MoveGlobal only, ED#EETMoved 1),
+#    it to 1: in the party (console only; she stays in the party: SoA
+#    override script, sword swap, ED#EETMoved 2, ED#E2Met 1, ED#E2Reunion 1,
+#    nothing that makes her leave), case 1 (BeenInParty, not in the party,
+#    alive: MoveGlobal only, ED#EETMoved 1),
 #    case 2 (never in the party: CreateCreature("ED#E2"), then made global
 #    with MakeGlobalOverride() for ToB), case 3 (dead:
 #    nothing else); then the fix-up block once she is in AR0903 (ED#EETMoved
@@ -93,18 +96,33 @@ S0 = 'Global("ED#E2Spawned","GLOBAL",0)'
 S1 = 'SetGlobal("ED#E2Spawned","GLOBAL",1)'
 BIP, NBIP = 'BeenInParty("ED#ELARA")', '!BeenInParty("ED#ELARA")'
 ND, DEAD = '!Dead("ED#ELARA")', 'Dead("ED#ELARA")'
+IP, NIP = 'InParty("ED#ELARA")', '!InParty("ED#ELARA")'
 M1, M2 = 'Global("ED#EETMoved","GLOBAL",1)', 'SetGlobal("ED#EETMoved","GLOBAL",2)'
 t = read("AR0903.baf")
 if t is not None:
     allb = blocks(t)
     bl = [b for b in allb if S0.lower() in low(b[0])]
     def find(trigs, among): return [b for b in among if sorted(low(b[0])) == sorted(low(trigs))]
-    case1 = find([S0, BIP, ND], bl)
+    case0 = find([S0, IP], bl)
+    case1 = find([S0, BIP, NIP, ND], bl)
     case2 = find([S0, NBIP, ND], bl)
     case3 = find([S0, DEAD], bl)
-    if len(bl) != 3 or len(case1) != 1 or len(case2) != 1 or len(case3) != 1:
-        fail(f"AR0903.BCS: want 3 ED#E2Spawned blocks (cases 1, 2, 3), found {len(bl)}: "
-             f"case 1 {len(case1)}, case 2 {len(case2)}, case 3 {len(case3)}")
+    if len(bl) != 4 or len(case0) != 1 or len(case1) != 1 or len(case2) != 1 or len(case3) != 1:
+        fail(f"AR0903.BCS: want 4 ED#E2Spawned blocks (in the party, cases 1, 2, 3), found {len(bl)}: "
+             f"in the party {len(case0)}, case 1 {len(case1)}, case 2 {len(case2)}, case 3 {len(case3)}")
+    # In the party at SoA start (only by console: K#TELBGT makes her leave):
+    # she stays in the party. No move, no copy, no out-of-party fix-up (that
+    # one clears DEFAULT, sets NEUTRAL and her post dialogue, and makes her
+    # leave); only her SoA override script, the sword, and the flags that
+    # close every other spawn and fix-up block (ED#EETMoved 2) and skip the
+    # reunion (ED#E2Met 1, ED#E2Reunion 1).
+    for trig, acts in case0:
+        for a in (M2, 'SetGlobal("ED#E2Met","GLOBAL",1)', 'SetGlobal("ED#E2Reunion","GLOBAL",1)',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))',
+                  'ActionOverride("ED#ELARA",TakeItemReplace("ED#DAWN2","ED#DAWN",Myself))'):
+            if not has(acts, a): fail(f"AR0903.BCS: the in-party block lacks {a}")
+        for a in ("moveglobal(", "createcreature(", "leaveparty", "setdialogue", "changeenemyally", 'changeaiscript("",'):
+            if any(a in x for x in low(acts)): fail(f"AR0903.BCS: the in-party block must not {a}")
     for trig, acts in bl:
         if S1.lower() not in low(acts):
             fail(f"AR0903.BCS: block {trig} does not set ED#E2Spawned 1")
