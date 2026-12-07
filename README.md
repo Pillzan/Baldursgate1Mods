@@ -73,7 +73,7 @@ When the order's verdict reaches her, her sword is reforged. Dawn's Promise +3 d
 
 Since version 0.6.0 Elara can follow you from Baldur's Gate into Siege of Dragonspear, and from there into Shadows of Amn and Throne of Bhaal.
 
-- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. In SoD she has no quest and no friendship talks. She has five banters with SoD's companions (Corwin, Glint, Voghiln and M'Khiin) and six interjections, from the dukes' briefing to the arrest for Skie's murder.
+- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. In SoD she has no quest and no friendship talks. She has five banters with four of SoD's companions: two with Corwin, and one each with Glint, Voghiln and M'Khiin and six interjections, from the dukes' briefing to the arrest for Skie's murder.
 - **The Enhanced Edition Trilogy.** On EET, one installation carries her through the whole campaign: you can recruit her in Baldur's Gate, meet her again in SoD, find her in Shadows of Amn (she remembers how you parted) and bring her back through the Fate Spirit in Throne of Bhaal. Her talks, quests and romance work as described above.
 - **Install order.** Install the EET component before `EET_end`, together with your other NPC mods. The installer offers it only on EET, and refuses it after `EET_end`.
 

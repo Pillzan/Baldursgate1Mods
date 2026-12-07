@@ -45,6 +45,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
 | `ED#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |
 | `ED#E2Spawned` | SoA | 1 once she has been created (`AR0903`) or moved there |
+| `ED#E2Reunion` | SoA, EET | 1 if she knows the player from before: on BG2:EE the player said they travelled with her in BG1; on EET it is also set when she was met in BG1/SoD |
 | `ED#E2Met` | SoA | 1 after the first conversation in SoA |
 | `ED#E2KickedOut` | SoA | 1 while she is dismissed |
 | `ED#E2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 10 = talks 1-5 done, 20 = all done |
