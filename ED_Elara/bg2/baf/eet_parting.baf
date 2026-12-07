@@ -50,9 +50,13 @@ END
 // How she and the player parted, if the arrest (bg2/baf/eet_arrest.baf) did
 // not already record 3: 2 if she was met in SoD (ED#SoDMet 1: rejoined, or
 // greeted and left waiting, bg1/dlg/sod.d and bg1/baf/sod_move.baf), else 1.
+// Never while she is in the party: block A above sets 3 with Continue(), and
+// these blocks are evaluated in the same pass, before its SetGlobal has run,
+// so they would still see 0 and overwrite the 3. Once she has left, 3 is set.
 IF
   Global("ED#EETParting","GLOBAL",0)
   Global("ED#SoDMet","GLOBAL",1)
+  !InParty("%ed_dv%")
 THEN
   RESPONSE #100
     SetGlobal("ED#EETParting","GLOBAL",2)
@@ -62,6 +66,7 @@ END
 IF
   Global("ED#EETParting","GLOBAL",0)
   !Global("ED#SoDMet","GLOBAL",1)
+  !InParty("%ed_dv%")
 THEN
   RESPONSE #100
     SetGlobal("ED#EETParting","GLOBAL",1)

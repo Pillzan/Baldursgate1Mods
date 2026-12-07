@@ -25,6 +25,19 @@
 // never met gets ED#E2Met 1 here. The XP floor (2500000, EET's XP_ToB) is in
 // ED#E225 (tob/baf/eet_tob_xp.baf).
 //
+// Lost (ED#EETTobMoved 4): the creature case assumes she exists, but she can
+// be gone without dying (SoD's BDPARTY EscapeArea() at happiness -299 or
+// less; K#TELBGT's safety net running out; SoA never reached AR0903). Then
+// MoveGlobal moves nobody, ED#E2Summoned would stay 1 and the Fate Spirit
+// would never offer her again. So the creature case starts ED#EETTobLostTimer
+// (15 s, with the party in the pocket plane, where this script runs); if
+// ED#EETTobMoved is still 1 when it has run out, and she is alive, not in the
+// party and not here, the stranger case runs instead: ED#E2T is created, after
+// ED#EETTobMoved 4 (so ED#E225's hold block lets her greet, and nothing here
+// runs twice). ED#E2Met is already 1 for a BG1/SoD companion (the block
+// below), so ED#E25P greets her as known. The check is by presence, and
+// MoveGlobal lands at once, so a merely slow Elara is here long before then.
+//
 // Never while she is in the party (FATESP's reply also needs !InParty and
 // !InMyArea, so she is never summoned from the party or the pocket plane).
 
@@ -41,6 +54,7 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2SpawnPlane","GLOBAL",1)
     SetGlobal("ED#EETTobMoved","GLOBAL",1)
+    RealSetGlobalTimer("ED#EETTobLostTimer","GLOBAL",15)
     CreateVisualEffect("SPPORTAL",[1999.1218])
     Wait(2)
     MoveGlobal("AR4500","%ed_dv%",[1999.1218])
@@ -91,6 +105,20 @@ THEN
     RealSetGlobalTimer("ED#EETTobFixTimer","GLOBAL",3)
     ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
     ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
+END
+
+// Creature case, lost: she was moved but never arrived (see the header).
+IF
+  Global("ED#EETTobMoved","GLOBAL",1)
+  RealGlobalTimerExpired("ED#EETTobLostTimer","GLOBAL")
+  !AreaCheckObject("AR4500","%ed_dv%")
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#EETTobMoved","GLOBAL",4)
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    CreateCreature("ED#E2T",[1999.1218],S)
 END
 
 // Stranger case: never created and never in the party.

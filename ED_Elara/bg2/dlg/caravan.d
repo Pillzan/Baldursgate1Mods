@@ -175,7 +175,10 @@ END
 
 // --- Last talk: the seven names (ED#E2Caravan 7) ----------------------------
 // After the warehouse encounter (6, set by its close). Ends the track (8).
-IF ~Global("ED#E2Caravan","GLOBAL",7)~ THEN BEGIN ed_c7
+// On EET SoA only (ed_soa_only, lib/platform.tpa; empty on BG2:EE): EET_end
+// makes ED#E2J her ToB join file too, and ToB's own names talk
+// (tob/dlg/caravan_tob.d) uses the same value 7 and restarts the ToB timer.
+IF ~Global("ED#E2Caravan","GLOBAL",7)%ed_soa_only%~ THEN BEGIN ed_c7
   SAY @3260
   IF ~~ THEN REPLY @3261 GOTO ed_c7_names
   IF ~~ THEN REPLY @3262 GOTO ed_c7_sure

@@ -11,13 +11,21 @@
 #    nothing else); then the fix-up block once she is in AR0903 (ED#EETMoved
 #    1 -> 3: LeaveParty, DEFAULT cleared, override ED#E2), and her own
 #    fix-up in ED#E2.BCS (ED#EETMoved 3 -> 2 as the last action: scripts,
-#    dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1).
+#    dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1). Case 1 also starts the
+#    real-time timer ED#EETLostTimer (at least 10 s); one fallback block
+#    (ED#EETMoved 1, timer expired, she is alive, not in the party and not in
+#    AR0903) takes the stranger path instead: ED#EETMoved 4, ED#E2Reunion 1,
+#    CreateCreature("ED#E2") made global.
 #  - ED#E2.BCS: the XP floor (300000) with XPLT(Myself), once (LOCALS).
 #  - BDCUT61.BCS (the arrest): ED#EETParting 3 while she is in the party,
 #    before any block makes the party leave.
 #  - K#TELBGT.BCS (SoD to SoA): her leave-party blocks come before the first
 #    DestroySelf block and can never stall the script (Continue(), or a
-#    bounded counter); ED#EETParting 1/2 when 0.
+#    bounded counter); ED#EETParting 1/2 when 0 and she is not in the party
+#    (block A's ED#EETParting 3 is not yet visible in the same pass).
+#  - ED#E2.DLG: the first meeting's "we travelled together" reply (it sets
+#    ED#E2Reunion 1) needs ED#ElaraSpawned 0: a game that met her in BG1 and
+#    never took her along does not offer it.
 #  - ED#E2.DLG: three reunion states gated on ED#EETParting (below 2, 2, 3),
 #    ED#E2Met 0 and ED#E2Reunion 1, evaluated before the first meeting, that
 #    never lead to it ("have we met").
@@ -45,6 +53,8 @@ def blocks(txt):
     return out
 
 def low(xs): return [x.lower() for x in xs]
+# WeiDU decompiles a timer length by GTIMES.IDS: 15 is THREE_MINUTES (the
+# lost-Elara timers, read as real seconds).
 def has(xs, s): return any(x.lower().startswith(s.lower()) for x in xs)
 
 def area_handover(fname, allb, fix, flag, area, script, timer):
@@ -101,8 +111,11 @@ if t is not None:
     for trig, acts in case1:
         for a in ('MoveGlobal("AR0903","ED#ELARA",[', 'SetGlobal("ED#EETMoved","GLOBAL",1)'):
             if not has(acts, a): fail(f"AR0903.BCS: case 1 lacks {a}")
-        extra = [a for a in acts if not a.lower().startswith(("setglobal(", "moveglobal(", "continue("))]
+        extra = [a for a in acts if not a.lower().startswith(("setglobal(", "moveglobal(", "continue(", "realsetglobaltimer(\"ed#eetlosttimer\""))]
         if extra: fail(f"AR0903.BCS: case 1 does more than move her: {extra}")
+        lt = [re.search(r",(\d+)\)$", re.sub(r",THREE_MINUTES\)$", ",15)", a)) for a in acts if a.lower().startswith('realsetglobaltimer("ed#eetlosttimer","global",')]
+        if len(lt) != 1 or not lt[0] or int(lt[0].group(1)) < 10:
+            fail("AR0903.BCS: case 1 does not start ED#EETLostTimer (at least 10 s)")
     fix = find([M1, 'AreaCheckObject("AR0903","ED#ELARA")'], allb)
     if len(fix) != 1:
         fail(f"AR0903.BCS: want one fix-up block (ED#EETMoved 1, AreaCheckObject(\"AR0903\",\"ED#ELARA\")), found {len(fix)}")
@@ -116,7 +129,21 @@ if t is not None:
             if not has(acts, a): fail(f"AR0903.BCS: the fix-up block lacks {a}")
         if has(acts, M2): fail("AR0903.BCS: the fix-up block sets ED#EETMoved 2 itself (her own script must, last)")
     retry = area_handover("AR0903.BCS", allb, fix, "ED#EETMoved", "AR0903", "ED#E2", "ED#EETFixTimer")
-    if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix and b not in retry]:
+    # Lost: she was moved (case 1) but is gone (left in SoD by BDPARTY's
+    # EscapeArea, or destroyed when K#TELBGT's safety net ran out). Presence
+    # based, after the timer: never a second Elara beside a slow one.
+    lost = find([M1, 'RealGlobalTimerExpired("ED#EETLostTimer","GLOBAL")', '!AreaCheckObject("AR0903","ED#ELARA")',
+                 ND, '!InParty("ED#ELARA")'], allb)
+    if len(lost) != 1:
+        fail(f"AR0903.BCS: want one fallback block (ED#EETMoved 1, ED#EETLostTimer expired, !AreaCheckObject, !Dead, !InParty), found {len(lost)}")
+    for trig, acts in lost:
+        for a in ('SetGlobal("ED#EETMoved","GLOBAL",4)', 'SetGlobal("ED#E2Reunion","GLOBAL",1)',
+                  'CreateCreature("ED#E2",[', 'ActionOverride("ED#ELARA",MakeGlobalOverride())'):
+            if not has(acts, a): fail(f"AR0903.BCS: the fallback block lacks {a}")
+        la = low(acts); cc = [i for i, a in enumerate(la) if a.startswith("createcreature(")]
+        if 'setglobal("ed#eetmoved","global",4)' in la and cc and la.index('setglobal("ed#eetmoved","global",4)') > cc[0]:
+            fail("AR0903.BCS: the fallback block creates her before it sets ED#EETMoved 4")
+    if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix and b not in retry and b not in lost]:
         fail("AR0903.BCS: another block reads ED#EETMoved")
     for trig, acts in case2:
         if not has(acts, 'CreateCreature("ED#E2",'): fail("AR0903.BCS: case 2 does not CreateCreature(\"ED#E2\")")
@@ -211,10 +238,10 @@ if t is not None:
             fail(f"K#TELBGT.BCS: block {tr} destroys her")
     P0 = 'Global("ED#EETParting","GLOBAL",0)'.lower()
     for v, met in ((2, 'Global("ED#SoDMet","GLOBAL",1)'), (1, '!Global("ED#SoDMet","GLOBAL",1)')):
-        hit = [b for b in bl if sorted(low(b[0])) == sorted([P0, met.lower()])
+        hit = [b for b in bl if sorted(low(b[0])) == sorted([P0, met.lower(), '!InParty("ED#ELARA")'.lower()])
                and f'SetGlobal("ED#EETParting","GLOBAL",{v})'.lower() in low(b[1]) and "continue()" in low(b[1])]
         if len(hit) != 1:
-            fail(f"K#TELBGT.BCS: want one block ED#EETParting 0 + {met} -> {v} (with Continue()), found {len(hit)}")
+            fail(f"K#TELBGT.BCS: want one block ED#EETParting 0 + {met} + !InParty -> {v} (with Continue()), found {len(hit)}")
 
 # --- Dialogue helpers ------------------------------------------------------
 def states(txt):
@@ -252,6 +279,12 @@ if t is not None:
                 fail(f"ED#E2.DLG: reunion state {s['n']} ({g}) leads to the first meeting (have we met)")
             if not any("JoinParty()" in st[x]["b"] for x in reach(st, s["n"])):
                 fail(f"ED#E2.DLG: reunion state {s['n']} ({g}) never offers JoinParty()")
+        reps = re.findall(r"IF ~([^~]*)~ THEN REPLY #\d+ (?:/\*.*?\*/ )?DO ~([^~]*)~", first["b"])
+        rr = [tr for tr, do in reps if 'SetGlobal("ED#E2Reunion","GLOBAL",1)' in do]
+        if len(rr) != 1:
+            fail(f"ED#E2.DLG: want one first-meeting reply setting ED#E2Reunion 1, found {len(rr)}")
+        elif 'Global("ED#ElaraSpawned","GLOBAL",0)' not in rr[0]:
+            fail(f"ED#E2.DLG: the first meeting's \"we travelled together\" reply is not gated on ED#ElaraSpawned 0 (trigger '{rr[0].strip()}')")
         n = len([s for s in st.values() if "ED#EETParting" in s["t"]])
         if n != 3:
             fail(f"ED#E2.DLG: {n} states are gated on ED#EETParting (want 3)")

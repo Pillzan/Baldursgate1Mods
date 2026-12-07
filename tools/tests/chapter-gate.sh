@@ -73,3 +73,33 @@ gate_banters() {
   [ "$n" = 8 ] || fail "BG1 banters: found $n of 8 opening states"
   [ -z "$bad" ] || fail "BG1 banters without GlobalLT(\"CHAPTER\",\"GLOBAL\",8) and Global(\"SOD_fromimport\",\"GLOBAL\",0): $bad"
 }
+
+# gate_talk_states FILE: the dialogue states of her BG1 talks (ED#ElaraTalk
+# odd, 1-15) and of the caravan quest close (ED#E1Close 0) carry both gates in
+# their own triggers. The script blocks that start them are gated, but a player
+# who clicks her uses her join file directly, and a talk left ready (odd) at
+# the end of BG1 would otherwise play in SoD, and on EET (where EET_end merges
+# ED#ELARJ into ED#E2J, the join file of SoD, SoA and ToB) later still.
+# FILE is the join file that holds them: ED#ELARJ, or ED#E2J after EET_end.
+gate_talk_states() {
+  [ -f "$1" ] || { fail "BG1 talk states: $1 was not decompiled"; return; }
+  r=$(perl -0777 -ne '
+    while (/^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN/mg) {
+      my $t = $1; my $k;
+      if ($t =~ /(?<!!)Global\("ED#ElaraTalk","GLOBAL",(\d+)\)/i && $1 % 2) { $k = "talk$1" }
+      elsif ($t =~ /(?<!!)Global\("ED#E1Close","GLOBAL",0\)/i && $t =~ /(?<!!)Global\("ED#E1Hask","GLOBAL",(\d)\)/i) { $k = "close$1" }
+      else { next }
+      $seen{$k} = 1;
+      $bad{$k} = 1 unless $t =~ /GlobalLT\("CHAPTER","GLOBAL",8\)/i && $t =~ /Global\("SOD_fromimport","GLOBAL",0\)/i;
+    }
+    END { print scalar(keys %seen), " ", join(",", sort keys %bad), "\n" }' "$1" 2>&1)
+  n=${r%% *}; bad=${r#* }
+  [ "$n" = 11 ] || fail "BG1 talk states: found $n of 11 (8 talks, 3 caravan closes) in $(basename "$1")"
+  [ -z "$bad" ] || fail "BG1 talk states without GlobalLT(\"CHAPTER\",\"GLOBAL\",8) and Global(\"SOD_fromimport\",\"GLOBAL\",0): $bad"
+}
+
+# gate_hask FILE.baf: Corvin Hask's own talk start (ED#HASK.BCS) needs the
+# chapter gate too: InParty("ED#ELARA") is also true for the SoA Elara on EET.
+gate_hask() {
+  gate_blocks "$1" 'StartDialog' "ED#HASK.BCS talk start"
+}

@@ -54,11 +54,11 @@
 
 // --- SoD interjections (bg1/dlg/sod_interjections.d, spoken from ED#ELARJ) ---
 // BDLIIA 9 - the dukes' briefing in the Ducal Palace
-@850 = ~(Elara bows to the dukes.) Your Graces. I am Elara Dawnshield, of Torm. I stood with <CHARNAME> against Sarevok, and I stand with <PRO_HIMHER> still. Whatever you ask of <PRO_HIMHER>, you ask of me.~
+@850 = ~(Elara bows to the dukes.) Your Graces. I am Elara Dawnshield, of Torm. I have walked the road with <CHARNAME>, and I stand with <PRO_HIMHER> still. Whatever you ask of <PRO_HIMHER>, you ask of me.~
 // BDBENCE 32 - Boareskyr Bridge, after Bridgefort
 @851 = ~Bridgefort held because people we will never meet chose to stand. Let us cross this bridge worthy of them, <CHARNAME>.~
 // BDSTONEH 16 - the coalition camp: the symbol burned on Boareskyr Bridge
-@852 = ~I fought beside <CHARNAME> against Sarevok, General. I know what <PRO_HESHE> is, and what <PRO_HESHE> is not. Whatever burned on that bridge was not of <PRO_HISHER> making.~
+@852 = ~I have travelled with <CHARNAME>, General. I know what <PRO_HESHE> is, and what <PRO_HESHE> is not. Whatever burned on that bridge was not of <PRO_HISHER> making.~
 // BDCAELAR 46 - Caelar's parley before Dragonspear Castle
 @853 = ~(Elara speaks quietly, but her voice carries.) I believe you mean it, Caelar. That is what frightens me. Good intentions have dug more graves on this road than any army of devils.~
 // BDHEPHER 16 - Hephernaan opens the portal to Avernus

@@ -18,6 +18,15 @@
 #    the fix-up block once she stands in AR4500 (ED#EETTobMoved 1 -> 3:
 #    DEFAULT cleared, ChangeAIScript("ED#E225",OVERRIDE)), and ED#E2Met 1 for
 #    a BG1/SoD companion (BeenInParty) so ED#E25P greets her as known.
+#    The creature case starts ED#EETTobLostTimer (at least 10 s); one fallback
+#    block (ED#EETTobMoved 1, timer expired, she is alive, not in the party
+#    and not in AR4500) creates ED#E2T instead, after ED#EETTobMoved 4.
+#  - ED#E225.BCS (EET): every SoA talk state of ED#E2J that a ready (odd)
+#    SoA counter would let play on a click in ToB (EET_end makes ED#E2J her
+#    ToB join file) is closed by a block above the first StartDialog block
+#    that changes that counter. SoA's names talk (ED#E2Caravan 7, restarting
+#    ED#E2TalkTimer) is SoA-only (Chapter below 20), so ToB's own names talk
+#    (ED#E2TobTimer) plays for ED#E2Caravan 7 in ToB; ToB's has no such gate.
 #  - ED#E225.BCS: her own fix-up (ED#EETTobMoved 3 -> 2 as the last action:
 #    scripts, SetDialogue("ED#E25P"), talked-to 0, EA, specifics, bd_joined,
 #    ED#DAWN -> ED#DAWN2, ED#E2Spawned 1), above the greeting.
@@ -50,6 +59,8 @@ def blocks(txt):
     return out
 
 def low(xs): return [x.lower() for x in xs]
+# WeiDU decompiles a timer length by GTIMES.IDS: 15 is THREE_MINUTES (the
+# lost-Elara timers, read as real seconds).
 def has(xs, s): return any(x.lower().startswith(s.lower()) for x in xs)
 def same(xs, ys): return sorted(low(xs)) == sorted(low(ys))
 
@@ -161,7 +172,20 @@ if t is not None:
     if len(stranger) != 1: fail(f"AR4500.BCS: want one stranger-case block, found {len(stranger)}")
     if len(fix) != 1: fail(f"AR4500.BCS: want one fix-up block (ED#EETTobMoved 1, AreaCheckObject), found {len(fix)}")
     area_handover("AR4500.BCS", allb, fix, "ED#EETTobMoved", "AR4500", "ED#E225", "ED#EETTobFixTimer")
-    if len(mine) != 5: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 5")
+    lost = [b for b in mine if same(b[0], [M1, 'RealGlobalTimerExpired("ED#EETTobLostTimer","GLOBAL")',
+                                           '!AreaCheckObject("AR4500","ED#ELARA")', '!Dead("ED#ELARA")', '!InParty("ED#ELARA")'])]
+    if len(lost) != 1: fail(f"AR4500.BCS: want one fallback block (ED#EETTobMoved 1, ED#EETTobLostTimer expired, !AreaCheckObject, !Dead, !InParty), found {len(lost)}")
+    for tr, ac in lost:
+        la = low(ac); cc = [i for i, a in enumerate(la) if a.startswith('createcreature("ed#e2t",[1999.1218],')]
+        st4 = 'setglobal("ed#eettobmoved","global",4)'
+        if not cc: fail("AR4500.BCS: the fallback block does not CreateCreature(\"ED#E2T\",[1999.1218],...)")
+        if st4 not in la: fail("AR4500.BCS: the fallback block does not set ED#EETTobMoved 4")
+        elif cc and la.index(st4) > cc[0]: fail("AR4500.BCS: the fallback block creates ED#E2T before it sets ED#EETTobMoved 4")
+    for tr, ac in creature:
+        lt = [re.search(r",(\d+)\)$", re.sub(r",THREE_MINUTES\)$", ",15)", a)) for a in ac if a.lower().startswith('realsetglobaltimer("ed#eettoblosttimer","global",')]
+        if len(lt) != 1 or not lt[0] or int(lt[0].group(1)) < 10:
+            fail("AR4500.BCS: the creature case does not start ED#EETTobLostTimer (at least 10 s)")
+    if len(mine) != 6: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 6")
     for tr, ac in creature:
         for a in ('MoveGlobal("AR4500","ED#ELARA",[1999.1218])', SP1, 'SetGlobal("ED#EETTobMoved","GLOBAL",1)'):
             if not has(ac, a): fail(f"AR4500.BCS: the creature case lacks {a}")
@@ -177,7 +201,7 @@ if t is not None:
                   'ActionOverride("ED#ELARA",ChangeAIScript("ED#E225",OVERRIDE))'):
             if not has(ac, a): fail(f"AR4500.BCS: the fix-up block lacks {a}")
         if has(ac, M2): fail("AR4500.BCS: the fix-up block sets ED#EETTobMoved 2 itself (her own script must, last)")
-    if [b for b in allb if 'CreateCreature("ED#E2T"'.lower() in " ".join(low(b[1])) and b not in stranger]:
+    if [b for b in allb if 'CreateCreature("ED#E2T"'.lower() in " ".join(low(b[1])) and b not in stranger and b not in lost]:
         fail("AR4500.BCS: ED#E2T is created outside the stranger case")
 
 # --- ED#E225: XP floor and the hold block ------------------------------------
@@ -201,6 +225,45 @@ if t is not None:
         fail("ED#E225.BCS: the hold block continues to the blocks below")
     if fx and greet and fx[0] > greet[0]:
         fail("ED#E225.BCS: the fix-up block does not come before the summoned greeting")
+
+# --- SoA talks do not play in ToB (EET_end: ED#E2J is her ToB join file) ------
+SOA_COUNTERS = ("ED#E2Friend", "ED#E2Rom", "ED#E2After", "ED#E2RomBye", "ED#E2AccuDead", "ED#E2PrelateDead")
+t, t225 = read("ED#E2J.d"), read("ED#E225.baf")
+if t is not None and t225 is not None:
+    sts = re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN \d+(.*?)^END", t, re.M | re.S)
+    terms = set()
+    for trig, body in sts:
+        for m in re.finditer(r'(?<!!)Global\("([^"]+)","GLOBAL",(\d+)\)', trig):
+            if m.group(1).lower() in [c.lower() for c in SOA_COUNTERS]:
+                terms.add((m.group(1), m.group(0)))
+    if len(terms) < 30:
+        fail(f"ED#E2J.DLG: only {len(terms)} SoA talk triggers found (want the friendship, romance, after-hearing and note states)")
+    bl = blocks(t225)
+    first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])] or [len(bl)])
+    for name, term in sorted(terms):
+        ok = [b for b in bl[:first_talk] if term.lower() in low(b[0])
+              and any(a.lower().startswith((f'incrementglobal("{name.lower()}"', f'setglobal("{name.lower()}"')) for a in b[1])]
+        if not ok: fail(f"ED#E225.BCS: no block above the talk start closes the SoA state {term}")
+    def lt20(trig): return 'globallt("chapter","global",20)' in trig.lower()
+    # The names talk's replies set the timer a state or two further on: find
+    # which talk a top state is by the timer its GOTO chain restarts.
+    def reach_text(n, allst):
+        seen, todo, out = set(), [n], ""
+        while todo:
+            x = todo.pop()
+            if x in seen or x not in allst: continue
+            seen.add(x); out += allst[x][1]; todo += [int(g) for g in re.findall(r"GOTO (\d+)", allst[x][1])]
+        return out
+    allst = {int(m.group(2)): (m.group(1), m.group(3)) for m in re.finditer(
+        r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN (\d+)(.*?)^END", t, re.M | re.S)}
+    tops = [n for n, (trig, body) in allst.items() if 'Global("ED#E2Caravan","GLOBAL",7)' in trig]
+    soa = [n for n in tops if "ED#E2TalkTimer" in reach_text(n, allst)]
+    tob = [n for n in tops if "ED#E2TobTimer" in reach_text(n, allst)]
+    if len(soa) != 1: fail(f"ED#E2J.DLG: want one SoA names talk (ED#E2Caravan 7, ED#E2TalkTimer), found {len(soa)}")
+    for n in soa:
+        if not lt20(allst[n][0]): fail(f"ED#E2J.DLG: SoA's names talk (state {n}) is not SoA-only (GlobalLT(\"Chapter\",\"GLOBAL\",20))")
+    for n in tob:
+        if lt20(allst[n][0]): fail(f"ED#E2J.DLG: ToB's names talk (state {n}) is gated to SoA")
 
 # --- ED#E2: the ToB switch at chapter 19 -------------------------------------
 t = read("ED#E2.baf")

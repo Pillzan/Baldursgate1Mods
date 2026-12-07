@@ -40,9 +40,12 @@ END ELSE BEGIN
 END
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/baf/ED#E225.baf~
 // EET: the ToB XP floor, the hold while AR4500 has not yet seen a moved
-// Elara, and her own fix-up (shared with SoA's, bg2/baf/eet_fixup.baf), in
-// that order on top (each EXTEND_TOP goes above the one before).
+// Elara, her own fix-up (shared with SoA's, bg2/baf/eet_fixup.baf), and the
+// close of SoA talks left ready (tob/baf/eet_tob_soa_close.baf: EET_end makes
+// ED#E2J, with its SoA talk states, her ToB join file), in that order on top
+// (each EXTEND_TOP goes above the one before).
 ACTION_IF ed_eet BEGIN
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/eet_tob_soa_close.baf~
   OUTER_SPRINT ed_fx_flag  ~ED#EETTobMoved~
   OUTER_SPRINT ed_fx_dlg   ~ED#E25P~
   OUTER_SPRINT ed_fx_extra ~SetGlobal("ED#E2Spawned","GLOBAL",1)~

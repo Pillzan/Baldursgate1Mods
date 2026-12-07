@@ -14,7 +14,7 @@ Elara has one script name in every game and campaign, but her dialogue files dif
 | Joined (talks, interjections) | `ED#ELARJ` | `ED#E2J` (SoA), `ED#E25J` (ToB) | all of these |
 | Banter | `ED#ELARB` | `ED#E2B` (SoA), `ED#E25B` (ToB) | all of these |
 
-On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `ED#ELARJ`. On EET they are in `ED#E2J`.
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `ED#ELARJ`. On EET they are states of `ED#E2J` (her SoD join file there), added only on EET; they are not part of the names you can rely on, and nothing outside this mod should refer to them.
 
 The creature resources are `ED#ELARA.CRE` (BG1), `ED#E2.CRE` (SoA) and `ED#E2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `ED#ELARA`, so `InParty("ED#ELARA")`, `Dead("ED#ELARA")` and `ActionOverride("ED#ELARA", ...)` work in every campaign. On BG2:EE (not EET) her script name is `ED#E2`.
 
@@ -25,7 +25,7 @@ The creature resources are `ED#ELARA.CRE` (BG1), `ED#E2.CRE` (SoA) and `ED#E2T.C
 - `ED#ELARJ` and `ED#E25J` are appended to `ED#E2J`, each once.
 - The NPC tables (`BGDIALOG`, `BDDIALOG`, `PDIALOG`, `25DIALOG` and their banter tables) and every transfer into the merged files are rewritten to point at `ED#E2J`.
 
-So the names in the table are valid before `EET_end` runs, and only then. Your mod must install **before `EET_end`**. Then your `EXTERN`, `I_C_T`, `CHAIN` and `ADD_TRANS_TARGET` references to `ED#ELARJ` and `ED#E25J` are rewritten together with ours. Do not refer to `ED#E2J` for BG1 or SoD content: the state numbers of the merged file are not the numbers of the original files.
+So the names in the table are valid before `EET_end` runs, and only then. Your mod must install **before `EET_end`**. Then your `EXTERN`, `I_C_T`, `CHAIN` and `ADD_TRANS_TARGET` references to `ED#ELARJ` and `ED#E25J` are rewritten together with ours. Reach BG1 content through `ED#ELARJ`, never through `ED#E2J`: after the merge, its states sit in `ED#E2J` under other numbers. The state numbers of `ED#E2J`'s own SoA states stay as they are, so references to those are stable.
 
 Elara's own component 3 refuses to install if `EET_end` is already installed.
 
@@ -44,7 +44,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
 | `ED#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
 | `ED#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |
-| `ED#E2Spawned` | SoA | 1 once she has been created (`AR0903`) or moved there |
+| `ED#E2Spawned` | SoA | 1 once `AR0903` has dealt with her: created, moved there, or found dead. On EET also set when ToB's pocket plane brings the Elara who exists |
 | `ED#E2Reunion` | SoA, EET | 1 if she knows the player from before: on BG2:EE the player said they travelled with her in BG1; on EET it is also set when she was met in BG1/SoD |
 | `ED#E2Met` | SoA | 1 after the first conversation in SoA |
 | `ED#E2KickedOut` | SoA | 1 while she is dismissed |
@@ -54,7 +54,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2Quest` | SoA | The hearing: 0 none, 1 summoned, 2 won, 3 lost |
 | `ED#E2Caravan` | SoA | Her quest, act 2: 0 none, 8 done (see `DEVELOPMENT.md` for the steps in between) |
 | `ED#E2Varrel` | SoA | Outcome: 0 none yet, 1 killed, 2 handed to the Council's guard, 3 spared for the shield |
-| `ED#E2Summoned` | ToB | 1 once the Fate Spirit has been asked to bring her |
+| `ED#E2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |
 | `ED#E2Tob` | ToB | ToB friendship talk counter: odd = a talk is ready |
 | `ED#E2TobRom` | ToB | ToB romance talk counter: odd = a talk is ready |
 | `ED#E2Verdict` | ToB | The order's verdict: 1 ready, 2 read |

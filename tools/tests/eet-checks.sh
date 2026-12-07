@@ -206,6 +206,9 @@ hasnot "$WORK/elar.d" "AreaCheck(\"AR26" "ED#ELAR*.DLG check AR26xx instead of B
 
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d"
+# Her BG1 talk states: in ED#ELARJ, which EET_end merges into ED#E2J.
+gate_talk_states "$O/$J1.d"
+gate_hask "$O/ED#HASK.baf"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC_.d" "$O/BVICON.d" "$O/BEDWIN_.d"
 
 # --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------

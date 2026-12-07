@@ -25,6 +25,19 @@
 // is in her own override script, with XPLT(Myself) as EET's own transition
 // code does it (bg2/baf/eet_xp.baf, added to ED#E2.BCS by lib/eet.tpa).
 //
+// Lost (ED#EETMoved 4): case 1 assumes she still exists, but she can be gone
+// without dying: SoD's BDPARTY makes a dismissed companion with happiness
+// -299 or less EscapeArea(), and K#TELBGT destroys her if its safety net runs
+// out (bg2/baf/eet_parting.baf). MoveGlobal then moves nobody. So case 1
+// starts the real-time timer ED#EETLostTimer (15 s, with the party in this
+// area, since an area script runs only then); if ED#EETMoved is still 1 when
+// it has run out, and she is alive, not in the party and not in this area,
+// the stranger path of case 2 is taken instead: ED#E2.CRE, made global, with
+// ED#E2Reunion 1, so she still greets the player by the way they parted.
+// ED#EETMoved 4 first, so this runs once and the fix-up blocks never do.
+// The check is by presence, and MoveGlobal lands at once, so an Elara who
+// was merely slow is in the area long before the timer runs out.
+//
 // The resets undo what SoD's party AI (EET's DPLAYER2 gives an NPC out of the
 // party BDPARTY, which sets CULTIST, NEUTRAL, a GENERAL and RACE script and
 // bd_joined) and the BG1 creature left behind, as EET's AR0602 does for
@@ -39,6 +52,7 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2Spawned","GLOBAL",1)
     SetGlobal("ED#EETMoved","GLOBAL",1)
+    RealSetGlobalTimer("ED#EETLostTimer","GLOBAL",15)
     MoveGlobal("%ed_bg2_area%","%ed_dv%",[%ed_bg2_x%.%ed_bg2_y%])
     Continue()
 END
@@ -77,6 +91,22 @@ THEN
     RealSetGlobalTimer("ED#EETFixTimer","GLOBAL",3)
     ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
     ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
+    Continue()
+END
+
+// Case 1, lost: she was moved but never arrived (see the header).
+IF
+  Global("ED#EETMoved","GLOBAL",1)
+  RealGlobalTimerExpired("ED#EETLostTimer","GLOBAL")
+  !AreaCheckObject("%ed_bg2_area%","%ed_dv%")
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#EETMoved","GLOBAL",4)
+    SetGlobal("ED#E2Reunion","GLOBAL",1)
+    CreateCreature("ED#E2",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
+    ActionOverride("%ed_dv%",MakeGlobalOverride())
     Continue()
 END
 
