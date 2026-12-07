@@ -19,10 +19,10 @@ END
 
 IF
   Global("ED#E2Quest","GLOBAL",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   See(Player1)
   Range(Player1,15)
-  IsValidForPartyDialogue("ED#E2")
+  IsValidForPartyDialogue("%ed_dv%")
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])

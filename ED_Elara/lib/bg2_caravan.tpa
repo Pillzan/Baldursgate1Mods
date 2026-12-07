@@ -107,12 +107,13 @@ COPY_EXISTING ~MAGE8A.CRE~ ~override/ED#VARRW.CRE~
   BUT_ONLY
 
 COPY ~ED_Elara/bg2/baf/varrel.baf~  ~override/ED#VARR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/varrelm.baf~ ~override/ED#VARRM.BCS~
   COMPILE_BAF_TO_BCS
 
 // His dialogue (needs ED#E2J, compiled in lib/bg2.tpa).
-COMPILE ~ED_Elara/bg2/dlg/varrel.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/varrel.d~
 
 // The warehouse (AR0318, Docks): Varrel and his men are created by the area's
 // own script, as named in the ARE header (vanilla AR0318 names ar0318 but
@@ -124,9 +125,10 @@ ACTION_IF (~%ed_warehouse_script%~ STRING_EQUAL ~~) BEGIN
   FAIL ~AR0318.ARE has no area script name.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_warehouse_script%.BCS~) BEGIN
-  EXTEND_TOP ~%ed_warehouse_script%.BCS~ ~ED_Elara/bg2/baf/warehouse.baf~
+  EXTEND_TOP ~%ed_warehouse_script%.BCS~ ~ED_Elara/bg2/baf/warehouse.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   COPY ~ED_Elara/bg2/baf/warehouse.baf~ ~override/%ed_warehouse_script%.BCS~
+    EVALUATE_BUFFER
     COMPILE_BAF_TO_BCS
 END
 
@@ -195,7 +197,7 @@ COPY_EXISTING ~SHLD05.ITM~ ~override/ED#BULWK.ITM~
     parameter2 = 11              // actor's script name, held in resource
     power = 1
     special = RESOLVE_STR_REF(@3472)
-  STR_VAR resource = ~ED#E2~
+  STR_VAR resource = EVAL ~%ed_dv%~
   END
   // Once per day: Remove Fear on the party. A magical item ability used from
   // the equipment slot, aimed at the bearer, with one charge that recharges

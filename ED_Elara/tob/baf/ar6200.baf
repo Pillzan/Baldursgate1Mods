@@ -10,7 +10,7 @@
 // blocks continue, and ED#E2Bio set in the same pass may not stop the next.
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
@@ -27,7 +27,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
@@ -43,7 +43,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)
@@ -58,7 +58,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)
@@ -73,7 +73,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   !Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
@@ -90,7 +90,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   !Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
@@ -106,7 +106,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   !Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)
@@ -121,7 +121,7 @@ END
 
 IF
   Global("StartEndBios","AR6200",1)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
   Global("ED#E2Bio","GLOBAL",0)
   !Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)

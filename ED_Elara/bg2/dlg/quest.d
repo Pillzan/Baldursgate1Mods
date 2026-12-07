@@ -8,14 +8,14 @@
 // Decision (Task 5, step 1 spike): how a paladin falls, and the knight global
 // -----------------------------------------------------------------------------
 // Fall: the engine action RemovePaladinHood() (ACTION.IDS 281), run on Elara
-// with ActionOverride("ED#E2",RemovePaladinHood()). It is what vanilla BG2:EE
+// with ActionOverride("%ed_dv%",RemovePaladinHood()). It is what vanilla BG2:EE
 // uses for the player's own fall: AR2901-AR2905.BCS (Watcher's Keep, the
 // greed test) run ActionOverride(Player1,RemovePaladinHood()), and the
 // paladin stronghold reverses it with ActionOverride(Player1,
 // RegainPaladinHood()) (DEMSON.DLG, GARREN.DLG). The action sets the CRE
 // "fallen paladin" flag, bit 0x200 of the flags dword at 0x10; the engine then
 // treats her as a Fallen Paladin (record screen class, no paladin abilities
-// or priest spells). Verify: the trigger FallenPaladin("ED#E2") (TRIGGER.IDS
+// or priest spells). Verify: the trigger FallenPaladin("%ed_dv%") (TRIGGER.IDS
 // 0x40C0) is true, and her CRE in the save has flags & 0x200 set (checked
 // after save/reload; tools/tests/cre.py PATH flags=... on the extracted CRE).
 // FALLEN.2DA only lists kits (BLACKGUARD) and plays no part.
@@ -59,8 +59,8 @@
 BEGIN ~ED#MSGR~
 
 CHAIN IF ~Global("ED#E2Quest","GLOBAL",0)
-InParty("ED#E2")
-IsValidForPartyDialogue("ED#E2")~ THEN ~ED#MSGR~ ed_m1
+InParty("%ed_dv%")
+IsValidForPartyDialogue("%ed_dv%")~ THEN ~ED#MSGR~ ed_m1
   @1300
   == ~ED#E2J~ @1301
   == ~ED#MSGR~ @1302
@@ -91,8 +91,8 @@ END
 // Clicked while Elara is not there to hear it.
 IF ~Global("ED#E2Quest","GLOBAL",0)
 OR(2)
-  !InParty("ED#E2")
-  !IsValidForPartyDialogue("ED#E2")~ THEN BEGIN ed_m_wait
+  !InParty("%ed_dv%")
+  !IsValidForPartyDialogue("%ed_dv%")~ THEN BEGIN ed_m_wait
   SAY @1317
   IF ~~ THEN EXIT
 END
@@ -116,8 +116,8 @@ BEGIN ~ED#ACCU~
 // the order; else no witness) are mutually exclusive. Keldorn counts only with
 // the same trigger as his lines below (InParty and IsValidForPartyDialogue).
 IF ~Global("ED#E2Quest","GLOBAL",1)
-InParty("ED#E2")
-IsValidForPartyDialogue("ED#E2")
+InParty("%ed_dv%")
+IsValidForPartyDialogue("%ed_dv%")
 !Dead("hprelate")~ THEN BEGIN ed_h_open
   SAY @1320
   IF ~ReputationGT(Player1,13)
@@ -167,8 +167,8 @@ END
 // Clicked before the hearing can start.
 IF ~Global("ED#E2Quest","GLOBAL",1)
 OR(3)
-  !InParty("ED#E2")
-  !IsValidForPartyDialogue("ED#E2")
+  !InParty("%ed_dv%")
+  !IsValidForPartyDialogue("%ed_dv%")
   Dead("hprelate")~ THEN BEGIN ed_h_wait
   SAY @1318
   IF ~~ THEN EXIT
@@ -308,7 +308,7 @@ IsValidForPartyDialogue("Keldorn")~ THEN @1367
   == ~ED#E2J~ @1368
 END
   IF ~~ THEN DO ~SetGlobal("ED#E2Quest","GLOBAL",3)
-ActionOverride("ED#E2",RemovePaladinHood())
+ActionOverride("%ed_dv%",RemovePaladinHood())
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_quest_delay%)~ SOLVED_JOURNAL @1314 EXIT
 
 // =============================================================================

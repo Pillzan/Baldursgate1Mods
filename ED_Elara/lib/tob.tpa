@@ -22,19 +22,20 @@
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/ED#E25.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/aldric.d~
-COMPILE ~ED_Elara/tob/dlg/banters.d~
-COMPILE ~ED_Elara/tob/dlg/fatesp.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/fatesp.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/baf/ED#E225.baf~
 COPY ~ED_Elara/tob/baf/acct.baf~ ~override/ED#ACCT.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
 // Summoning: the pocket plane creates her once the Fate Spirit has been asked.
 EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
 // Epilogue: on top, so the vanilla EndCredits block cannot run first.
-EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~
+EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~ EVALUATE_BUFFER
 // Safety net: an Elara carried over from SoA gets the ToB override script
 // even if the engine did not set it from PDIALOG.2DA.
-EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------
 // NPC registration: component 1 added her rows with the SoA columns only.
@@ -42,12 +43,12 @@ EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~
 // the 25 banter file).
 // -----------------------------------------------------------------------------
 COPY_EXISTING ~PDIALOG.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^ED#E2 .*$~
-    ~ED#E2        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
+  REPLACE_TEXTUALLY ~^%ed_dv% .*$~
+    ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D         ED#E25P            ED#E25J               ED#E2D                ED#E225~
   BUT_ONLY
 
 COPY_EXISTING ~INTERDIA.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^ED#E2 .*$~ ~ED#E2     ED#E2B    ED#E25B~
+  REPLACE_TEXTUALLY ~^%ed_dv% .*$~ ~%ed_dv%     ED#E2B    ED#E25B~
   BUT_ONLY
 
 // -----------------------------------------------------------------------------

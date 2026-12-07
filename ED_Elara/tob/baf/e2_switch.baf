@@ -3,7 +3,7 @@
 // carried over from SoA her ToB override script (PDIALOG.2DA 25OVERRIDE),
 // switch to it here.
 IF
-  GlobalGT("Chapter","GLOBAL",7)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
 THEN
   RESPONSE #100
     ChangeAIScript("ED#E225",OVERRIDE)

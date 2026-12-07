@@ -26,13 +26,15 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
 // Banters: creates ED#E2B and appends CHAIN states to the companions' banter
 // files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
-COMPILE ~ED_Elara/bg2/dlg/banters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters.d~
 // Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
 // target state gains one transition into them.
-COMPILE ~ED_Elara/bg2/dlg/interjections.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
 // Override script: schedules the friendship, romance and aftermath talks.
@@ -133,7 +135,7 @@ CREATE CRE ~ED#E2~
   WRITE_BYTE  0x273 6           // CLASS: PALADIN
   WRITE_BYTE  0x275 2           // GENDER: FEMALE
   WRITE_BYTE  0x27b 0x11        // ALIGNMENT: LAWFUL_GOOD
-  WRITE_ASCII 0x280 ~ED#E2~ #32    // script name / death variable
+  WRITE_ASCIIE 0x280 ~%ed_dv%~ #32   // script name / death variable (E: evaluated)
   WRITE_ASCII 0x2cc ~ED#E2~ #8     // dialogue
 
   // Weapon proficiencies (opcode 233; parameter 2 = WEAPPROF.2DA id).
@@ -199,12 +201,12 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
 // Throne of Bhaal (25*) columns are left empty for now; the engine reads
 // missing trailing columns as empty.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~ED#E2        ED#E2P             ED#E2J            ED#E2D~
-  UNLESS ~^ED#E2[ %TAB%]~
+APPEND ~PDIALOG.2DA~ ~%ed_dv%        ED#E2P             ED#E2J            ED#E2D~
+  UNLESS ~^%ed_dv%[ %TAB%]~
 
 // Banter file, keyed by script name (ED#E2B.DLG, bg2/dlg/banters.d).
-APPEND ~INTERDIA.2DA~ ~ED#E2      ED#E2B~
-  UNLESS ~^ED#E2[ %TAB%]~
+APPEND ~INTERDIA.2DA~ ~%ed_dv%      ED#E2B~
+  UNLESS ~^%ed_dv%[ %TAB%]~
 
 // -----------------------------------------------------------------------------
 // Spawn (once per game, guarded by ED#E2Spawned)

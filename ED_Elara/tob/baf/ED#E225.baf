@@ -134,7 +134,7 @@ IF
   InParty(Myself)
   Global("ED#E2Aldric","GLOBAL",0)
   GlobalGT("ED#E2Tob","GLOBAL",3)
-  GlobalGT("Chapter","GLOBAL",8)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
   AreaType(OUTDOOR)
   !AreaCheck("AR4500")
   !AreaCheck("AR4000")
@@ -308,7 +308,7 @@ END
 // A lead raised late in Chapter 9 and never played is dropped: the player has
 // no journal entry yet. Above the start block, so it never plays here.
 IF
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   Global("ED#E2TobCar","GLOBAL",1)
 THEN
   RESPONSE #100
@@ -322,7 +322,7 @@ END
 // act (ED#E2Coll 2 or 3 with the band dead, or 1 with Ishaq dead too) is left
 // for the close below, wherever the party is.
 IF
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   Global("ED#E2TobCar","GLOBAL",2)
   !NumDeadGT("ED#COLLM",5)
 THEN
@@ -338,7 +338,7 @@ THEN
 END
 
 IF
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   Global("ED#E2TobCar","GLOBAL",2)
   Global("ED#E2Coll","GLOBAL",0)
 THEN
@@ -354,7 +354,7 @@ THEN
 END
 
 IF
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   Global("ED#E2TobCar","GLOBAL",2)
   Global("ED#E2Coll","GLOBAL",1)
   !Dead("ED#COLL")
@@ -386,7 +386,7 @@ IF
   InParty(Myself)
   RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
   Global("ED#E2TobCar","GLOBAL",0)
-  Global("Chapter","GLOBAL",9)
+  Global("Chapter","GLOBAL",%ed_ch_9%)
   !AreaCheck("AR4500")
   !AreaCheck("AR4000")
   !AreaCheck("AR6200")
@@ -463,7 +463,7 @@ IF
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2TobRom","GLOBAL",8)
   Global("ED#E2Verdict","GLOBAL",2)
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   !Global("ED#E2Tob","GLOBAL",1)
   !Global("ED#E2Tob","GLOBAL",3)
   !Global("ED#E2Tob","GLOBAL",5)
@@ -525,7 +525,7 @@ IF
   InParty(Myself)
   RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
   Global("ED#E2Tob","GLOBAL",12)
-  GlobalGT("Chapter","GLOBAL",9)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
   !Global("ED#E2TobRom","GLOBAL",1)
   !Global("ED#E2TobRom","GLOBAL",3)
   !Global("ED#E2TobRom","GLOBAL",5)

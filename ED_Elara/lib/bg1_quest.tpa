@@ -3,10 +3,10 @@
 
 // The bandit camp's area script gets the ED#E1Camp flag. EXTEND_TOP is used
 // when the script exists; otherwise it is created from the block alone.
-ACTION_IF (FILE_EXISTS_IN_GAME ~AR1900.BCS~) BEGIN
-  EXTEND_TOP ~AR1900.BCS~ ~ED_Elara/bg1/baf/camp.baf~
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_ar%1900.BCS~) BEGIN
+  EXTEND_TOP ~%ed_ar%1900.BCS~ ~ED_Elara/bg1/baf/camp.baf~
 END ELSE BEGIN
-  COPY ~ED_Elara/bg1/baf/camp.baf~ ~override/AR1900.BCS~
+  COPY ~ED_Elara/bg1/baf/camp.baf~ ~override/%ed_ar%1900.BCS~
     COMPILE_BAF_TO_BCS
 END
 
@@ -96,11 +96,11 @@ COMPILE ~ED_Elara/bg1/dlg/hask.d~
 
 // Peldvale (AR2400): Hask and his men are created by the area's own script,
 // as named in the ARE header (as in lib/bg1.tpa).
-COPY_EXISTING ~AR2400.ARE~ ~override~
+COPY_EXISTING ~%ed_ar%2400.ARE~ ~override~
   READ_ASCII 0x94 ed_hideout_script (8) NULL
   BUT_ONLY
 ACTION_IF (~%ed_hideout_script%~ STRING_EQUAL ~~) BEGIN
-  FAIL ~AR2400.ARE has no area script name.~
+  FAIL ~%ed_ar%2400.ARE has no area script name.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_hideout_script%.BCS~) BEGIN
   EXTEND_TOP ~%ed_hideout_script%.BCS~ ~ED_Elara/bg1/baf/hideout.baf~

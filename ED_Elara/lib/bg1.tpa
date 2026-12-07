@@ -2,18 +2,19 @@
 // creature, NPC registration and spawn. Needs lib/config.tpa and
 // lib/shared.tpa to be included first.
 
-// Candlekeep areas (AR26xx). Dismissing Elara in any of them sends her to the
-// waiting area in lib/config.tpa, because Candlekeep closes after the prologue.
+// Candlekeep areas (AR26xx; BG26xx on EET, prefix %ed_ar% from lib/platform.tpa).
+// Dismissing Elara in any of them sends her to the waiting area in
+// lib/config.tpa, because Candlekeep closes after the prologue.
 OUTER_SET ed_ck_count = 0
 OUTER_SPRINT ed_ck_list ~~
 ACTION_FOR_EACH ed_area IN
-  AR2600 AR2602 AR2605 AR2606 AR2607 AR2608 AR2609 AR2610 AR2611 AR2612
-  AR2613 AR2614 AR2615 AR2616 AR2617 AR2618 AR2619 AR2622 AR2623 AR2624
-  AR2626 AR2627 AR2628 AR2629 AR2630 AR2631 AR2632 AR2633 AR2634 AR2635
-  AR2636 AR2637 AR2638 AR2639 AR2640 AR2641 AR2642 AR2643
+  2600 2602 2605 2606 2607 2608 2609 2610 2611 2612
+  2613 2614 2615 2616 2617 2618 2619 2622 2623 2624
+  2626 2627 2628 2629 2630 2631 2632 2633 2634 2635
+  2636 2637 2638 2639 2640 2641 2642 2643
 BEGIN
   OUTER_SET ed_ck_count += 1
-  OUTER_SPRINT ed_ck_list ~%ed_ck_list% AreaCheck("%ed_area%")~
+  OUTER_SPRINT ed_ck_list ~%ed_ck_list% AreaCheck("%ed_ar%%ed_area%")~
 END
 OUTER_SPRINT ed_candlekeep_check ~OR(%ed_ck_count%)%ed_ck_list%~
 
@@ -136,7 +137,7 @@ CREATE CRE ~ED#ELARA~
   ADD_CRE_ITEM ~ED#DAWN~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
   ADD_CRE_ITEM ~BLUN04~  #0 #0 #0 ~IDENTIFIED~ ~WEAPON2~          // Mace
   ADD_CRE_ITEM ~CHAN01~  #0 #0 #0 ~IDENTIFIED~ ~ARMOR~            // Chain Mail
-  ADD_CRE_ITEM ~SHLD03~  #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Medium Shield
+  ADD_CRE_ITEM ~%ed_itm_SHLD03%~  #0 #0 #0 ~IDENTIFIED~ ~SHIELD~           // Medium Shield
   ADD_CRE_ITEM ~POTN08~  #2 #0 #0 ~IDENTIFIED~ ~QITEM1~           // 2 x Potion of Healing
   ADD_CRE_ITEM ~POTN20~  #1 #0 #0 ~IDENTIFIED~ ~QITEM2~           // Antidote
 
@@ -145,11 +146,11 @@ CREATE CRE ~ED#ELARA~
 // The engine reads missing trailing columns as empty, as with vanilla rows
 // such as TTXAN.
 // -----------------------------------------------------------------------------
-APPEND ~PDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+APPEND ~%ed_bg1_pdialog%.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
   UNLESS ~^ED#ELARA[ %TAB%]~
 
 // Banter file, keyed by script name.
-APPEND ~INTERDIA.2DA~ ~ED#ELARA        ED#ELARB~
+APPEND ~%ed_bg1_interdia%.2DA~ ~ED#ELARA        ED#ELARB~
   UNLESS ~^ED#ELARA[ %TAB%]~
 
 // -----------------------------------------------------------------------------

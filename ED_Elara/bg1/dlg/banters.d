@@ -12,8 +12,8 @@
 BEGIN ~ED#ELARB~
 
 // --- Imoen 1: polishing armour (Elara opens) --------------------------------
-CHAIN IF ~IsValidForPartyDialogue("Imoen")
-See("Imoen")
+CHAIN IF ~IsValidForPartyDialogue("%ed_imoen%")
+See("%ed_imoen%")
 Global("ED#ElaraBImoen1","GLOBAL",0)~ THEN ~ED#ELARB~ ed_imoen1
   @300 DO ~SetGlobal("ED#ElaraBImoen1","GLOBAL",1)~
   == ~BIMOEN~ @301
@@ -71,12 +71,12 @@ EXIT
 // --- Minsc: Boo (Minsc opens) -------------------------------------------------
 CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
 See("ED#ELARA")
-Global("ED#ElaraBMinsc","GLOBAL",0)~ THEN ~BMINSC~ ed_minsc
+Global("ED#ElaraBMinsc","GLOBAL",0)~ THEN ~%ed_dlg_BMINSC%~ ed_minsc
   @350 DO ~SetGlobal("ED#ElaraBMinsc","GLOBAL",1)~
   == ~ED#ELARB~ @351
-  == ~BMINSC~ @352
+  == ~%ed_dlg_BMINSC%~ @352
   == ~ED#ELARB~ @353
-  == ~BMINSC~ @354
+  == ~%ed_dlg_BMINSC%~ @354
 EXIT
 
 // --- Viconia: faith (Viconia opens) ------------------------------------------
@@ -93,10 +93,10 @@ EXIT
 // --- Edwin: armour noise (Edwin opens) ---------------------------------------
 CHAIN IF ~IsValidForPartyDialogue("ED#ELARA")
 See("ED#ELARA")
-Global("ED#ElaraBEdwin","GLOBAL",0)~ THEN ~BEDWIN~ ed_edwin
+Global("ED#ElaraBEdwin","GLOBAL",0)~ THEN ~%ed_dlg_BEDWIN%~ ed_edwin
   @370 DO ~SetGlobal("ED#ElaraBEdwin","GLOBAL",1)~
   == ~ED#ELARB~ @371
-  == ~BEDWIN~ @372
+  == ~%ed_dlg_BEDWIN%~ @372
   == ~ED#ELARB~ @373
-  == ~BEDWIN~ @374
+  == ~%ed_dlg_BEDWIN%~ @374
 EXIT

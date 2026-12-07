@@ -13,7 +13,7 @@
 IF
   Global("ED#E2Caravan","GLOBAL",4)
   Global("ED#E2CarSpawned","GLOBAL",0)
-  InParty("ED#E2")
+  InParty("%ed_dv%")
 THEN
   RESPONSE #100
     SetGlobal("ED#E2CarSpawned","GLOBAL",1)

@@ -375,12 +375,13 @@ CREATE SPL ~ED#COLLS~
   WRITE_BYTE  0xdc 100
 
 COPY ~ED_Elara/tob/baf/coll.baf~  ~override/ED#COLL.BCS~
+  EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 COPY ~ED_Elara/tob/baf/collm.baf~ ~override/ED#COLLM.BCS~
   COMPILE_BAF_TO_BCS
 
 // His dialogue (needs ED#E25J, created in lib/tob.tpa).
-COMPILE ~ED_Elara/tob/dlg/collector.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector.d~
 
 // Act 3, the close (ED#E25J): XP, the Awakened Bulwark, the hoard item, the
 // journal closed, ED#E2TobCar 3. Started by tob/baf/ED#E225.baf.
@@ -396,9 +397,10 @@ ACTION_IF (~%ed_lair_script%~ STRING_EQUAL ~~) BEGIN
   FAIL ~AR6000.ARE has no area script name.~
 END
 ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_lair_script%.BCS~) BEGIN
-  EXTEND_TOP ~%ed_lair_script%.BCS~ ~ED_Elara/tob/baf/ar6000.baf~
+  EXTEND_TOP ~%ed_lair_script%.BCS~ ~ED_Elara/tob/baf/ar6000.baf~ EVALUATE_BUFFER
 END ELSE BEGIN
   COPY ~ED_Elara/tob/baf/ar6000.baf~ ~override/%ed_lair_script%.BCS~
+    EVALUATE_BUFFER
     COMPILE_BAF_TO_BCS
 END
 

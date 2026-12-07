@@ -8,6 +8,6 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Spawned","GLOBAL",1)
-    CreateCreature("ED#E2",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
+    CreateCreature("%ed_dv%",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
     Continue()
 END

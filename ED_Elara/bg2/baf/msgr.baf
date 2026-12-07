@@ -11,8 +11,8 @@
 IF
   OR(3)
     GlobalGT("ED#E2Quest","GLOBAL",0)
-    !InParty("ED#E2")
-    !InMyArea("ED#E2")
+    !InParty("%ed_dv%")
+    !InMyArea("%ed_dv%")
   Global("ED#MsgrLeaving","LOCALS",0)
 THEN
   RESPONSE #100
@@ -23,8 +23,8 @@ END
 IF
   Global("ED#E2Quest","GLOBAL",0)
   Global("ED#MsgrLeaving","LOCALS",0)
-  InParty("ED#E2")
-  IsValidForPartyDialogue("ED#E2")
+  InParty("%ed_dv%")
+  IsValidForPartyDialogue("%ed_dv%")
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])

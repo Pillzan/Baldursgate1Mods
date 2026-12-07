@@ -89,7 +89,8 @@ DESIGNATED 0
 LABEL ~ED_Elara_Core~
 REQUIRE_PREDICATE GAME_IS ~bgee~ @2
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#ELARA~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~ED_Elara/lib/shared.tpa~
 
 LAF ED_DAWN_ITEM END
@@ -103,10 +104,11 @@ DESIGNATED 1
 LABEL ~ED_Elara_SoA~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#E2~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 INCLUDE ~ED_Elara/lib/shared.tpa~
 
-LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#E2~ END
+LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = EVAL ~%ed_dv%~ END
 
 INCLUDE ~ED_Elara/lib/bg2.tpa~
 INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
@@ -118,6 +120,7 @@ LABEL ~ED_Elara_ToB~
 REQUIRE_PREDICATE GAME_IS ~bg2ee~ @31
 REQUIRE_COMPONENT ~ED_Elara/ED_Elara.tp2~ 1 @33
 
-INCLUDE ~ED_Elara/lib/config.tpa~
+OUTER_SPRINT ed_dv ~ED#E2~
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
 
 INCLUDE ~ED_Elara/lib/tob.tpa~

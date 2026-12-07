@@ -27,7 +27,7 @@ I_C_T ~MULAHE~ 3 ED#ElaraMulahey
 END
 
 // Neb boasts of murdering children.
-I_C_T ~NEB~ 2 ED#ElaraNeb
+I_C_T ~%ed_dlg_NEB%~ 2 ED#ElaraNeb
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN @440
 END
 
@@ -37,7 +37,7 @@ I_C_T ~TRANZI~ 7 ED#ElaraTranzig
 END
 
 // Tazok demands to know who the party are.
-I_C_T ~TAZOK~ 5 ED#ElaraTazok
+I_C_T ~%ed_dlg_TAZOK%~ 5 ED#ElaraTazok
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA")~ THEN @460
 END
 

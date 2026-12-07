@@ -145,7 +145,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",1) Dead("ED#
   IF ~~ THEN REPLY @3303 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
 END
 
 IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2) NumDeadGT("ED#VARRM",4)~ THEN BEGIN ed_c4_guard
@@ -153,7 +153,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2) NumDeadGT
   IF ~~ THEN REPLY @3304 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3293 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3293 GOTO ed_c4_shield
 END
 
 IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",3)~ THEN BEGIN ed_c4_spare
@@ -161,7 +161,7 @@ IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",3)~ THEN BEG
   IF ~~ THEN REPLY @3305 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 AddexperienceParty(15000)
-GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3294 GOTO ed_c4_shield
+GiveItemCreate("ED#BULWK","%ed_dv%",1,0,0)~ SOLVED_JOURNAL @3294 GOTO ed_c4_shield
 END
 
 IF ~~ THEN BEGIN ed_c4_shield

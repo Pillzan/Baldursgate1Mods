@@ -110,8 +110,8 @@ BEGIN ~ED#E2P~
 IF ~Global("ED#E2KickedOut","GLOBAL",0)~ THEN BEGIN dismissed
   SAY @1130
   IF ~~ THEN REPLY @1131 GOTO stay_in_party
-  IF ~!Global("Chapter","GLOBAL",4)
-!Global("Chapter","GLOBAL",5)~ THEN REPLY @1132 GOTO wait_here
+  IF ~!Global("Chapter","GLOBAL",%ed_ch_4%)
+!Global("Chapter","GLOBAL",%ed_ch_5%)~ THEN REPLY @1132 GOTO wait_here
   IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN REPLY @1133 GOTO go_to_hall
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN REPLY @1134 GOTO go_to_district
 END
