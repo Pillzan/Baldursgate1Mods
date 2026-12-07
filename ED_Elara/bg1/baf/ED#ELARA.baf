@@ -65,33 +65,12 @@ END
 // The caravan quest close (bg1/dlg/quest.d): Corvin Hask has been judged
 // (ED#E1Hask > 0) and no ordinary talk is ready. Started like the lead below,
 // when
-//   - the party has left Peldvale (AR2400), in any outcome;
 //   - the Flaming Fist (2) or spared (3): his four men (shared death variable
 //     ED#HASKM) are dead;
-//   - kill (1): he and his four men are dead, so the close never plays while
-//     he is alive and hostile in Peldvale.
-IF
-  InParty(Myself)
-  GlobalGT("ED#E1Hask","GLOBAL",0)
-  Global("ED#E1Close","GLOBAL",0)
-  !AreaCheck("AR2400")
-  !Global("ED#ElaraTalk","GLOBAL",1)
-  !Global("ED#ElaraTalk","GLOBAL",3)
-  !Global("ED#ElaraTalk","GLOBAL",5)
-  !Global("ED#ElaraTalk","GLOBAL",7)
-  !Global("ED#ElaraTalk","GLOBAL",9)
-  !Global("ED#ElaraTalk","GLOBAL",11)
-  !Global("ED#ElaraTalk","GLOBAL",13)
-  !Global("ED#ElaraTalk","GLOBAL",15)
-  IsValidForPartyDialogue(Myself)
-  IsValidForPartyDialogue(Player1)
-  CombatCounter(0)
-  !See([ENEMY])
-THEN
-  RESPONSE #100
-    StartDialogueNoSet(Player1)
-END
-
+//   - kill (1): he and his four men are dead.
+// Leaving Peldvale does not close the quest: the close never describes a
+// fight that has not happened. If he is killed after outcome 2 or 3, the
+// Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
 IF
   InParty(Myself)
   OR(2)

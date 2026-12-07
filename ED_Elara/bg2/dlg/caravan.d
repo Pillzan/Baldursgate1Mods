@@ -127,11 +127,12 @@ END
 
 // --- Close: after the warehouse (ED#E2Caravan 4, ED#E2Varrel 1-3) -----------
 // Started by ED#E2.baf once Ammon Varrel has been judged (bg2/dlg/varrel.d)
-// and his men are dead, he was spared, or the party has left the warehouse.
+// and his men are dead, or he was spared. The same conditions sit on the
+// states, so clicking Elara mid-fight does not close the quest early.
 // One line per outcome. Her answer sets ED#E2Caravan 4 -> 6 (the last talk
 // follows one delay later), closes the journal, gives the XP and puts the
 // Bulwark (ED#BULWK) into her own inventory: in every outcome, and only here.
-IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",1)~ THEN BEGIN ed_c4_kill
+IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",1) Dead("ED#VARR") NumDeadGT("ED#VARRM",4)~ THEN BEGIN ed_c4_kill
   SAY @3300
   IF ~~ THEN REPLY @3303 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
@@ -139,7 +140,7 @@ AddexperienceParty(15000)
 GiveItemCreate("ED#BULWK","ED#E2",1,0,0)~ SOLVED_JOURNAL @3292 GOTO ed_c4_shield
 END
 
-IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2)~ THEN BEGIN ed_c4_guard
+IF ~Global("ED#E2Caravan","GLOBAL",4) Global("ED#E2Varrel","GLOBAL",2) NumDeadGT("ED#VARRM",4)~ THEN BEGIN ed_c4_guard
   SAY @3301
   IF ~~ THEN REPLY @3304 DO ~SetGlobal("ED#E2Caravan","GLOBAL",6)
 RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)

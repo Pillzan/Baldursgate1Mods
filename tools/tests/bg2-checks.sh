@@ -389,11 +389,13 @@ SHIELD=$(/usr/bin/grep -c 'GiveItemCreate("ED#BULWK"' "$J")
 [ "$SHIELD" = 3 ] || { echo "check: ED#E2J gives the shield $SHIELD times (want 3: once per outcome)"; FAILED=1; }
 hasnot "$J" 'SetGlobal("ED#E2Caravan","GLOBAL",5)' "ED#E2J: something sets the unused ED#E2Caravan 5"
 # Her override script starts the close: a start block (no raise), safe to talk.
-block_has_all "$E2" "ED#E2.BCS: no safe start block for the caravan close (Caravan 4, Varrel > 0)" \
-  'Global("ED#E2Caravan","GLOBAL",4)' 'GlobalGT("ED#E2Varrel","GLOBAL",0)' 'IsValidForPartyDialogue(Myself)' \
+block_has_all "$E2" "ED#E2.BCS: no safe start block for the caravan close after the shield deal (Caravan 4, Varrel 3)" \
+  'Global("ED#E2Caravan","GLOBAL",4)' 'Global("ED#E2Varrel","GLOBAL",3)' 'IsValidForPartyDialogue(Myself)' \
   'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
-blocks_with_need "$E2" "ED#E2.BCS: the caravan close block raises a counter" \
-  'GlobalGT("ED#E2Varrel","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' 'StartDialogNoSet(Player1)'
+blocks_with_need "$E2" "ED#E2.BCS: a caravan close block raises a counter" \
+  'Global("ED#E2Varrel","GLOBAL",3)' 'Global("ED#E2Caravan","GLOBAL",4)' 'StartDialogNoSet(Player1)'
+# Review fix: leaving the warehouse no longer closes the quest.
+hasnot "$E2" '!AreaCheck("AR0318")' "ED#E2.BCS: leaving the warehouse still closes the caravan quest"
 # Fix round 1: on the kill outcome the close needs Varrel dead (never while he
 # is alive and hostile in the warehouse), and his men's stand-guard block does
 # not run once they are leaving (it would cancel EscapeArea()).

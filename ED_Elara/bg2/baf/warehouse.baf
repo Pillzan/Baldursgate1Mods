@@ -34,3 +34,15 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2Varrel","GLOBAL",1)
 END
+
+// Killed after he was handed to the guard (2): the close for a kill. Not
+// after the shield deal (3): his men have left alive, so the kill close
+// could never start; the shield close plays instead.
+IF
+  Dead("ED#VARR")
+  Global("ED#E2Varrel","GLOBAL",2)
+  Global("ED#E2Caravan","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Varrel","GLOBAL",1)
+END

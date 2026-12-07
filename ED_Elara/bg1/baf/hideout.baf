@@ -31,3 +31,15 @@ THEN
     SetGlobal("ED#E1Hask","GLOBAL",1)
     SetGlobal("ED#E1HaskMute","GLOBAL",1)
 END
+
+// Killed after he was handed over (2) or spared (3): the close for a kill.
+IF
+  Dead("ED#HASK")
+  OR(2)
+    Global("ED#E1Hask","GLOBAL",2)
+    Global("ED#E1Hask","GLOBAL",3)
+  Global("ED#E1Close","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Hask","GLOBAL",1)
+END

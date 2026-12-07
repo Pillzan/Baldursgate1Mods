@@ -1,7 +1,7 @@
 // The caravan quest, act 1 ("The Ravine Road"): Elara's lead talk and her
 // closing words, appended to ED#ELARJ. Her override script
-// (bg1/baf/ED#ELARA.baf) starts the lead once talk 4 has played and its
-// timer has run out, CHAPTER is 4-6 (Peldvale cannot be reached in Chapter 7)
+// (bg1/baf/ED#ELARA.baf) starts the lead once talk 4 has played (no timer:
+// it may follow talk 4 directly), CHAPTER is 4-6 (Peldvale cannot be reached in Chapter 7)
 // and ED#E1Quest is 0. Text: bg1_quest.tra.
 //
 // ED#E1Quest  0 none, 1 lead given (journal entry added), 2 done
@@ -49,10 +49,11 @@ IF ~~ THEN BEGIN e1_signet_go3
 END
 
 // --- The close: one line per outcome of Corvin Hask's judgment -------------
-// Started by ED#ELARA.baf once his men are dead or the party has left
-// Peldvale. The reward, ED#SEVEN, goes into her own inventory.
+// Started by ED#ELARA.baf once his men are dead (and, for a kill, Hask too).
+// The same conditions sit on the states, so clicking Elara mid-fight does not
+// close the quest early. The reward, ED#SEVEN, goes into her own inventory.
 
-IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_kill
+IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0) Dead("ED#HASK") NumDeadGT("ED#HASKM",3)~ THEN BEGIN e1_close_kill
   SAY @600
   IF ~!Global("ED#E1HaskMute","GLOBAL",1)~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
@@ -64,7 +65,7 @@ AddexperienceParty(1500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @613 GOTO e1_close_amulet
 END
 
-IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_fist
+IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3)~ THEN BEGIN e1_close_fist
   SAY @601
   IF ~~ THEN REPLY @604 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
@@ -72,7 +73,7 @@ AddexperienceParty(1500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @611 GOTO e1_close_amulet
 END
 
-IF ~Global("ED#E1Hask","GLOBAL",3) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_spare
+IF ~Global("ED#E1Hask","GLOBAL",3) Global("ED#E1Close","GLOBAL",0) NumDeadGT("ED#HASKM",3)~ THEN BEGIN e1_close_spare
   SAY @602
   IF ~~ THEN REPLY @605 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)

@@ -13,6 +13,7 @@ trap 'rm -rf "$STAGE"' EXIT
 
 cp -R "$REPO_DIR/ED_Elara" "$STAGE/ED_Elara"
 cp "$REPO_DIR/README.md" "$STAGE/ED_Elara/README.md"
+cp "$REPO_DIR/WALKTHROUGH.md" "$STAGE/ED_Elara/WALKTHROUGH.md"
 cp "$REPO_DIR/tools/weidu/weidu" "$STAGE/setup-ED_Elara"
 cp "$REPO_DIR/tools/weidu/COPYING" "$STAGE/WeiDU-COPYING"
 cat > "$STAGE/setup-ED_Elara.command" <<'EOF'

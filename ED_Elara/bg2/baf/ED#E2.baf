@@ -749,19 +749,17 @@ END
 // no counter, and their states need ED#E2Caravan 4, which no other track's
 // talk uses (see the header for why a close waiting beside a raised talk is
 // harmless). The close starts when
-//   - he was spared for the shield (3, no fight), or the party has left the
-//     warehouse (AR0318), in any outcome;
+//   - he was spared for the shield (3, no fight);
 //   - the Council's guard (2): his five men (shared death variable ED#VARRM)
 //     are dead;
 //   - kill (1): he and his five men are dead, so the close never plays while
 //     he is alive and hostile in the warehouse.
+// Leaving the warehouse does not close the quest. If he is killed after
+// outcome 2, the warehouse script (bg2/baf/warehouse.baf) turns it into 1.
 IF
   InParty(Myself)
   Global("ED#E2Caravan","GLOBAL",4)
-  GlobalGT("ED#E2Varrel","GLOBAL",0)
-  OR(2)
-    Global("ED#E2Varrel","GLOBAL",3)
-    !AreaCheck("AR0318")
+  Global("ED#E2Varrel","GLOBAL",3)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

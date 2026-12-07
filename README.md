@@ -16,7 +16,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Her own sword.** Dawn's Promise +1 is a long sword that deals extra damage to undead. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
 - **Eight personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game.
-- **A personal quest** about that caravan, in two acts, one in each game. It has its own journal entries, a hard choice and a reward item each time.
+- **A personal quest** about that caravan, in two acts, one in each game. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
