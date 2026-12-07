@@ -18,7 +18,7 @@ IF
     Allegiance("ED#VARR",ENEMY)
     Dead("ED#VARR")
     AttackedBy([GOODCUTOFF],DEFAULT)
-    Heard("ED#VARRM",99)
+    Heard([ANYONE],99)
 THEN
   RESPONSE #100
     Shout(99)
@@ -36,9 +36,12 @@ THEN
     EscapeArea()
 END
 
-// Until then they stand guard (the default script would wander).
+// Until then they stand guard (the default script would wander). Not once
+// they are leaving: this block would then be the first true one and cancel
+// EscapeArea().
 IF
   Allegiance(Myself,NEUTRAL)
+  Global("ED#VarrMLeaving","LOCALS",0)
 THEN
   RESPONSE #100
     NoAction()

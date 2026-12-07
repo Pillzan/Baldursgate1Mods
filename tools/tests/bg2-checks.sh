@@ -388,6 +388,17 @@ block_has_all "$E2" "ED#E2.BCS: no safe start block for the caravan close (Carav
   'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
 blocks_with_need "$E2" "ED#E2.BCS: the caravan close block raises a counter" \
   'GlobalGT("ED#E2Varrel","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' 'StartDialogNoSet(Player1)'
+# Fix round 1: on the kill outcome the close needs Varrel dead (never while he
+# is alive and hostile in the warehouse), and his men's stand-guard block does
+# not run once they are leaving (it would cancel EscapeArea()).
+block_has_all "$E2" "ED#E2.BCS: no close start block for the kill outcome that needs Varrel and his men dead" \
+  'Global("ED#E2Varrel","GLOBAL",1)' 'Dead("ED#VARR")' 'NumDeadGT("ED#VARRM",4)' 'StartDialogNoSet(Player1)'
+blocks_with_need "$E2" "ED#E2.BCS: a close start block for the kill outcome does not need Varrel dead" \
+  'Global("ED#E2Varrel","GLOBAL",1)' 'StartDialogNoSet(' 'Dead("ED#VARR")'
+blocks_with_need "$VM" "ED#VARRM.BCS: the stand-guard block still runs once the men are leaving" \
+  'Allegiance(Myself,NEUTRAL)' 'NoAction()' 'Global("ED#VarrMLeaving","LOCALS",0)'
+hasnot "$VM" 'Heard("ED#VARRM"' "ED#VARRM.BCS: listens for shouts by the shared name instead of [ANYONE]"
+
 # The Bulwark: SHLD05 (Large Shield) made +2, save vs. death +1, Remove Fear
 # on the party once per day, usable only by ED#E2; flags keep it movable.
 python3 - "$GAME_DIR/override/ED#BULWK.ITM" <<'PY' || { echo "check: ED#BULWK.ITM is not the designed shield (+2, AC, save vs. death, daily Remove Fear on the party, ED#E2 only, movable)"; FAILED=1; }
