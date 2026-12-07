@@ -16,6 +16,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Her own sword.** Dawn's Promise +1 is a long sword that deals extra damage to undead. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
 - **Eight personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game.
+- **A personal quest** about that caravan, in two acts, one in each game. It has its own journal entries, a hard choice and a reward item each time.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
@@ -29,6 +30,7 @@ You find Elara in the small temple on the grounds of the Friendly Arm Inn, kneel
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
 - If you part ways later, you can tell her to wait where she is or send her back to the temple at the Friendly Arm Inn, and recruit her again whenever you like.
+- **Her quest.** Once you have heard about the caravan she failed to protect and have left the bandit camp behind you, she shows you something she has found: a clue to the man who led the ambush. The trail ends in the wilds near the camp. What you do when you find him is your choice, and it matters to her and to what you are left with. The reward is The Seven Names, an amulet engraved with the seven names she says every night. It gives +1 to all saving throws and immunity to fear, and anyone can wear it.
 
 ## Elara in Shadows of Amn
 
@@ -38,6 +40,7 @@ The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shado
 - **Dismissal.** You can tell her to wait where she is, send her back to the order's hall and recruit her again whenever you like.
 - **Friendship talks.** As you travel, she talks with you about her past, her faith and what the Sword Coast has made of her. These talks continue through the whole of Shadows of Amn.
 - **A quest.** The order calls her to account. A page brings the summons, and the hearing is held in the order's hall. How you answer matters, to her and to you.
+- **Her quest.** If the hearing is behind you, she can finally follow the trail from the ravine to the man in Athkatla who paid for it. It leads to a warehouse in the Docks, and what happens there is up to you. What she says along the way depends on what you tell her became of the man from Baldur's Gate, and the choices you make matter. You do not need to have played her quest in Baldur's Gate. The reward is The Bulwark of Elturel, a relic of her own temple. It is a Large Shield +2 with +1 to saving throws against death, and once per day it casts Remove Fear on the whole party. Only Elara can use it.
 - **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it. Her romance can run alongside any other romance: another companion's romance never ends hers.
 - **Banters with eight companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
@@ -118,7 +121,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Sh
 
 The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
 
-1. Download `ED_Elara-v0.3.1.zip` from the [latest release](../../releases/latest).
+1. Download `ED_Elara-v0.4.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -133,4 +136,4 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.3.1 lets Elara's romance run alongside other romances; she no longer steps back when another companion's romance begins. In saves where she already stepped back, her romance resumes. Version 0.3.0 added Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.
+Version 0.4.0 adds Elara's caravan quest in two acts: "The Ravine Road" in Baldur's Gate and "What the Wagons Carried" in Shadows of Amn, with two new rewards, The Seven Names and The Bulwark of Elturel. The quest has not yet been played through in the game. Version 0.3.1 lets Elara's romance run alongside other romances; she no longer steps back when another companion's romance begins. In saves where she already stepped back, her romance resumes. Version 0.3.0 added Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.
