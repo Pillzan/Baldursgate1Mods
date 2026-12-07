@@ -247,7 +247,7 @@ sys.exit(1 if bad else 0)
 EOT
 }
 
-# gate_ravine_fights JOIN.d ELARA.baf CACHE.baf MEET.baf OVERRIDE_DIR: steps 2
+# gate_ravine_fights JOIN.d ELARA.baf CACHE.baf MEET.baf WORLD.baf OVERRIDE_DIR: steps 2
 # and 3 of the expanded caravan quest (Ravine Road, v0.8.0).
 #   - Each area script (the cache in Lion's Way, AR2700/BG2700; the meeting
 #     place at High Hedge, AR3200/BG3200) has a spawn block that needs the
@@ -267,12 +267,12 @@ EOT
 #   - The six creatures are neutral (EA 128), share a death variable per group,
 #     and run ED#E1FOE.BCS (neutral until seen, attacked or shouted at).
 gate_ravine_fights() {
-  for f in "$1" "$2" "$3" "$4"; do
+  for f in "$1" "$2" "$3" "$4" "$5"; do
     [ -f "$f" ] || { fail "ravine fights: $f was not decompiled"; return; }
   done
   python3 -I - "$@" <<'EOT' || FAILED=1
 import os, re, struct, sys
-join, elara, cache, meet, ov = sys.argv[1:6]
+join, elara, cache, meet, world, ov = sys.argv[1:7]
 raw = lambda p: open(p, encoding="latin-1").read()
 flat = lambda p: re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", raw(p), flags=re.S))
 bad = []
@@ -284,7 +284,7 @@ def trig(b):
     return b.split("\nTHEN", 1)[0]
 GATES = ['GlobalLT("CHAPTER","GLOBAL",8)', 'Global("SOD_fromimport","GLOBAL",0)']
 
-def fight(path, name, step, spawned, say, creatures, deadvar, deadtest, nextstep, gives_order):
+def fight(path, name, step, spawned, timer, say, creatures, deadvar, deadtest, nextstep, gives_order):
     sp = [b for b in blocks(path) if "CreateCreature(" in b]
     need(len(sp) == 1, "%s: %d spawn blocks, want 1" % (name, len(sp)))
     for b in sp:
@@ -294,22 +294,24 @@ def fight(path, name, step, spawned, say, creatures, deadvar, deadtest, nextstep
                           'Global("%s","GLOBAL",0)' % spawned]:
             need(a in t, "%s: the spawn block lacks %s" % (name, a))
         need('SetGlobal("%s","GLOBAL",1)' % spawned in b, "%s: the spawn block does not set %s" % (name, spawned))
+        need('SetGlobalTimer("%s","GLOBAL"' % timer in b, "%s: the spawn block does not start %s" % (name, timer))
         got = sorted(re.findall(r'CreateCreature\("([^"]+)"', b))
         need(got == sorted(creatures), "%s: creates %s, want %s" % (name, got, sorted(creatures)))
     de = [b for b in blocks(path) if 'SetGlobal("ED#E1Step","GLOBAL",%d)' % nextstep in b]
     need(len(de) == 1, "%s: %d blocks set ED#E1Step %d, want 1" % (name, len(de), nextstep))
     for b in de:
         t = trig(b)
-        for a in GATES + ['Global("ED#E1Step","GLOBAL",%d)' % step] + deadtest:
+        for a in GATES + ['Global("ED#E1Step","GLOBAL",%d)' % step, 'Global("ED#E1Quest","GLOBAL",0)',
+                          'Global("%s","GLOBAL",1)' % spawned, 'GlobalTimerExpired("%s","GLOBAL")' % timer] + deadtest:
             need(a in t, "%s: the death block lacks %s" % (name, a))
         need('SetGlobal("%s","GLOBAL",1)' % say in b, "%s: the death block does not raise %s" % (name, say))
         need(('GiveItemCreate("ED#E1ORD"' in b) == gives_order, "%s: the order is %s" % (name, "missing" if gives_order else "given here"))
-fight(cache, "cache", 1, "ED#E1Spawned1", "ED#E1Say1",
+fight(cache, "cache", 1, "ED#E1Spawned1", "ED#E1Tm1", "ED#E1Say1",
       ["ED#E1SCM"] * 3 + ["ED#E1SCA"] * 2 + ["ED#E1LFT"], "ED#E1SCV",
-      ['NumDeadGT("ED#E1SCV",5)'], 2, True)
-fight(meet, "meeting place", 2, "ED#E1Spawned2", "ED#E1Say2",
+      ['NumDeadGT("ED#E1SCV",5)', '!Exists("ED#E1SCV")', 'OR(2)'], 2, True)
+fight(meet, "meeting place", 2, "ED#E1Spawned2", "ED#E1Tm2", "ED#E1Say2",
       ["ED#E1SUB"] + ["ED#E1TSM"] * 2 + ["ED#E1TSA"] * 2, "ED#E1SCT",
-      ['Dead("ED#E1SUB")', 'NumDeadGT("ED#E1SCT",3)'], 3, False)
+      ['Dead("ED#E1SUB")', '!Exists("ED#E1SUB")', 'NumDeadGT("ED#E1SCT",3)', '!Exists("ED#E1SCT")', 'OR(2)'], 3, False)
 
 # --- Elara's start blocks and the chapter-7 clean-up ----------------------------
 eb = blocks(elara)
@@ -338,7 +340,7 @@ for say in ("ED#E1Say1", "ED#E1Say2"):
     # The decompiler splits "SAY @a = @b = @c" into one state per line, so the
     # replies are found in the whole file: those that clear the global.
     reps = re.findall(r'THEN REPLY #\d+ DO ~([^~]*SetGlobal\("%s","GLOBAL",0\)[^~]*)~ UNSOLVED_JOURNAL #(\d+)' % say, t)
-    need(len(reps) == 2, "%s is cleared by %d replies that open a journal entry, want 2" % (say, len(reps)))
+    need(len(reps) >= 2, "%s is cleared by %d replies that open a journal entry, want 2 or more" % (say, len(reps)))
     journals += [j for act, j in reps]
 journals = sorted(set(journals))
 need(len(journals) == 2, "the two scenes open %d different journal entries, want 2" % len(journals))
@@ -354,11 +356,16 @@ for j in journals:
 for j in hook:
     n = sum(1 for a in lead if "EraseJournalEntry(%s)" % j in a)
     need(n == 6, "the lead talk erases the hook entry in %d replies, want 6" % n)
-cl = [b for b in eb if re.search(r'Global\("CHAPTER","GLOBAL",7\)', b) and 'Global("ED#E1Quest","GLOBAL",0)' in b and "ED#E1Step" in b]
-need(len(cl) == 1, "ED#ELARA.BCS has %d chapter-7 journal clean-up blocks, want 1" % len(cl))
+# Chapter 7 reached with the lead never given: the world script (it runs with
+# or without Elara) erases the hook and the step entries, once, in SoD too.
+cl = [b for b in blocks(world) if 'Global("ED#E1Erased","GLOBAL",0)' in b]
+need(len(cl) == 1, "the world script has %d chapter-7 journal clean-up blocks, want 1" % len(cl))
+need(not [b for b in eb if "EraseJournalEntry" in b], "ED#ELARA.BCS still erases journal entries (it runs only while she is loaded)")
 for b in cl:
-    for a in GATES + ['InParty(Myself)', 'GlobalGT("ED#E1Step","GLOBAL",0)']:
+    for a in ['GlobalGT("CHAPTER","GLOBAL",6)', 'Global("ED#E1Quest","GLOBAL",0)', 'GlobalGT("ED#E1Step","GLOBAL",0)']:
         need(a in trig(b), "the clean-up block lacks %s" % a)
+    need("InParty" not in b, "the clean-up block needs Elara")
+    need('SetGlobal("ED#E1Erased","GLOBAL",1)' in b, "the clean-up block does not latch ED#E1Erased")
     for j in list(hook) + journals:
         need("EraseJournalEntry(%s)" % j in b, "the clean-up block does not erase journal entry %s" % j)
 

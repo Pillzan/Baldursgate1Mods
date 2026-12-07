@@ -97,8 +97,8 @@ END
 
 IF ~Global("ED#E1Say2","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e1_hedge
   SAY @5440 = @5441
-  IF ~~ THEN REPLY @5442 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
-  IF ~~ THEN REPLY @5443 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
+  IF ~~ THEN REPLY @5442 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) SetGlobal("ED#E1Say1","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
+  IF ~~ THEN REPLY @5443 DO ~SetGlobal("ED#E1Say2","GLOBAL",0) SetGlobal("ED#E1Say1","GLOBAL",0) EraseJournalEntry(@5402) EraseJournalEntry(@5426)~ UNSOLVED_JOURNAL @5446 GOTO e1_hedge_end
 END
 
 IF ~~ THEN BEGIN e1_hedge_end

@@ -214,6 +214,10 @@ COPY_EXISTING ~SCRL2Z.ITM~ ~override/ED#E1ORD.ITM~
   WRITE_LONG 0x34 0                // price
   BUT_ONLY
 
+// The BG1 world script (BALDUR.BCS on BG:EE and on EET) erases the quest's
+// journal entries once the quest can no longer go on (bg1/baf/ravine_world.baf).
+EXTEND_TOP ~BALDUR.BCS~ ~ED_Elara/bg1/baf/ravine_world.baf~
+
 // The area scripts of Lion's Way (AR2700) and High Hedge (AR3200) create the
 // fights, as named in the ARE headers (as for Peldvale above).
 ACTION_FOR_EACH ed_rv_area IN ~2700~ ~3200~ BEGIN

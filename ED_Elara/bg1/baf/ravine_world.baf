@@ -1,0 +1,20 @@
+// Prepended to the BG1 world script (BALDUR.BCS, on BG:EE and on EET) by
+// lib/bg1_quest.tpa. It runs whether or not Elara is loaded or in the party.
+//
+// Chapter 7 reached with the Ravine Road's lead never given: Peldvale can no
+// longer be reached (the lead needs CHAPTER below 7), so the quest cannot go
+// on. Its journal entries (the hook and the two steps) are erased, once
+// (ED#E1Erased). No SoD gates: SoD starts in chapter 7 (SOD_fromimport 1).
+IF
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("ED#E1Quest","GLOBAL",0)
+  GlobalGT("ED#E1Step","GLOBAL",0)
+  Global("ED#E1Erased","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Erased","GLOBAL",1)
+    EraseJournalEntry(@5402)
+    EraseJournalEntry(@5426)
+    EraseJournalEntry(@5446)
+    Continue()
+END

@@ -30,7 +30,7 @@ Elara cannot forget the caravan she lost to bandits on the ravine road south of 
 // Journal (replaces the hook entry @5402)
 @5426 = ~The Ravine Road
 
-In Lion's Way we found where the goods of Elara's caravan were hidden, and beside them the seven who died with it, buried in shallow graves. We drove off the scavengers who were picking over the plunder. One of them carried an order signed only with the letter H: the crew is to bring what is left of the goods to High Hedge, south of Lion's Way, and wait there. Elara wants to see who comes.~
+In Lion's Way we found where the goods of Elara's caravan were hidden, and beside them the seven who died with it, buried in shallow graves. We killed the scavengers who were picking over the plunder. One of them carried an order signed only with the letter H: the crew is to bring what is left of the goods to High Hedge, south of Lion's Way, and wait there. Elara wants to see who comes.~
 
 // The scavengers and bandits at the cache (creature names)
 @5430 = ~Scavenger~
@@ -47,7 +47,7 @@ H."~
 // --- Step 3: the meeting place at High Hedge (@5440-@5459) ---
 // Her words once the sergeant and his scouts are dead.
 @5440 = ~(She wipes her blade on the grass and goes through the dead man's belongings, quickly and without distaste.) This one gave the orders here, and he was in no hurry to share them. (She holds up a second paper, newer than the first, and reads it twice.) It is not signed at all, <CHARNAME>. But it says that the goods have gone on to Tazok's camp, in the north, and that the men are to follow as soon as it is quiet.~
-@5441 = ~Tazok's camp. (A long breath.) I hoped the trail would end with a name, and instead it leads me into the very place we have been breaking. If the man who signs with an H is anywhere, he is there.~
+@5441 = ~Tazok's camp. (A long breath.) I hoped the trail would end with a name, and instead it leads me to the place we have been heading for all along. If the man who signs with an H is anywhere, he is there.~
 @5442 = ~Then we follow it to the camp.~
 @5443 = ~Whoever he is, he has been in this longer than we knew.~
 @5444 = ~(She nods, and sheathes her sword at last.) Then let us finish it. I will not sleep easily until I have read that hand in the light.~

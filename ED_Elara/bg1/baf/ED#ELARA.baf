@@ -265,25 +265,6 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
-// Chapter 7 reached with the lead never given: Peldvale can no longer be
-// reached, so the quest cannot go on. Its journal entries (the hook and the
-// two steps) are erased, once (ED#E1Erased).
-IF
-  InParty(Myself)
-  GlobalLT("CHAPTER","GLOBAL",8)
-  Global("SOD_fromimport","GLOBAL",0)
-  Global("CHAPTER","GLOBAL",7)
-  Global("ED#E1Quest","GLOBAL",0)
-  GlobalGT("ED#E1Step","GLOBAL",0)
-  Global("ED#E1Erased","GLOBAL",0)
-THEN
-  RESPONSE #100
-    SetGlobal("ED#E1Erased","GLOBAL",1)
-    EraseJournalEntry(@5402)
-    EraseJournalEntry(@5426)
-    EraseJournalEntry(@5446)
-END
-
 // The caravan quest lead: talk 4 is done, the bandit camp is behind the party, Peldvale can still be reached (not in
 // Chapter 7), and no ordinary talk is ready. Placed above the ordinary talk
 // block.
