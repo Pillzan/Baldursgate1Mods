@@ -4,6 +4,7 @@
 IF
   InParty("ED#ELARA")
   Global("ED#E1Camp","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
 THEN
   RESPONSE #100
     SetGlobal("ED#E1Camp","GLOBAL",1)

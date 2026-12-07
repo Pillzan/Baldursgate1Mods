@@ -13,6 +13,11 @@
 // Its close starts the same way once Corvin Hask has been judged.
 //
 // Talks 1-3 can happen any time, talks 4-6 need CHAPTER 3+, 7-8 CHAPTER 5+.
+//
+// Every block that raises or starts a talk also needs CHAPTER below 8: on EET
+// the party can return to BG1 areas in SoD, SoA and ToB, and BG1 content
+// closes after chapter 7. Without SoD the chapter never passes 7 and the
+// gate changes nothing.
 
 // Start the first timer when she first joins.
 IF
@@ -27,6 +32,7 @@ END
 // Timer expired: mark the next talk as ready, if the chapter allows it.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   OR(3)
     Global("ED#ElaraTalk","GLOBAL",0)
@@ -39,6 +45,7 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",2)
   OR(3)
@@ -52,6 +59,7 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",4)
   OR(2)
@@ -73,6 +81,7 @@ END
 // Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   OR(2)
     Global("ED#E1Hask","GLOBAL",2)
     Global("ED#E1Hask","GLOBAL",3)
@@ -97,6 +106,7 @@ END
 
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   Global("ED#E1Hask","GLOBAL",1)
   Global("ED#E1Close","GLOBAL",0)
   Dead("ED#HASK")
@@ -123,6 +133,7 @@ END
 // block.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   GlobalGT("ED#ElaraTalk","GLOBAL",7)
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalLT("CHAPTER","GLOBAL",7)
@@ -143,6 +154,7 @@ END
 // A talk is ready: start it once it is safe to talk.
 IF
   InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
   OR(8)
     Global("ED#ElaraTalk","GLOBAL",1)
     Global("ED#ElaraTalk","GLOBAL",3)

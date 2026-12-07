@@ -8,7 +8,8 @@
 # only read) and asserts the EET paths: NPC table rows, the creature's script
 # name, voice and BG1 shield, the BG1 "_" dialogues, IMOEN2, the BG1 spawn in
 # the script named by BG2304.ARE, ToB chapter numbers, and that "ED#E2" is
-# never used as a script name. Exit 0 = pass; otherwise prints "check: <reason>"
+# never used as a script name, and that BG1 talks, spawns and interjections stop
+# after chapter 7 (chapter-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>"
 # lines and exits 1. With ED_CHECK_KEEP=DIR the decompiled files are copied to
 # DIR for review.
 #
@@ -27,6 +28,7 @@ FILES_LIST="$REPO_DIR/tools/tests/eet-files.txt"
 
 FAILED=0
 fail() { echo "check: $1"; FAILED=1; }
+. "$REPO_DIR/tools/tests/chapter-gate.sh"
 
 # --- WeiDU.log: ED_Elara component 3, and where EET_end stands ---------------
 LOG="$GAME_DIR/WeiDU.log"
@@ -133,6 +135,12 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1"))' "$OV/BG2304.ARE" 2>/de
 [ -n "$SPAWN_SCRIPT" ] || fail "could not read the area script name of override/BG2304.ARE"
 SPAWN_SCRIPT=$(echo "$SPAWN_SCRIPT" | tr '[:lower:]' '[:upper:]')
 [ -n "$SPAWN_SCRIPT" ] && { [ -f "$OV/$SPAWN_SCRIPT.BCS" ] && copy_up "$OV/$SPAWN_SCRIPT.BCS" || fail "override/$SPAWN_SCRIPT.BCS missing"; }
+# BG2400 (Peldvale) script, for the Corvin Hask spawn block.
+HASK_SCRIPT=$(python3 -I -c '
+import sys; d = open(sys.argv[1], "rb").read()
+print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG2400.ARE" 2>/dev/null)
+[ -n "$HASK_SCRIPT" ] || fail "could not read the area script name of override/BG2400.ARE"
+[ -n "$HASK_SCRIPT" ] && { [ -f "$OV/$HASK_SCRIPT.BCS" ] && copy_up "$OV/$HASK_SCRIPT.BCS" || fail "override/$HASK_SCRIPT.BCS missing"; }
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 for f in "$WORK"/out/*.BCS "$WORK"/out/*.DLG; do
@@ -180,6 +188,9 @@ hasnot "$O/ED#ELARB.d" "IsValidForPartyDialogue(\"Imoen\")" "ED#ELARB.DLG still 
 cat "$O"/ED#ELAR*.d > "$WORK/elar.d"
 has "$WORK/elar.d" "AreaCheck(\"BG2600\")" "ED#ELAR*.DLG have no BG2600 (Candlekeep) check"
 hasnot "$WORK/elar.d" "AreaCheck(\"AR26" "ED#ELAR*.DLG check AR26xx instead of BG26xx"
+
+# --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d"
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"

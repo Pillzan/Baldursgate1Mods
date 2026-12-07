@@ -2,9 +2,11 @@
 // with EXTEND_TOP (or compiled as that script if the area has none), with
 // EVALUATE_BUFFER.
 // The global guard prevents duplicates after save/load, area re-entry,
-// recruitment or death.
+// recruitment or death. She is only spawned in BG1 (chapter below 8), so a
+// later visit to the area on EET does not create her.
 IF
   Global("ED#ElaraSpawned","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
 THEN
   RESPONSE #100
     SetGlobal("ED#ElaraSpawned","GLOBAL",1)

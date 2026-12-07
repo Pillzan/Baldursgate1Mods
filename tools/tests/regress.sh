@@ -2,10 +2,14 @@
 # Regression harness: install ED_Elara into an APFS clone of a game folder and
 # write a manifest of the resulting files, so two source trees can be compared.
 #
-# Usage: tools/tests/regress.sh SRC_GAME REPO_DIR "COMPONENTS" OUT_MANIFEST
+# Usage: tools/tests/regress.sh SRC_GAME REPO_DIR "COMPONENTS" OUT_MANIFEST [CHECK_SCRIPT]
 #
 # SRC_GAME     game folder with chitin.key; it is only read, never written
 # REPO_DIR     repository (or worktree) whose ED_Elara folder is installed
+# CHECK_SCRIPT optional; run as `CHECK_SCRIPT GAME_DIR` against the clone while the
+#              mod is installed (before the clone is deleted), e.g.
+#              tools/tests/bg1-checks.sh. It must only read the game folder; a
+#              non-zero exit fails the run. The manifest is written first.
 # COMPONENTS   e.g. "0" for BG:EE or "1 2" for BG2:EE
 # OUT_MANIFEST receives one "NAME SHA1" line per file: every override/ file
 #              listed in tools/tests/bg1-files.txt and bg2-files.txt (absent
@@ -17,7 +21,9 @@
 # game without Elara. Other installed mods stay. The clone is deleted at the end.
 set -eu
 
-[ $# -eq 4 ] || { echo "Usage: $0 SRC_GAME REPO_DIR \"COMPONENTS\" OUT_MANIFEST" >&2; exit 2; }
+[ $# -eq 4 ] || [ $# -eq 5 ] || { echo "Usage: $0 SRC_GAME REPO_DIR \"COMPONENTS\" OUT_MANIFEST [CHECK_SCRIPT]" >&2; exit 2; }
+CHECK=${5:-}
+[ -z "$CHECK" ] || { [ -x "$CHECK" ] && CHECK=$(cd "$(dirname "$CHECK")" && pwd -P)/$(basename "$CHECK"); } || { echo "CHECK_SCRIPT is not executable: ${5:-}" >&2; exit 2; }
 SRC=$1; REPO=$(cd "$2" && pwd -P); COMPONENTS=$3
 mkdir -p "$(dirname "$4")"
 OUT=$(cd "$(dirname "$4")" && pwd -P)/$(basename "$4")
@@ -70,6 +76,10 @@ NAMES=$( { grep -hv '^#' "$HERE/bg1-files.txt" "$HERE/bg2-files.txt"
   done
   echo "dialog.tlk $(shasum -a 1 lang/en_US/dialog.tlk | cut -d' ' -f1)"
 } >"$OUT"
+
+if [ -n "$CHECK" ]; then
+  "$CHECK" "$G" || { echo "FAIL: check script failed: $CHECK" >&2; exit 1; }
+fi
 
 cd /
 rm -rf "$CLONE"; trap - EXIT INT TERM

@@ -7,10 +7,12 @@
 // Viconia's start point [449.737], and away from the hunter, Raiken's
 // Chapter 3 ambush, the bats, the containers and the rest spawn points.
 
+// Only in BG1 (chapter below 8): the caravan quest closes after chapter 7.
 IF
   Global("ED#E1Quest","GLOBAL",1)
   Global("ED#E1Spawned","GLOBAL",0)
   InParty("ED#ELARA")
+  GlobalLT("CHAPTER","GLOBAL",8)
 THEN
   RESPONSE #100
     SetGlobal("ED#E1Spawned","GLOBAL",1)
