@@ -14,11 +14,16 @@
 //                  on EET) is created, as on BG2:EE.
 //
 // The creature case only moves her (she is in an unloaded SoA area until
-// then); once she stands here, a second block makes her the ToB Elara:
-// override script ED#E225, dialogue ED#E25P, talked-to count 0 (ED#EETTobMoved
-// 2). ED#E225 holds her greeting while ED#EETTobMoved is 1. ED#E25P then picks
-// summoned_known or summoned_stranger by ED#E2Met, as for ED#E2T. The XP floor
-// (2500000, EET's XP_ToB) is in ED#E225 (tob/baf/eet_tob_xp.baf).
+// then); once she stands here, a second block gives her the ToB override
+// script ED#E225 (ED#EETTobMoved 3), and ED#E225 makes her the ToB Elara on
+// herself with the same fix-up as AR0903's (bg2/baf/eet_fixup.baf: scripts,
+// dialogue ED#E25P, talked-to count 0, EA, specifics, bd_joined, ED#DAWN ->
+// ED#DAWN2, ED#E2Spawned 1), setting ED#EETTobMoved 2 last. Dawn's Promise +3
+// comes later from ED#DAWN2 as on BG2:EE (tob/dlg/talks.d). ED#E225 holds her
+// greeting while ED#EETTobMoved is 1 or 3. ED#E25P then picks summoned_known
+// or summoned_stranger by ED#E2Met, as for ED#E2T; a BG1/SoD companion SoA
+// never met gets ED#E2Met 1 here. The XP floor (2500000, EET's XP_ToB) is in
+// ED#E225 (tob/baf/eet_tob_xp.baf).
 //
 // Never while she is in the party (FATESP's reply also needs !InParty and
 // !InMyArea, so she is never summoned from the party or the pocket plane).
@@ -41,17 +46,32 @@ THEN
     MoveGlobal("AR4500","%ed_dv%",[1999.1218])
 END
 
-// Creature case, once she is here: make her the ToB Elara.
+// Creature case: a BG1/SoD companion whom SoA never met (AR0903 never ran, so
+// ED#E2Met is 0) knows the player: ED#E25P greets her as summoned_known.
+IF
+  Global("ED#EETTobMoved","GLOBAL",1)
+  BeenInParty("%ed_dv%")
+  Global("ED#E2Met","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Met","GLOBAL",1)
+    Continue()
+END
+
+// Creature case, once she is here: give her the ToB override script.
+// ED#EETTobMoved 3 at once, so this block fires once; ED#E225 then makes her
+// the ToB Elara on herself and sets ED#EETTobMoved 2 as its last action
+// (bg2/baf/eet_fixup.baf, added by lib/tob.tpa). The DEFAULT slot is cleared
+// first, so SoD's BDPARTY (an Elara SoA never moved) cannot act meanwhile.
 IF
   Global("ED#EETTobMoved","GLOBAL",1)
   AreaCheckObject("AR4500","%ed_dv%")
 THEN
   RESPONSE #100
-    SetGlobal("ED#EETTobMoved","GLOBAL",2)
-    ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
-    ActionOverride("%ed_dv%",SetDialogue("ED#E25P"))
-    ActionOverride("%ed_dv%",SetNumTimesTalkedTo(0))
+    SetGlobal("ED#EETTobMoved","GLOBAL",3)
+    ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
     ActionOverride("%ed_dv%",Face(S))
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
 END
 
 // Stranger case: never created and never in the party.

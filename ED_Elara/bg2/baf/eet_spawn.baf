@@ -17,10 +17,11 @@
 //           she never joined.
 //   case 3  dead: nothing.
 // Then, once she stands in this area (ED#EETMoved 1, AreaCheckObject), one
-// block makes her the SoA Elara (scripts, dialogue, EA, Dawn's Promise) and
+// block gives her the SoA override script ED#E2 (ED#EETMoved 3), and her own
+// script makes her the SoA Elara (scripts, dialogue, EA, Dawn's Promise) and
 // sets ED#E2Reunion 1, so ED#E2 greets the player by the way they parted
 // (ED#EETParting, bg2/dlg/eet_reunion.d) instead of asking "have we met";
-// ED#EETMoved 2. The XP floor (level 9 Paladin, 300000 in EET's XPLEVEL.2DA)
+// ED#EETMoved 2 last (bg2/baf/eet_fixup.baf, on top of ED#E2.BCS). The XP floor (level 9 Paladin, 300000 in EET's XPLEVEL.2DA)
 // is in her own override script, with XPLT(Myself) as EET's own transition
 // code does it (bg2/baf/eet_xp.baf, added to ED#E2.BCS by lib/eet.tpa).
 //
@@ -42,26 +43,20 @@ THEN
     Continue()
 END
 
-// Case 1, once she is here: make her the SoA Elara.
+// Case 1, once she is here: give her the SoA override script. ED#EETMoved 3
+// at once, so this block fires once; her own ED#E2.BCS then makes her the SoA
+// Elara and sets ED#EETMoved 2 as its last action (bg2/baf/eet_fixup.baf). The
+// DEFAULT slot is cleared first, so SoD's BDPARTY cannot act on her meanwhile.
 IF
   Global("ED#EETMoved","GLOBAL",1)
   AreaCheckObject("%ed_bg2_area%","%ed_dv%")
 THEN
   RESPONSE #100
-    SetGlobal("ED#EETMoved","GLOBAL",2)
-    SetGlobal("ED#E2Reunion","GLOBAL",1)
+    SetGlobal("ED#EETMoved","GLOBAL",3)
     ActionOverride("%ed_dv%",LeaveParty())
-    ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
-    ActionOverride("%ed_dv%",ChangeAIScript("",CLASS))
-    ActionOverride("%ed_dv%",ChangeAIScript("",RACE))
-    ActionOverride("%ed_dv%",ChangeAIScript("",GENERAL))
     ActionOverride("%ed_dv%",ChangeAIScript("",DEFAULT))
-    ActionOverride("%ed_dv%",SetDialogue("ED#E2"))
-    ActionOverride("%ed_dv%",SetGlobal("bd_joined","LOCALS",0))
-    ChangeSpecifics("%ed_dv%",NONE)
-    ChangeEnemyAlly("%ed_dv%",NEUTRAL)
-    TakeItemReplace("ED#DAWN2","ED#DAWN","%ed_dv%")
     ActionOverride("%ed_dv%",Face(%ed_bg2_face%))
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E2",OVERRIDE))
     Continue()
 END
 

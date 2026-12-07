@@ -9,7 +9,9 @@
 #    case 2 (never in the party: CreateCreature("ED#E2"), then made global
 #    with MakeGlobalOverride() for ToB), case 3 (dead:
 #    nothing else); then the fix-up block once she is in AR0903 (ED#EETMoved
-#    1 -> 2: scripts, dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1).
+#    1 -> 3: LeaveParty, DEFAULT cleared, override ED#E2), and her own
+#    fix-up in ED#E2.BCS (ED#EETMoved 3 -> 2 as the last action: scripts,
+#    dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1).
 #  - ED#E2.BCS: the XP floor (300000) with XPLT(Myself), once (LOCALS).
 #  - BDCUT61.BCS (the arrest): ED#EETParting 3 while she is in the party,
 #    before any block makes the party leave.
@@ -76,14 +78,15 @@ if t is not None:
     fix = find([M1, 'AreaCheckObject("AR0903","ED#ELARA")'], allb)
     if len(fix) != 1:
         fail(f"AR0903.BCS: want one fix-up block (ED#EETMoved 1, AreaCheckObject(\"AR0903\",\"ED#ELARA\")), found {len(fix)}")
+    # The area block only switches her scripts (ED#EETMoved 3, at once, so it
+    # fires once); her own ED#E2.BCS then does the fix-up and sets 2 last, so
+    # nothing can see ED#EETMoved 2 before her dialogue is ED#E2.
     for trig, acts in fix:
-        for a in ('ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))',
-                  'ActionOverride("ED#ELARA",ChangeAIScript("",CLASS))', 'ActionOverride("ED#ELARA",ChangeAIScript("",RACE))',
-                  'ActionOverride("ED#ELARA",ChangeAIScript("",GENERAL))', 'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))',
-                  'ActionOverride("ED#ELARA",SetDialog', 'ActionOverride("ED#ELARA",LeaveParty())',
-                  'ChangeEnemyAlly("ED#ELARA",NEUTRAL)', 'ChangeSpecifics("ED#ELARA",',
-                  'TakeItemReplace("ED#DAWN2","ED#DAWN","ED#ELARA")', 'SetGlobal("ED#E2Reunion","GLOBAL",1)', M2):
+        for a in ('SetGlobal("ED#EETMoved","GLOBAL",3)', 'ActionOverride("ED#ELARA",LeaveParty())',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("ED#E2",OVERRIDE))'):
             if not has(acts, a): fail(f"AR0903.BCS: the fix-up block lacks {a}")
+        if has(acts, M2): fail("AR0903.BCS: the fix-up block sets ED#EETMoved 2 itself (her own script must, last)")
     if [b for b in allb if any("ED#EETMoved" in x for x in b[0]) and b not in fix]:
         fail("AR0903.BCS: another block reads ED#EETMoved")
     for trig, acts in case2:
@@ -97,9 +100,30 @@ if t is not None:
     if [b for b in allb if any("xplt" in x for x in low(b[0]))]:
         fail("AR0903.BCS: an area-script XPLT is used (the XP floor belongs in ED#E2.BCS, XPLT(Myself))")
 
+# --- Her own fix-up (bg2/baf/eet_fixup.baf), shared by SoA and ToB ----------
+def self_fixup(fname, bl, flag, dlg, extra):
+    """One block, trigger exactly flag 3: the resets on herself, the extra
+    global, and flag 2 as the very last action, no Continue(); it comes
+    before every StartDialog block."""
+    hit = [i for i, b in enumerate(bl) if [x.lower() for x in b[0]] == [f'Global("{flag}","GLOBAL",3)'.lower()]]
+    if len(hit) != 1:
+        fail(f"{fname}: want one fix-up block ({flag} 3), found {len(hit)}"); return
+    acts = bl[hit[0]][1]
+    for a in ('ChangeAIScript("",CLASS)', 'ChangeAIScript("",RACE)', 'ChangeAIScript("",GENERAL)',
+              'ChangeAIScript("",DEFAULT)', f'SetDialogue("{dlg}")', 'SetNumTimesTalkedTo(0)',
+              'SetGlobal("bd_joined","LOCALS",0)', 'ChangeSpecifics(Myself,', 'ChangeEnemyAlly(Myself,NEUTRAL)',
+              'TakeItemReplace("ED#DAWN2","ED#DAWN",Myself)', extra):
+        if not has(acts, a): fail(f"{fname}: the fix-up block ({flag} 3) lacks {a}")
+    if not acts or acts[-1].lower() != f'SetGlobal("{flag}","GLOBAL",2)'.lower():
+        fail(f"{fname}: the fix-up block's last action is not SetGlobal(\"{flag}\",\"GLOBAL\",2)")
+    if "continue()" in low(acts): fail(f"{fname}: the fix-up block continues")
+    talk = [i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])]
+    if talk and talk[0] < hit[0]: fail(f"{fname}: a StartDialog block comes before the fix-up block")
+
 # --- ED#E2.BCS: XP floor in her own script ---------------------------------
 t = read("ED#E2.baf")
 if t is not None:
+    self_fixup("ED#E2.BCS", blocks(t), "ED#EETMoved", "ED#E2", 'SetGlobal("ED#E2Reunion","GLOBAL",1)')
     hit = [b for b in blocks(t) if sorted(low(b[0])) == sorted(low(['Global("ED#EETXPFloor","LOCALS",0)', 'XPLT(Myself,300000)']))
            and has(b[1], "ChangeStat(Myself,XP,300000,SET)") and has(b[1], 'SetGlobal("ED#EETXPFloor","LOCALS",1)')
            and "continue()" in low(b[1])]

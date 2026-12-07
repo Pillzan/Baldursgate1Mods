@@ -66,3 +66,11 @@ EXTEND_TOP ~K#TELBGT.BCS~ ~ED_Elara/bg2/baf/eet_parting.baf~ EVALUATE_BUFFER
 // The XP floor of the SoA move (bg2/baf/eet_xp.baf): in her own override
 // script, which lib/bg2.tpa compiled earlier in this component.
 EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/bg2/baf/eet_xp.baf~
+
+// The fix-up a moved Elara runs on herself in SoA (bg2/baf/eet_fixup.baf):
+// AR0903 sets ED#EETMoved 3 and gives her ED#E2; she sets 2 last. On top, so
+// it runs before her talks and before ToB's switch (tob/baf/e2_switch.baf).
+OUTER_SPRINT ed_fx_flag  ~ED#EETMoved~
+OUTER_SPRINT ed_fx_dlg   ~ED#E2~
+OUTER_SPRINT ed_fx_extra ~SetGlobal("ED#E2Reunion","GLOBAL",1)~
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/bg2/baf/eet_fixup.baf~ EVALUATE_BUFFER

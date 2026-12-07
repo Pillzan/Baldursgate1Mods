@@ -15,9 +15,12 @@
 #    BeenInParty, alive, not in the party: MoveGlobal, ED#EETTobMoved 1), the
 #    stranger case (ED#E2Spawned 0, !BeenInParty: CreateCreature("ED#E2T")),
 #    both guarded by ED#E2Summoned 1 and ED#E2SpawnPlane 0 and setting it to 1;
-#    and the fix-up block once she stands in AR4500 (ED#EETTobMoved 1 -> 2:
-#    ChangeAIScript("ED#E225",OVERRIDE), SetDialogue("ED#E25P"),
-#    SetNumTimesTalkedTo(0)).
+#    the fix-up block once she stands in AR4500 (ED#EETTobMoved 1 -> 3:
+#    DEFAULT cleared, ChangeAIScript("ED#E225",OVERRIDE)), and ED#E2Met 1 for
+#    a BG1/SoD companion (BeenInParty) so ED#E25P greets her as known.
+#  - ED#E225.BCS: her own fix-up (ED#EETTobMoved 3 -> 2 as the last action:
+#    scripts, SetDialogue("ED#E25P"), talked-to 0, EA, specifics, bd_joined,
+#    ED#DAWN -> ED#DAWN2, ED#E2Spawned 1), above the greeting.
 #  - ED#E225.BCS: the ToB XP floor (2500000, as EET's XP_ToB block: InParty,
 #    XPLT(Myself), once per LOCALS), and a hold block for ED#EETTobMoved 1
 #    above the summoned greeting, so she cannot greet with her SoA dialogue
@@ -49,6 +52,22 @@ def blocks(txt):
 def low(xs): return [x.lower() for x in xs]
 def has(xs, s): return any(x.lower().startswith(s.lower()) for x in xs)
 def same(xs, ys): return sorted(low(xs)) == sorted(low(ys))
+
+def self_fixup(fname, bl, flag, dlg, extra):
+    """As in eet-soa-gate.py: one block, trigger exactly flag 3, the resets on
+    herself, the extra global, flag 2 as the very last action, no Continue()."""
+    hit = [i for i, b in enumerate(bl) if [x.lower() for x in b[0]] == [f'Global("{flag}","GLOBAL",3)'.lower()]]
+    if len(hit) != 1:
+        fail(f"{fname}: want one fix-up block ({flag} 3), found {len(hit)}"); return
+    acts = bl[hit[0]][1]
+    for a in ('ChangeAIScript("",CLASS)', 'ChangeAIScript("",RACE)', 'ChangeAIScript("",GENERAL)',
+              'ChangeAIScript("",DEFAULT)', f'SetDialogue("{dlg}")', 'SetNumTimesTalkedTo(0)',
+              'SetGlobal("bd_joined","LOCALS",0)', 'ChangeSpecifics(Myself,', 'ChangeEnemyAlly(Myself,NEUTRAL)',
+              'TakeItemReplace("ED#DAWN2","ED#DAWN",Myself)', extra):
+        if not has(acts, a): fail(f"{fname}: the fix-up block ({flag} 3) lacks {a}")
+    if not acts or acts[-1].lower() != f'SetGlobal("{flag}","GLOBAL",2)'.lower():
+        fail(f"{fname}: the fix-up block's last action is not SetGlobal(\"{flag}\",\"GLOBAL\",2)")
+    if "continue()" in low(acts): fail(f"{fname}: the fix-up block continues")
 
 E = "ED#ELARA"
 SUM0, SUM1 = 'Global("ED#E2Summoned","GLOBAL",0)', 'Global("ED#E2Summoned","GLOBAL",1)'
@@ -107,10 +126,13 @@ if t is not None:
     stranger = [b for b in mine if same(b[0], [SUM1, SP0, 'Global("ED#E2Spawned","GLOBAL",0)',
                                                '!BeenInParty("ED#ELARA")', '!Dead("ED#ELARA")'])]
     fix = [b for b in mine if same(b[0], [M1, 'AreaCheckObject("AR4500","ED#ELARA")'])]
+    met = [b for b in mine if same(b[0], [M1, 'BeenInParty("ED#ELARA")', 'Global("ED#E2Met","GLOBAL",0)'])
+           and has(b[1], 'SetGlobal("ED#E2Met","GLOBAL",1)') and "continue()" in low(b[1])]
+    if len(met) != 1: fail(f"AR4500.BCS: want one block giving a BG1/SoD companion ED#E2Met 1, found {len(met)}")
     if len(creature) != 1: fail(f"AR4500.BCS: want one creature-case block, found {len(creature)}")
     if len(stranger) != 1: fail(f"AR4500.BCS: want one stranger-case block, found {len(stranger)}")
     if len(fix) != 1: fail(f"AR4500.BCS: want one fix-up block (ED#EETTobMoved 1, AreaCheckObject), found {len(fix)}")
-    if len(mine) != 3: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 3")
+    if len(mine) != 4: fail(f"AR4500.BCS: {len(mine)} blocks name ED# resources, want 4")
     for tr, ac in creature:
         for a in ('MoveGlobal("AR4500","ED#ELARA",[1999.1218])', SP1, 'SetGlobal("ED#EETTobMoved","GLOBAL",1)'):
             if not has(ac, a): fail(f"AR4500.BCS: the creature case lacks {a}")
@@ -118,11 +140,14 @@ if t is not None:
     for tr, ac in stranger:
         for a in ('CreateCreature("ED#E2T",[1999.1218],', SP1):
             if not has(ac, a): fail(f"AR4500.BCS: the stranger case lacks {a}")
+    # The area block only switches her scripts (ED#EETTobMoved 3 at once);
+    # ED#E225 does the fix-up on herself and sets 2 last.
     for tr, ac in fix:
-        for a in ('ActionOverride("ED#ELARA",ChangeAIScript("ED#E225",OVERRIDE))',
-                  'ActionOverride("ED#ELARA",SetDialogue("ED#E25P"))',
-                  'ActionOverride("ED#ELARA",SetNumTimesTalkedTo(0))', M2):
+        for a in ('SetGlobal("ED#EETTobMoved","GLOBAL",3)',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("",DEFAULT))',
+                  'ActionOverride("ED#ELARA",ChangeAIScript("ED#E225",OVERRIDE))'):
             if not has(ac, a): fail(f"AR4500.BCS: the fix-up block lacks {a}")
+        if has(ac, M2): fail("AR4500.BCS: the fix-up block sets ED#EETTobMoved 2 itself (her own script must, last)")
     if [b for b in allb if 'CreateCreature("ED#E2T"'.lower() in " ".join(low(b[1])) and b not in stranger]:
         fail("AR4500.BCS: ED#E2T is created outside the stranger case")
 
@@ -135,6 +160,8 @@ if t is not None:
           and "continue()" in low(b[1])]
     if len(xp) != 1:
         fail(f"ED#E225.BCS: want one ToB XP floor block (ED#EETTobXP LOCALS 0, InParty, XPLT(Myself,2500000)), found {len(xp)}")
+    self_fixup("ED#E225.BCS", bl, "ED#EETTobMoved", "ED#E25P", 'SetGlobal("ED#E2Spawned","GLOBAL",1)')
+    fx = [i for i, b in enumerate(bl) if same(b[0], ['Global("ED#EETTobMoved","GLOBAL",3)'])]
     hold = [i for i, b in enumerate(bl) if same(b[0], [M1])]
     greet = [i for i, b in enumerate(bl) if SUM1.lower() in low(b[0]) and has(b[1], "StartDialog")]
     if len(hold) != 1:
@@ -143,6 +170,8 @@ if t is not None:
         fail("ED#E225.BCS: the hold block does not come before the summoned greeting")
     elif "continue()" in low(bl[hold[0]][1]):
         fail("ED#E225.BCS: the hold block continues to the blocks below")
+    if fx and greet and fx[0] > greet[0]:
+        fail("ED#E225.BCS: the fix-up block does not come before the summoned greeting")
 
 # --- ED#E2: the ToB switch at chapter 19 -------------------------------------
 t = read("ED#E2.baf")
