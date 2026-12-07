@@ -80,7 +80,7 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/nu
 }
 S0101=$(area_script BD0101); S7100=$(area_script BD7100); S3000=$(area_script BD3000)
 [ -n "$S0101" ] && [ -n "$S7100" ] && [ -n "$S3000" ] || fail "could not read the area scripts of BD0101 / BD7100 / BD3000"
-for f in ED#ELARP.DLG ED#ELARB.DLG BDCORWIB.DLG BDGLINTB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
+for f in ED#ELARP.DLG ED#ELARB.DLG ED#ELARJ.DLG ED#ELARA.BCS BDCORWIB.DLG BDGLINTB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 # The SoD scenes with her interjections, from override/ or the merged BIFs.
@@ -100,6 +100,7 @@ sod_move_block "$O/$S7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
 sod_talks "$O" ED#ELARJ
+sod_flirt "$O" ED#ELARJ
 
 [ "$FAILED" = 0 ] && echo "sod-checks: all checks passed"
 exit $FAILED

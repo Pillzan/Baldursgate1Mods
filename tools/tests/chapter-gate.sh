@@ -12,12 +12,14 @@
 # gate_blocks FILE.baf TEXT LABEL [GATE]: every IF..END block of FILE that
 # contains TEXT (case-insensitive) must contain GATE (default: the chapter
 # gate); at least one must match.
+# Blocks that mention ED#SoDFlirt are left out: her SoD flirt talk (v0.7.0)
+# starts from chapter 8 on purpose (sod-gate.sh sod_flirt checks it).
 gate_blocks() {
   [ -f "$1" ] || { fail "$3: $1 was not decompiled"; return; }
   gate=${4:-'GlobalLT("CHAPTER","GLOBAL",8)'}
   r=$(/usr/bin/awk -v re="$2" -v gate="$gate" '
     function done_block() {
-      if (inblk && index(tolower(blk), tolower(re)) > 0) { n++; if (index(tolower(blk), tolower(gate)) == 0) bad++ }
+      if (inblk && index(tolower(blk), tolower(re)) > 0 && index(tolower(blk), "ed#sodflirt") == 0) { n++; if (index(tolower(blk), tolower(gate)) == 0) bad++ }
       inblk = 0; blk = ""
     }
     /^IF/ { done_block(); inblk = 1 }
@@ -151,10 +153,12 @@ gate_talk9() {
   python3 -I - "$1" <<'EOT' || fail "talk 9: state, gates, order before the talks, peak condition or ED#ElaraFlirtEnd 1/2 wrong in $(basename "$1")"
 import re, sys
 t = re.sub(r"\s+", " ", open(sys.argv[1], encoding="latin-1").read())
-st = re.findall(r"IF (WEIGHT #-?\d+ (?:/\*.*?\*/ )?)?~([^~]*)~ THEN BEGIN", t)
+st = re.findall(r"IF (?:WEIGHT #(-?\d+) (?:/\*.*?\*/ )?)?~([^~]*)~ THEN BEGIN", t)
 i9 = [i for i, (w, s) in enumerate(st) if re.search(r'(?<!!)Global\("ED#ElaraTalk9","GLOBAL",1\)', s)]
 it = [i for i, (w, s) in enumerate(st) if re.search(r'(?<!!)Global\("ED#ElaraTalk","GLOBAL",\d+\)', s)]
-ok = len(i9) == 1 and it and i9[0] < min(it) and not any(w for w, s in st)
+# Evaluation order: by WEIGHT when the decompiler prints them, else as listed.
+key = lambda i: (int(st[i][0]) if st[i][0] else 0, i)
+ok = len(i9) == 1 and bool(it) and all(key(i9[0]) < key(i) for i in it)
 s9 = st[i9[0]][1] if i9 else ""
 ok = ok and 'GlobalLT("CHAPTER","GLOBAL",8)' in s9 and 'Global("SOD_fromimport","GLOBAL",0)' in s9
 ok = ok and re.search(r'IF ~ ?GlobalGT\("ED#ElaraFlirt","GLOBAL",1\) ?~ THEN', t) is not None

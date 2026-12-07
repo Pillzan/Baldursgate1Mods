@@ -97,6 +97,8 @@ ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BEGIN
 END
 COMPILE ~ED_Elara/bg1/dlg/sod_banters.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_interjections.d~
+// The SoD follow-up to the BG1 flirt track (v0.7.0): a talk in her SoD join file.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_flirt.d~
 
 // -----------------------------------------------------------------------------
 // SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The

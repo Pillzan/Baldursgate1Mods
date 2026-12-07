@@ -21,8 +21,25 @@
 
 APPEND ~ED#ELARP~
 
+// The BG1 flirt track (v0.7.0): with ED#ElaraFlirtEnd 1 (talk 9, the hand in
+// Chapter 7) her reunion opens with one warmer line and then goes on as the
+// plain reunion. It sets ED#SoDFlirt 1, so a rejoined Elara does not also
+// play the in-party talk (bg1/dlg/sod_flirt.d). The lowest WEIGHT, with its
+// own chapter 13 stop; ed_sod_closed (WEIGHT #-12) still comes first.
+IF WEIGHT #-11 ~Global("ED#ElaraKickedOut","GLOBAL",1)
+Global("ED#SoDMet","GLOBAL",0)
+Global("ED#ElaraFlirtEnd","GLOBAL",1)
+Global("ED#SoDFlirt","GLOBAL",0)
+GlobalLT("CHAPTER","GLOBAL",13)
+OR(2)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("SOD_fromimport","GLOBAL",1)~ THEN BEGIN ed_sod_reunion_flirt
+  SAY @5120
+  IF ~~ THEN DO ~SetGlobal("ED#SoDFlirt","GLOBAL",1)~ GOTO ed_sod_reunion
+END
+
 // After the arrest: she cannot follow.
-IF WEIGHT #-10 ~GlobalGT("CHAPTER","GLOBAL",12)~ THEN BEGIN ed_sod_closed
+IF WEIGHT #-12 ~GlobalGT("CHAPTER","GLOBAL",12)~ THEN BEGIN ed_sod_closed
   SAY @720
   IF ~~ THEN DO ~SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
 SetGlobal("ED#SoDMet","GLOBAL",1)

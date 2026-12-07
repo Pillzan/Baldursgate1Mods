@@ -230,6 +230,7 @@ sod_dialogue "$O/ED#ELARP.d"
 # Glint's banter files as the ones the mod puts her banters in (EET core's
 # table has these rows; before EET_end it has CRLF line ends).
 sod_talks "$O" ED#E2J
+sod_flirt "$O" ED#E2J
 for r in CORWIN:BDCORWIB GLINT:BDGLINTB; do
   /usr/bin/awk -v k="${r%%:*}" -v v="${r#*:}" '{ sub(/\r$/, "") } NR > 3 && toupper($1) == k && toupper($2) == v { f = 1 } END { exit !f }' \
     "$OV/BDBANTER.2DA" || fail "BDBANTER.2DA has no row '${r%%:*} ${r#*:}'"

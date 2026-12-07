@@ -42,3 +42,14 @@
 @5065 = ~(She lets go, slowly, and picks up her shield.) Come. Sarevok will not wait on our account, and I find I have a great deal more reason to come home than I did this morning.~
 @5066 = ~(She lets go, gently.) Do not be sorry. You were honest with me, and that is worth more than you know.~
 @5067 = ~A friend who would walk into the dark for me, and whom I would follow into it. (A small, steady smile.) That is not a lesser thing, <CHARNAME>. Come. We have a city to save.~
+
+// --- Siege of Dragonspear ---
+// Reunion (dismissed Elara), before the plain reunion line
+@5120 = ~(Her face lights up before she can stop it.) <CHARNAME>. I kept thinking of what I said to you, before Sarevok. I have not changed my mind. Not one word of it.~
+// The talk on the march (Elara in the party)
+@5121 = ~(Elara falls into step beside you, away from the others.) We said "afterwards", you and I. I did not think afterwards would look so much like another war.~
+@5122 = ~I am not complaining. I only wanted you to know I have not forgotten. Every night on this march, I say the names, and then I say one more prayer. For you.~
+@5123 = ~I haven't forgotten either. We'll get our afterwards, Elara.~
+@5124 = ~Let's get through this first. Then we can talk.~
+@5125 = ~(She brushes your hand with hers, quickly, where no one can see.) Then I will hold you to it, as you held me to the stew.~
+@5126 = ~Of course. One war at a time. (A small smile.) But I will still say the prayer.~

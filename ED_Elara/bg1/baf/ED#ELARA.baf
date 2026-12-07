@@ -146,6 +146,25 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+// SoD (v0.7.0, bg1/dlg/sod_flirt.d): with ED#ElaraFlirtEnd 1 and Elara in the
+// party, one short talk on the march (chapter 8 on, before the arrest in 13;
+// on EET the SoA chapters start at 13). Once (ED#SoDFlirt), and never after
+// the reunion variant in ED#ELARP, which sets the same global.
+IF
+  InParty(Myself)
+  GlobalGT("CHAPTER","GLOBAL",7)
+  GlobalLT("CHAPTER","GLOBAL",13)
+  Global("ED#ElaraFlirtEnd","GLOBAL",1)
+  Global("ED#SoDFlirt","GLOBAL",0)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // The caravan quest close (bg1/dlg/quest.d): Corvin Hask has been judged
 // (ED#E1Hask > 0) and no ordinary talk is ready. Started like the lead below,
 // when

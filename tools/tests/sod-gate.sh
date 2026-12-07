@@ -165,3 +165,35 @@ sod_talks() {
       exit 1' "$1/$f.d" || fail "$f.DLG state $n has no $2 interjection guarded by InParty(\"ED#ELARA\") and IsValidForPartyDialogue(\"ED#ELARA\")"
   done
 }
+
+# sod_flirt DIR JOIN: the SoD follow-up to the BG1 flirt track (v0.7.0,
+# bg1/dlg/sod.d and bg1/dlg/sod_flirt.d). JOIN is her SoD join file (ED#ELARJ,
+# or ED#E2J once EET_end has merged her join files).
+#  - ED#ELARP has a reunion variant (ED#ElaraKickedOut 1, ED#ElaraFlirtEnd 1)
+#    that sets ED#SoDFlirt 1, so a rejoined Elara does not also play the talk;
+#  - JOIN has the in-party talk (ED#ElaraFlirtEnd 1, ED#SoDFlirt 0) and every
+#    reply of it (at least two) sets ED#SoDFlirt 1;
+#  - ED#ELARA.BCS starts it in SoD only: its start block carries
+#    GlobalLT("CHAPTER","GLOBAL",13) and not the BG1 gate.
+sod_flirt() {
+  python3 -I - "$1/ED#ELARP.d" "$1/$2.d" "$1/ED#ELARA.baf" <<'EOT' || fail "SoD flirt: reunion variant, in-party talk or its start block missing or wrong"
+import re, sys
+def norm(p):
+    try: return re.sub(r"\s+", " ", open(p, encoding="latin-1").read())
+    except OSError: sys.exit(1)
+p, j, b = norm(sys.argv[1]), norm(sys.argv[2]), open(sys.argv[3], encoding="latin-1").read()
+def states(t):
+    return re.findall(r"IF (?:WEIGHT #-?\d+ (?:/\*.*?\*/ )?)?~([^~]*)~ THEN BEGIN \S+ (.*?) END", t)
+fe = r'(?<!!)Global\("ED#ElaraFlirtEnd","GLOBAL",1\)'
+ok = any(re.search(fe, t) and re.search(r'(?<!!)Global\("ED#ElaraKickedOut","GLOBAL",1\)', t)
+         and 'SetGlobal("ED#SoDFlirt","GLOBAL",1)' in body for t, body in states(p))
+js = [(t, body) for t, body in states(j) if re.search(fe, t) and re.search(r'(?<!!)Global\("ED#SoDFlirt","GLOBAL",0\)', t)]
+ok = ok and len(js) == 1
+# Its replies sit in a later state (SAY ... = ... splits it): count the
+# replies of the file that set ED#SoDFlirt 1.
+ok = ok and len(re.findall(r'REPLY #\d+ /\*.*?\*/ DO ~[^~]*SetGlobal\("ED#SoDFlirt","GLOBAL",1\)', j)) >= 2
+blocks = [x for x in re.findall(r"^IF\n.*?^END", b, re.M | re.S) if "ED#SoDFlirt" in x and "StartDialog" in x]
+ok = ok and len(blocks) == 1 and 'GlobalLT("CHAPTER","GLOBAL",13)' in blocks[0] and 'GlobalLT("CHAPTER","GLOBAL",8)' not in blocks[0]
+sys.exit(0 if ok else 1)
+EOT
+}
