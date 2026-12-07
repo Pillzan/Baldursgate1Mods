@@ -24,6 +24,10 @@
 //   ED#E2Aldric       0 none, 1 Ser Aldric (ED#ACCT) created, 2 yielded,
 //                     3 dead, 4 fighting
 //   ED#E2Verdict      0 none, 1 verdict talk ready, 2 done
+//   ED#E2Caravan      SoA's caravan track (bg2/baf/ED#E2.baf) carried over:
+//                     1-4 (lead never followed, or the warehouse never
+//                     settled) are closed here (9); 6 is raised to 7, the
+//                     names talk (tob/dlg/caravan_tob.d), which sets 8
 //
 // As in SoA, a counter is only raised while nothing else is ready, romance
 // before friendship, and the talk's replies make it even again and restart
@@ -166,6 +170,64 @@ THEN
 END
 
 // =============================================================================
+// THE CARAVAN QUEST CARRIED OVER FROM SOA (act 2, bg2/dlg/caravan.d)
+// =============================================================================
+
+// The lead was never followed (1 opener ready, 2 waiting, 3 lead ready): the
+// trail went cold when the party left Athkatla. The SoA entry is replaced by
+// a closing one; act 3 takes the "no shield" path.
+IF
+  InParty(Myself)
+  OR(3)
+    Global("ED#E2Caravan","GLOBAL",1)
+    Global("ED#E2Caravan","GLOBAL",2)
+    Global("ED#E2Caravan","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Caravan","GLOBAL",9)
+    EraseJournalEntry(@3290)
+    EraseJournalEntry(@3291)
+    AddJournalEntry(@4600,QUEST_DONE)
+END
+
+// The warehouse was never settled (4, no close): the shield was gone when
+// Elara sent for it. ED#E2Varrel keeps its value for act 3's lead text.
+IF
+  InParty(Myself)
+  Global("ED#E2Caravan","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Caravan","GLOBAL",9)
+    EraseJournalEntry(@3290)
+    EraseJournalEntry(@3291)
+    AddJournalEntry(@4601,QUEST_DONE)
+END
+
+// The names talk left pending (6 -> 7), as any other ToB talk: only while
+// nothing else is ready.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Caravan","GLOBAL",7)
+END
+
+// =============================================================================
 // TALK SCHEDULING
 // =============================================================================
 
@@ -186,6 +248,7 @@ IF
   !Global("ED#E2Tob","GLOBAL",11)
   !Global("ED#E2Tob","GLOBAL",13)
   !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -205,6 +268,7 @@ IF
   !Global("ED#E2Tob","GLOBAL",9)
   !Global("ED#E2Tob","GLOBAL",11)
   !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -225,6 +289,7 @@ IF
   !Global("ED#E2Tob","GLOBAL",9)
   !Global("ED#E2Tob","GLOBAL",11)
   !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -245,6 +310,7 @@ IF
   !Global("ED#E2TobRom","GLOBAL",7)
   !Global("ED#E2TobRom","GLOBAL",9)
   !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -263,6 +329,7 @@ IF
   !Global("ED#E2TobRom","GLOBAL",5)
   !Global("ED#E2TobRom","GLOBAL",7)
   !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -280,6 +347,7 @@ IF
   !Global("ED#E2TobRom","GLOBAL",7)
   !Global("ED#E2TobRom","GLOBAL",9)
   !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -290,8 +358,9 @@ END
 // =============================================================================
 IF
   InParty(Myself)
-  OR(14)
+  OR(15)
     Global("ED#E2Verdict","GLOBAL",1)
+    Global("ED#E2Caravan","GLOBAL",7)
     Global("ED#E2TobRomBye","GLOBAL",1)
     Global("ED#E2Tob","GLOBAL",1)
     Global("ED#E2Tob","GLOBAL",3)

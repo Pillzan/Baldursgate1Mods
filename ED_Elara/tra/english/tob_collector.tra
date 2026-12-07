@@ -1,0 +1,13 @@
+// Strings of act 3 of Elara's caravan quest in ToB, "The Collector"
+// (lib/tob_collector.tpa, tob/dlg/caravan_tob.d, tob/baf/ED#E225.baf).
+// Range @4600-@4899 is reserved for this file.
+
+// --- The SoA quest closed in ToB (ED#E225, ED#E2Caravan 1-4 -> 9) ---
+// The lead was never followed (ED#E2Caravan 1, 2 or 3).
+@4600 = ~What the Wagons Carried
+
+The trail of the man in Amn who paid for the ambush on Elara's caravan went cold when we left Athkatla, before we could follow it. Elara has let it go for now. She still prays for the seven who died on the ravine road.~
+// The warehouse was never settled (ED#E2Caravan 4).
+@4601 = ~What the Wagons Carried
+
+We left Athkatla before the matter of Ammon Varrel's warehouse in the Docks was settled. When Elara later sent word to the city for the Bulwark, the shield was gone from the warehouse, and no one there could say who had taken it.~

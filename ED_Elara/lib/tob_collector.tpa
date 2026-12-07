@@ -1,0 +1,13 @@
+// Elara Dawnshield - act 3 of her caravan quest in Throne of Bhaal, "The
+// Collector". Included at the end of lib/tob.tpa (component 2), after ED#E25J
+// has been created. Text: tra/english/tob_collector.tra (@4600-@4899).
+// Design: docs/superpowers/specs/2026-12-07-tob-collector-design.md.
+//
+// SoA's caravan track (ED#E2Caravan, act 2) carried into ToB:
+//   1, 2, 3, 4  closed in ToB (9) by ED#E225 (tob/baf/ED#E225.baf), with the
+//               SoA journal entry erased and a closing entry added
+//   6           raised to 7 by ED#E225 on ED#E2TobTimer
+//   7           the names talk, appended to ED#E25J here (sets 8)
+
+// The names talk left pending in SoA (ED#E2Caravan 7).
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/caravan_tob.d~

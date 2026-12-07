@@ -509,5 +509,53 @@ ok = ok and any(u(fx + (i + k) * 0x30, '<H') == 177 and d[fx + (i + k) * 0x30 + 
 sys.exit(0 if ok else 1)
 PY
 
+# --- Caravan quest carried into ToB (v0.5.0, Task 1) ---------------------------
+# An unfinished SoA caravan track is closed in ToB: 1, 2 (and 3, the unplayed
+# lead) and 4 become 9 with the SoA journal entry erased and a closing entry
+# added; the trail-lost entry and the shield-gone entry are different strings.
+for v in 1 2 3 4; do
+  block_has_all "$T/ED#E225.baf" "ED#E225: ED#E2Caravan $v is not closed in ToB (9, SoA journal erased, closing entry added)" \
+    "Global(\"ED#E2Caravan\",\"GLOBAL\",$v)" 'InParty(Myself)' 'SetGlobal("ED#E2Caravan","GLOBAL",9)' \
+    'EraseJournalEntry(' 'AddJournalEntry(' 'QUEST_DONE'
+done
+/usr/bin/awk '
+  /^IF/ { c2 = c4 = 0; j = "" }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "Global(\"ED#E2Caravan\",\"GLOBAL\",2)") c2 = 1
+    if (t == "Global(\"ED#E2Caravan\",\"GLOBAL\",4)") c4 = 1
+    if (match(t, /^AddJournalEntry\([0-9]+/)) j = substr(t, RSTART, RLENGTH) }
+  /^END/ { if (c2 && j != "") a = j; if (c4 && j != "") b = j }
+  END { exit !(a != "" && b != "" && a != b) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the ToB closing entries for ED#E2Caravan 1/2 and 4 are not two different strings"; FAILED=1; }
+for s in 'The trail of the man in Amn' 'the shield was gone from the warehouse'; do
+  /usr/bin/grep -q "$s" "$GAME_DIR/lang/en_US/dialog.tlk" ||
+    { echo "check: dialog.tlk lacks the ToB caravan closing entry \"$s\""; FAILED=1; }
+done
+# The names talk left pending (6 or 7) plays in ToB: 6 -> 7 on the ToB timer
+# only while nothing else is ready, 7 is in the start block, and every ToB
+# raise block waits while it is ready.
+TOB_EXCL=""
+for v in 1 3 5 7 9 11 13; do TOB_EXCL="$TOB_EXCL !Global(\"ED#E2Tob\",\"GLOBAL\",$v)"; done
+for v in 1 3 5 7 9; do TOB_EXCL="$TOB_EXCL !Global(\"ED#E2TobRom\",\"GLOBAL\",$v)"; done
+# shellcheck disable=SC2086
+block_has_all "$T/ED#E225.baf" "ED#E225: no raise block 6 -> 7 for the names talk on ED#E2TobTimer that waits for every ready ToB talk" \
+  'Global("ED#E2Caravan","GLOBAL",6)' 'InParty(Myself)' 'RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")' \
+  'SetGlobal("ED#E2Caravan","GLOBAL",7)' '!Global("ED#E2Verdict","GLOBAL",1)' $TOB_EXCL
+block_has_all "$T/ED#E225.baf" "ED#E225: the start block does not start the names talk (ED#E2Caravan 7, OR(15))" \
+  'Global("ED#E2Caravan","GLOBAL",7)' 'OR(15)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' 'StartDialogNoSet(Player1)'
+/usr/bin/awk '
+  /^IF/ { raise = 0; c7 = 0 }
+  index($0, "IncrementGlobal(\"ED#E2Tob\",\"GLOBAL\",1)") || index($0, "IncrementGlobal(\"ED#E2TobRom\",\"GLOBAL\",1)") { raise = 1 }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "!Global(\"ED#E2Caravan\",\"GLOBAL\",7)") c7 = 1 }
+  /^END/ { if (raise) { seen++; if (!c7) bad = 1 } }
+  END { exit (bad || seen < 6) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: a ToB friendship or romance raise block does not wait for the ready names talk (ED#E2Caravan 7)"; FAILED=1; }
+c=$(/usr/bin/grep -c '^IF ~ *Global("ED#E2Caravan","GLOBAL",7)' "$T/ED#E25J.d")
+[ "$c" = 1 ] || { echo "check: ED#E25J has $c entry states for ED#E2Caravan 7 (want 1)"; FAILED=1; }
+trans_check "$T/ED#E25J.d" "ED#E25J: a names talk reply does not end the track (8) and restart ED#E2TobTimer" \
+  "" 'SetGlobal("ED#E2Caravan","GLOBAL",8)' 'RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",'
+hasnot "$T/ED#E25J.d" 'ED#E2TalkTimer' "ED#E25J: restarts the SoA timer ED#E2TalkTimer"
+
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

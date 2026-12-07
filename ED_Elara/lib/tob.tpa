@@ -155,3 +155,8 @@ COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP3.2DA~
   REPLACE ~ED_TEXT~ @4012
 COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP4.2DA~
   REPLACE ~ED_TEXT~ @4013
+
+// -----------------------------------------------------------------------------
+// The caravan quest, act 3 ("The Collector"), and the SoA acts carried into ToB.
+// -----------------------------------------------------------------------------
+INCLUDE ~ED_Elara/lib/tob_collector.tpa~
