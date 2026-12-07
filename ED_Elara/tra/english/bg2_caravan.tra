@@ -1,0 +1,66 @@
+// What the Wagons Carried, act 2 of Elara's caravan quest (SoA). @3200-@3499.
+// Her talks (ED#E2J, bg2/dlg/caravan.d): @3200-@3399.
+
+// --- Opener (ED#E2Caravan 1, @3200-@3229) ---
+@3200 = ~(Elara has been turning something over in her mind all morning. At last she falls into step beside you.) <CHARNAME>, now that the hearing is behind us, there is an old debt I can no longer put off. It concerns the caravan.~
+// The ravine retold, for a player who has not heard friendship talk 5.
+@3201 = ~You may not know all of it. Years ago I guarded a caravan out of Elturel. Bandits caught us in a ravine on the coast road, a place I had judged too narrow for horses. Seven people died. A spice merchant, Oren Talvesk, and his two sons were among them. The younger boy was eleven.~
+@3202 = ~I say their names every night after my prayers. For a long time I thought that was all I could do for them.~
+
+// Reunion 1: she asks how it ended with Hask.
+@3203 = ~On the Sword Coast I learned the name of the man who led that ambush: Corvin Hask, one of Tazok's lieutenants. Tell me how it ended with him, as you remember it. I would hear it in your words.~
+@3204 = ~We killed him, in Peldvale.~
+@3205 = ~We handed him to the Flaming Fist.~
+@3206 = ~We let him go.~
+@3207 = ~We never went after him.~
+@3208 = ~Yes. He drew his sword like a man who had waited a long time for permission. (She nods slowly.) I still do not know if that was justice or only an ending. But before he died, he told us the one thing that mattered.~
+@3209 = ~Yes. He walked to the Fist on his own feet, and the names of the seven were read aloud in a court in Baldur's Gate. That much was done right. And before we took him, he told us the one thing that mattered.~
+@3210 = ~Yes. You let him go, and I let you. (A small, tired smile.) I argued, and then I accepted it, and I have not quite stopped arguing with myself since. But before he walked away, he told us the one thing that mattered.~
+@3211 = ~No. We did not, and I do not hold it against you. There was Sarevok, and the Iron Throne, and a hundred things that would not wait. (She takes a folded letter from her pack.) But the Flaming Fist caught him after we had moved on. This came to the hall from the temple in Elturel: a copy of his confession, made before they hanged him.~
+// Common: what Hask confessed (Reunion 1).
+@3212 = ~He swore the ambush was no chance raid. A man came to Tazok with Amnian gold and paid for that caravan, that one and only that one. Soft hands, an Athkatla voice, rings on every finger. (She looks out over the rooftops of the city.) A man in Amn, <CHARNAME>. And here we are, in Amn.~
+// Common ending of the opener.
+@3213 = ~I am not asking for blood. I had my fill of that in the ravine. But someone bought seven lives like a bolt of cloth, and he has never answered for it. I mean to find out who he is. I will start with the Council's toll records: every crate that comes into this city leaves a trace there. When I know more, I will tell you.~
+
+// Reunion 0: she found Hask alone.
+@3214 = ~After Tazok's camp fell and the bandits on the Sword Coast scattered, I went looking for the man who had led that ambush: Corvin Hask, one of Tazok's lieutenants. It took me most of a winter. I found him in a woodcutter's hut in Peldvale, alone, too tired to run any more.~
+@3215 = ~I did not kill him. I bound his hands and walked him to the Flaming Fist. But on the road he talked. He swore the ambush was no chance raid: a man came to Tazok with Amnian gold and paid for that caravan, that one and only that one. Soft hands, an Athkatla voice, rings on every finger.~
+@3216 = ~And now you are in Amn.~
+@3217 = ~What do you mean to do, Elara? Take revenge?~
+@3218 = ~That was a long time ago. Let it rest.~
+@3219 = ~And now I am in Amn. (She almost smiles.) I did not come south for this. But Torm has a way of putting the road under your feet.~
+@3220 = ~No. Not revenge. I want him found, and I want him to answer for it, before a judge and not in the dark.~
+@3221 = ~I tried. For years I told myself it was done when Hask was taken. (She shakes her head.) It is not done while the man who paid for it sits in a counting house, counting what he made.~
+
+// --- Lead (ED#E2Caravan 3, @3230-@3259) ---
+@3230 = ~(Elara's fingers are stained with ink, and there is dust in her hair.) <CHARNAME>, I have him. Three evenings in the Council's toll house and a clerk who would rather have been anywhere else, but I have him.~
+@3231 = ~Two months after the ravine, Oren Talvesk's spices came in through the river gate. His own crates, with his mark burned into the lids. The toll was paid under the seal of Ammon Varrel, a merchant of this city.~
+@3232 = ~There is something else, something I have told no one. The caravan carried a reliquary in the name of Torm's temple in Elturel: the Bulwark, the shield of the temple's first knight. It was in my keeping. It is not in the toll records. Nothing that holy goes through a toll house. A man sells it quietly, to a collector, or he keeps it.~
+@3233 = ~Varrel keeps a warehouse in the Docks. If the shield is anywhere, it is there, and so is he.~
+@3234 = ~Then we go to the Docks.~
+@3235 = ~And when we find him?~
+@3236 = ~Are you certain it is him?~
+@3237 = ~When you are ready, and not before. (She folds the copied page and puts it away carefully.) I have waited years. I can wait for you.~
+@3238 = ~Then he answers for it. To the Council's guard, if he will go. I will not be the one who settles it with a sword unless he leaves me no choice. And the shield is returned to Torm's keeping.~
+@3239 = ~I am certain whose seal paid the toll. I am not yet certain what he will say. (She meets your eyes.) That is why I want to see him, and not only his name in a ledger. A judge would ask as much.~
+
+// --- Last talk: the seven names (ED#E2Caravan 7, @3260-@3289) ---
+@3260 = ~(Elara slows until the two of you have fallen a little behind the others.) <CHARNAME>, will you listen to something? It will not take long. I want to say the names aloud, once, to someone who knows what they mean.~
+@3261 = ~Of course. I'm listening.~
+@3262 = ~Are you sure you want to?~
+@3263 = ~Oren Talvesk, who sold pepper and saffron and cheated no one. Daven Talvesk, his elder son. Pell Talvesk, who was eleven. Maera Dunholt, who drove the lead wagon. Garrow Fenn and Tamsin Reed, who held the rear with me. And Brother Hollis of Torm, who carried the shield and would not let go of it.~
+@3264 = ~(She is quiet for a long moment.) For years I said them as a penance, as if saying them could make me pay. Now they are only names again: people I knew, and lost. It still hurts. I think it should.~
+@3265 = ~They would be glad someone remembers them.~
+@3266 = ~You did right by them, Elara.~
+@3267 = ~Will you keep saying them?~
+@3268 = ~I hope so. I will keep remembering them, <CHARNAME>. It is not a debt any more. It is only love, and that I can carry.~
+@3269 = ~We did, you and I. (She lets out a long breath.) The man who paid for that ravine had to face what he did, and the shield is back in Torm's keeping. That was all I ever wanted.~
+@3270 = ~Every night, after my prayers. Not because I owe it. Because they were people, and someone ought to.~
+
+// --- Journal (@3290-@3299) ---
+@3290 = ~What the Wagons Carried
+
+Elara told me that the ambush on her caravan, years ago on the coast road out of Elturel, was no chance raid. A man in Amn paid for it: soft hands, an Athkatla voice, rings on every finger. She means to find him and see him answer for it, and will start with the Council of Six's toll records.~
+@3291 = ~What the Wagons Carried
+
+Elara found a name in the Council of Six's toll records: Ammon Varrel, a merchant of Athkatla, paid the toll on the dead merchant's spices two months after the ambush. The caravan also carried the Bulwark, a reliquary shield of Torm's temple in Elturel, which never appeared in the records. Varrel keeps a warehouse in the Docks.~

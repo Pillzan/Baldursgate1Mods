@@ -4,7 +4,7 @@
 // Out of the party it does nothing. In the party, party AI (DPLAYER2, default
 // script slot) drives her and this script schedules her talks with the player.
 // It also runs the order's hearing (bg2/dlg/quest.d). One real-time timer
-// serves all three talk tracks:
+// serves all four talk tracks:
 //
 //   ED#E2TalkTimer         real-time delay between talks (%ed_bg2_talk_delay% s)
 //   ED#E2TalkTimerStarted  1 once the first timer has been started
@@ -23,6 +23,13 @@
 //   ED#E2After             hearing aftermath talks (bg2/dlg/quest.d):
 //                          even = waiting, odd = ready (1,3,5), 6 = done
 //   ED#E2Quest             0 none, 1 summoned, 2 hearing won, 3 lost (fallen)
+//   ED#E2Caravan           caravan quest, act 2 (bg2/dlg/caravan.d): 0 none,
+//                          1 opener ready, 2 opener heard, 3 lead ready,
+//                          4 lead heard (warehouse encounter armed),
+//                          6 encounter done, 7 last talk ready, 8 done
+//   ED#E2Hask              set by the opener: what became of Corvin Hask
+//                          (1 killed, 2 Flaming Fist, 3 spared, 4 she found
+//                          him alone, 5 the Fist caught him later)
 //   ED#E2Hearing           1 once Ser Aldric (ED#ACCU) has been created
 //   ED#E2PageSent          1 while a page (ED#MSGR) is out; reset once he has
 //                          not been in Elara's area for ED#E2PageTimer
@@ -31,8 +38,9 @@
 //                          3 = before the summons; 2 = her line said
 //
 // When the timer expires, the aftermath counter is raised first (after the
-// hearing), then the romance counter if the romance is active and its next
-// talk's gate is open, otherwise the friendship counter. A counter is only
+// hearing), then the caravan counter (after the aftermath, in Athkatla), then
+// the romance counter if the romance is active and its next talk's gate is
+// open, otherwise the friendship counter. A counter is only
 // raised while no talk of any track is ready, so at most one talk is ever
 // waiting. The talk's replies make the counter even again and
 // restart the timer; the timer keeps running while she is out of the party,
@@ -40,7 +48,10 @@
 //
 // Blocks run top to bottom and the first true one wins, so the romance blocks
 // sit above the friendship ones: when both could be raised, romance wins, and
-// the odd ED#E2Rom it leaves behind stops the friendship blocks.
+// the odd ED#E2Rom it leaves behind stops the friendship blocks. The caravan
+// blocks sit above the romance ones in the same way. A raised ED#E2Rom 27
+// (talk 14) waits for a rest and blocks the caravan track meanwhile, as it
+// blocks the others.
 
 // =============================================================================
 // TALK 14 (her bedroll) starts only when the party has rested. The timer below
@@ -254,7 +265,7 @@ END
 // AFTERMATH TIMER: after the hearing (ED#E2Quest 2 or 3) its three talks come
 // before any romance or friendship talk. The hearing's last line sets the
 // timer to %ed_bg2_quest_delay% seconds for the first one. Blocked while a
-// friendship or romance talk is ready.
+// friendship, romance or caravan talk is ready.
 // =============================================================================
 IF
   InParty(Myself)
@@ -292,16 +303,121 @@ IF
   !Global("ED#E2Rom","GLOBAL",31)
   !Global("ED#E2Rom","GLOBAL",33)
   !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2After","GLOBAL",1)
 END
 
 // =============================================================================
+// CARAVAN TIMER (bg2/dlg/caravan.d), below the aftermath blocks and above the
+// romance ones: act 2 of her caravan quest, "What the Wagons Carried".
+// ED#E2Caravan: 0 none, 1 opener ready, 2 opener heard, 3 lead ready, 4 lead
+// heard (the warehouse encounter is armed), 6 encounter done, 7 last talk
+// ready, 8 done. Only while no friendship, romance (talk 14 included) or
+// aftermath talk is ready; while a caravan talk is ready (1, 3, 7) the other
+// tracks wait in turn.
+// =============================================================================
+
+// Opener (0 -> 1) once the hearing and its aftermath are over, and the lead
+// (2 -> 3): only while Athkatla is open (Chapter 2, 3 or 6). Left in Brynnlaw,
+// Spellhold or the Underdark (Chapter 4-5), the track pauses until Chapter 6.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  GlobalGT("ED#E2Quest","GLOBAL",1)
+  Global("ED#E2After","GLOBAL",6)
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",2)
+  OR(3)
+    Global("Chapter","GLOBAL",2)
+    Global("Chapter","GLOBAL",3)
+    Global("Chapter","GLOBAL",6)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
+END
+
+// The last talk (6 -> 7), after the warehouse encounter: any time.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
+END
+
+// =============================================================================
 // ROMANCE TIMER (bg2/dlg/romance.d), above the friendship blocks. Only while
-// the romance is active and no friendship or aftermath talk is ready. Anything
-// that makes an odd ED#E2Rom even without a talk reply (the drop block above)
-// also restarts ED#E2TalkTimer.
+// the romance is active and no friendship, aftermath or caravan talk is
+// ready. Anything that makes an odd ED#E2Rom even without a talk reply (the
+// drop block above) also restarts ED#E2TalkTimer.
 // =============================================================================
 
 // Talks 1-13: any time.
@@ -336,6 +452,9 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -372,6 +491,9 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -393,7 +515,8 @@ END
 // =============================================================================
 // FRIENDSHIP TIMER. Runs when the romance blocks above did not fire: no
 // romance, or its next gate is closed. Blocked while a romance talk (odd
-// ED#E2Rom) or an aftermath talk (odd ED#E2After) is ready. Raising the
+// ED#E2Rom), an aftermath talk (odd ED#E2After) or a caravan talk (odd
+// ED#E2Caravan) is ready. Raising the
 // counter also releases a held-back invitation (ED#E2RomWait, see above).
 // =============================================================================
 
@@ -428,6 +551,9 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -466,6 +592,9 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -581,6 +710,22 @@ IF
     Global("ED#E2After","GLOBAL",1)
     Global("ED#E2After","GLOBAL",3)
     Global("ED#E2After","GLOBAL",5)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A caravan talk is ready.
+IF
+  InParty(Myself)
+  OR(3)
+    Global("ED#E2Caravan","GLOBAL",1)
+    Global("ED#E2Caravan","GLOBAL",3)
+    Global("ED#E2Caravan","GLOBAL",7)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

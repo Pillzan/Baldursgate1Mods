@@ -57,6 +57,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg2_romance.tra~
   ~ED_Elara/tra/english/bg2_banters.tra~
   ~ED_Elara/tra/english/bg2_interjections.tra~
+  ~ED_Elara/tra/english/bg2_caravan.tra~
   ~ED_Elara/tra/english/tob_elara.tra~
   ~ED_Elara/tra/english/tob_talks.tra~
   ~ED_Elara/tra/english/tob_aldric.tra~
@@ -93,6 +94,7 @@ INCLUDE ~ED_Elara/lib/shared.tpa~
 LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#E2~ END
 
 INCLUDE ~ED_Elara/lib/bg2.tpa~
+INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
 
 // -----------------------------------------------------------------------------
 BEGIN @32

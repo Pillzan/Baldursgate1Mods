@@ -1,0 +1,9 @@
+// What the Wagons Carried, act 2 of Elara's caravan quest (SoA component).
+// Included at the end of component 1, after lib/bg2.tpa (which creates
+// ED#E2J and compiles the override script ED#E2.BCS that schedules the
+// caravan track).
+//
+//   bg2/dlg/caravan.d   her caravan talks (opener, lead, the seven names),
+//                       appended to ED#E2J. Text: bg2_caravan.tra.
+
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/caravan.d~

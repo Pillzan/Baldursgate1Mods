@@ -250,6 +250,73 @@ done
 trans_check "$J" "ED#E2J: interjection 7's follow-up lines do not check IsValidForPartyDialogue" \
   "Arise, Sir Anomen" 'Global("ED#E2Quest","GLOBAL",3)' 'IsValidForPartyDialogue("ED#E2")' 'GOTO '
 
+# --- Caravan quest, act 2 (v0.4.0) --------------------------------------------
+# Track order: the caravan raise block sits below the aftermath raise block and
+# above the first romance raise block (blocks run top to bottom, first wins).
+/usr/bin/awk '/^IF/ { n++ }
+  index($0, "IncrementGlobal(\"ED#E2After\",\"GLOBAL\",1)") && !a { a = n }
+  index($0, "IncrementGlobal(\"ED#E2Caravan\",\"GLOBAL\",1)") && !c { c = n }
+  index($0, "IncrementGlobal(\"ED#E2Rom\",\"GLOBAL\",1)") && !r { r = n }
+  END { exit !(a && c && r && a < c && c < r) }' "$E2" ||
+  { echo "check: ED#E2.BCS: no caravan raise block between the aftermath and the first romance raise block"; FAILED=1; }
+# 0 -> 1 needs the hearing over and Athkatla open (Chapter 2, 3 or 6); 2 -> 3
+# needs Athkatla open; 6 -> 7 has no gate.
+block_has_all "$E2" "ED#E2.BCS: the caravan opener is not gated on the hearing and on Chapter 2/3/6" \
+  'Global("ED#E2Caravan","GLOBAL",0)' 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' 'RealGlobalTimerExpired("ED#E2TalkTimer"' \
+  'GlobalGT("ED#E2Quest","GLOBAL",1)' 'Global("ED#E2After","GLOBAL",6)' 'OR(3)' \
+  'Global("Chapter","GLOBAL",2)' 'Global("Chapter","GLOBAL",3)' 'Global("Chapter","GLOBAL",6)'
+block_has_all "$E2" "ED#E2.BCS: the caravan lead is not raised in Chapter 2/3/6" \
+  'Global("ED#E2Caravan","GLOBAL",2)' 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' 'RealGlobalTimerExpired("ED#E2TalkTimer"' \
+  'Global("Chapter","GLOBAL",2)' 'Global("Chapter","GLOBAL",3)' 'Global("Chapter","GLOBAL",6)'
+block_has_all "$E2" "ED#E2.BCS: the last caravan talk (6 -> 7) is never raised" \
+  'Global("ED#E2Caravan","GLOBAL",6)' 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' 'RealGlobalTimerExpired("ED#E2TalkTimer"'
+# One talk ready at a time: every raise block of the other tracks waits while a
+# caravan talk is ready, and every caravan raise block waits while a talk of
+# another track is ready (talk 14, ED#E2Rom 27, included).
+/usr/bin/awk '
+  /^IF/ { raise = 0; c1 = c3 = c7 = 0 }
+  index($0, "IncrementGlobal(\"ED#E2After\",\"GLOBAL\",1)") || index($0, "IncrementGlobal(\"ED#E2Rom\",\"GLOBAL\",1)") ||
+    index($0, "IncrementGlobal(\"ED#E2Friend\",\"GLOBAL\",1)") { raise = 1 }
+  { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
+    if (t == "!Global(\"ED#E2Caravan\",\"GLOBAL\",1)") c1 = 1
+    if (t == "!Global(\"ED#E2Caravan\",\"GLOBAL\",3)") c3 = 1
+    if (t == "!Global(\"ED#E2Caravan\",\"GLOBAL\",7)") c7 = 1 }
+  /^END/ { if (raise) { seen++; if (!(c1 && c3 && c7)) bad = 1 } }
+  END { exit (bad || seen < 5) }' "$E2" ||
+  { echo "check: ED#E2.BCS: an aftermath, romance or friendship raise block does not wait for a ready caravan talk (1/3/7)"; FAILED=1; }
+CARAVAN_EXCL=""
+for v in 1 3 5 7 9 11 13 15 17 19; do CARAVAN_EXCL="$CARAVAN_EXCL !Global(\"ED#E2Friend\",\"GLOBAL\",$v)"; done
+for v in 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33 35; do CARAVAN_EXCL="$CARAVAN_EXCL !Global(\"ED#E2Rom\",\"GLOBAL\",$v)"; done
+for v in 1 3 5; do CARAVAN_EXCL="$CARAVAN_EXCL !Global(\"ED#E2After\",\"GLOBAL\",$v)"; done
+for v in 0 2 6; do
+  # shellcheck disable=SC2086
+  block_has_all "$E2" "ED#E2.BCS: the caravan raise block for $v does not wait for every ready friendship, romance and aftermath talk" \
+    "Global(\"ED#E2Caravan\",\"GLOBAL\",$v)" 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' $CARAVAN_EXCL
+done
+block_has_all "$E2" "ED#E2.BCS: no start block for a ready caravan talk (1/3/7)" \
+  'Global("ED#E2Caravan","GLOBAL",1)' 'Global("ED#E2Caravan","GLOBAL",3)' 'Global("ED#E2Caravan","GLOBAL",7)' \
+  'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
+# The talks: one entry state per ready value.
+for v in 1 3 7; do
+  c=$(/usr/bin/grep -c "^IF ~ *Global(\"ED#E2Caravan\",\"GLOBAL\",$v)" "$J")
+  [ "$c" = 1 ] || { echo "check: ED#E2J has $c entry states for ED#E2Caravan $v (want 1)"; FAILED=1; }
+done
+# Opener: the Hask outcome (Reunion 1: 1, 2, 3, 5; Reunion 0: 4), and every
+# reply closes the talk, restarts the timer and opens the journal entry.
+for v in 1 2 3 4 5; do
+  has "$J" "SetGlobal(\"ED#E2Hask\",\"GLOBAL\",$v)" "ED#E2J: no opener reply sets ED#E2Hask $v"
+done
+trans_check "$J" "ED#E2J: an opener reply does not restart the timer and open the journal" \
+  "" 'SetGlobal("ED#E2Caravan","GLOBAL",2)' 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",' 'UNSOLVED_JOURNAL' 'SetGlobal("ED#E2Hask","GLOBAL",'
+trans_check "$J" "ED#E2J: a reply asking about Hask does not need ED#E2Reunion 1" \
+  "" 'SetGlobal("ED#E2Hask","GLOBAL",5)' 'Global("ED#E2Reunion","GLOBAL",1)'
+trans_check "$J" "ED#E2J: a lead reply does not restart the timer and update the journal" \
+  "" 'SetGlobal("ED#E2Caravan","GLOBAL",4)' 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",' 'UNSOLVED_JOURNAL'
+trans_check "$J" "ED#E2J: a reply of the last caravan talk does not restart the timer" \
+  "" 'SetGlobal("ED#E2Caravan","GLOBAL",8)' 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",'
+# The retold ravine for players who have not heard friendship talk 5.
+has "$J" 'GlobalLT("ED#E2Friend","GLOBAL",10)' "ED#E2J: the opener never retells the ravine (ED#E2Friend < 10)"
+
 # Her CRE has no default script. DPLAYER2 there would start the leave-party
 # dialogue (ED#E2P) as soon as she is created, before she ever joined.
 python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_script= >/dev/null ||
