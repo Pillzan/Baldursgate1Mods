@@ -321,7 +321,7 @@ has "$J" 'GlobalLT("ED#E2Friend","GLOBAL",10)' "ED#E2J: the opener never retells
 # Decompiled like the files above. A missing file fails its own assertions
 # (an empty stand-in is used) instead of stopping the run.
 mkdir "$WORK/car"
-for f in ED#VARR.DLG ED#VARR.BCS ED#VARRM.BCS AR0318.BCS; do
+for f in ED#VARR.DLG ED#VARR.BCS ED#VARRM.BCS AR0318.BCS AR0300.BCS; do
   if cp "$GAME_DIR/override/$f" "$WORK/car/" 2>/dev/null; then :; else
     echo "check: override/$f missing"; FAILED=1
   fi
@@ -329,9 +329,9 @@ done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
   $(cd "$WORK/car" && for f in *; do printf 'car/%s ' "$f"; done) --out car >/dev/null 2>&1 </dev/null)
 V="$WORK/car/ED#VARR.d"; VB="$WORK/car/ED#VARR.baf"; VM="$WORK/car/ED#VARRM.baf"
-WH="$WORK/car/AR0318.baf"
-for f in "$V" "$VB" "$VM" "$WH"; do [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; FAILED=1; : > "$f"; }; done
-[ -z "${ED_CHECK_KEEP:-}" ] || cp "$V" "$VB" "$VM" "$WH" "$ED_CHECK_KEEP"/ 2>/dev/null
+WH="$WORK/car/AR0318.baf"; DK="$WORK/car/AR0300.baf"
+for f in "$V" "$VB" "$VM" "$WH" "$DK"; do [ -s "$f" ] || { echo "check: could not decompile $(basename "$f")"; FAILED=1; : > "$f"; }; done
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$V" "$VB" "$VM" "$WH" "$DK" "$ED_CHECK_KEEP"/ 2>/dev/null
 # The choice: three player replies set ED#E2Varrel 1 (kill), 2 (the Council's
 # guard) and 3 (spared for the shield).
 for v in 1 2 3; do
@@ -353,6 +353,12 @@ hasnot "$V" 'GiveItemCreate(' "ED#VARR: his dialogue gives an item (the shield c
 block_has_all "$WH" "AR0318.BCS: no one-time spawn of Varrel on ED#E2Caravan 4 with Elara in the party" \
   'Global("ED#E2CarSpawned","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' 'InParty("ED#E2")' \
   'SetGlobal("ED#E2CarSpawned","GLOBAL",1)' 'CreateCreature("ED#VARR",' 'CreateCreature("ED#VARRM",' 'CreateCreature("ED#VARRW",'
+# The Docks (AR0300) mark the warehouse door with a map note once, while the
+# lead is heard (ED#E2Caravan 4, latched by ED#E2CarNote). WeiDU decompiles
+# AddMapNote (action 308) as AddMapNoteColor(...,DEFAULT).
+block_has_all "$DK" "AR0300.BCS: no one-time map note at the warehouse door on ED#E2Caravan 4" \
+  'Global("ED#E2CarNote","GLOBAL",0)' 'Global("ED#E2Caravan","GLOBAL",4)' \
+  'SetGlobal("ED#E2CarNote","GLOBAL",1)' 'AddMapNote' '([1705.535],'
 block_has_all "$WH" "AR0318.BCS: Varrel's death before the choice does not set ED#E2Varrel 1" \
   'Dead("ED#VARR")' 'Global("ED#E2Varrel","GLOBAL",0)' 'SetGlobal("ED#E2Varrel","GLOBAL",1)'
 # Varrel waits for his men (shared death variable ED#VARRM, five men) on 2 and

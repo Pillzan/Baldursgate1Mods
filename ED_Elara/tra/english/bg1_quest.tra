@@ -2,7 +2,7 @@
 
 // --- The signet: Elara's lead (@500-@529) ---
 @500 = ~<CHARNAME>, a moment, please. I have carried something since the bandit camp and I can't carry it quietly any longer. (She opens her hand. A heavy signet ring lies on the palm, its seal worn smooth with use.) I found this among their plunder. I knew it the moment I saw it.~
-@501 = ~<CHARNAME>, a moment, please. Do you remember the ring in the bandits' share of the plunder, the heavy one with the worn seal? (She holds it out on her open palm.) I asked to look at it again tonight. I knew it the moment I saw it, and I have not been able to put it down since.~
+@501 = ~<CHARNAME>, a moment, please. Do you remember the ring in the bandits' share of the plunder, the heavy one with the worn seal? (She holds it out on her open palm.) I asked to look at it again. I knew it the moment I saw it, and I have not been able to put it down since.~
 @502 = ~Whose ring is it?~
 @503 = ~Elara, what is it?~
 @504 = ~It belonged to Oren Talvesk, a spice merchant out of Elturel. He wore it on the road south, in the caravan I could not hold. He died in the ravine with his two sons. (She is quiet for a moment.) I say their names every night. His is one of the seven.~
@@ -34,7 +34,7 @@ Elara found the signet ring of Oren Talvesk, the spice merchant killed in the am
 @547 = ~(A gaunt man in a patched brigandine rises from beside a dead fire, one hand on his sword, and does not draw it.) I know why you're here. The ravine road south of Elturel, twelve wagons, a paladin at the head of them. Somebody was always going to come about that. I'm tired of running from it.~
 
 // The confession, in every branch.
-@548 = ~It wasn't chance, that ambush. We didn't just happen on it. A man came to Tazok with Amnian gold, more than those wagons were worth, and he paid for that caravan. That one, and only that one. "Let the others pass," he said. "That one does not reach Elturel."~
+@548 = ~It wasn't chance, that ambush. We didn't just happen on it. A man came to Tazok with Amnian gold, more than those wagons were worth, and he paid for that caravan. That one, and only that one. "Let the others pass," he said. "That one does not get through."~
 @549 = ~I never had his name. Soft hands, an Athkatla voice, rings on every finger. Tazok took the coin and I led the men. I told myself it was one more job. (He looks at the ground.) It wasn't. I knew that the moment the boy went down.~
 @550 = ~(Elara has gone very still.) Paid for. Seven lives bought in Amn like a bolt of cloth. (She breathes out, slowly.) I came for justice, <CHARNAME>, not for blood, and I meant it. The Flaming Fist can try him in Baldur's Gate. But this is your judgment as much as mine, and I will stand by it.~
 
@@ -69,17 +69,20 @@ Elara found the signet ring of Oren Talvesk, the spice merchant killed in the am
 // Journal (solved)
 @610 = ~The Ravine Road
 
-Corvin Hask and his men are dead. Elara says it does not feel the way she thought it would. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
+Corvin Hask and his men are dead. Before he died he confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara says it does not feel the way she thought it would. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
 @611 = ~The Ravine Road
 
 Corvin Hask surrendered and will stand trial before the Flaming Fist in Baldur's Gate. He confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
 @612 = ~The Ravine Road
 
 Corvin Hask was allowed to go free. He confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara objected, then accepted the judgment. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
+@613 = ~The Ravine Road
+
+Corvin Hask and his men are dead. Elara says it does not feel the way she thought it would. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
 
 // --- The Seven Names (@630-@639) ---
 @630 = ~The Seven Names~
-@631 = ~A plain silver amulet on a leather cord. On the back, cut by a Beregost silversmith, are seven names: the men and women who died on the ravine road. Elara had it made after she told <CHARNAME> of the ambush, and wears it now that the man who planned it has answered for it.
+@631 = ~A plain silver amulet on a leather cord. On the back, cut by a Beregost silversmith, are seven names: the men and women who died on the ravine road. Elara had it made after she told <CHARNAME> of the ambush, and wears it now that the man who led the ambush has been found and judged.
 
 STATISTICS:
 

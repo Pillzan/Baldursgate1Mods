@@ -11,8 +11,9 @@
 //   ED#ELARB.DLG  banters
 //   ED#ELARA.BCS  override (talks)  ED#ELARD.BCS  dream script (empty)
 //   ED#DAWN.ITM   Dawn's Promise +1 ED#DAWN.EFF   +2 damage vs. undead
-//   Her quest (caravan, act 1): ED#HASK.CRE/.DLG/.BCS  Brother Hask,
-//   ED#HASKA.CRE  his attacker, ED#HASKM.CRE/.BCS  the caravan guards,
+//   Her quest (caravan, act 1): ED#HASK.CRE/.DLG/.BCS  Corvin Hask (the
+//   bandit lieutenant), ED#HASKA.CRE  his archers, ED#HASKM.CRE  his
+//   swordsmen, ED#HASKM.BCS  their shared script (archers and swordsmen),
 //   ED#SEVEN.ITM  The Seven Names (an amulet), plus the quest scenes in ED#ELARJ.DLG
 //
 // Component 1, BG2:EE SoA (Paladin level 9; lib/bg2.tpa, bg2/):
@@ -43,7 +44,7 @@
 //           and eight vanilla dialogues (one interjection each).
 //   BG2:EE: PDIALOG.2DA, INTERDIA.2DA, AR0903.BCS, HPRELATE.DLG, KELDORJ.DLG,
 //           the warehouse script (AR0318.BCS, created, since vanilla has
-//           none), eight companion banter files and eight vanilla dialogues
+//           none), the Docks script (AR0300.BCS: a map note), eight companion banter files and eight vanilla dialogues
 //           (one interjection each).
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
 //           AR6200.BCS, BKELDO25.DLG, BIMOEN25.DLG, and component 1's ED#E2.BCS.

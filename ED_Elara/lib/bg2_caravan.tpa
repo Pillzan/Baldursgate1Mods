@@ -8,6 +8,7 @@
 //   bg2/dlg/varrel.d    Ammon Varrel (ED#VARR.DLG); Elara's lines in ED#E2J
 //   bg2/baf/varrel.baf, varrelm.baf, warehouse.baf   his and his men's
 //                       scripts, and the spawn in the warehouse (AR0318)
+//   bg2/baf/docks.baf   the map note at the warehouse door (AR0300)
 //   ED#BULWK.ITM        the Bulwark of Elturel, given by her close
 // Text: bg2_caravan.tra.
 
@@ -126,6 +127,22 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_warehouse_script%.BCS~) BEGIN
   EXTEND_TOP ~%ed_warehouse_script%.BCS~ ~ED_Elara/bg2/baf/warehouse.baf~
 END ELSE BEGIN
   COPY ~ED_Elara/bg2/baf/warehouse.baf~ ~override/%ed_warehouse_script%.BCS~
+    COMPILE_BAF_TO_BCS
+END
+
+// The Docks (AR0300): a map note at the warehouse door once Elara has named
+// it (bg2/baf/docks.baf), in the area's own script as named in the ARE header
+// (vanilla: AR0300.BCS, which exists; created from the block if missing).
+COPY_EXISTING ~AR0300.ARE~ ~override~
+  READ_ASCII 0x94 ed_docks_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%ed_docks_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~AR0300.ARE has no area script name.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_docks_script%.BCS~) BEGIN
+  EXTEND_TOP ~%ed_docks_script%.BCS~ ~ED_Elara/bg2/baf/docks.baf~
+END ELSE BEGIN
+  COPY ~ED_Elara/bg2/baf/docks.baf~ ~override/%ed_docks_script%.BCS~
     COMPILE_BAF_TO_BCS
 END
 

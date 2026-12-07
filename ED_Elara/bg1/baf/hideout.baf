@@ -29,4 +29,5 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#E1Hask","GLOBAL",1)
+    SetGlobal("ED#E1HaskMute","GLOBAL",1)
 END

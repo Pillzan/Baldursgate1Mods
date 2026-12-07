@@ -2,6 +2,7 @@
 # 'patched:' lines name vanilla resources that are modified in place: their SHA-1
 # (or absence) must be identical before install and after uninstall.
 
+AR0300.BCS
 AR0318.BCS
 AR0903.BCS
 AR4500.BCS
@@ -98,3 +99,4 @@ PPSAEM2.DLG
 # patched: BJAHEI25.DLG
 # patched: BSAREV25.DLG
 # patched: AR0318.BCS
+# patched: AR0300.BCS

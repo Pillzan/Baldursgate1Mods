@@ -1,24 +1,27 @@
 // The caravan quest, act 1 ("The Ravine Road"): Elara's lead talk and her
 // closing words, appended to ED#ELARJ. Her override script
-// (bg1/baf/ED#ELARA.baf) starts the lead once talk 4 has played, CHAPTER 4+
-// is reached and ED#E1Quest is 0. Text: bg1_quest.tra.
+// (bg1/baf/ED#ELARA.baf) starts the lead once talk 4 has played and its
+// timer has run out, CHAPTER is 4-6 (Peldvale cannot be reached in Chapter 7)
+// and ED#E1Quest is 0. Text: bg1_quest.tra.
 //
 // ED#E1Quest  0 none, 1 lead given (journal entry added), 2 done
 // ED#E1Camp   1 = Elara was in the party in the bandit camp (set by
 //             bg1/baf/camp.baf); she found the signet ring herself.
+// ED#E1HaskMute 1 = Corvin Hask died before his dialogue (set by the
+//             fallback in bg1/baf/hideout.baf): no confession, journal @613.
 // ED#E1Close  1 = her closing words after Corvin Hask's judgment (ED#E1Hask
 //             1/2/3, bg1/dlg/hask.d) have been said; ED#E1Quest is then 2.
 
 APPEND ~ED#ELARJ~
 
 // She found the ring herself.
-IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) Global("ED#E1Camp","GLOBAL",1)~ THEN BEGIN e1_signet
+IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",7) Global("ED#E1Camp","GLOBAL",1)~ THEN BEGIN e1_signet
   SAY @500
   IF ~~ THEN REPLY @502 GOTO e1_signet_oren
 END
 
 // It was in the party's share of the plunder.
-IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) Global("ED#E1Camp","GLOBAL",0)~ THEN BEGIN e1_signet_share
+IF ~Global("ED#E1Quest","GLOBAL",0) GlobalGT("ED#ElaraTalk","GLOBAL",7) GlobalGT("CHAPTER","GLOBAL",3) GlobalLT("CHAPTER","GLOBAL",7) Global("ED#E1Camp","GLOBAL",0)~ THEN BEGIN e1_signet_share
   SAY @501
   IF ~~ THEN REPLY @503 GOTO e1_signet_oren
 END
@@ -51,10 +54,14 @@ END
 
 IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_kill
   SAY @600
-  IF ~~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
+  IF ~!Global("ED#E1HaskMute","GLOBAL",1)~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
 SetGlobal("ED#E1Quest","GLOBAL",2)
 AddexperienceParty(1500)
 GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @610 GOTO e1_close_amulet
+  IF ~Global("ED#E1HaskMute","GLOBAL",1)~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
+SetGlobal("ED#E1Quest","GLOBAL",2)
+AddexperienceParty(1500)
+GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @613 GOTO e1_close_amulet
 END
 
 IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_fist

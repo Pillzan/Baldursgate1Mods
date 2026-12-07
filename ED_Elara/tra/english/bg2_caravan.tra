@@ -1,6 +1,7 @@
 // What the Wagons Carried, act 2 of Elara's caravan quest (SoA). @3200-@3499.
 // Her talks (ED#E2J, bg2/dlg/caravan.d): @3200-@3399. Ammon Varrel (ED#VARR,
 // bg2/dlg/varrel.d): @3400-@3469. The Bulwark (ED#BULWK.ITM): @3470-@3472.
+// The Docks map note (bg2/baf/docks.baf): @3480.
 
 // --- Opener (ED#E2Caravan 1, @3200-@3229) ---
 @3200 = ~(Elara has been quiet for some time, turning something over in her mind. At last she comes to stand beside you.) <CHARNAME>, now that the hearing is behind us, there is an old debt I can no longer put off. It concerns the caravan.~
@@ -36,8 +37,8 @@
 // --- Lead (ED#E2Caravan 3, @3230-@3259) ---
 @3230 = ~(Elara's fingers are stained with ink, and there is dust in her hair.) <CHARNAME>, I have him. Three evenings in the Council's toll house and a clerk who would rather have been anywhere else, but I have him.~
 @3231 = ~Two months after the ravine, Oren Talvesk's spices came in through the river gate. His own crates, with his mark burned into the lids. The toll was paid under the seal of Ammon Varrel, a merchant of this city.~
-@3232 = ~There is something else, something I have told no one. The caravan carried a reliquary in the name of Torm's temple in Elturel: the Bulwark, the shield of the temple's first knight. It was in my keeping. It is not in the toll records. Nothing that holy goes through a toll house. A man sells it quietly, to a collector, or he keeps it.~
-@3233 = ~Varrel keeps a warehouse in the Docks. If the shield is anywhere, it is there, and so is he.~
+@3232 = ~There is something else, something I have told no one. The caravan carried a reliquary south from Torm's temple in Elturel: the Bulwark, the shield of the temple's first knight. It was in my keeping. It is not in the toll records. Nothing that holy goes through a toll house. A man sells it quietly, to a collector, or he keeps it.~
+@3233 = ~Varrel keeps a warehouse in the Docks, a storehouse at the north end of the district. If the shield is anywhere, it is there, and so is he.~
 @3234 = ~Then we go to the Docks.~
 @3235 = ~And when we find him?~
 @3236 = ~Are you certain it is him?~
@@ -49,7 +50,7 @@
 @3260 = ~(Elara slows until the two of you have fallen a little behind the others.) <CHARNAME>, will you listen to something? It will not take long. I want to say the names aloud, once, to someone who knows what they mean.~
 @3261 = ~Of course. I'm listening.~
 @3262 = ~Are you sure you want to?~
-@3263 = ~Oren Talvesk, who sold pepper and saffron and cheated no one. Daven Talvesk, his elder son. Pell Talvesk, who was eleven. Maera Dunholt, who drove the lead wagon. Garrow Fenn and Tamsin Reed, who held the rear with me. And Brother Hollis of Torm, who carried the shield and would not let go of it.~
+@3263 = ~Oren Talvesk, who sold pepper and saffron and cheated no one. Daven Talvesk, his elder son. Pell Talvesk, who was eleven. Maera Dunholt, who drove the lead wagon. Garrow Fenn and Tamsin Reed, who held the rear and died there before I could reach them. And Brother Hollis of Torm, who carried the shield and would not let go of it.~
 @3264 = ~(She is quiet for a long moment.) For years I said them as a penance, as if saying them could make me pay. Now they are only names again: people I knew, and lost. It still hurts. I think it should.~
 @3265 = ~They would be glad someone remembers them.~
 @3266 = ~You did right by them, Elara.~
@@ -65,7 +66,7 @@
 Elara told me that the ambush on her caravan, years ago on the ravine road south of Elturel, was no chance raid. A man in Amn paid for it: soft hands, an Athkatla voice, rings on every finger. She means to find him and see him answer for it, and will start with the Council of Six's toll records.~
 @3291 = ~What the Wagons Carried
 
-Elara found a name in the Council of Six's toll records: Ammon Varrel, a merchant of Athkatla, paid the toll on the dead merchant's spices two months after the ambush. The caravan also carried the Bulwark, a reliquary shield of Torm's temple in Elturel, which never appeared in the records. Varrel keeps a warehouse in the Docks.~
+Elara found a name in the Council of Six's toll records: Ammon Varrel, a merchant of Athkatla, paid the toll on the dead merchant's spices two months after the ambush. The caravan also carried the Bulwark, a reliquary shield of Torm's temple in Elturel, which never appeared in the records. Varrel keeps a warehouse at the north end of the Docks.~
 @3292 = ~What the Wagons Carried
 
 We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's silence with gold; instead he died there with his hired swords. Elara recovered the Bulwark, the reliquary shield of Torm's temple in Elturel, and will carry it until it can go home.~
@@ -125,7 +126,7 @@ We found Ammon Varrel in his warehouse in the Docks. He tried to buy Elara's sil
 @3470 = ~The Bulwark of Elturel~
 @3471 = ~The Bulwark of Elturel
 
-This large shield was borne by the first knight of Torm's temple in Elturel and was kept there as a relic for generations. It was on its way to the temple when bandits, paid with Amnian gold, ambushed the caravan in a ravine south of the city. Brother Hollis of Torm died holding it. Years later Elara Dawnshield recovered it from the Athkatlan merchant who had paid for the ambush.
+This large shield was borne by the first knight of Torm's temple in Elturel and was kept there as a relic for generations. It was being carried south from Elturel under escort when bandits paid with Amnian gold ambushed the caravan in a ravine south of the city. Brother Hollis of Torm died holding it. Years later Elara Dawnshield recovered it from the Athkatlan merchant who had paid for the ambush.
 
 STATISTICS:
 
@@ -143,3 +144,6 @@ Enchantment: +2
 Weight: 15
 Usable only by Elara Dawnshield~
 @3472 = ~Only Elara may bear the Bulwark of Elturel.~
+
+// The Docks map note at Varrel's warehouse door (AR0300, bg2/baf/docks.baf): @3480.
+@3480 = ~Ammon Varrel's warehouse~

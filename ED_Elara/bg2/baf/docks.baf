@@ -1,0 +1,15 @@
+// The Docks (AR0300): prepended to the area's own script by
+// lib/bg2_caravan.tpa. Once Elara has named Varrel's warehouse
+// (ED#E2Caravan 4), a map note marks its door (Door0318 at about
+// [1705.535], on the north side of the district; it leads to AR0318). Set
+// once (ED#E2CarNote), so a note the player deletes does not come back.
+
+IF
+  Global("ED#E2Caravan","GLOBAL",4)
+  Global("ED#E2CarNote","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2CarNote","GLOBAL",1)
+    AddMapNote([1705.535],@3480)
+    Continue()
+END

@@ -14,7 +14,7 @@ IF
     Allegiance("ED#HASK",ENEMY)
     Dead("ED#HASK")
     AttackedBy([GOODCUTOFF],DEFAULT)
-    Heard("ED#HASKM",99)
+    Heard([ANYONE],99)
 THEN
   RESPONSE #100
     Shout(99)
