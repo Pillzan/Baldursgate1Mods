@@ -30,8 +30,17 @@ IF ~Global("ED#E2Friend","GLOBAL",1)~ THEN BEGIN ed_f1
   IF ~~ THEN REPLY @1501 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f1_a
   IF ~~ THEN REPLY @1502 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f1_b
   IF ~~ THEN REPLY @1503 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f1_c
-  // Romance start (text in bg2_romance.tra).
-  IF ~Global("ED#E2RomActive","GLOBAL",0)~ THEN REPLY @2400 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",1)~ GOTO ed_f1_rom
+  // Romance start (text in bg2_romance.tra). With ED#ElaraFlirtEnd 1 (EET:
+  // she took the player's hand in BG1, bg1/dlg/talk9.d) the reply remembers
+  // it instead (bg1_flirt.tra); on BG2:EE the BG1 global is always 0.
+  IF ~Global("ED#E2RomActive","GLOBAL",0) !Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN REPLY @2400 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",1)~ GOTO ed_f1_rom
+  IF ~Global("ED#E2RomActive","GLOBAL",0) Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN REPLY @5170 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) SetGlobal("ED#E2RomActive","GLOBAL",1)~ GOTO ed_f1_rom_bg1
+END
+
+IF ~~ THEN BEGIN ed_f1_rom_bg1
+  SAY @5171
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f1_paladin
+  IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f1_fallen
 END
 
 IF ~~ THEN BEGIN ed_f1_rom

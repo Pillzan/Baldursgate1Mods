@@ -53,3 +53,12 @@
 @5124 = ~Let's get through this first. Then we can talk.~
 @5125 = ~(She brushes your hand with hers, quickly, where no one can see.) Then I will hold you to it, as you held me to the stew.~
 @5126 = ~Of course. One war at a time. (A small smile.) But I will still say the prayer.~
+
+// --- Shadows of Amn (EET) ---
+// Reunion, variant 1 (parted after BG1)
+@5160 = ~(Her voice drops.) And... I have not forgotten Baldur's Gate. What I said to you there, before Sarevok. I meant it then. I find I still mean it.~
+// Reunion, variants 2 and 3 (after Siege of Dragonspear)
+@5161 = ~(Quietly, as if no one else should hear.) We kept promising each other an "afterwards". I am beginning to think we will have to make one ourselves, wherever we can find it.~
+// Friendship talk 1: the romance reply that remembers BG1
+@5170 = ~Say them aloud, then. I've been waiting since Baldur's Gate to hear you talk about something other than war.~
+@5171 = ~(Her breath catches, and then she laughs, softly.) Since Baldur's Gate. You remember that? (She takes your hand, as she did then, and this time she does not hurry to let go.) Then I will say them for you. All of them, as slowly as you like.~

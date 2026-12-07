@@ -22,7 +22,15 @@ IF WEIGHT #-3 ~Global("ED#E2Met","GLOBAL",0)
 Global("ED#E2Reunion","GLOBAL",1)
 GlobalLT("ED#EETParting","GLOBAL",2)~ THEN BEGIN ed_eet_parted
   SAY @1100
-  IF ~~ THEN DO ~SetGlobal("ED#E2Met","GLOBAL",1)~ GOTO reunion
+  IF ~!Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Met","GLOBAL",1)~ GOTO reunion
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN DO ~SetGlobal("ED#E2Met","GLOBAL",1)~ GOTO ed_eet_parted_flirt
+END
+
+// The BG1 flirt track (v0.7.0): with ED#ElaraFlirtEnd 1 she remembers the hand
+// in Chapter 7 with one line, then the variant goes on as before.
+IF ~~ THEN BEGIN ed_eet_parted_flirt
+  SAY @5160
+  IF ~~ THEN GOTO reunion
 END
 
 // --- Variant 2: left behind in SoD ---
@@ -41,7 +49,8 @@ END
 
 IF ~~ THEN BEGIN ed_eet_behind_south
   SAY @3504 = @1109
-  IF ~~ THEN GOTO reunion_offer
+  IF ~!Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO reunion_offer
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO ed_eet_sod_flirt
 END
 
 // --- Variant 3: with the party when SoD ended ---
@@ -60,6 +69,15 @@ END
 
 IF ~~ THEN BEGIN ed_eet_arrest_south
   SAY @3514 = @1109
+  IF ~!Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO reunion_offer
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",1)~ THEN GOTO ed_eet_sod_flirt
+END
+
+
+// Variants 2 and 3 (they went through SoD together, or nearly): one line for
+// the BG1 flirt track, then the join offer.
+IF ~~ THEN BEGIN ed_eet_sod_flirt
+  SAY @5161
   IF ~~ THEN GOTO reunion_offer
 END
 

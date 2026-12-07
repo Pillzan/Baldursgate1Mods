@@ -231,6 +231,8 @@ sod_dialogue "$O/ED#ELARP.d"
 # table has these rows; before EET_end it has CRLF line ends).
 sod_talks "$O" ED#E2J
 sod_flirt "$O" ED#E2J
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$O/ED#E2J.d" || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" reunion "$O/ED#E2.d" || FAILED=1
 for r in CORWIN:BDCORWIB GLINT:BDGLINTB; do
   /usr/bin/awk -v k="${r%%:*}" -v v="${r#*:}" '{ sub(/\r$/, "") } NR > 3 && toupper($1) == k && toupper($2) == v { f = 1 } END { exit !f }' \
     "$OV/BDBANTER.2DA" || fail "BDBANTER.2DA has no row '${r%%:*} ${r#*:}'"

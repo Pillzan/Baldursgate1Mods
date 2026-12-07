@@ -168,6 +168,7 @@ while [ $n -le 35 ]; do
 done
 [ "$ENTRIES" = 18 ] || { echo "check: ED#E2J has $ENTRIES romance entry states (want 18)"; FAILED=1; }
 has "$J" 'SetGlobal("ED#E2RomActive","GLOBAL",1)' "ED#E2J: no romance-start reply"
+python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$J" || FAILED=1
 ENDS=$(/usr/bin/grep -c 'SetGlobal("ED#E2RomActive","GLOBAL",2)' "$J")
 [ "$ENDS" -ge 8 ] || { echo "check: ED#E2J has $ENDS kind romance endings (want 8: talks 1-6, talk 14 paladin and fallen)"; FAILED=1; }
 # Talk 14 "Not tonight" (Task 6 review fix a): a friendship talk plays before
