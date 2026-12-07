@@ -32,7 +32,11 @@
 //   ED#E2T.CRE    summoned by the Fate Spirit   ED#E25P.DLG  summoning, dismissal
 //   ED#E25J.DLG   ToB talks, verdict, romance   ED#E25B.DLG  ToB banters
 //   ED#E225.BCS   ToB override script           ED#ACCT      Ser Aldric in ToB
-//   ED#DAWN3.ITM  Dawn's Promise +3             ED#EP1-4.2DA epilogues
+//   ED#DAWN3.ITM  Dawn's Promise +3             ED#EP1-8.2DA epilogues
+//   Her quest (caravan, act 3, "The Collector"): ED#COLL.CRE/.DLG/.BCS  Ishaq yn
+//   Dalaar in Abazigal's Lair (AR6000), ED#COLLC/W/P/B.CRE  his band,
+//   ED#COLLM.BCS  their shared script, ED#BULWK3.ITM  The Awakened Bulwark of
+//   Elturel (Large Shield +3), ED#COLLI.ITM  The Morning Sunburst (an amulet)
 //
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
@@ -47,13 +51,14 @@
 //           none), the Docks script (AR0300.BCS: a map note), eight companion banter files and eight vanilla dialogues
 //           (one interjection each).
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
-//           AR6200.BCS, BKELDO25.DLG, BIMOEN25.DLG, and component 1's ED#E2.BCS.
+//           AR6200.BCS, AR6000.BCS (Abazigal's Lair), BKELDO25.DLG,
+//           BIMOEN25.DLG, and component 1's ED#E2.BCS.
 // All added text is text only: no sounds are added.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.4.0~
+VERSION ~v0.5.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 

@@ -324,3 +324,18 @@ END ELSE BEGIN
   COPY ~ED_Elara/tob/baf/ar6000.baf~ ~override/%ed_lair_script%.BCS~
     COMPILE_BAF_TO_BCS
 END
+
+// -----------------------------------------------------------------------------
+// Epilogues for a finished act 3 (ED#E2TobCar 3): ED#EP1-ED#EP4 plus a
+// paragraph on the Bulwark brought home (tob/baf/ar6200.baf picks them first).
+//   ED#EP5 paladin              ED#EP6 fallen, never redeemed
+//   ED#EP7 romance, mortal      ED#EP8 romance, the Bhaalspawn ascended
+// -----------------------------------------------------------------------------
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP5.2DA~
+  REPLACE ~ED_TEXT~ @4740
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP6.2DA~
+  REPLACE ~ED_TEXT~ @4741
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP7.2DA~
+  REPLACE ~ED_TEXT~ @4742
+COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP8.2DA~
+  REPLACE ~ED_TEXT~ @4743

@@ -3,6 +3,72 @@
 // vanilla epilogues; ED#E2Bio makes sure only one of hers is shown.
 //   ED#EP1 paladin (never fell, or redeemed)  ED#EP2 fallen, never redeemed
 //   ED#EP3 romance, the player stayed mortal  ED#EP4 romance, the player ascended
+// ED#EP5-ED#EP8 are the same four endings with a paragraph on the Bulwark of
+// Elturel brought home to Torm's temple: they come first and apply when the
+// act 3 close happened (ED#E2TobCar 3), with the conditions of ED#EP1-ED#EP4.
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2TobCar","GLOBAL",3)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  OR(2)
+    !Global("ED#E2Quest","GLOBAL",3)
+    Global("ED#E2Redeemed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP5")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2TobCar","GLOBAL",3)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Quest","GLOBAL",3)
+  !Global("ED#E2Redeemed","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP6")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2TobCar","GLOBAL",3)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("PlayerChoseEssence","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP7")
+    SmallWait(1)
+    Continue()
+END
+
+IF
+  Global("StartEndBios","AR6200",1)
+  InParty("ED#E2")
+  Global("ED#E2Bio","GLOBAL",0)
+  Global("ED#E2TobCar","GLOBAL",3)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("PlayerChoseEssence","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Bio","GLOBAL",1)
+    TextScreen("ED#EP8")
+    SmallWait(1)
+    Continue()
+END
+
 IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")

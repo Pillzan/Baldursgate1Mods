@@ -146,6 +146,8 @@ COPY_EXISTING ~ED#DAWN2.ITM~ ~override/ED#DAWN3.ITM~
 // portrait as background, vanilla title strref 71020, then the text.
 //   ED#EP1 paladin              ED#EP2 fallen, never redeemed
 //   ED#EP3 romance, mortal      ED#EP4 romance, the Bhaalspawn ascended
+//   ED#EP5-ED#EP8 the same endings with the Bulwark brought home (act 3 done,
+//   lib/tob_collector.tpa)
 // -----------------------------------------------------------------------------
 COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP1.2DA~
   REPLACE ~ED_TEXT~ @4010

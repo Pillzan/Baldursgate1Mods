@@ -2,7 +2,7 @@
 
 > **Spoiler warning.** This page tells you the whole quest: who is behind the ambush, every choice, how each one ends, and what you get for it. If you want to find it out in play, stop reading here.
 
-Elara's personal quest comes in two acts. "The Ravine Road" plays in Baldur's Gate: Enhanced Edition and is complete on its own. "What the Wagons Carried" plays in Shadows of Amn and follows the same thread to the man who paid for the ambush. You don't need to have played act 1 to play act 2.
+Elara's personal quest comes in three acts. "The Ravine Road" plays in Baldur's Gate: Enhanced Edition and is complete on its own. "What the Wagons Carried" plays in Shadows of Amn and follows the same thread to the man who paid for the ambush. You don't need to have played act 1 to play act 2. "The Collector" plays in Throne of Bhaal and ends the quest.
 
 The quest is about justice, not revenge. Each act ends with a choice that is yours: kill the guilty man, hand him over to the law, or let him go. Elara gives her opinion and remembers what you chose, but she doesn't leave the party over any of the choices.
 
@@ -122,13 +122,55 @@ She used to say them as a penance. Now they are only names again, people she kne
 
 ---
 
+## Act 3: The Collector (Throne of Bhaal)
+
+### If an act of Shadows of Amn was left unfinished
+
+Throne of Bhaal closes what Shadows of Amn left open, so nothing is lost. If you never followed the lead to Varrel, or never settled the warehouse, the quest entry is closed in Throne of Bhaal with a few lines (in the second case, the shield is gone from the warehouse when Elara sends for it). If the names talk was still waiting, it plays in Throne of Bhaal. Act 3 starts in every case. You don't need to have played acts 1 or 2.
+
+### How it starts
+
+Act 3 starts in **Chapter 9 or 10**, after the siege of Saradush, when Elara is in the party and you are not in the pocket plane. It waits for the pause between talks (about 45 minutes of play by default) and for any verdict or caravan talk that is already ready. Elara tells you that a priest of Torm from Elturel found her with a letter from the keeper of the temple's reliquary. Hired men have been watching the party. The man behind them is **Ishaq yn Dalaar**, a collector of holy relics from Calimport, who wants the **Bulwark of Elturel**.
+
+What she says depends on what became of the shield. If you carry it, he wants to buy it. If it was lost or sold, he has it. If Varrel was never judged, she first tells the story of the caravan again in a few lines. Either way, the journal gets the entry **The Collector**.
+
+### The camp: Abazigal's Lair
+
+The journal says where to go: the open ground below **Abazigal's Lair** (AR6000), east of Amkethran, in the southeast of the world map. The place is marked on the map once Elara has told you about it, and the camp has its own map note. Elara must be in the party when you arrive.
+
+The collector sits under an awning with a band of six: Kesra the Sand Lion (a fighter), Jhamal the Kindler (a war mage), Malvek, Priest of Cyric, and three bowmen. They don't attack on sight.
+
+### The offer
+
+Ishaq offers you **50,000 gold** for the Bulwark if you have it. If he has it, he offers to sell it back for **30,000**, or to keep it and give you 10,000 and a letter of credit. There is no reply that takes his gold. Elara says one line that looks back on Hask and Varrel. You choose:
+
+| Choice | What happens |
+|---|---|
+| **"You die here, Ishaq."** | The collector and all his band attack. |
+| **"You will give yourself up to Torm's temple."** | Ishaq agrees and steps back, but his hired band fights. When it is over he walks out to give himself up. |
+| **"Leave your relics, and you can walk away."** | Ishaq agrees and steps back, but the band was promised a share of the hoard and fights. When it is over he leaves with empty hands and his relics stay behind. |
+
+There is always a fight with his band. If you choose the temple or let him go, Ishaq himself does not fight. If his band is already dead when you choose, he gives in without ceremony. Killing him on the way out ends the act as a kill.
+
+### The ending and the rewards
+
+When the fight is over, Elara speaks one last time. You get:
+
+- **50,000 XP** for the party.
+- **The Awakened Bulwark of Elturel**, a large shield +3: AC +4 (+5 vs. missiles), +1 to saves vs. death, *Remove Fear* on the whole party once per day and *Protection from Evil, 10' Radius* once per day. **Only Elara can use it.** If you had the old Bulwark, it becomes the new one in her hands. If not, she finds it in his baggage.
+- **The Morning Sunburst**, an amulet stolen from the Song of the Morning in Beregost: AC +2, +2 to all saving throws and immunity to level drain. Anyone can wear it. If you killed Ishaq, take it from his body. Otherwise Elara gives it to you.
+
+The journal entry is closed. When your road ends, the epilogue tells that the shield went home to Torm's temple in Elturel.
+
+---
+
 ## Quick reference
 
-| | Act 1: The Ravine Road | Act 2: What the Wagons Carried |
-|---|---|---|
-| Game | Baldur's Gate | Shadows of Amn |
-| Starts | After her fourth talk, in Chapter 4, 5 or 6 | After the hearing at the Radiant Heart, in Chapter 2, 3 or 6 |
-| Where | Peldvale | The Docks, Varrel's warehouse |
-| Enemy | Corvin Hask and four bandits | Ammon Varrel, four hired swords and a mage |
-| Choices | Kill / Flaming Fist / let go | Kill / Council's guard / take the shield and let him go |
-| Reward | 1500 XP, The Seven Names | 15,000 XP, The Bulwark of Elturel |
+| | Act 1: The Ravine Road | Act 2: What the Wagons Carried | Act 3: The Collector |
+|---|---|---|---|
+| Game | Baldur's Gate | Shadows of Amn | Throne of Bhaal |
+| Starts | After her fourth talk, in Chapter 4, 5 or 6 | After the hearing at the Radiant Heart, in Chapter 2, 3 or 6 | In Chapter 9 or 10, after Saradush |
+| Where | Peldvale | The Docks, Varrel's warehouse | Abazigal's Lair, east of Amkethran |
+| Enemy | Corvin Hask and four bandits | Ammon Varrel, four hired swords and a mage | Ishaq yn Dalaar and a band of six |
+| Choices | Kill / Flaming Fist / let go | Kill / Council's guard / take the shield and let him go | Kill / Torm's temple / let him go |
+| Reward | 1500 XP, The Seven Names | 15,000 XP, The Bulwark of Elturel | 50,000 XP, The Awakened Bulwark of Elturel, The Morning Sunburst |

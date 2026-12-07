@@ -464,10 +464,17 @@ done
 has "$T/FATESP.d" 'SetGlobal("ED#E2Summoned","GLOBAL",1)' "FATESP: no reply that summons Elara"
 block_has "$T/AR4500.baf" 'Global("ED#E2Summoned","GLOBAL",1)' 'CreateCreature("ED#E2T"' "AR4500: no block creating ED#E2T"
 block_has "$T/ED#E2.baf" 'GlobalGT("Chapter","GLOBAL",7)' 'ChangeAIScript("ED#E225",OVERRIDE)' "ED#E2.BCS: no switch to ED#E225 in ToB"
-# Epilogues: four TextScreen blocks, each continuing to the vanilla ones.
-for n in 1 2 3 4; do
+# Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and
+# four more for a finished act 3 (ED#E2TobCar 3) placed before them.
+for n in 1 2 3 4 5 6 7 8; do
   block_has "$T/AR6200.baf" "TextScreen(\"ED#EP$n\")" 'Continue()' "AR6200: epilogue ED#EP$n missing or does not continue"
   /usr/bin/grep -q '^\*ED#ELARL' "$GAME_DIR/override/ED#EP$n.2DA" || { echo "check: ED#EP$n.2DA has no portrait background"; FAILED=1; }
+done
+for n in 5 6 7 8; do
+  block_has "$T/AR6200.baf" "TextScreen(\"ED#EP$n\")" 'Global("ED#E2TobCar","GLOBAL",3)' "AR6200: epilogue ED#EP$n is not gated on ED#E2TobCar 3"
+  a=$(/usr/bin/grep -n "TextScreen(\"ED#EP$n\")" "$T/AR6200.baf" | head -1 | cut -d: -f1)
+  b=$(/usr/bin/grep -n "TextScreen(\"ED#EP$((n-4))\")" "$T/AR6200.baf" | head -1 | cut -d: -f1)
+  [ -n "$a" ] && [ -n "$b" ] && [ "$a" -lt "$b" ] || { echo "check: AR6200: ED#EP$n does not come before ED#EP$((n-4))"; FAILED=1; }
 done
 # The override script readies Ser Aldric, the verdict and the talks.
 hasnot "$T/ED#E225.baf" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E225: she still withdraws in ToB"

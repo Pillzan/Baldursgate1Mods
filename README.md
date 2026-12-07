@@ -16,7 +16,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Her own sword.** Dawn's Promise +1 is a long sword that deals extra damage to undead. Only she can wield it.
 - **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
 - **Eight personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game.
-- **A personal quest** about that caravan, in two acts, one in each game. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
+- **A personal quest** about that caravan, in three acts, in Baldur's Gate, Shadows of Amn and Throne of Bhaal. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
@@ -57,8 +57,9 @@ The Throne of Bhaal component carries Elara to the end of the Bhaalspawn saga. I
 - **Ser Aldric returns.** Her accuser from the hearing finds the party, carrying the order's final word on her. You can talk him down, if your name is good enough, or fight him.
 - **The verdict.** She reads the order's last letter. If the hearing cost her Torm's favor, this is where she can win it back. Either way, Dawn's Promise is reforged.
 - **The romance goes on**, with five more talks, if you followed it in Shadows of Amn.
+- **The last act of her quest.** The trail of the caravan reaches the desert below Abazigal's Lair, where a collector of holy relics waits with a hired band. The choice is yours again, and the rewards are an awakened Bulwark of Elturel, with a second charge ability that only Elara can use, and an amulet for the whole party. The journal tells you where to go.
 - **Banters** with Sarevok, Jaheira, Keldorn and Imoen.
-- **An epilogue** that depends on her story: the hearing, the verdict, the romance and your own last choice.
+- **An epilogue** that depends on her story: the hearing, the verdict, the romance, your own last choice and the end of her quest.
 
 ### In Throne of Bhaal
 
@@ -121,7 +122,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Sh
 
 The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
 
-1. Download `ED_Elara-v0.4.0.zip` from the [latest release](../../releases/latest).
+1. Download `ED_Elara-v0.5.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -136,4 +137,4 @@ To uninstall, run the installer again and choose Uninstall. Don't load saves tha
 
 ## About this version
 
-Version 0.4.0 adds Elara's caravan quest in two acts: "The Ravine Road" in Baldur's Gate and "What the Wagons Carried" in Shadows of Amn, with two new rewards, The Seven Names and The Bulwark of Elturel. The quest has not yet been played through in the game. Version 0.3.1 lets Elara's romance run alongside other romances; she no longer steps back when another companion's romance begins. In saves where she already stepped back, her romance resumes. Version 0.3.0 added Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.
+Version 0.5.0 adds the last act of Elara's caravan quest, "The Collector", in Throne of Bhaal, with two new rewards, The Awakened Bulwark of Elturel and The Morning Sunburst, and epilogues that tell what became of the shield. It also closes the quest in Throne of Bhaal if you left an act of Shadows of Amn unfinished. The new act has not yet been played through in the game. Version 0.4.0 added Elara's caravan quest in two acts: "The Ravine Road" in Baldur's Gate and "What the Wagons Carried" in Shadows of Amn, with two new rewards, The Seven Names and The Bulwark of Elturel. These acts have not yet been played through in the game either. Version 0.3.1 lets Elara's romance run alongside other romances; she no longer steps back when another companion's romance begins. In saves where she already stepped back, her romance resumes. Version 0.3.0 added Throne of Bhaal: the Fate Spirit can bring her, Ser Aldric returns with the order's verdict, she can be redeemed, the romance goes on, and she has an epilogue. Version 0.2.0 added Shadows of Amn. The Enhanced Edition Trilogy (EET) is not supported yet, and there is no custom voice acting. The Throne of Bhaal part has not yet been played through in the game.
