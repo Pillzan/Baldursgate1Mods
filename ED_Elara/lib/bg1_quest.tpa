@@ -10,5 +10,101 @@ END ELSE BEGIN
     COMPILE_BAF_TO_BCS
 END
 
-// The lead talk (appended to ED#ELARJ; needs ED#ELARA.d compiled first).
+// The lead talk and the close (appended to ED#ELARJ; needs ED#ELARA.d
+// compiled first).
 COMPILE ~ED_Elara/bg1/dlg/quest.d~
+
+// -----------------------------------------------------------------------------
+// Corvin Hask and his men (bg1/dlg/hask.d, bg1/baf/hask.baf, haskm.baf),
+// copies of the vanilla bandit (BANDIT.CRE: level 1 fighter, sword, bow,
+// leather armour) with their own name, level and scripts. The vanilla bandit
+// scripts (SHOUT, BANDIT) are cleared: they listen for other bandits' shouts.
+// -----------------------------------------------------------------------------
+// Hask: level 6 fighter, melee only, neutral until his dialogue.
+// Saves: SAVEWAR.2DA at level 6 (11/13/12/13/14).
+COPY_EXISTING ~BANDIT.CRE~ ~override/ED#HASK.CRE~
+  SAY NAME1 @540
+  SAY NAME2 @540
+  WRITE_LONG  0x14 420              // XP value when killed
+  WRITE_SHORT 0x24 50               // current HP
+  WRITE_SHORT 0x26 50               // maximum HP
+  WRITE_BYTE  0x52 15               // THAC0
+  WRITE_BYTE  0x54 11               // save vs. death
+  WRITE_BYTE  0x55 13               // save vs. wands
+  WRITE_BYTE  0x56 12               // save vs. polymorph
+  WRITE_BYTE  0x57 13               // save vs. breath
+  WRITE_BYTE  0x58 14               // save vs. spells
+  WRITE_BYTE  0x234 6               // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: never flees
+  WRITE_ASCII 0x248 ~ED#HASK~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#HASK~ #32   // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#HASK~ #8    // dialogue
+  REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+  READ_LONG 0x2b8 ed_slots
+  WRITE_SHORT (ed_slots + 0x4c) 0   // selected weapon: the sword (was the bow)
+  BUT_ONLY
+
+// His men: level 4 fighters, two with swords (ED#HASKM) and two archers
+// (ED#HASKA, the vanilla bow kept). Neutral until Hask's dialogue (see
+// haskm.baf); the shared death variable ED#HASKM counts all four.
+// Saves: SAVEWAR.2DA at level 4 (13/15/14/16/16).
+ACTION_FOR_EACH ed_hask_man IN ~ED#HASKM~ ~ED#HASKA~ BEGIN
+  COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_hask_man%.CRE~
+    SAY NAME1 @541
+    SAY NAME2 @541
+    WRITE_LONG  0x14 120              // XP value when killed
+    WRITE_SHORT 0x24 30               // current HP
+    WRITE_SHORT 0x26 30               // maximum HP
+    WRITE_BYTE  0x52 17               // THAC0
+    WRITE_BYTE  0x54 13               // save vs. death
+    WRITE_BYTE  0x55 15               // save vs. wands
+    WRITE_BYTE  0x56 14               // save vs. polymorph
+    WRITE_BYTE  0x57 16               // save vs. breath
+    WRITE_BYTE  0x58 16               // save vs. spells
+    WRITE_BYTE  0x234 4               // level
+    WRITE_BYTE  0x23f 15              // morale
+    WRITE_BYTE  0x240 0               // morale break: they fight to the end
+    WRITE_ASCII 0x248 ~ED#HASKM~ #8   // override script
+    WRITE_ASCII 0x250 ~~ #8           // class script
+    WRITE_ASCII 0x258 ~~ #8           // race script
+    WRITE_ASCII 0x260 ~~ #8           // general script
+    WRITE_ASCII 0x268 ~WDARSGT~ #8    // default script: vanilla bandit combat
+    WRITE_BYTE  0x270 128             // EA: NEUTRAL (see haskm.baf)
+    WRITE_ASCII 0x280 ~ED#HASKM~ #32  // script name / death variable
+    WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+    PATCH_IF (~%ed_hask_man%~ STRING_EQUAL ~ED#HASKM~) BEGIN
+      REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+      READ_LONG 0x2b8 ed_slots
+      WRITE_SHORT (ed_slots + 0x4c) 0 // selected weapon: the sword (was the bow)
+    END
+    BUT_ONLY
+END
+
+COPY ~ED_Elara/bg1/baf/hask.baf~  ~override/ED#HASK.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/bg1/baf/haskm.baf~ ~override/ED#HASKM.BCS~
+  COMPILE_BAF_TO_BCS
+
+// Hask's dialogue (needs ED#ELARJ, compiled in lib/bg1.tpa).
+COMPILE ~ED_Elara/bg1/dlg/hask.d~
+
+// Peldvale (AR2400): Hask and his men are created by the area's own script,
+// as named in the ARE header (as in lib/bg1.tpa).
+COPY_EXISTING ~AR2400.ARE~ ~override~
+  READ_ASCII 0x94 ed_hideout_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%ed_hideout_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~AR2400.ARE has no area script name.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_hideout_script%.BCS~) BEGIN
+  EXTEND_TOP ~%ed_hideout_script%.BCS~ ~ED_Elara/bg1/baf/hideout.baf~
+END ELSE BEGIN
+  COPY ~ED_Elara/bg1/baf/hideout.baf~ ~override/%ed_hideout_script%.BCS~
+    COMPILE_BAF_TO_BCS
+END

@@ -1,0 +1,57 @@
+// Corvin Hask (ED#HASK.CRE), compiled to ED#HASK.BCS. Created in Peldvale by
+// hideout.baf. Neutral until the player decides (bg1/dlg/hask.d):
+//   ED#E1Hask 1  he turned hostile (Enemy() in the dialogue) and fights
+//   ED#E1Hask 2  handed to the Flaming Fist: waits, then walks out
+//   ED#E1Hask 3  spared: waits, then walks out
+// He waits until all four of his men are dead (their shared death variable
+// ED#HASKM), then leaves the area as Ser Aldric does in SoA (bg2/baf/accu.baf).
+// If he dies first, hideout.baf sets ED#E1Hask to 1 (a dead creature's own
+// script no longer runs).
+
+// Attacked before the talk: he fights (his men follow, haskm.baf).
+IF
+  AttackedBy([GOODCUTOFF],DEFAULT)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#E1Hask","GLOBAL",0)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+// Surrendered or spared: leave once no man of his is left.
+IF
+  OR(2)
+    Global("ED#E1Hask","GLOBAL",2)
+    Global("ED#E1Hask","GLOBAL",3)
+  NumDeadGT("ED#HASKM",3)
+  Global("ED#HaskLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#HaskLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+// Hostile: fight.
+IF
+  Allegiance(Myself,ENEMY)
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+// The party comes into sight with Elara: he speaks first, once. If the talk
+// is cut short, the player can still click him (ED#E1Hask stays 0).
+IF
+  Global("ED#HaskTalk","LOCALS",0)
+  Global("ED#E1Hask","GLOBAL",0)
+  Allegiance(Myself,NEUTRAL)
+  See([PC])
+  InParty("ED#ELARA")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#HaskTalk","LOCALS",1)
+    StartDialogueNoSet(Player1)
+END

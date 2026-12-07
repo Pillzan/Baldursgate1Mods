@@ -1,0 +1,30 @@
+// Hask's men (ED#HASKM.CRE, melee; ED#HASKA.CRE, archers), compiled to
+// ED#HASKM.BCS as their override script. Their default script is the vanilla
+// bandits' WDARSGT (bow at range, melee up close). All four share the death
+// variable ED#HASKM, which hask.baf counts with NumDeadGT.
+//
+// They are created neutral so that Hask can talk first, and turn hostile in
+// every branch of his dialogue (ED#E1Hask > 0), when Hask turns hostile or
+// dies, or when they or one of their own are attacked.
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  OR(5)
+    GlobalGT("ED#E1Hask","GLOBAL",0)
+    Allegiance("ED#HASK",ENEMY)
+    Dead("ED#HASK")
+    AttackedBy([GOODCUTOFF],DEFAULT)
+    Heard("ED#HASKM",99)
+THEN
+  RESPONSE #100
+    Shout(99)
+    Enemy()
+END
+
+// Until then they stand guard (the default script would wander).
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
+END

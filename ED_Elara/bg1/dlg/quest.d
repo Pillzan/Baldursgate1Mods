@@ -1,10 +1,13 @@
-// The caravan quest, act 1 ("The Ravine Road"): Elara's lead talk, appended to
-// ED#ELARJ. Her override script (bg1/baf/ED#ELARA.baf) starts it once talk 4
-// has played, CHAPTER 4+ is reached and ED#E1Quest is 0. Text: bg1_quest.tra.
+// The caravan quest, act 1 ("The Ravine Road"): Elara's lead talk and her
+// closing words, appended to ED#ELARJ. Her override script
+// (bg1/baf/ED#ELARA.baf) starts the lead once talk 4 has played, CHAPTER 4+
+// is reached and ED#E1Quest is 0. Text: bg1_quest.tra.
 //
-// ED#E1Quest  0 none, 1 lead given (journal entry added)
+// ED#E1Quest  0 none, 1 lead given (journal entry added), 2 done
 // ED#E1Camp   1 = Elara was in the party in the bandit camp (set by
 //             bg1/baf/camp.baf); she found the signet ring herself.
+// ED#E1Close  1 = her closing words after Corvin Hask's judgment (ED#E1Hask
+//             1/2/3, bg1/dlg/hask.d) have been said; ED#E1Quest is then 2.
 
 APPEND ~ED#ELARJ~
 
@@ -39,6 +42,39 @@ END
 
 IF ~~ THEN BEGIN e1_signet_go3
   SAY @512
+  IF ~~ THEN EXIT
+END
+
+// --- The close: one line per outcome of Corvin Hask's judgment -------------
+// Started by ED#ELARA.baf once his men are dead or the party has left
+// Peldvale. The reward, ED#SEVEN, goes into her own inventory.
+
+IF ~Global("ED#E1Hask","GLOBAL",1) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_kill
+  SAY @600
+  IF ~~ THEN REPLY @603 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
+SetGlobal("ED#E1Quest","GLOBAL",2)
+AddexperienceParty(1500)
+GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @610 GOTO e1_close_amulet
+END
+
+IF ~Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_fist
+  SAY @601
+  IF ~~ THEN REPLY @604 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
+SetGlobal("ED#E1Quest","GLOBAL",2)
+AddexperienceParty(1500)
+GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @611 GOTO e1_close_amulet
+END
+
+IF ~Global("ED#E1Hask","GLOBAL",3) Global("ED#E1Close","GLOBAL",0)~ THEN BEGIN e1_close_spare
+  SAY @602
+  IF ~~ THEN REPLY @605 DO ~SetGlobal("ED#E1Close","GLOBAL",1)
+SetGlobal("ED#E1Quest","GLOBAL",2)
+AddexperienceParty(1500)
+GiveItemCreate("ED#SEVEN","ED#ELARA",1,0,0)~ SOLVED_JOURNAL @612 GOTO e1_close_amulet
+END
+
+IF ~~ THEN BEGIN e1_close_amulet
+  SAY @606
   IF ~~ THEN EXIT
 END
 

@@ -1,0 +1,32 @@
+// Peldvale (AR2400): prepended to the area's own script by lib/bg1_quest.tpa.
+//
+// Once Elara has given the lead (ED#E1Quest 1) and the party enters with her,
+// Corvin Hask and four of his men are created once (ED#E1Spawned) around
+// [1860.1180]: walkable on AR2400SR.BMP, at least 1180 px from the north,
+// west and south edge exits (the east edge is impassable), about 1480 px from
+// Viconia's start point [449.737], and away from the hunter, Raiken's
+// Chapter 3 ambush, the bats, the containers and the rest spawn points.
+
+IF
+  Global("ED#E1Quest","GLOBAL",1)
+  Global("ED#E1Spawned","GLOBAL",0)
+  InParty("ED#ELARA")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned","GLOBAL",1)
+    CreateCreature("ED#HASK",[1860.1180],S)
+    CreateCreature("ED#HASKM",[1770.1270],S)
+    CreateCreature("ED#HASKM",[1950.1270],S)
+    CreateCreature("ED#HASKA",[1760.1120],S)
+    CreateCreature("ED#HASKA",[1960.1120],S)
+END
+
+// Hask died before the choice (for example to an area spell): the quest
+// closes as if he had been killed. His own script stops running at death.
+IF
+  Dead("ED#HASK")
+  Global("ED#E1Hask","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Hask","GLOBAL",1)
+END

@@ -19,3 +19,60 @@
 @520 = ~The Ravine Road
 
 Elara found the signet ring of Oren Talvesk, the spice merchant killed in the ambush on the caravan she once guarded. A note with it names Corvin Hask, Tazok's lieutenant, who led the ambush and now hides with his crew in Peldvale. Elara asks that he be found and made to answer for what he did, before a judge and not in the dark.~
+
+// --- Corvin Hask and his men in Peldvale (@540-@599) ---
+@540 = ~Corvin Hask~
+@541 = ~Hask's Bandit~
+
+// Opening: Elara is there and able to talk.
+@542 = ~(A gaunt man in a patched brigandine is sitting by a dead fire. He gets halfway to his feet, sees Elara, and stays there.) You. The one on the lead wagon. I watched you cut your way down the line, and by the time you reached the back... (He swallows.) I know your face. I see it most nights.~
+@543 = ~Then you know why I am here, Corvin Hask. Seven people died in that ravine. A spice merchant and his two sons, and one of the boys was eleven years old. I want to hear you say that you remember.~
+@544 = ~I remember. (He sits back down, heavily, as if his legs had decided for him.) I took the merchant's ring off his hand myself. Lost it at dice a month later. I've been running since Tazok's camp went bad, and I'm tired. Go on, then. Ask what you came to ask.~
+@545 = ~Why that caravan? Tell us all of it.~
+@546 = ~Talk, Hask. You will not get another chance.~
+// Opening: Elara cannot talk (she left the party or is unconscious).
+@547 = ~(A gaunt man in a patched brigandine rises from beside a dead fire, one hand on his sword, and does not draw it.) I know why you're here. The ravine road south of Elturel, twelve wagons, a paladin at the head of them. Somebody was always going to come about that. I'm tired of running from it.~
+
+// The confession, in every branch.
+@548 = ~It wasn't chance, that ambush. We didn't just happen on it. A man came to Tazok with Amnian gold, more than those wagons were worth, and he paid for that caravan. That one, and only that one. "Let the others pass," he said. "That one does not reach Elturel."~
+@549 = ~I never had his name. Soft hands, an Athkatla voice, rings on every finger. Tazok took the coin and I led the men. I told myself it was one more job. (He looks at the ground.) It wasn't. I knew that the moment the boy went down.~
+@550 = ~(Elara has gone very still.) Paid for. Seven lives bought in Amn like a bolt of cloth. (She breathes out, slowly.) I came for justice, <CHARNAME>, not for blood, and I meant it. The Flaming Fist can try him in Baldur's Gate. But this is your judgment as much as mine, and I will stand by it.~
+
+// The choice.
+@551 = ~He led the men who did it. He dies here.~
+@552 = ~You will answer for it in Baldur's Gate, Hask. We are handing you to the Flaming Fist.~
+@553 = ~Go, Hask. Leave the Sword Coast, and never take up a blade for coin again.~
+
+// Kill.
+@554 = ~(He draws his sword, slowly, like a man who has waited a long time for permission.) Aye. I thought it would come to this. At least it's you. Lads! On your feet!~
+// Flaming Fist.
+@555 = ~The Fist. A trial, and a rope at the end of it. (He takes his hand off his sword.) Fair enough. I'll come. (Behind him, his men are already drawing steel.) But they won't. They'd sooner die in these trees than climb a gallows next to me.~
+// Spare: Elara objects, then accepts.
+@556 = ~<CHARNAME>, no. He led the men who killed them. If he walks away from this, then no one has ever answered for that ravine, and the seven are owed that much.~
+@557 = ~She's right. I know she's right. (He does not move.)~
+@558 = ~(For a long moment Elara says nothing. Then she lowers her sword.) ...But I said this was your judgment as much as mine, and I meant it. Go, Hask. Every day you have left, you owe to seven people who did not get theirs. Spend them like it.~
+@559 = ~(He backs away a step. Behind him, his men trade a look and draw their blades.) They won't have it. They think I've sold them, and they don't mean to let you walk out of here knowing where we sleep. I'm sorry. I'm done fighting.~
+
+// Talking to him again after the choice.
+@560 = ~When this is over I'll walk to the Fist on my own feet. You have my word, for what it's worth.~
+@561 = ~When this is over I'll go, and you won't see me again.~
+
+// --- Elara's closing words (@600-@629) ---
+@600 = ~It is done. (She cleans her blade and looks at it for a long while.) I thought it would feel like something. It does not. He was a tired man who did a terrible thing, and now he is a dead one. The seven are no less dead. But no one else will ride into a ravine he chose for them.~
+@601 = ~He will stand before a judge, and the judge will hear what he did, and the names of the seven will be read aloud in a court in Baldur's Gate. (She lets out a long breath.) That is what I wanted. I did not know how much until now.~
+@602 = ~I am still angry, <CHARNAME>. I will not pretend otherwise. (A pause.) But I watched his face when you let him go. Whatever he does with the rest of his life, he will carry that ravine with him. Perhaps that is a kind of justice too. I do not know.~
+@603 = ~It is over, Elara.~
+@604 = ~You did right by them, Elara.~
+@605 = ~I know. Thank you for standing by me anyway.~
+@606 = ~(She takes a plain silver amulet on a leather cord from her pack.) I had this made in Beregost, after I told you about the ravine. The seven names are cut into the back. I meant to wear it once someone had answered for them. (She closes her hand over it.) Thank you, <CHARNAME>. For coming with me.~
+
+// Journal (solved)
+@610 = ~The Ravine Road
+
+Corvin Hask and his men are dead. Elara says it does not feel the way she thought it would. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
+@611 = ~The Ravine Road
+
+Corvin Hask surrendered and will stand trial before the Flaming Fist in Baldur's Gate. He confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
+@612 = ~The Ravine Road
+
+Corvin Hask was allowed to go free. He confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara objected, then accepted the judgment. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
