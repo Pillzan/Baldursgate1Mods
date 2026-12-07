@@ -108,3 +108,47 @@ END ELSE BEGIN
   COPY ~ED_Elara/bg1/baf/hideout.baf~ ~override/%ed_hideout_script%.BCS~
     COMPILE_BAF_TO_BCS
 END
+
+// -----------------------------------------------------------------------------
+// The Seven Names (reward, given by bg1/dlg/quest.d): a copy of the vanilla
+// amulet AMUL01 with its effects cleared. Equipped: +1 to all five saving
+// throws and immunity to fear and panic.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~AMUL01.ITM~ ~override/ED#SEVEN.ITM~
+  SAY NAME1 @630
+  SAY NAME2 @630
+  SAY UNIDENTIFIED_DESC @631
+  SAY IDENTIFIED_DESC @631
+  WRITE_LONG 0x18 0                // flags: none
+  WRITE_LONG 0x1e 0                // usable by every class and alignment
+  WRITE_BYTE 0x2d 0                // usable by every kit
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  WRITE_LONG 0x4c 0                // weight
+  LPF DELETE_EFFECT END            // clear every vanilla effect
+  // Opcodes 33-37: save vs. death, wands, polymorph, breath, spells.
+  // parameter 1 = 1, parameter 2 = 0 (increment); timing 2 = while equipped.
+  PATCH_FOR_EACH ed_op IN 33 34 35 36 37 BEGIN
+    LPF ADD_ITEM_EQEFFECT INT_VAR
+      opcode = ed_op
+      target = 1                   // self
+      timing = 2
+      parameter1 = 1
+      parameter2 = 0
+      probability1 = 100
+    END
+  END
+  // Opcode 161 (remove fear) and 101 (immunity to opcode 24, panic).
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 161
+    target = 1
+    timing = 2
+    probability1 = 100
+  END
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 101
+    target = 1
+    timing = 2
+    parameter2 = 24
+    probability1 = 100
+  END
+  BUT_ONLY

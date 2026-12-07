@@ -1,9 +1,11 @@
 # Files ED_Elara component 0 (BG:EE) puts into override/. One name per line.
 # 'patched:' lines name vanilla resources that are modified in place: their SHA-1
 # (or absence) must be identical before install and after uninstall.
-# Generated from a v0.1.0 install: 30 files.
+# Generated from a v0.1.0 install: 39 files.
 
+AR1900.BCS
 AR2304.BCS
+AR2400.BCS
 BAJANT.DLG
 BASSIL.DLG
 BEDWIN.DLG
@@ -26,6 +28,13 @@ ED#ELARL.BMP
 ED#ELARM.BMP
 ED#ELARP.DLG
 ED#ELARS.BMP
+ED#HASK.BCS
+ED#HASK.CRE
+ED#HASK.DLG
+ED#HASKA.CRE
+ED#HASKM.BCS
+ED#HASKM.CRE
+ED#SEVEN.ITM
 INTERDIA.2DA
 MULAHE.DLG
 NEB.DLG
@@ -51,3 +60,5 @@ TRANZI.DLG
 # patched: TRANZI.DLG
 # patched: TAZOK.DLG
 # patched: DAVAEO.DLG
+# patched: AR1900.BCS
+# patched: AR2400.BCS

@@ -76,3 +76,13 @@ Corvin Hask surrendered and will stand trial before the Flaming Fist in Baldur's
 @612 = ~The Ravine Road
 
 Corvin Hask was allowed to go free. He confessed that the ambush was no chance raid: a man from Amn paid for that caravan, and only that one. Elara objected, then accepted the judgment. She has had the names of the seven who died in the ravine cut into an amulet, and she carries it now.~
+
+// --- The Seven Names (@630-@639) ---
+@630 = ~The Seven Names~
+@631 = ~A plain silver amulet on a leather cord. On the back, cut by a Beregost silversmith, are seven names: the men and women who died on the ravine road. Elara had it made after she told <CHARNAME> of the ambush, and wears it now that the man who planned it has answered for it.
+
+STATISTICS:
+
+Equipped abilities:
+ - Saving throws: +1 bonus to all saving throws
+ - Immunity to fear and panic~
