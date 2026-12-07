@@ -34,14 +34,12 @@ END
 // after Avernus, the undercroft and keep of Dragonspear Castle (BD4300,
 // BD4100; BDCUT59B and BDCUT60 switch their ways out off for good). In
 // chapters 10-11 the party still comes back to BD4300 and BD4100 (BDCUT59B,
-// BDCUT60), so "wait here" stays there. No camp script collects her from
-// bd_npc_camp_chapter 4 on, so "wait here" would leave her behind for the rest
-// of SoD: she can only go to the current camp, or stay. In chapter 12 that is
-// the coalition camp (bd_npc_camp_chapter 6; any value but 2 and 3 means
-// BD3000, the last camp of the march). The party does not travel back to it
-// from chapter 11 on (BD4000 sets NOTRAVEL), so she waits there until the move
-// to SoA, at a known point for AR0903's MoveGlobal on EET. The list and how it was found:
-// DEVELOPMENT.md, "SoD areas that close behind the party".
+// BDCUT60), so "wait here" stays there. Nothing collects her from these
+// areas, and the last camp (BD3000) is out of reach from chapter 11 on
+// (BD4000 sets NOTRAVEL), so neither "wait here" nor "go to the camp" would
+// ever bring her back in SoD. She refuses to leave and stays in the party, as
+// the vanilla companions refuse in BD4700 (BDGLINT state 0). The list and how
+// it was found: DEVELOPMENT.md, "SoD areas that close behind the party".
 IF WEIGHT #-9 ~Global("ED#ElaraKickedOut","GLOBAL",0)
 GlobalGT("CHAPTER","GLOBAL",11)
 OR(7)
@@ -52,12 +50,8 @@ OR(7)
   AreaCheck("BD4600")
   AreaCheck("BD4601")
   AreaCheck("BD4700")~ THEN BEGIN ed_sod_dismissed_closed
-  SAY @130
-  IF ~~ THEN REPLY @131 GOTO ed_sod_stay
-  IF ~Global("bd_npc_camp_chapter","GLOBAL",2)~ THEN REPLY @712 GOTO ed_sod_go_to_camp2
-  IF ~Global("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @712 GOTO ed_sod_go_to_camp3
-  IF ~!Global("bd_npc_camp_chapter","GLOBAL",2)
-!Global("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @712 GOTO ed_sod_go_to_camp
+  SAY @714
+  IF ~~ THEN DO ~JoinParty()~ EXIT
 END
 
 // Dismissed from chapter 8 on: as the vanilla SoD companions (BDGLINT,

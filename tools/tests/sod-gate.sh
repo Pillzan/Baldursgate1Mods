@@ -32,9 +32,11 @@ sod_move_block() {
 #  - the chapter 8+ dismissal offers the camp of each bd_npc_camp_chapter
 #    (2 BD1000, 3 BD7100, 4 BD3000) and moves her there;
 #  - in chapter 12 in the SoD areas that close behind the party (BD4100,
-#    BD4300, BD4400-BD4700) one earlier state offers no "wait here": every
-#    reply rejoins or moves her to a camp (BD3000 for any bd_npc_camp_chapter
-#    but 2 and 3).
+#    BD4300, BD4400-BD4700) one earlier state refuses the dismissal: no reply,
+#    one transition that rejoins her (JoinParty()), no MoveGlobal;
+#  - the chapter 8+ dismissal moves her to BD3000 only at
+#    bd_npc_camp_chapter 4 (chapter 10; from chapter 11 BD4000's NOTRAVEL
+#    keeps the party from the camp).
 sod_dialogue() {
   [ -f "$1" ] || { fail "ED#ELARP: $1 was not decompiled"; return; }
   r=$(perl -0777 -ne '
@@ -70,12 +72,12 @@ sod_dialogue() {
     print "camps $camps\n";
     print "order ", (@before ? "bad " . join(",", map { $_->{n} } @before) : "ok"), "\n";
     # Areas that close behind the party in chapter 12 (DEVELOPMENT.md, "SoD
-    # areas that close behind the party"): one dismissal state for exactly
-    # these, with CHAPTER > 11 (in chapters 10-11 the party comes back to
-    # BD4100/BD4300, so "wait here" stays there), before
-    # the chapter 8+ dismissal, whose every reply rejoins or sends her to a
-    # camp (MoveGlobal), never "wait here"; the coalition camp for any
-    # bd_npc_camp_chapter but 2 and 3.
+    # areas that close behind the party"): one state for exactly these, with
+    # CHAPTER > 11 (in chapters 10-11 the party comes back to BD4100/BD4300,
+    # so "wait here" stays there), before the chapter 8+ dismissal. She
+    # refuses to leave, as vanilla companions do in BD4700: no reply, every
+    # transition rejoins her, nothing moves her (BD3000, the last camp, is out
+    # of reach from chapter 11 on).
     my @shut = qw(BD4100 BD4300 BD4400 BD4500 BD4600 BD4601 BD4700);
     my @cs = grep { $_->{t} =~ /Global\("ED#ElaraKickedOut","GLOBAL",0\)/ && $_->{t} =~ /GlobalGT\("CHAPTER","GLOBAL",11\)/
                     && $_->{t} =~ /AreaCheck\(/i } @trig;
@@ -87,19 +89,29 @@ sod_dialogue() {
       my ($or) = $c->{t} =~ /OR\((\d+)\)/;
       $shut = "areas " . join(",", @got) unless join(",", @got) eq join(",", sort @shut) && defined $or && $or == @shut && $c->{t} !~ /!AreaCheck/i;
       $shut = "not before the chapter 8+ dismissal" if $shut eq "ok" && !($march && $w->($c) < $w->($march));
-      for my $g ($c->{b} =~ /GOTO (\d+)/g) {
-        my $b = $byn{$g} ? $byn{$g}{b} : "";
-        $shut = "reply to state $g neither rejoins nor moves her" if $shut eq "ok" && $b !~ /JoinParty\(\)|MoveGlobal\(/;
-      }
-      $shut = "an EXIT reply" if $shut eq "ok" && $c->{b} =~ /\bEXIT\b/;
-      my ($g3) = $c->{b} =~ /IF ~\s*!Global\("bd_npc_camp_chapter","GLOBAL",2\)\s*!Global\("bd_npc_camp_chapter","GLOBAL",3\)\s*~ THEN REPLY #\d+[^\n]*GOTO (\d+)/i;
-      $shut = "no coalition camp reply for bd_npc_camp_chapter other than 2 and 3" if $shut eq "ok" && !(defined $g3 && $byn{$g3} && $byn{$g3}{b} =~ /MoveGlobal\("BD3000",Myself,/i);
+      my @tr = $c->{b} =~ /^\s*IF ~[^~]*~ THEN/mg;
+      $shut = "a reply (she must refuse to leave)" if $shut eq "ok" && $c->{b} =~ /\bREPLY\b/;
+      $shut = "want one transition, found " . scalar(@tr) if $shut eq "ok" && @tr != 1;
+      $shut = "does not rejoin her (JoinParty() ... EXIT)" if $shut eq "ok" && $c->{b} !~ /JoinParty\(\)[^~]*~\s*EXIT/;
+      $shut = "moves her" if $shut eq "ok" && $c->{b} =~ /MoveGlobal\(|GOTO/;
     }
     print "shut $shut\n";
+    # BD3000 only at bd_npc_camp_chapter 4: from chapter 11 (5) the party
+    # cannot travel back to the camp.
+    my $c3 = "ok";
+    if ($march) {
+      while ($march->{b} =~ /IF ~([^~]*)~ THEN REPLY #\d+[^\n]*GOTO (\d+)/g) {
+        my ($t, $g) = ($1, $2);
+        next unless $byn{$g} && $byn{$g}{b} =~ /MoveGlobal\("BD3000"/i;
+        $c3 = "BD3000 reply without bd_npc_camp_chapter 4" unless $t =~ /^\s*Global\("bd_npc_camp_chapter","GLOBAL",4\)/;
+      }
+    }
+    print "camp3000 $c3\n";
   ' "$1")
   echo "$r" | grep -q '^reunion ok' || fail "ED#ELARP: no reunion state (ED#SoDMet 0, CHAPTER > 7) that offers JoinParty()"
   echo "$r" | grep -q '^closed ok' || fail "ED#ELARP: no chapter 13 state without JoinParty() ($(echo "$r" | grep '^closed'))"
   echo "$r" | grep -q '^camps ok' || fail "ED#ELARP: chapter 8+ dismissal does not send her to each camp ($(echo "$r" | grep '^camps'))"
+  echo "$r" | grep -q '^camp3000 ok' || fail "ED#ELARP: chapter 8+ dismissal ($(echo "$r" | grep '^camp3000'))"
   echo "$r" | grep -q '^shut ok' || fail "ED#ELARP: dismissal in SoD areas that close behind the party ($(echo "$r" | grep '^shut'))"
   echo "$r" | grep -q '^closed missing' || echo "$r" | grep -q '^order ok' ||
     fail "ED#ELARP: states that can join are evaluated before the chapter 13 state ($(echo "$r" | grep '^order'))"
