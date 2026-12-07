@@ -30,6 +30,13 @@ END
 // Varrel: AMSMUG01 (the Docks smuggler: human thief, Long Sword +1, leather
 // armour) made a level 7 thief. Neutral until his dialogue.
 // THAC0 17; saves SAVEROG.2DA at level 7 (12/12/11/15/13).
+// Varrel's portraits (tools/make_portraits.py): small ED#VARRS in the CRE's
+// small portrait field, large ED#VARRL in the large one (character record and
+// the EE dialogue window); ED#VARRM is copied for completeness.
+COPY ~ED_Elara/portraits/ED#VARRL.bmp~ ~override/ED#VARRL.BMP~
+     ~ED_Elara/portraits/ED#VARRM.bmp~ ~override/ED#VARRM.BMP~
+     ~ED_Elara/portraits/ED#VARRS.bmp~ ~override/ED#VARRS.BMP~
+
 COPY_EXISTING ~AMSMUG01.CRE~ ~override/ED#VARR.CRE~
   SAY NAME1 @3400
   SAY NAME2 @3400
@@ -53,6 +60,8 @@ COPY_EXISTING ~AMSMUG01.CRE~ ~override/ED#VARR.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#VARR~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#VARR~ #8    // dialogue
+  WRITE_ASCII 0x34 ~ED#VARRS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~ED#VARRL~ #8   // large portrait (dialogue window)
   BUT_ONLY
 
 // His men: four fighters and a mage, created neutral (bg2/baf/varrelm.baf).

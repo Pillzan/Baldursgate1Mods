@@ -20,7 +20,7 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
 - **Eight interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn to the bandit lord Tazok and the Cloakwood mines.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
-- **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. All her dialogue is written text.
+- **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. The main characters of her quest have their own portraits too, shown when they speak. All her dialogue is written text.
 - **Safe to install.** WeiDU patches the game files instead of replacing them, and you can uninstall her cleanly.
 
 ## Meeting Elara in Baldur's Gate

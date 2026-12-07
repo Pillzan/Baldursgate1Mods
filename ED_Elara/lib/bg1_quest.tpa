@@ -22,6 +22,13 @@ COMPILE ~ED_Elara/bg1/dlg/quest.d~
 // -----------------------------------------------------------------------------
 // Hask: level 6 fighter, melee only, neutral until his dialogue.
 // Saves: SAVEWAR.2DA at level 6 (11/13/12/13/14).
+// Hask's portraits (tools/make_portraits.py): small ED#HASKS in the CRE's
+// small portrait field, large ED#HASKL in the large one (character record and
+// the EE dialogue window); ED#HASKM is copied for completeness.
+COPY ~ED_Elara/portraits/ED#HASKL.bmp~ ~override/ED#HASKL.BMP~
+     ~ED_Elara/portraits/ED#HASKM.bmp~ ~override/ED#HASKM.BMP~
+     ~ED_Elara/portraits/ED#HASKS.bmp~ ~override/ED#HASKS.BMP~
+
 COPY_EXISTING ~BANDIT.CRE~ ~override/ED#HASK.CRE~
   SAY NAME1 @540
   SAY NAME2 @540
@@ -45,6 +52,8 @@ COPY_EXISTING ~BANDIT.CRE~ ~override/ED#HASK.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#HASK~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#HASK~ #8    // dialogue
+  WRITE_ASCII 0x34 ~ED#HASKS~ #8   // small portrait
+  WRITE_ASCII 0x3c ~ED#HASKL~ #8   // large portrait (dialogue window)
   REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
   READ_LONG 0x2b8 ed_slots
   WRITE_SHORT (ed_slots + 0x4c) 0   // selected weapon: the sword (was the bow)

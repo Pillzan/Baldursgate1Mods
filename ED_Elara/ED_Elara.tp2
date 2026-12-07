@@ -57,6 +57,16 @@
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
+// Quest NPC portraits (large/medium/small BMPs, written into each CRE's small
+// 0x34 and large 0x3c portrait fields; the large one shows in the EE dialogue
+// window), copied by the component that builds the creature:
+//   ED#HASKL/M/S  Corvin Hask (ED#HASK; components 0 and 3, lib/bg1_quest.tpa)
+//   ED#ACCUL/M/S  Ser Aldric Vane (ED#ACCU, components 1 and 3, lib/bg2.tpa;
+//                 also ED#ACCT in ToB, components 2 and 3, lib/tob.tpa)
+//   ED#VARRL/M/S  Ammon Varrel (ED#VARR; components 1 and 3, lib/bg2_caravan.tpa)
+//   ED#COLLL/M/S  Ishaq yn Dalaar (ED#COLL; components 2 and 3,
+//                 lib/tob_collector.tpa)
+//
 // Patched vanilla resources, all in place and restored on uninstall (lists:
 // tools/tests/bg1-files.txt, sod-files.txt, eet-files.txt):
 //   BG:EE:  PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2304.BCS,

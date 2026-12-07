@@ -189,6 +189,14 @@ COPY_EXISTING ~HMELVIN.CRE~ ~override/ED#MSGR.CRE~   // Page Tomas
   WRITE_ASCII 0x2cc ~ED#MSGR~ #8     // dialogue
   BUT_ONLY
 
+// Ser Aldric's portraits (tools/make_portraits.py): small ED#ACCUS in the CRE's
+// small portrait field, large ED#ACCUL in the large one (character record and
+// the EE dialogue window); ED#ACCUM is copied for completeness. ED#ACCT (ToB)
+// shares them.
+COPY ~ED_Elara/portraits/ED#ACCUL.bmp~ ~override/ED#ACCUL.BMP~
+     ~ED_Elara/portraits/ED#ACCUM.bmp~ ~override/ED#ACCUM.BMP~
+     ~ED_Elara/portraits/ED#ACCUS.bmp~ ~override/ED#ACCUS.BMP~
+
 COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
   SAY NAME1 @1316
   SAY NAME2 @1316
@@ -201,6 +209,8 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#ACCU.CRE~   // Ser Aldric Vane
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#ACCU~ #32    // script name / death variable
   WRITE_ASCII 0x2cc ~ED#ACCU~ #8     // dialogue
+  WRITE_ASCII 0x34 ~ED#ACCUS~ #8    // small portrait
+  WRITE_ASCII 0x3c ~ED#ACCUL~ #8    // large portrait (dialogue window)
   BUT_ONLY
 
 // -----------------------------------------------------------------------------
