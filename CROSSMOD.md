@@ -23,7 +23,8 @@ The creature resources are `ED#ELARA.CRE` (BG1), `ED#E2.CRE` (SoA) and `ED#E2T.C
 `EET_end` reads `CAMPAIGN.2DA` and merges the join dialogues that share a script name into the first one it finds, which for Elara is `ED#E2J`:
 
 - `ED#ELARJ` and `ED#E25J` are appended to `ED#E2J`, each once.
-- The NPC tables (`BGDIALOG`, `BDDIALOG`, `PDIALOG`, `25DIALOG` and their banter tables) and every transfer into the merged files are rewritten to point at `ED#E2J`.
+- The join column of the dialogue tables (`BGDIALOG`, `BDDIALOG`, `PDIALOG`, `25DIALOG`) and every transfer into the merged files are rewritten to point at `ED#E2J`.
+- The banter tables (`BGBANTER`, `BDBANTER`, `INTERDIA`, `25BANTER`) are not rewritten: `EET_end` only adds a row for a script name that a table lacks, copied from another table. Elara has her own row in each (`ED#ELARB`, `ED#ELARB`, `ED#E2B`, `ED#E25B`), so her banter files keep their names.
 
 So the names in the table are valid before `EET_end` runs, and only then. Your mod must install **before `EET_end`**. Then your `EXTERN`, `I_C_T`, `CHAIN` and `ADD_TRANS_TARGET` references to `ED#ELARJ` and `ED#E25J` are rewritten together with ours. Reach BG1 content through `ED#ELARJ`, never through `ED#E2J`: after the merge, its states sit in `ED#E2J` under other numbers. The state numbers of `ED#E2J`'s own SoA states stay as they are, so references to those are stable.
 

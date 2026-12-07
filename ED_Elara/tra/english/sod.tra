@@ -52,7 +52,8 @@
 @843 = ~...You're a hard woman to argue with, Dawnshield.~
 @844 = ~So my father always said.~
 
-// --- SoD interjections (bg1/dlg/sod_interjections.d, spoken from ED#ELARJ) ---
+// --- SoD interjections (bg1/dlg/sod_interjections.d; spoken from ED#ELARJ on
+// BG:EE with SoD, from ED#E2J on EET: ed_sod_join, lib/platform.tpa) ---
 // BDLIIA 9 - the dukes' briefing in the Ducal Palace
 @850 = ~(Elara bows to the dukes.) Your Graces. I am Elara Dawnshield, of Torm. I have walked the road with <CHARNAME>, and I stand with <PRO_HIMHER> still. Whatever you ask of <PRO_HIMHER>, you ask of me.~
 // BDBENCE 32 - Boareskyr Bridge, after Bridgefort
