@@ -162,9 +162,10 @@ LAF ED_DAWN_ITEM STR_VAR itm = ~ED#DAWN2~ owner = ~ED#ELARA~ END
 
 INCLUDE ~ED_Elara/lib/bg1.tpa~
 INCLUDE ~ED_Elara/lib/bg1_quest.tpa~
-INCLUDE ~ED_Elara/lib/sod.tpa~
 INCLUDE ~ED_Elara/lib/bg2.tpa~
 INCLUDE ~ED_Elara/lib/bg2_caravan.tpa~
 INCLUDE ~ED_Elara/lib/tob.tpa~
+// After bg2/tob: her SoD interjections go into ED#E2J on EET (lib/eet.tpa).
+INCLUDE ~ED_Elara/lib/sod.tpa~
 
 INCLUDE ~ED_Elara/lib/eet.tpa~

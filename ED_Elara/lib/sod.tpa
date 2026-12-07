@@ -1,7 +1,7 @@
 // Elara Dawnshield - Siege of Dragonspear: rejoin and dismissal. Included by
 // component 0 when SoD is present (ed_sod, BG:EE with SoD merged) and by
 // component 3 (EET), after lib/bg1.tpa has created ED#ELARP, ED#ELARJ and
-// ED#ELARB. Needs lib/platform.tpa (which includes lib/config.tpa) first.
+// ED#ELARB (and on EET after lib/bg2.tpa and lib/tob.tpa have built ED#E2J). Needs lib/platform.tpa (which includes lib/config.tpa) first.
 //
 // In SoD Elara can only be met again, never for the first time: a former
 // companion (BeenInParty) who is alive and out of the party is moved to the
@@ -21,7 +21,10 @@
 //                           ARE header), extended with bg1/baf/sod_move.baf
 //   ED#ELARP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
 //   ED#ELARB.DLG            banters she opens in SoD (bg1/dlg/sod_banters.d)
-//   ED#ELARJ.DLG            her SoD interjection lines
+//   ED#ELARJ.DLG            her SoD interjection lines (BG:EE; on EET they
+//                           go into ED#E2J, her SoD join file there, so
+//                           component 3 includes this file after lib/bg2.tpa
+//                           and lib/tob.tpa have built ED#E2J)
 //   BDCORWIB.DLG, BDGLINTB.DLG  Corwin's and Glint's banter files: created
 //                           empty when missing (no SoD game ships them), then
 //                           given the banters they open
@@ -93,7 +96,7 @@ ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BEGIN
   END
 END
 COMPILE ~ED_Elara/bg1/dlg/sod_banters.d~
-        ~ED_Elara/bg1/dlg/sod_interjections.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_interjections.d~
 
 // -----------------------------------------------------------------------------
 // SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The

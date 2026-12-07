@@ -7,7 +7,7 @@
 //
 //   Table      Post       Join       Dream
 //   BGDIALOG   ED#ELARP   ED#ELARJ   ED#ELARD   (BG1)
-//   BDDIALOG   ED#ELARP   ED#ELARJ   ED#ELARD   (SoD)
+//   BDDIALOG   ED#ELARP   ED#E2J     ED#ELARD   (SoD)
 //   PDIALOG    ED#E2P     ED#E2J     ED#E2D     (SoA)
 //   25DIALOG   ED#E25P    ED#E25J    ED#E2D     (ToB)
 //
@@ -17,10 +17,22 @@
 // The engine reads missing trailing columns as empty (PDIALOG's ToB columns,
 // INTERDIA's 25FILE). EET_end, installed after this mod, merges the join files
 // of the row key into ED#E2J and fills in missing rows.
+//
+// SoD's join file is ED#E2J, not ED#ELARJ. EET_end appends each (join file,
+// campaign) pair of a row key to the first campaign's join file (PDIALOG's
+// ED#E2J; CAMPAIGN.2DA lists SOA first), and remaps every EXTERN into an
+// appended file by the offset of its latest append. With ED#ELARJ in both
+// BGDIALOG and BDDIALOG it was appended twice, the second time empty, and every
+// EXTERN into it was shifted past the end of ED#E2J. A join file equal to
+// ED#E2J is not appended (EET_end only rewrites the table cell), as for the
+// vanilla NPCs whose join file is the same in every table. Her SoD
+// interjections are therefore states of ED#E2J (bg1/dlg/sod_interjections.d,
+// %ed_sod_join%). Before EET_end, she speaks from ED#E2J in SoD; the BG1 talk
+// states in ED#ELARJ are gated out of SoD anyway.
 
 APPEND ~BGDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
   UNLESS ~^ED#ELARA[ %TAB%]~
-APPEND ~BDDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+APPEND ~BDDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#E2J            ED#ELARD~
   UNLESS ~^ED#ELARA[ %TAB%]~
 APPEND ~PDIALOG.2DA~  ~ED#ELARA          ED#E2P            ED#E2J            ED#E2D~
   UNLESS ~^ED#ELARA[ %TAB%]~

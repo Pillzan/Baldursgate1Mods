@@ -16,7 +16,8 @@
 #
 # EET_end state is read from WeiDU.log, never assumed: when EET_end is installed
 # after ED_Elara it has merged the join files of each row key into the SoA one
-# (ED#E2J), so the BGDIALOG/BDDIALOG/25DIALOG join column is ED#E2J then.
+# (ED#E2J), so the BGDIALOG/25DIALOG join column is ED#E2J then. BDDIALOG's is
+# ED#E2J either way: her SoD interjections are states of ED#E2J on EET.
 set -u
 
 REPO_DIR=$(cd "$(dirname "$0")/../.." && pwd)
@@ -48,7 +49,8 @@ import sys, os
 ov, j1, j25 = sys.argv[1:4]
 want = {
     "BGDIALOG": ["ED#ELARP", j1, "ED#ELARD"],
-    "BDDIALOG": ["ED#ELARP", j1, "ED#ELARD"],
+    # SoD's join file is ED#E2J before and after EET_end (lib/eet.tpa).
+    "BDDIALOG": ["ED#ELARP", "ED#E2J", "ED#ELARD"],
     "PDIALOG":  ["ED#E2P", "ED#E2J", "ED#E2D"],
     "25DIALOG": ["ED#E25P", j25, "ED#E2D"],
     "BGBANTER": ["ED#ELARB"],
@@ -198,6 +200,7 @@ hasnot "$WORK/elar.d" "AreaCheck(\"AR26" "ED#ELAR*.DLG check AR26xx instead of B
 
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d"
+gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC_.d" "$O/BVICON.d" "$O/BEDWIN_.d"
 
 # --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------
 # BD0101, BD7100 and BD3000 name scripts of their own names in their ARE headers.
@@ -208,11 +211,28 @@ sod_dialogue "$O/ED#ELARP.d"
 # Her SoD banters and interjections; BDBANTER.2DA must name Corwin's and
 # Glint's banter files as the ones the mod puts her banters in (EET core's
 # table has these rows; before EET_end it has CRLF line ends).
-sod_talks "$O" "$J1"
+sod_talks "$O" ED#E2J
 for r in CORWIN:BDCORWIB GLINT:BDGLINTB; do
   /usr/bin/awk -v k="${r%%:*}" -v v="${r#*:}" '{ sub(/\r$/, "") } NR > 3 && toupper($1) == k && toupper($2) == v { f = 1 } END { exit !f }' \
     "$OV/BDBANTER.2DA" || fail "BDBANTER.2DA has no row '${r%%:*} ${r#*:}'"
 done
+
+# --- Transfers into her join files resolve (EET_end merges them into ED#E2J) --
+# Every EXTERN into ED#E2J, ED#ELARJ or ED#E25J, in her own DLGs and the
+# vanilla DLGs she patches, must name a state that exists in the target. With
+# EET_end installed every one of them points into ED#E2J.
+perl -e '
+  my %n; my $bad = 0; my $seen = 0;
+  for my $f (@ARGV) { open my $h, "<", $f or next; local $/; my $t = <$h>;
+    (my $b = $f) =~ s{.*/}{}; $b =~ s/\.d$//i; $n{uc $b} = () = $t =~ /^IF .*?THEN BEGIN \d+/msg; }
+  for my $f (@ARGV) { open my $h, "<", $f or next; local $/; my $t = <$h>;
+    while ($t =~ /EXTERN ~(ED#E2J|ED#ELARJ|ED#E25J)~ (\d+)/gi) {
+      my ($to, $s) = (uc $1, $2); $seen++;
+      if (!exists $n{$to} || $s >= $n{$to}) {
+        (my $b = $f) =~ s{.*/}{};
+        print "check: $b: EXTERN ~$to~ $s, but $to has ", ($n{$to} // "no"), " states\n"; $bad = 1; } } }
+  print "check: no EXTERN into her join files found\n" and $bad = 1 unless $seen;
+  exit $bad' "$O"/*.d || FAILED=1
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"

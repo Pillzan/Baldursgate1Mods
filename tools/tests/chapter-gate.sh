@@ -54,3 +54,22 @@ gate_all() {
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
   gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d $4
 }
+
+# gate_banters FILE...: Elara's eight BG1 banters (globals ED#ElaraB*, in
+# ED#ELARB and the BG1 companions' banter files) must stop in SoD, as her talks
+# do: each opening state carries GlobalLT("CHAPTER","GLOBAL",8) and
+# Global("SOD_fromimport","GLOBAL",0). ED#ELARB is her banter file in SoD too
+# (BDBANTER.2DA), and Imoen is in the party in SoD's prologue.
+gate_banters() {
+  r=$(perl -0777 -ne '
+    while (/^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN/mg) {
+      my $t = $1;
+      next unless $t =~ /Global\("(ED#ElaraB\w+)","GLOBAL",0\)/i;
+      my $g = lc $1; $seen{$g} = 1;
+      $bad{$g} = 1 unless $t =~ /GlobalLT\("CHAPTER","GLOBAL",8\)/i && $t =~ /Global\("SOD_fromimport","GLOBAL",0\)/i;
+    }
+    END { print scalar(keys %seen), " ", join(",", sort keys %bad), "\n" }' "$@" 2>&1)
+  n=${r%% *}; bad=${r#* }
+  [ "$n" = 8 ] || fail "BG1 banters: found $n of 8 opening states"
+  [ -z "$bad" ] || fail "BG1 banters without GlobalLT(\"CHAPTER\",\"GLOBAL\",8) and Global(\"SOD_fromimport\",\"GLOBAL\",0): $bad"
+}

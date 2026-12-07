@@ -34,6 +34,11 @@
 //                                                    Shield; SHLD03 is BG2's)
 //   ed_bg1_pdialog    PDIALOG                        BGDIALOG (BG1's table)
 //   ed_bg1_interdia   INTERDIA                       BGBANTER (BG1's table)
+//   ed_sod_join       ED#ELARJ                       ED#E2J (her SoD join file,
+//                                                    BDDIALOG.2DA; on EET the
+//                                                    file EET_end merges every
+//                                                    join file into, see
+//                                                    lib/eet.tpa)
 //
 // Source: EET's Modder's Notes and BG1 reference table (areas AR -> BG; a
 // BG1 resource whose name clashes with a BG2 one gets a "_" or "A" suffix).
@@ -76,6 +81,7 @@ ACTION_IF ed_eet BEGIN
   OUTER_SPRINT ed_itm_SHLD03   ~SHLD03A~
   OUTER_SPRINT ed_bg1_pdialog  ~BGDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~BGBANTER~
+  OUTER_SPRINT ed_sod_join     ~ED#E2J~
   OUTER_PATCH_SAVE ed_spawn_area ~%ed_spawn_area%~ BEGIN
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
   END
@@ -92,4 +98,5 @@ END ELSE BEGIN
   OUTER_SPRINT ed_itm_SHLD03   ~SHLD03~
   OUTER_SPRINT ed_bg1_pdialog  ~PDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~INTERDIA~
+  OUTER_SPRINT ed_sod_join     ~ED#ELARJ~
 END
