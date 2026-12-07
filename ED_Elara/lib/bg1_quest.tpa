@@ -119,9 +119,16 @@ COPY_EXISTING ~AMUL01.ITM~ ~override/ED#SEVEN.ITM~
   SAY NAME2 @630
   SAY UNIDENTIFIED_DESC @631
   SAY IDENTIFIED_DESC @631
-  WRITE_LONG 0x18 0                // flags: none
+  // Flags: keep AMUL01's, clear critical (bit 0), two-handed (1) and cursed
+  // (4); make sure movable (2), displayable (3) and magical (6) are set.
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x13)) BOR 0x4c)
   WRITE_LONG 0x1e 0                // usable by every class and alignment
-  WRITE_BYTE 0x2d 0                // usable by every kit
+  WRITE_BYTE 0x29 0                // usable by every kit
+  WRITE_BYTE 0x2b 0
+  WRITE_BYTE 0x2d 0
+  WRITE_BYTE 0x2f 0
+  WRITE_LONG 0x34 500              // price
   WRITE_SHORT 0x42 0               // lore to identify: none needed
   WRITE_LONG 0x4c 0                // weight
   LPF DELETE_EFFECT END            // clear every vanilla effect
