@@ -140,6 +140,8 @@ BEGIN @34
 DESIGNATED 3
 LABEL ~ED_Elara_EET~
 REQUIRE_PREDICATE GAME_IS ~eet~ @35
+// EET_end must be the last mod: install this component before it.
+REQUIRE_PREDICATE !MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~ @36
 
 OUTER_SPRINT ed_dv ~ED#ELARA~
 INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa

@@ -20,6 +20,9 @@
 #
 # Test hook: ED_TEST_BAD_COMPONENT=N makes the mod install step ask for
 # component N instead (used by tools/tests/eet-tooling-test.sh).
+# Test hook: ED_TEST_SKIP_EET_END=1 leaves EET_end uninstalled at the end (to
+# check the mod in the state it has before EET_end). Any later run without it
+# reinstalls EET_end.
 set -eu
 
 REPO_DIR=$(cd "$(dirname "$0")/.." && pwd)
@@ -90,6 +93,10 @@ if [ "$EET" = 1 ] && { [ "$DO_UNINSTALL" = 1 ] || [ "$DO_INSTALL" = 1 ]; }; then
   restore_eet_end() {
     rc=$?
     set +e
+    if [ "${ED_TEST_SKIP_EET_END:-}" = 1 ]; then
+      echo "dev-install: ED_TEST_SKIP_EET_END=1, leaving EET_end uninstalled" >&2
+      exit "$rc"
+    fi
     if ! eet_end_logged; then
       echo "dev-install: reinstalling EET_end" >&2
       ./setup-EET_end --force-install 0 --language 0 --use-lang en_US --no-exit-pause \
