@@ -46,6 +46,7 @@ O="$WORK/out"
 
 gate_all "$O" "$O/$S2304.baf" "$O/$S2400.baf" "$O/NEB.d $O/TAZOK.d"
 gate_talk_states "$O/ED#ELARJ.d"
+gate_flirt "$O/ED#ELARJ.d"
 gate_hask "$O/ED#HASK.baf"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC.d" "$O/BVICON.d" "$O/BEDWIN.d"
 

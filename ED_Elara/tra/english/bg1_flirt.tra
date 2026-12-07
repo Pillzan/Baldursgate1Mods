@@ -1,0 +1,24 @@
+// The BG1 flirt track (v0.7.0): flirt replies in talks 3, 5, 6 and 8 (@5000-@5049),
+// talk 9 on the Bhaal reveal and the flirt peak (@5050-@5119), the SoD
+// follow-up (@5120-@5159) and the SoA lines on EET (@5160-@5199). Text only.
+// Range @5000-@5299; main-plot interjection overflow would use @5300-@5399.
+
+// --- Talk 3: the scar ---
+@5000 = ~Honestly? I wasn't looking at the scar.~
+@5001 = ~(She opens her mouth, closes it again, and finds something very interesting to adjust on her vambrace.) I... see. Well. The strap on this has been loose since Beregost. I should see to it before it gives way.~
+@5002 = ~(She does not look up.) We should keep moving. The light will not last.~
+
+// --- Talk 5: fear ---
+@5010 = ~You will be enough, Elara. You already are, to me.~
+@5011 = ~(She is quiet for a long moment.) You should not say such things lightly, <CHARNAME>. Someone might believe you.~
+@5012 = ~(Softer.) I think I do. Torm help me, I think I do.~
+
+// --- Talk 6: something lighter ---
+@5020 = ~I would eat your burnt stew every night, if you were the one serving it.~
+@5021 = ~Every night? Then you are either very brave or very foolish. (A sidelong glance, and the corner of her mouth lifts.) I shall hold you to it. Do not come crying to me when your stomach files a grievance.~
+@5022 = ~(She bumps your shoulder with hers.) Thank you. It is good to laugh. I had forgotten how much I missed it. I had forgotten other things, too.~
+
+// --- Talk 8: peace ---
+@5030 = ~Maybe it was me. I sleep better with you near, too.~
+@5031 = ~(Color rises in her cheeks, but this time she does not look away.) Then perhaps we are both a little less alone than we were.~
+@5032 = ~I took my vows to protect others. I never thought anyone would make me want something for myself. I do not yet know what to do with that. But I am glad it was you.~

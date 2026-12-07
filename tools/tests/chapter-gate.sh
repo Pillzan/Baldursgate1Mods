@@ -98,6 +98,24 @@ gate_talk_states() {
   [ -z "$bad" ] || fail "BG1 talk states without GlobalLT(\"CHAPTER\",\"GLOBAL\",8) and Global(\"SOD_fromimport\",\"GLOBAL\",0): $bad"
 }
 
+# gate_flirt FILE: the BG1 flirt track (v0.7.0). Talks 3, 5, 6 and 8 each
+# have one flirt reply that increments ED#ElaraFlirt, and each of the four is
+# hidden once talk 9 has settled the track (ED#ElaraFlirtEnd not 0).
+# FILE is the join file: ED#ELARJ, or ED#E2J after EET_end.
+gate_flirt() {
+  [ -f "$1" ] || { fail "flirt: $1 was not decompiled"; return; }
+  r=$(perl -0777 -ne '
+    while (/IF ~([^~]*)~ THEN REPLY [^\n]*?DO ~([^~]*)~/g) {
+      my ($t, $a) = ($1, $2);
+      next unless $a =~ /IncrementGlobal\("ED#ElaraFlirt","GLOBAL",1\)/i;
+      $n++; $bad++ unless $t =~ /(?<!!)Global\("ED#ElaraFlirtEnd","GLOBAL",0\)/i;
+    }
+    END { printf "%d %d\n", $n, $bad }' "$1" 2>&1)
+  n=${r% *}; bad=${r#* }
+  [ "$n" = 4 ] || fail "flirt: found $n of 4 flirt replies in $(basename "$1")"
+  [ "$bad" = 0 ] || fail "flirt: $bad flirt replies lack Global(\"ED#ElaraFlirtEnd\",\"GLOBAL\",0)"
+}
+
 # gate_hask FILE.baf: Corvin Hask's own talk start (ED#HASK.BCS) needs the
 # chapter gate too: InParty("ED#ELARA") is also true for the SoA Elara on EET.
 gate_hask() {

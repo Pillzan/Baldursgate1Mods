@@ -5,6 +5,11 @@
 // dialogue; every opening reply below makes it even again and restarts the
 // timer. Compiled with EVALUATE_BUFFER (%ed_talk_delay% from lib/config.tpa).
 //
+// The BG1 flirt track (v0.7.0): talks 3, 5, 6 and 8 have a fourth reply that
+// also increments ED#ElaraFlirt (0-4). It is offered only while
+// ED#ElaraFlirtEnd is 0: once talk 9 (talk9.d) has settled the track, a talk
+// 8 that plays after it shows its three original replies. Text: bg1_flirt.tra.
+//
 // Each talk state also carries the gates of the script blocks (CHAPTER below
 // 8, SOD_fromimport 0): a player who clicks her uses this file directly, so a
 // talk left ready (odd) at the end of BG1 would otherwise play in SoD, and on
@@ -65,6 +70,7 @@ IF ~Global("ED#ElaraTalk","GLOBAL",5) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD
   IF ~~ THEN REPLY @221 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_how
   IF ~~ THEN REPLY @222 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_mark
   IF ~~ THEN REPLY @223 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk3_sorry
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",0)~ THEN REPLY @5000 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%) IncrementGlobal("ED#ElaraFlirt","GLOBAL",1)~ GOTO talk3_flirt
 END
 
 IF ~~ THEN BEGIN talk3_how
@@ -79,6 +85,11 @@ END
 
 IF ~~ THEN BEGIN talk3_sorry
   SAY @226
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk3_flirt
+  SAY @5001 = @5002
   IF ~~ THEN EXIT
 END
 
@@ -111,6 +122,7 @@ IF ~Global("ED#ElaraTalk","GLOBAL",9) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD
   IF ~~ THEN REPLY @241 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_honest
   IF ~~ THEN REPLY @242 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_forward
   IF ~~ THEN REPLY @243 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk5_behind
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",0)~ THEN REPLY @5010 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%) IncrementGlobal("ED#ElaraFlirt","GLOBAL",1)~ GOTO talk5_flirt
 END
 
 IF ~~ THEN BEGIN talk5_honest
@@ -128,12 +140,18 @@ IF ~~ THEN BEGIN talk5_behind
   IF ~~ THEN EXIT
 END
 
+IF ~~ THEN BEGIN talk5_flirt
+  SAY @5011 = @5012 = @248
+  IF ~~ THEN EXIT
+END
+
 // --- Talk 6 (Chapter 3+): something lighter ---------------------------------
 IF ~Global("ED#ElaraTalk","GLOBAL",11) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN talk6
   SAY @250
   IF ~~ THEN REPLY @251 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_stew
   IF ~~ THEN REPLY @252 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_water
   IF ~~ THEN REPLY @253 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%)~ GOTO talk6_starve
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",0)~ THEN REPLY @5020 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) RealSetGlobalTimer("ED#ElaraTalkTimer","GLOBAL",%ed_talk_delay%) IncrementGlobal("ED#ElaraFlirt","GLOBAL",1)~ GOTO talk6_flirt
 END
 
 IF ~~ THEN BEGIN talk6_stew
@@ -148,6 +166,11 @@ END
 
 IF ~~ THEN BEGIN talk6_starve
   SAY @256 = @257
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk6_flirt
+  SAY @5021 = @5022
   IF ~~ THEN EXIT
 END
 
@@ -180,6 +203,7 @@ IF ~Global("ED#ElaraTalk","GLOBAL",15) GlobalLT("CHAPTER","GLOBAL",8) Global("SO
   IF ~~ THEN REPLY @271 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_deserve
   IF ~~ THEN REPLY @272 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_changed
   IF ~~ THEN REPLY @273 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1)~ GOTO talk8_rested
+  IF ~Global("ED#ElaraFlirtEnd","GLOBAL",0)~ THEN REPLY @5030 DO ~IncrementGlobal("ED#ElaraTalk","GLOBAL",1) IncrementGlobal("ED#ElaraFlirt","GLOBAL",1)~ GOTO talk8_flirt
 END
 
 IF ~~ THEN BEGIN talk8_deserve
@@ -194,6 +218,11 @@ END
 
 IF ~~ THEN BEGIN talk8_rested
   SAY @276 = @277
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN talk8_flirt
+  SAY @5031 = @5032
   IF ~~ THEN EXIT
 END
 

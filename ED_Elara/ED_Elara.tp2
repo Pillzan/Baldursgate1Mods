@@ -124,6 +124,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg1_quest.tra~
   ~ED_Elara/tra/english/sod.tra~
   ~ED_Elara/tra/english/bg2_eet.tra~
+  ~ED_Elara/tra/english/bg1_flirt.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1
