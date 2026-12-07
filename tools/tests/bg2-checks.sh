@@ -476,6 +476,11 @@ for n in 5 6 7 8; do
   b=$(/usr/bin/grep -n "TextScreen(\"ED#EP$((n-4))\")" "$T/AR6200.baf" | head -1 | cut -d: -f1)
   [ -n "$a" ] && [ -n "$b" ] && [ "$a" -lt "$b" ] || { echo "check: AR6200: ED#EP$n does not come before ED#EP$((n-4))"; FAILED=1; }
 done
+# ED#EP1-ED#EP4 exclude a finished act 3, so the two sets never both show
+# (each block continues to the next).
+for n in 1 2 3 4; do
+  block_has "$T/AR6200.baf" "TextScreen(\"ED#EP$n\")" '!Global("ED#E2TobCar","GLOBAL",3)' "AR6200: epilogue ED#EP$n does not exclude ED#E2TobCar 3 (both epilogues would show)"
+done
 # The override script readies Ser Aldric, the verdict and the talks.
 hasnot "$T/ED#E225.baf" 'SetGlobal("ED#E2RomActive","GLOBAL",3)' "ED#E225: she still withdraws in ToB"
 hasnot "$T/ED#E225.baf" 'AerieRomanceActive' "ED#E225: still checks vanilla romances"
@@ -576,13 +581,13 @@ trans_check "$T/ED#E25J.d" "ED#E25J: a names talk reply does not end the track (
 hasnot "$T/ED#E25J.d" 'ED#E2TalkTimer' "ED#E25J: restarts the SoA timer ED#E2TalkTimer"
 
 # --- The collector, act 3: the lead talk (v0.5.0, Task 2) ---------------------
-# ED#E2TobCar 0 -> 1 on the ToB timer in Chapter 9-10 outside the pocket plane,
+# ED#E2TobCar 0 -> 1 on the ToB timer in Chapter 9 outside the pocket plane,
 # only while nothing else is ready (every odd ToB talk, the verdict, a pending
 # caravan close or names talk: ED#E2Caravan 4, 6, 7).
 # shellcheck disable=SC2086
-block_has_all "$T/ED#E225.baf" "ED#E225: no lead raise block ED#E2TobCar 0 -> 1 (InParty, ToB timer, Chapter 9-10, not AR4500, nothing else ready, no pending caravan talk)" \
+block_has_all "$T/ED#E225.baf" "ED#E225: no lead raise block ED#E2TobCar 0 -> 1 (InParty, ToB timer, Chapter 9, not AR4500, nothing else ready, no pending caravan talk)" \
   'Global("ED#E2TobCar","GLOBAL",0)' 'InParty(Myself)' 'RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")' \
-  'GlobalGT("Chapter","GLOBAL",8)' '!AreaCheck("AR4500")' '!Global("ED#E2Verdict","GLOBAL",1)' \
+  'Global("Chapter","GLOBAL",9)' '!AreaCheck("AR4500")' '!Global("ED#E2Verdict","GLOBAL",1)' \
   '!Global("ED#E2Caravan","GLOBAL",4)' '!Global("ED#E2Caravan","GLOBAL",6)' '!Global("ED#E2Caravan","GLOBAL",7)' \
   'SetGlobal("ED#E2TobCar","GLOBAL",1)' $TOB_EXCL
 # The lead ranks above the romance and friendship talks: its raise block comes
@@ -622,6 +627,17 @@ trans_check "$T/ED#E25J.d" "ED#E25J: a lead reply does not end the lead (2), set
   'RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",' 'RevealAreaOnMap("AR6000")' 'UNSOLVED_JOURNAL'
 trans_check "$T/ED#E25J.d" "ED#E25J: a lead reply with the shield does not record it (ED#E2TobCarShield 1)" \
   "" 'SetGlobal("ED#E2TobCarShield","GLOBAL",1)' 'SetGlobal("ED#E2TobCar","GLOBAL",2)'
+# The lead plays only while AR6000 can still be reached: Chapter 9 (Chapter 10
+# starts in the Throne of Bhaal, AR6200, with no way back), never in the pocket
+# plane, the opening dream area or the Throne.
+block_has_all "$T/ED#E225.baf" "ED#E225: the lead raise block is not gated on Chapter 9 and away from AR4500, AR4000 and AR6200" \
+  'SetGlobal("ED#E2TobCar","GLOBAL",1)' 'Global("Chapter","GLOBAL",9)' '!AreaCheck("AR4500")' '!AreaCheck("AR4000")' '!AreaCheck("AR6200")'
+/usr/bin/awk '
+  /^IF/ { gt = 0 }
+  index($0, "GlobalGT(\"Chapter\",\"GLOBAL\",8)") { gt = 1 }
+  index($0, "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",1)") { if (gt) bad = 1 }
+  END { exit bad }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the lead can still be raised in Chapter 10 (GlobalGT(\"Chapter\",\"GLOBAL\",8))"; FAILED=1; }
 for s in 'The Collector' "Abazigal's Lair, east of Amkethran"; do
   /usr/bin/grep -q "$s" "$GAME_DIR/lang/en_US/dialog.tlk" ||
     { echo "check: dialog.tlk lacks the lead's journal text \"$s\""; FAILED=1; }
@@ -733,6 +749,35 @@ block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 2 he does not leave once the band
   'Global("ED#E2Coll","GLOBAL",2)' 'NumDeadGT("ED#COLLM",5)' 'EscapeArea()'
 block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 3 he does not leave" \
   'Global("ED#E2Coll","GLOBAL",3)' 'EscapeArea()'
+# The mercy choice holds: on 2 and 3 he is shielded from collateral damage
+# (ED#COLLS: minimum HP 1, immune to instant death) before he leaves, and on 2
+# he first steps away from the fight to [1650.1000] (walkable on AR6000SR.BMP,
+# 583 px from the camp, 800 from Draconis, 900+ from every entrance).
+for v in 2 3; do
+  block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll $v he is not protected once (ED#COLLS)" \
+    "Global(\"ED#E2Coll\",\"GLOBAL\",$v)" 'Global("ED#CollSafe","LOCALS",0)' 'SetGlobal("ED#CollSafe","LOCALS",1)' 'ApplySpellRES("ED#COLLS",Myself)'
+done
+block_has_all "$CB" "ED#COLL.BCS: on ED#E2Coll 2 he does not step away from the band to [1650.1000]" \
+  'Global("ED#E2Coll","GLOBAL",2)' 'ApplySpellRES("ED#COLLS",Myself)' 'MoveToPoint([1650.1000])'
+a=$(/usr/bin/grep -n 'ApplySpellRES("ED#COLLS",Myself)' "$CB" | head -1 | cut -d: -f1)
+b=$(/usr/bin/grep -n 'EscapeArea()' "$CB" | head -1 | cut -d: -f1)
+[ -n "$a" ] && [ -n "$b" ] && [ "$a" -lt "$b" ] ||
+  { echo "check: ED#COLL.BCS: the protection blocks do not come before the leaving blocks (they would cancel EscapeArea)"; FAILED=1; }
+python3 - "$GAME_DIR/override/ED#COLLS.SPL" <<'PY2' || { echo "check: ED#COLLS.SPL does not give its target minimum HP 1 and immunity to instant death"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+ab, fx = u(0x64), u(0x6a)
+fxs = [(u(fx + i * 0x30, '<H'), u(fx + i * 0x30 + 4, '<i'), u(fx + i * 0x30 + 8), d[fx + i * 0x30 + 0xc])
+       for i in range(u(ab + 0x20, '<H'), u(ab + 0x20, '<H') + u(ab + 0x1e, '<H'))]
+ok = d[:8] == b'SPL V1  ' and u(0x68, '<H') == 1
+ok = ok and any(o == 208 and p1 == 1 and t == 1 for (o, p1, p2, t) in fxs)
+ok = ok and any(o == 101 and p2 == 13 and t == 1 for (o, p1, p2, t) in fxs)
+sys.exit(0 if ok else 1)
+PY2
 block_has_all "$CB" "ED#COLL.BCS: no one-time talk start with Elara in the party and no combat" \
   'Global("ED#CollTalk","LOCALS",0)' 'InParty("ED#E2")' 'CombatCounter(0)' 'SetGlobal("ED#CollTalk","LOCALS",1)' 'StartDialog'
 # The band: hostile on every outcome (and when he turns or dies, or one of
@@ -744,6 +789,22 @@ block_has_all "$CM" "ED#COLLM.BCS: the band does not stand still while neutral" 
 hasnot "$CM" 'EscapeArea()' "ED#COLLM.BCS: the band leaves (it fights on every outcome)"
 # Creatures: neutral, the shared death variable, levels and scripts.
 O="$GAME_DIR/override"
+# Every outcome earns the same: no kill XP for him, and his own gear never
+# drops (his hoard item ED#COLLI does, checked with the rewards below).
+python3 "$REPO_DIR/tools/tests/cre.py" "$O/ED#COLL.CRE" xp_value=0 >/dev/null 2>&1 ||
+  { echo "check: ED#COLL.CRE gives XP when killed (want 0: the same reward on every outcome)"; FAILED=1; }
+python3 - "$O/ED#COLL.CRE" <<'PY2' || { echo "check: ED#COLL.CRE: some of his own gear (all but ED#COLLI) is droppable"; FAILED=1; }
+import struct, sys
+try:
+    d = open(sys.argv[1], 'rb').read()
+except OSError:
+    sys.exit(1)
+u = lambda o, f='<I': struct.unpack(f, d[o:o + struct.calcsize(f)])[0]
+off, n = u(0x2bc), u(0x2c0)
+items = [(d[off + k * 20:off + k * 20 + 8].rstrip(b'\0').upper(), u(off + k * 20 + 0x10)) for k in range(n)]
+own = [f for r, f in items if r != b'ED#COLLI']
+sys.exit(0 if own and all(f & 8 for f in own) else 1)
+PY2
 python3 "$REPO_DIR/tools/tests/cre.py" "$O/ED#COLL.CRE" level=16 ea=128 script_name=ED#COLL dialog=ED#COLL override_script=ED#COLL default_script= >/dev/null 2>&1 ||
   { echo "check: ED#COLL.CRE differs from the design (level 16, neutral, ED#COLL, no default script)"; FAILED=1; }
 for c in ED#COLLC:17 ED#COLLW:16 ED#COLLP:16 ED#COLLB:14; do

@@ -126,17 +126,17 @@ She used to say them as a penance. Now they are only names again, people she kne
 
 ### If an act of Shadows of Amn was left unfinished
 
-Throne of Bhaal closes what Shadows of Amn left open, so nothing is lost. If you never followed the lead to Varrel, or never settled the warehouse, the quest entry is closed in Throne of Bhaal with a few lines (in the second case, the shield is gone from the warehouse when Elara sends for it). If the names talk was still waiting, it plays in Throne of Bhaal. Act 3 starts in every case. You don't need to have played acts 1 or 2.
+Throne of Bhaal closes what Shadows of Amn left open, so nothing is lost. If you never followed the lead to Varrel, or left Athkatla before the shield was recovered from the warehouse, the quest entry is closed in Throne of Bhaal with a few lines (in the second case, the shield is gone from the warehouse when Elara sends for it). If the names talk was still waiting, it plays in Throne of Bhaal. Act 3 starts in every case. You don't need to have played acts 1 or 2.
 
 ### How it starts
 
-Act 3 starts in **Chapter 9 or 10**, after the siege of Saradush, when Elara is in the party and you are not in the pocket plane. It waits for the pause between talks (about 45 minutes of play by default) and for any verdict or caravan talk that is already ready. Elara tells you that a priest of Torm from Elturel found her with a letter from the keeper of the temple's reliquary. Hired men have been watching the party. The man behind them is **Ishaq yn Dalaar**, a collector of holy relics from Calimport, who wants the **Bulwark of Elturel**.
+Act 3 starts in **Chapter 9**, once you have reached Amkethran after the siege of Saradush, when Elara is in the party and you are not in the pocket plane. It comes some time after her previous talk, and after any verdict or caravan talk that is already waiting. It does not start once you have gone to the Throne of Bhaal for the last battles (Chapter 10), because from there you cannot travel back. Finish it before then. Elara tells you that a priest of Torm from Elturel found her with a letter from the keeper of the temple's reliquary. Hired men have been watching the party. The man behind them is **Ishaq yn Dalaar**, a collector of holy relics from Calimport, who wants the **Bulwark of Elturel**.
 
 What she says depends on what became of the shield. If you carry it, he wants to buy it. If it was lost or sold, he has it. If Varrel was never judged, she first tells the story of the caravan again in a few lines. Either way, the journal gets the entry **The Collector**.
 
 ### The camp: Abazigal's Lair
 
-The journal says where to go: the open ground below **Abazigal's Lair** (AR6000), east of Amkethran, in the southeast of the world map. The place is marked on the map once Elara has told you about it, and the camp has its own map note. Elara must be in the party when you arrive.
+The journal says where to go: the open ground below **Abazigal's Lair**, east of Amkethran, in the southeast of the world map. The place is marked on the map once Elara has told you about it, and the camp has its own map note. Elara must be in the party when you arrive.
 
 The collector sits under an awning with a band of six: Kesra the Sand Lion (a fighter), Jhamal the Kindler (a war mage), Malvek, Priest of Cyric, and three bowmen. They don't attack on sight.
 
@@ -150,7 +150,7 @@ Ishaq offers you **50,000 gold** for the Bulwark if you have it. If he has it, h
 | **"You will give yourself up to Torm's temple."** | Ishaq agrees and steps back, but his hired band fights. When it is over he walks out to give himself up. |
 | **"Leave your relics, and you can walk away."** | Ishaq agrees and steps back, but the band was promised a share of the hoard and fights. When it is over he leaves with empty hands and his relics stay behind. |
 
-There is always a fight with his band. If you choose the temple or let him go, Ishaq himself does not fight. If his band is already dead when you choose, he gives in without ceremony. Killing him on the way out ends the act as a kill.
+There is always a fight with his band. If you choose the temple or let him go, Ishaq himself does not fight. If his band is already dead when you choose, he gives in without ceremony. Once you have spared him, he keeps out of the fight and cannot be killed, so a stray spell does not undo your choice.
 
 ### The ending and the rewards
 
@@ -169,7 +169,7 @@ The journal entry is closed. When your road ends, the epilogue tells that the sh
 | | Act 1: The Ravine Road | Act 2: What the Wagons Carried | Act 3: The Collector |
 |---|---|---|---|
 | Game | Baldur's Gate | Shadows of Amn | Throne of Bhaal |
-| Starts | After her fourth talk, in Chapter 4, 5 or 6 | After the hearing at the Radiant Heart, in Chapter 2, 3 or 6 | In Chapter 9 or 10, after Saradush |
+| Starts | After her fourth talk, in Chapter 4, 5 or 6 | After the hearing at the Radiant Heart, in Chapter 2, 3 or 6 | In Chapter 9, after Saradush |
 | Where | Peldvale | The Docks, Varrel's warehouse | Abazigal's Lair, east of Amkethran |
 | Enemy | Corvin Hask and four bandits | Ammon Varrel, four hired swords and a mage | Ishaq yn Dalaar and a band of six |
 | Choices | Kill / Flaming Fist / let go | Kill / Council's guard / take the shield and let him go | Kill / Torm's temple / let him go |

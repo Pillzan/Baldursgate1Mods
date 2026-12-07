@@ -40,14 +40,16 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
 // inventory with the rewards, further down.
 // -----------------------------------------------------------------------------
 // The collector (ED#COLL): TOBPAR01 (Eler Had, ToB human thief level 16: Short
-// Sword +3, Dagger +3, Leather Armor +3, potions). No class or default script
+// Sword +3, Dagger +3, Leather Armor +3, potions), all undroppable and no XP
+// for the kill: every outcome earns the same (the close's XP and items). No class or default script
 // while neutral; his override script gives him the vanilla thief AI CTHIE20B
 // once he is hostile (tob/baf/coll.baf). THAC0 13; saves SAVEROG.2DA at level
 // 16 (10/8/9/13/9).
 COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   SAY NAME1 @4630
   SAY NAME2 @4630
-  WRITE_LONG  0x14 14000            // XP value when killed
+  WRITE_LONG  0x14 0                // XP value when killed: none, so the
+                                    // kill earns no more than mercy
   WRITE_SHORT 0x24 90               // current HP
   WRITE_SHORT 0x26 90               // maximum HP
   WRITE_BYTE  0x52 13               // THAC0
@@ -67,6 +69,14 @@ COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#COLL~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#COLL~ #8    // dialogue
+  // His own gear (TOBPAR01's) is undroppable (item flag bit 3), so a kill
+  // earns no more than mercy. ED#COLLI, added further down, stays droppable.
+  READ_LONG 0x2bc ed_items_off
+  READ_LONG 0x2c0 ed_items_num
+  FOR (ed_i = 0; ed_i < ed_items_num; ++ed_i) BEGIN
+    READ_LONG  (ed_items_off + ed_i * 0x14 + 0x10) ed_iflags
+    WRITE_LONG (ed_items_off + ed_i * 0x14 + 0x10) (ed_iflags BOR 0x8)
+  END
   BUT_ONLY
 
 // His band: six NPCs sharing the death variable ED#COLLM and the override
@@ -296,6 +306,47 @@ COPY_EXISTING ~ED#BULWK.ITM~ ~override/ED#BULWK3.ITM~
   LPF ADD_ITEM_EFFECT INT_VAR header = 2 type = 3 opcode = 146 target = 1 timing = 1
     parameter1 = 10 parameter2 = 1 probability1 = 100 STR_VAR resource = ~SPPR408~ END
   BUT_ONLY
+
+// His protection once the player has chosen mercy (ED#E2Coll 2 or 3), applied
+// by his script (tob/baf/coll.baf) with ApplySpellRES: minimum HP 1 (opcode
+// 208) and immunity to instant death (opcode 101 against opcode 13), both
+// permanent (he only leaves the area afterwards), so collateral damage from
+// the fight with his band cannot kill him.
+// Written by hand (this WeiDU has no ADD_SPELL_HEADER): one ability header
+// (0x28 bytes) and its two effects (0x30 bytes each), neither dispellable nor
+// blocked by magic resistance.
+CREATE SPL ~ED#COLLS~
+  WRITE_SHORT 0x1c 4               // type: innate
+  WRITE_LONG  0x34 1               // level
+  WRITE_LONG  0x64 0x72            // ability headers: right after the header
+  WRITE_SHORT 0x68 1
+  WRITE_LONG  0x6a 0x9a            // effects: after the one ability header
+  WRITE_SHORT 0x6e 0               // casting effects: none
+  WRITE_SHORT 0x70 0
+  INSERT_BYTES 0x72 0x28
+  WRITE_BYTE  0x72 1               // form: standard
+  WRITE_SHORT 0x74 4               // location: innate
+  WRITE_BYTE  0x7e 5               // target: caster
+  WRITE_SHORT 0x80 1               // range
+  WRITE_SHORT 0x82 1               // minimum level
+  WRITE_SHORT 0x90 2               // effects: two
+  WRITE_SHORT 0x92 0               // first effect index
+  WRITE_SHORT 0x98 1               // projectile: none
+  INSERT_BYTES 0x9a 0x60
+  // Effect 1: minimum HP 1 (opcode 208), on self, permanent.
+  WRITE_SHORT 0x9a 208
+  WRITE_BYTE  0x9c 1               // target: self
+  WRITE_LONG  0x9e 1               // parameter 1: minimum HP
+  WRITE_BYTE  0xa6 1               // timing: permanent
+  WRITE_BYTE  0xa7 2               // not dispellable, ignores magic resistance
+  WRITE_BYTE  0xac 100             // probability
+  // Effect 2: immunity to instant death (opcode 101 against opcode 13).
+  WRITE_SHORT 0xca 101
+  WRITE_BYTE  0xcc 1
+  WRITE_LONG  0xd2 13              // parameter 2: opcode 13 (kill target)
+  WRITE_BYTE  0xd6 1
+  WRITE_BYTE  0xd7 2
+  WRITE_BYTE  0xdc 100
 
 COPY ~ED_Elara/tob/baf/coll.baf~  ~override/ED#COLL.BCS~
   COMPILE_BAF_TO_BCS

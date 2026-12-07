@@ -6,8 +6,9 @@
 //                variable ED#COLLM) are dead, then walks out to give himself up
 //   ED#E2Coll 3  let go without his relics: walks out at once; his band fights
 // Leaving works as for Varrel in SoA (bg2/baf/varrel.baf). If he dies before
-// the choice, or after 2 or 3, ar6000.baf sets ED#E2Coll to 1 (a dead
-// creature's own script no longer runs).
+// the choice, ar6000.baf sets ED#E2Coll to 1 (a dead creature's own script no
+// longer runs); on 2 and 3 he is protected (below), and the same fallback only
+// catches an effect that gets past the protection.
 //
 // He has no class or default script while neutral: the vanilla thief AI would
 // run between his own blocks and cancel EscapeArea(). Once hostile he gets the
@@ -33,6 +34,37 @@ THEN
   RESPONSE #100
     SetGlobal("ED#CollAI","LOCALS",1)
     ChangeAIScript("CTHIE20B",DEFAULT)
+END
+
+// The mercy choice holds (2 and 3): once, before he leaves, ED#COLLS gives him
+// minimum HP 1 and immunity to instant death for good, so an area spell
+// meant for his band cannot kill him and turn the outcome into a kill
+// (ar6000.baf). A deliberate kill after the choice is not part of the design:
+// he only leaves. On 2 he also steps away from the fight, to [1650.1000] on
+// AR6000 (walkable on AR6000SR.BMP; 583 px north-east of the camp, 800 px
+// from Draconis, more than 900 px from every entrance and from the lair's
+// travel region), and waits there for the band to fall. These blocks come
+// before the leaving blocks: ApplySpellRES() run after EscapeArea() would
+// replace it in his action queue.
+IF
+  Global("ED#E2Coll","GLOBAL",2)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#CollSafe","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollSafe","LOCALS",1)
+    ApplySpellRES("ED#COLLS",Myself)
+    MoveToPoint([1650.1000])
+END
+
+IF
+  Global("ED#E2Coll","GLOBAL",3)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#CollSafe","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#CollSafe","LOCALS",1)
+    ApplySpellRES("ED#COLLS",Myself)
 END
 
 // Torm's temple: leave once no one of his band is left.

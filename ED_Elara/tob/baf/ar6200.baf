@@ -1,11 +1,13 @@
 // Epilogue (AR6200, the Throne of Bhaal), added on top of the area script so
 // it runs before the vanilla EndCredits block. Each block continues to the
-// vanilla epilogues; ED#E2Bio makes sure only one of hers is shown.
+// vanilla epilogues; ED#E2Bio keeps hers from showing again on a later pass.
 //   ED#EP1 paladin (never fell, or redeemed)  ED#EP2 fallen, never redeemed
 //   ED#EP3 romance, the player stayed mortal  ED#EP4 romance, the player ascended
 // ED#EP5-ED#EP8 are the same four endings with a paragraph on the Bulwark of
 // Elturel brought home to Torm's temple: they come first and apply when the
 // act 3 close happened (ED#E2TobCar 3), with the conditions of ED#EP1-ED#EP4.
+// ED#EP1-ED#EP4 exclude ED#E2TobCar 3, so the two sets never both match: the
+// blocks continue, and ED#E2Bio set in the same pass may not stop the next.
 IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")
@@ -73,6 +75,7 @@ IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")
   Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
   OR(2)
     !Global("ED#E2Quest","GLOBAL",3)
@@ -89,6 +92,7 @@ IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")
   Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2TobCar","GLOBAL",3)
   !Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Quest","GLOBAL",3)
   !Global("ED#E2Redeemed","GLOBAL",1)
@@ -104,6 +108,7 @@ IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")
   Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("PlayerChoseEssence","GLOBAL",0)
 THEN
@@ -118,6 +123,7 @@ IF
   Global("StartEndBios","AR6200",1)
   InParty("ED#E2")
   Global("ED#E2Bio","GLOBAL",0)
+  !Global("ED#E2TobCar","GLOBAL",3)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("PlayerChoseEssence","GLOBAL",1)
 THEN

@@ -25,10 +25,10 @@
 //                     3 dead, 4 fighting
 //   ED#E2Verdict      0 none, 1 verdict talk ready, 2 done
 //   ED#E2Caravan      SoA's caravan track (bg2/baf/ED#E2.baf) carried over:
-//                     1-4 (opener or lead never played, or the warehouse
-//                     never settled) are closed here (9, 1 silently); 6 is
-//                     raised to 7, the
-//                     names talk (tob/dlg/caravan_tob.d), which sets 8
+//                     1-4 (opener or lead never played, or the shield
+//                     never recovered from the warehouse) are closed here
+//                     (9, 1 silently); 6 is raised to 7, the names talk
+//                     (tob/dlg/caravan_tob.d), which sets 8
 //   ED#E2TobCar       act 3, the collector: 0 none, 1 lead ready
 //                     (tob/dlg/collector_lead.d), 2 lead heard, 3 done
 //                     (the close, tob/dlg/collector_close.d, started
@@ -205,8 +205,9 @@ THEN
     AddJournalEntry(@4600,QUEST_DONE)
 END
 
-// The warehouse was never settled (4, no close): the shield was gone when
-// Elara sent for it. ED#E2Varrel keeps its value for act 3's lead text.
+// Act 2 left at 4 (the warehouse fight not fought, or Varrel judged without
+// her close): the shield was never recovered and was gone when Elara sent for
+// it. ED#E2Varrel keeps its value for act 3's lead text.
 IF
   InParty(Myself)
   Global("ED#E2Caravan","GLOBAL",4)
@@ -247,16 +248,22 @@ END
 // TALK SCHEDULING
 // =============================================================================
 
-// The collector's lead (act 3, tob/dlg/collector_lead.d): Chapter 9 or 10,
-// away from the pocket plane. It ranks after the verdict and the caravan talks
-// carried over from SoA (a pending close, ED#E2Caravan 4, or names talk, 6 or
-// 7, plays first) and before the romance and friendship talks.
+// The collector's lead (act 3, tob/dlg/collector_lead.d): Chapter 9 only,
+// while Abazigal's Lair (AR6000) can still be reached. Chapter 10 starts when
+// the Solar sends the party to the Throne of Bhaal (vanilla CUT248A, from
+// PPGUY01): it removes the pocket plane ability, and AR6200 has no exits, so
+// there is no way back to the world map. Never in the pocket plane, the
+// opening dream area (AR4000) or the Throne. It ranks after the verdict and
+// the caravan talks carried over from SoA (a pending close, ED#E2Caravan 4, or
+// names talk, 6 or 7, plays first) and before the romance and friendship talks.
 IF
   InParty(Myself)
   RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
   Global("ED#E2TobCar","GLOBAL",0)
-  GlobalGT("Chapter","GLOBAL",8)
+  Global("Chapter","GLOBAL",9)
   !AreaCheck("AR4500")
+  !AreaCheck("AR4000")
+  !AreaCheck("AR6200")
   !Global("ED#E2Tob","GLOBAL",1)
   !Global("ED#E2Tob","GLOBAL",3)
   !Global("ED#E2Tob","GLOBAL",5)

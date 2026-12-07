@@ -3,10 +3,11 @@
 
 Usage: cre.py PATH key=value ...
 
-Keys: xp (0x18), hp_max (0x26), thac0 (0x52), level (0x234), class (0x273),
-alignment (0x27b, hex ok), saves (0x54-0x58 as a/b/c/d/e), script_name (0x280),
-dialog (0x2cc), override_script (0x248), default_script (0x268, empty = none),
-flags (0x10, hex ok), ea (0x270).
+Keys: xp (0x18), xp_value (0x14, XP for killing it), hp_max (0x26), thac0
+(0x52), level (0x234), class (0x273), alignment (0x27b, hex ok), saves
+(0x54-0x58 as a/b/c/d/e), script_name (0x280), dialog (0x2cc),
+override_script (0x248), default_script (0x268, empty = none), flags (0x10,
+hex ok), ea (0x270).
 Exit 0 when every field matches; exit 1 and print a diff otherwise.
 """
 import struct
@@ -23,6 +24,7 @@ def cstr(data, off, n):
 
 FIELDS = {
     "xp": (lambda d: struct.unpack_from("<i", d, 0x18)[0], num),
+    "xp_value": (lambda d: struct.unpack_from("<i", d, 0x14)[0], num),
     "hp_max": (lambda d: struct.unpack_from("<H", d, 0x26)[0], num),
     "thac0": (lambda d: d[0x52], num),
     "level": (lambda d: d[0x234], num),

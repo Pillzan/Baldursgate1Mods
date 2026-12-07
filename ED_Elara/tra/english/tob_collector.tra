@@ -9,10 +9,11 @@
 @4600 = ~What the Wagons Carried
 
 The trail of the man in Amn who paid for the ambush on Elara's caravan went cold when we left Athkatla, before we could follow it. Elara has let it go for now. She still prays for the seven who died on the ravine road.~
-// The warehouse was never settled (ED#E2Caravan 4).
+// Act 2 left at ED#E2Caravan 4: the warehouse fight never fought, or Varrel
+// judged without Elara's close (the shield never recovered).
 @4601 = ~What the Wagons Carried
 
-We left Athkatla before the matter of Ammon Varrel's warehouse in the Docks was settled. When Elara later sent word to the city for the Bulwark, the shield was gone from the warehouse, and no one there could say who had taken it.~
+We left Athkatla before the Bulwark could be recovered from Ammon Varrel's warehouse in the Docks. When Elara later sent word to the city for it, the shield was gone from the warehouse, and no one there could say who had taken it.~
 
 // --- The lead (tob/dlg/collector_lead.d, ED#E2TobCar 1) ---
 // Opening: the priest from Elturel.
