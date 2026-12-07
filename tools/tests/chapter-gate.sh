@@ -3,17 +3,21 @@
 # BG1-only content must stop after chapter 7: on EET the party can return to BG1
 # areas in SoD, SoA and ToB. Every talk raise block and talk start block of
 # Elara's script, the spawn blocks of Elara and of Corvin Hask, and every BG1
-# I_C_T transition must carry GlobalLT("CHAPTER","GLOBAL",8).
+# I_C_T transition must carry GlobalLT("CHAPTER","GLOBAL",8). The talk raise and
+# start blocks must also carry Global("SOD_fromimport","GLOBAL",0): SoD begins
+# in chapter 7, and BDSODTRN sets SOD_fromimport 1 (BG:EE with SoD and EET).
 #
 # Needs the caller's fail() and decompiled .baf and .d files.
 
-# gate_blocks FILE.baf TEXT LABEL: every IF..END block of FILE that contains
-# TEXT (case-insensitive) must contain the chapter gate; at least one must match.
+# gate_blocks FILE.baf TEXT LABEL [GATE]: every IF..END block of FILE that
+# contains TEXT (case-insensitive) must contain GATE (default: the chapter
+# gate); at least one must match.
 gate_blocks() {
   [ -f "$1" ] || { fail "$3: $1 was not decompiled"; return; }
-  r=$(/usr/bin/awk -v re="$2" '
+  gate=${4:-'GlobalLT("CHAPTER","GLOBAL",8)'}
+  r=$(/usr/bin/awk -v re="$2" -v gate="$gate" '
     function done_block() {
-      if (inblk && index(tolower(blk), tolower(re)) > 0) { n++; if (index(tolower(blk), "globallt(\"chapter\",\"global\",8)") == 0) bad++ }
+      if (inblk && index(tolower(blk), tolower(re)) > 0) { n++; if (index(tolower(blk), tolower(gate)) == 0) bad++ }
       inblk = 0; blk = ""
     }
     /^IF/ { done_block(); inblk = 1 }
@@ -22,7 +26,7 @@ gate_blocks() {
     END { printf "%d %d\n", n, bad }' "$1")
   n=${r% *}; bad=${r#* }
   [ "$n" -gt 0 ] || fail "$3: no block contains $2 (nothing to check)"
-  [ "$bad" = 0 ] || fail "$3: $bad of $n blocks lack GlobalLT(\"CHAPTER\",\"GLOBAL\",8)"
+  [ "$bad" = 0 ] || fail "$3: $bad of $n blocks lack $gate"
 }
 
 # gate_ict_transitions FILE...: the vanilla transition into ED#ELARJ holds the
@@ -44,6 +48,8 @@ gate_ict_transitions() {
 gate_all() {
   gate_blocks "$1/ED#ELARA.baf" 'IncrementGlobal("ED#ElaraTalk"' "ED#ELARA.BCS talk raise"
   gate_blocks "$1/ED#ELARA.baf" 'StartDialog' "ED#ELARA.BCS talk start"
+  gate_blocks "$1/ED#ELARA.baf" 'IncrementGlobal("ED#ElaraTalk"' "ED#ELARA.BCS talk raise" 'Global("SOD_fromimport","GLOBAL",0)'
+  gate_blocks "$1/ED#ELARA.baf" 'StartDialog' "ED#ELARA.BCS talk start" 'Global("SOD_fromimport","GLOBAL",0)'
   gate_blocks "$2" 'CreateCreature("ED#ELARA"' "Elara spawn block"
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
   gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d $4

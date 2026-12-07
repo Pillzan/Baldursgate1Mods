@@ -16,7 +16,8 @@
 //   swordsmen, ED#HASKM.BCS  their shared script (archers and swordsmen),
 //   ED#SEVEN.ITM  The Seven Names (an amulet), plus the quest scenes in ED#ELARJ.DLG
 //   With Siege of Dragonspear merged (lib/sod.tpa): rejoin in SoD's Ducal
-//   Palace (BD0101) or coalition camp (BD3000), and SoD dismissal in ED#ELARP
+//   Palace (BD0101) or the camps of the march (BD7100, BD3000), and SoD
+//   dismissal in ED#ELARP
 //
 // Component 1, BG2:EE SoA (Paladin level 9; lib/bg2.tpa, bg2/):
 //   ED#E2.CRE     creature          ED#E2.DLG     first meeting / reunion
@@ -53,7 +54,8 @@
 //           created, since vanilla has none), the caravan's area scripts
 //           (AR1900.BCS, AR2400.BCS), seven companion banter files
 //           and eight vanilla dialogues (one interjection each).
-//           With SoD: BDDIALOG.2DA, BD0101.BCS and BD3000.BCS.
+//           With SoD: BDDIALOG.2DA, BD0101.BCS, BD7100.BCS and BD3000.BCS;
+//           BDBANTER.2DA is created (BG:EE names it for SoD but has none).
 //   BG2:EE: PDIALOG.2DA, INTERDIA.2DA, AR0903.BCS, HPRELATE.DLG, KELDORJ.DLG,
 //           the warehouse script (AR0318.BCS, created, since vanilla has
 //           none), the Docks script (AR0300.BCS: a map note), eight companion banter files and eight vanilla dialogues

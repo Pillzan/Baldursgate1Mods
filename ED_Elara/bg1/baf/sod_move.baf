@@ -1,15 +1,17 @@
 // Siege of Dragonspear: places Elara for the SoD rejoin. lib/sod.tpa adds this
-// to the top of the script of two SoD areas (EXTEND_TOP, EVALUATE_BUFFER), each
-// time with its own values:
+// to the top of the script of three SoD areas (EXTEND_TOP, EVALUATE_BUFFER),
+// each time with its own values:
 //
-//   %ed_m_area%    BD0101 (Baldur's Gate, chapter 7)  BD3000 (coalition camp)
-//   %ed_m_value%   1                                  2
-//   %ed_m_guard%   Global("ED#SoDMoved","GLOBAL",0)   GlobalLT("ED#SoDMoved","GLOBAL",2)
+//   area (%ed_m_area%)    %ed_m_value%   %ed_m_guard%
+//   BD0101 Baldur's Gate  1              Global("ED#SoDMoved","GLOBAL",0)
+//   BD7100 camp, ch. 9    3              GlobalLT("ED#SoDMoved","GLOBAL",3)
+//   BD3000 camp, ch. 10   4              GlobalLT("ED#SoDMoved","GLOBAL",4)
 //
-// ED#SoDMoved: 0 = not placed for SoD, 1 = placed in Baldur's Gate (or in the
-// party when SoD reached it), 2 = placed at the coalition camp. The camp also
-// takes her when she is still waiting in Baldur's Gate, which the party leaves
-// for good in chapter 8.
+// ED#SoDMoved: 0 = not placed for SoD, 1 = Baldur's Gate (or in the party when
+// SoD reached it), 2-4 = the camp of SoD's bd_npc_camp_chapter 2-4 (BD1000,
+// BD7100, BD3000), where she was sent or told to wait (bg1/dlg/sod.d). As the
+// vanilla SoD camp scripts do with the companions, each camp takes her in once
+// if she is out of the party and was left at an earlier stage of the march.
 //
 // Only while CHAPTER is below 13: the arrest at the end of chapter 12 ends the
 // SoD party for good (on EET a script destroys party members at the move to

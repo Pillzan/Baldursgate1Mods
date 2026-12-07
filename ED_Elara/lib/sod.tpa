@@ -6,18 +6,18 @@
 // In SoD Elara can only be met again, never for the first time: a former
 // companion (BeenInParty) who is alive and out of the party is moved to the
 // Ducal Palace (BD0101) when the party first enters it in SoD, or to the
-// coalition camp (BD3000) from chapter 10 on, and greets the party once. She
-// has no quests or talks in SoD. Nothing brings her back after the arrest
-// (chapter 13). Points: lib/config.tpa (ed_sod_*, ed_sod_camp_*).
+// camps of the march (BD7100, chapter 9; BD3000, chapters 10-12) as the
+// party reaches them, and greets the party once. Dismissed in SoD she can be
+// sent to the Ducal Palace (chapter 7) or to the current camp, as the vanilla
+// SoD companions are. She has no quests or talks in SoD. Nothing brings her
+// back after the arrest (chapter 13). Points: lib/config.tpa (ed_sod_*).
 //
 // Files:
-//   BD0101.BCS, BD3000.BCS  the areas' own scripts (named in the ARE header),
-//                           extended with bg1/baf/sod_move.baf
+//   BD0101.BCS, BD7100.BCS, BD3000.BCS  the areas' own scripts (named in the
+//                           ARE header), extended with bg1/baf/sod_move.baf
 //   ED#ELARP.DLG            reunion and SoD dismissal states (bg1/dlg/sod.d)
-//   BDDIALOG.2DA            her SoD row (BG:EE; lib/eet.tpa writes it on EET)
-//   BDBANTER.2DA            her SoD banter row, only if the game has the file
-//                           (BG:EE has none and falls back on INTERDIA, which
-//                           already has her row; lib/eet.tpa on EET)
+//   BDDIALOG.2DA            her SoD rows (BG:EE; lib/eet.tpa writes them on
+//   BDBANTER.2DA            EET). BDBANTER.2DA is created on BG:EE.
 
 // -----------------------------------------------------------------------------
 // Rejoin points: one block set per area, in the script named by its ARE header.
@@ -53,9 +53,14 @@ LAF ED_SOD_MOVE
           guard = ~Global("ED#SoDMoved","GLOBAL",0)~
 END
 LAF ED_SOD_MOVE
-  INT_VAR x = ed_sod_camp_x y = ed_sod_camp_y face = ed_sod_camp_face value = 2
+  INT_VAR x = ed_sod_camp3_x y = ed_sod_camp3_y face = ed_sod_camp3_face value = 3
+  STR_VAR area = EVAL ~%ed_sod_camp3_area%~
+          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",3)~
+END
+LAF ED_SOD_MOVE
+  INT_VAR x = ed_sod_camp_x y = ed_sod_camp_y face = ed_sod_camp_face value = 4
   STR_VAR area = EVAL ~%ed_sod_camp_area%~
-          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",2)~
+          guard = ~GlobalLT("ED#SoDMoved","GLOBAL",4)~
 END
 
 // -----------------------------------------------------------------------------
@@ -64,13 +69,43 @@ END
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod.d~
 
 // -----------------------------------------------------------------------------
-// SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET)
+// SoD NPC tables (BG:EE; lib/eet.tpa writes every table row on EET). The
+// tables are the ones CAMPAIGN.2DA names for the SOD campaign (PDIALOG and
+// INTERDIA columns): BDDIALOG and BDBANTER in BG:EE. BG:EE ships no
+// BDBANTER.2DA although the campaign names it, so the installer creates it
+// (bg1/sod_banter.2da, header only) and adds her row, so that ED#ELARB is her
+// banter file in SoD as INTERDIA.2DA makes it in BG1.
 // -----------------------------------------------------------------------------
 ACTION_IF NOT ed_eet BEGIN
-  APPEND ~BDDIALOG.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
-    UNLESS ~^ED#ELARA[ %TAB%]~
-  ACTION_IF (FILE_EXISTS_IN_GAME ~BDBANTER.2DA~) BEGIN
-    APPEND ~BDBANTER.2DA~ ~ED#ELARA        ED#ELARB~
-      UNLESS ~^ED#ELARA[ %TAB%]~
+  OUTER_SPRINT ed_sod_pdialog  ~~
+  OUTER_SPRINT ed_sod_interdia ~~
+  COPY_EXISTING ~CAMPAIGN.2DA~ ~override~
+    // Data rows have one entry more than the column header row (the row
+    // label); READ_2DA_ENTRY counts only lines with at least that many.
+    COUNT_2DA_COLS ed_c_cols
+    COUNT_2DA_ROWS ed_c_cols ed_c_rows
+    FOR (r = 0; r < ed_c_rows; ++r) BEGIN
+      READ_2DA_ENTRY r 0 ed_c_cols ed_c_name
+      PATCH_IF (~%ed_c_name%~ STRING_EQUAL_CASE ~SOD~) BEGIN
+        FOR (c = 0; c < ed_c_cols - 1; ++c) BEGIN
+          READ_2DA_ENTRY 0 c (ed_c_cols - 1) ed_c_hdr
+          READ_2DA_ENTRY r (c + 1) ed_c_cols ed_c_val
+          PATCH_IF (~%ed_c_hdr%~ STRING_EQUAL_CASE ~PDIALOG~)  BEGIN SPRINT ed_sod_pdialog  ~%ed_c_val%~ END
+          PATCH_IF (~%ed_c_hdr%~ STRING_EQUAL_CASE ~INTERDIA~) BEGIN SPRINT ed_sod_interdia ~%ed_c_val%~ END
+        END
+      END
+    END
+    BUT_ONLY
+  ACTION_IF (~%ed_sod_pdialog%~ STRING_EQUAL ~~ OR ~%ed_sod_interdia%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~CAMPAIGN.2DA has no SOD row with PDIALOG and INTERDIA tables.~
   END
+
+  APPEND ~%ed_sod_pdialog%.2DA~ ~ED#ELARA          ED#ELARP          ED#ELARJ          ED#ELARD~
+    UNLESS ~^ED#ELARA[ %TAB%]~
+
+  ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%ed_sod_interdia%.2DA~) BEGIN
+    COPY ~ED_Elara/bg1/sod_banter.2da~ ~override/%ed_sod_interdia%.2DA~
+  END
+  APPEND ~%ed_sod_interdia%.2DA~ ~ED#ELARA  ED#ELARB~
+    UNLESS ~^ED#ELARA[ %TAB%]~
 END

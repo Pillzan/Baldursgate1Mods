@@ -10,8 +10,8 @@
 // --- Dismissal in SoD ---
 @710 = ~Yes. Go to the Ducal Palace and wait for me there.~
 @711 = ~The palace, then. I shall wait there until you return. May Torm watch over you.~
-@712 = ~Yes. Go to the coalition camp and wait for me there.~
-@713 = ~I shall go on to the camp and wait for you there. Be careful on the road, <CHARNAME>.~
+@712 = ~Yes. Go back to the camp and wait for me there.~
+@713 = ~The camp, then. I shall wait for you there. Be careful on the road, <CHARNAME>.~
 
 // --- After the arrest (chapter 13): she cannot follow ---
 @720 = ~They mean to take you from us, and I cannot follow where you are going. I will not abandon you, <CHARNAME>. I will go south and find what help I can. Torm keep you until we meet again.~

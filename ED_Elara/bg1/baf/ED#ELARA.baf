@@ -17,7 +17,10 @@
 // Every block that raises or starts a talk also needs CHAPTER below 8: on EET
 // the party can return to BG1 areas in SoD, SoA and ToB, and BG1 content
 // closes after chapter 7. Without SoD the chapter never passes 7 and the
-// gate changes nothing.
+// gate changes nothing. They also need SOD_fromimport 0: SoD begins in
+// chapter 7 (Korlasz's tomb, the Ducal Palace), and the BG1 to SoD transition
+// (BDSODTRN, on BG:EE with SoD and on EET) sets SOD_fromimport 1. She has no
+// talks in SoD.
 
 // Start the first timer when she first joins.
 IF
@@ -33,6 +36,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   OR(3)
     Global("ED#ElaraTalk","GLOBAL",0)
@@ -46,6 +50,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",2)
   OR(3)
@@ -60,6 +65,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
   GlobalGT("CHAPTER","GLOBAL",4)
   OR(2)
@@ -82,6 +88,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   OR(2)
     Global("ED#E1Hask","GLOBAL",2)
     Global("ED#E1Hask","GLOBAL",3)
@@ -107,6 +114,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   Global("ED#E1Hask","GLOBAL",1)
   Global("ED#E1Close","GLOBAL",0)
   Dead("ED#HASK")
@@ -134,6 +142,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   GlobalGT("ED#ElaraTalk","GLOBAL",7)
   GlobalGT("CHAPTER","GLOBAL",3)
   GlobalLT("CHAPTER","GLOBAL",7)
@@ -155,6 +164,7 @@ END
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
   OR(8)
     Global("ED#ElaraTalk","GLOBAL",1)
     Global("ED#ElaraTalk","GLOBAL",3)

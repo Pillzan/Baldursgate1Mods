@@ -9,7 +9,7 @@
 # name, voice and BG1 shield, the BG1 "_" dialogues, IMOEN2, the BG1 spawn in
 # the script named by BG2304.ARE, ToB chapter numbers, and that "ED#E2" is
 # never used as a script name, and that BG1 talks, spawns and interjections stop
-# after chapter 7 (chapter-gate.sh), and the SoD rejoin blocks in BD0101/BD3000
+# after chapter 7 (chapter-gate.sh), and the SoD rejoin blocks in BD0101/BD7100/BD3000
 # and ED#ELARP's SoD states (sod-gate.sh). Exit 0 = pass; otherwise prints "check: <reason>"
 # lines and exits 1. With ED_CHECK_KEEP=DIR the decompiled files are copied to
 # DIR for review.
@@ -195,9 +195,10 @@ hasnot "$WORK/elar.d" "AreaCheck(\"AR26" "ED#ELAR*.DLG check AR26xx instead of B
 gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d"
 
 # --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------
-# BD0101 and BD3000 name scripts of their own names in their ARE headers (Task 1).
+# BD0101, BD7100 and BD3000 name scripts of their own names in their ARE headers.
 sod_move_block "$O/BD0101.baf" BD0101 'Global("ED#SoDMoved","GLOBAL",0)' 1
-sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",2)' 2
+sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
+sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------

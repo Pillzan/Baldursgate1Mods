@@ -29,23 +29,27 @@ SetGlobal("ED#SoDMet","GLOBAL",1)
 SetGlobal("bd_joined","LOCALS",0)~ EXIT
 END
 
-// Dismissed at the coalition camp, where the party keeps coming back: she
-// stays (vanilla SoD offers no camp move when the companion is already there).
-IF WEIGHT #-9 ~Global("ED#ElaraKickedOut","GLOBAL",0)
-GlobalGT("CHAPTER","GLOBAL",7)
-AreaCheck("%ed_sod_camp_area%")~ THEN BEGIN ed_sod_dismissed_at_camp
-  SAY @130
-  IF ~~ THEN REPLY @131 GOTO ed_sod_stay
-  IF ~~ THEN REPLY @132 GOTO ed_sod_wait_at_camp
-END
-
-// Dismissed anywhere else from chapter 8 on: the party does not come back to
-// the places of the march, so she waits at the camp.
+// Dismissed from chapter 8 on: as the vanilla SoD companions (BDGLINT,
+// BDPARTY), she can go to the current camp of the march, which SoD tracks in
+// bd_npc_camp_chapter (2 = BD1000, Coast Way Crossing; 3 = BD7100, Troll Claw
+// Woods; 4 = BD3000, the coalition camp), unless she is already in it; from
+// 5 on (chapters 11-12) vanilla offers no camp. She can always stay where she
+// is. ED#SoDMoved takes the camp's number either way, so the camp scripts
+// (bg1/baf/sod_move.baf) only collect her from an earlier stage of the march.
 IF WEIGHT #-8 ~Global("ED#ElaraKickedOut","GLOBAL",0)
 GlobalGT("CHAPTER","GLOBAL",7)~ THEN BEGIN ed_sod_dismissed_march
   SAY @130
   IF ~~ THEN REPLY @131 GOTO ed_sod_stay
-  IF ~~ THEN REPLY @712 GOTO ed_sod_go_to_camp
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",2)
+!AreaCheck("%ed_sod_camp2_area%")~ THEN REPLY @712 GOTO ed_sod_go_to_camp2
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",3)
+!AreaCheck("%ed_sod_camp3_area%")~ THEN REPLY @712 GOTO ed_sod_go_to_camp3
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",4)
+!AreaCheck("%ed_sod_camp_area%")~ THEN REPLY @712 GOTO ed_sod_go_to_camp
+  IF ~GlobalLT("bd_npc_camp_chapter","GLOBAL",2)~ THEN REPLY @132 GOTO ed_sod_wait_here
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",2)~ THEN REPLY @132 DO ~SetGlobal("ED#SoDMoved","GLOBAL",2)~ GOTO ed_sod_wait_here
+  IF ~Global("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @132 DO ~SetGlobal("ED#SoDMoved","GLOBAL",3)~ GOTO ed_sod_wait_here
+  IF ~GlobalGT("bd_npc_camp_chapter","GLOBAL",3)~ THEN REPLY @132 DO ~SetGlobal("ED#SoDMoved","GLOBAL",4)~ GOTO ed_sod_wait_here
 END
 
 // Dismissed in SoD's part of chapter 7, in the Ducal Palace: she stays.
@@ -90,19 +94,36 @@ IF ~~ THEN BEGIN ed_sod_stay
   IF ~~ THEN DO ~JoinParty()~ EXIT
 END
 
-IF ~~ THEN BEGIN ed_sod_wait_at_camp
+IF ~~ THEN BEGIN ed_sod_wait_here
   SAY @134
   IF ~~ THEN DO ~SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
 SetGlobal("ED#SoDMet","GLOBAL",1)
-SetGlobal("ED#SoDMoved","GLOBAL",2)
 SetGlobal("bd_joined","LOCALS",0)~ EXIT
+END
+
+IF ~~ THEN BEGIN ed_sod_go_to_camp2
+  SAY @713
+  IF ~~ THEN DO ~SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
+SetGlobal("ED#SoDMet","GLOBAL",1)
+SetGlobal("ED#SoDMoved","GLOBAL",2)
+SetGlobal("bd_joined","LOCALS",0)
+MoveGlobal("%ed_sod_camp2_area%",Myself,[%ed_sod_camp2_x%.%ed_sod_camp2_y%])~ EXIT
+END
+
+IF ~~ THEN BEGIN ed_sod_go_to_camp3
+  SAY @713
+  IF ~~ THEN DO ~SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
+SetGlobal("ED#SoDMet","GLOBAL",1)
+SetGlobal("ED#SoDMoved","GLOBAL",3)
+SetGlobal("bd_joined","LOCALS",0)
+MoveGlobal("%ed_sod_camp3_area%",Myself,[%ed_sod_camp3_x%.%ed_sod_camp3_y%])~ EXIT
 END
 
 IF ~~ THEN BEGIN ed_sod_go_to_camp
   SAY @713
   IF ~~ THEN DO ~SetGlobal("ED#ElaraKickedOut","GLOBAL",1)
 SetGlobal("ED#SoDMet","GLOBAL",1)
-SetGlobal("ED#SoDMoved","GLOBAL",2)
+SetGlobal("ED#SoDMoved","GLOBAL",4)
 SetGlobal("bd_joined","LOCALS",0)
 MoveGlobal("%ed_sod_camp_area%",Myself,[%ed_sod_camp_x%.%ed_sod_camp_y%])~ EXIT
 END

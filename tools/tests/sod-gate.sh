@@ -28,7 +28,9 @@ sod_move_block() {
 # sod_dialogue FILE.d: ED#ELARP's SoD states.
 #  - a reunion state (ED#SoDMet 0, CHAPTER above 7) offers JoinParty();
 #  - the state that closes the rejoin from CHAPTER 13 has no JoinParty() and is
-#    evaluated before every state that can lead to JoinParty().
+#    evaluated before every state that can lead to JoinParty();
+#  - the chapter 8+ dismissal offers the camp of each bd_npc_camp_chapter
+#    (2 BD1000, 3 BD7100, 4 BD3000) and moves her there.
 sod_dialogue() {
   [ -f "$1" ] || { fail "ED#ELARP: $1 was not decompiled"; return; }
   r=$(perl -0777 -ne '
@@ -54,10 +56,19 @@ sod_dialogue() {
     # order; without one, the weight is the state number.
     my $w = sub { defined $_[0]->{w} ? $_[0]->{w} : $_[0]->{n} };
     my @before = grep { $_ != $closed && $w->($_) <= $w->($closed) && joins($_->{n}, {}) } @trig;
+    my ($march) = grep { $_->{t} =~ /Global\("ED#ElaraKickedOut","GLOBAL",0\)/ && $_->{t} =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ } @trig;
+    my $camps = "ok";
+    for my $c ([2, "BD1000"], [3, "BD7100"], [4, "BD3000"]) {
+      my ($n, $a) = @$c;
+      my ($g) = $march ? $march->{b} =~ /IF ~\s*Global\("bd_npc_camp_chapter","GLOBAL",$n\)\s*!AreaCheck\("$a"\)\s*~ THEN REPLY #\d+[^\n]*GOTO (\d+)/i : ();
+      $camps = "bad $a" unless defined $g && $byn{$g} && $byn{$g}{b} =~ /MoveGlobal\("$a",Myself,/i && $byn{$g}{b} =~ /SetGlobal\("ED#SoDMoved","GLOBAL",$n\)/;
+    }
+    print "camps $camps\n";
     print "order ", (@before ? "bad " . join(",", map { $_->{n} } @before) : "ok"), "\n";
   ' "$1")
   echo "$r" | grep -q '^reunion ok' || fail "ED#ELARP: no reunion state (ED#SoDMet 0, CHAPTER > 7) that offers JoinParty()"
   echo "$r" | grep -q '^closed ok' || fail "ED#ELARP: no chapter 13 state without JoinParty() ($(echo "$r" | grep '^closed'))"
+  echo "$r" | grep -q '^camps ok' || fail "ED#ELARP: chapter 8+ dismissal does not send her to each camp ($(echo "$r" | grep '^camps'))"
   echo "$r" | grep -q '^closed missing' || echo "$r" | grep -q '^order ok' ||
     fail "ED#ELARP: states that can join are evaluated before the chapter 13 state ($(echo "$r" | grep '^order'))"
 }

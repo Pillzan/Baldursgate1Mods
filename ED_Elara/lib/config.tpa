@@ -100,7 +100,33 @@ OUTER_SET    ed_sod_x         = 672
 OUTER_SET    ed_sod_y         = 1040
 OUTER_SET    ed_sod_face      = 8      // 8 = N (DIR.IDS)
 
-// Where she waits from chapter 8 on: the coalition camp (BD3000), inside the
+// The camps of the march, as SoD's bd_npc_camp_chapter names them (BDPARTY
+// sends the vanilla companions to the current one): 2 = Coast Way Crossing
+// (BD1000, chapter 8), 3 = Troll Claw Woods (BD7100, chapter 9), 4 = the
+// coalition camp (BD3000, chapters 10-12). A dismissed Elara can be sent to
+// the current one. Each point lies inside the area's ff_camp region, at least
+// 250 px from every entrance and 200 px from travel regions.
+
+// Coast Way Crossing (BD1000): north of the vanilla companion spots (nearest
+// [495.3205], 183 px). Nearest ARE actor 259 px (a Flaming Fist Mercenary),
+// container Container009 [509.3220] 202 px, nearest entrance ExitSW
+// [373.3705] 558 px; the only travel region Tranbd1100 is across the map; no
+// doors. Reachable from ExitSW.
+OUTER_SPRINT ed_sod_camp2_area ~BD1000~
+OUTER_SET    ed_sod_camp2_x    = 320
+OUTER_SET    ed_sod_camp2_y    = 3150
+OUTER_SET    ed_sod_camp2_face = 0     // 0 = S (DIR.IDS)
+
+// Troll Claw Woods (BD7100): east of the vanilla companion spots (nearest
+// [775.3530], 161 px). Nearest ARE actor 170 px (Bence Duncan), container
+// Container003 [545.3616] 327 px, nearest entrance ExitSW [458.3511] 333 px;
+// the travel region TransBD7110 is far north; no doors. Reachable from ExitSW.
+OUTER_SPRINT ed_sod_camp3_area ~BD7100~
+OUTER_SET    ed_sod_camp3_x    = 760
+OUTER_SET    ed_sod_camp3_y    = 3370
+OUTER_SET    ed_sod_camp3_face = 0     // 0 = S (DIR.IDS)
+
+// The coalition camp (BD3000), inside the
 // ff_camp region [0.1-2559.1918] that SoD's camp checks use, 47 px south of the
 // Central_lane region. Nearest ARE actor 182 px (a camp follower), nearest
 // vanilla camp spots 209 px [1509.1490] and 222 px [1385.1685], container
