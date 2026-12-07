@@ -6,7 +6,8 @@
 # Prints "check: <reason>" lines and exits 1 on failure.
 #  - AR0903.BCS: the spawn blocks, all guarded by ED#E2Spawned 0 and setting
 #    it to 1: case 1 (BeenInParty, alive: MoveGlobal only, ED#EETMoved 1),
-#    case 2 (never in the party: CreateCreature("ED#E2")), case 3 (dead:
+#    case 2 (never in the party: CreateCreature("ED#E2"), then made global
+#    with MakeGlobalOverride() for ToB), case 3 (dead:
 #    nothing else); then the fix-up block once she is in AR0903 (ED#EETMoved
 #    1 -> 2: scripts, dialogue, EA, ED#DAWN swapped, ED#E2Reunion 1).
 #  - ED#E2.BCS: the XP floor (300000) with XPLT(Myself), once (LOCALS).
@@ -87,6 +88,9 @@ if t is not None:
         fail("AR0903.BCS: another block reads ED#EETMoved")
     for trig, acts in case2:
         if not has(acts, 'CreateCreature("ED#E2",'): fail("AR0903.BCS: case 2 does not CreateCreature(\"ED#E2\")")
+        # Made global at once, so ToB's AR4500 can MoveGlobal her (EET's Modder's Notes).
+        if not has(acts, 'ActionOverride("ED#ELARA",MakeGlobalOverride())'):
+            fail("AR0903.BCS: case 2 does not make her global (ActionOverride(\"ED#ELARA\",MakeGlobalOverride()))")
     for trig, acts in case3:
         if [a for a in low(acts) if a not in (S1.lower(), "continue()")]:
             fail(f"AR0903.BCS: case 3 (dead) does more than set ED#E2Spawned: {acts}")

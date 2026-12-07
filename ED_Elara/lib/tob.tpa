@@ -14,6 +14,13 @@
 // Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (her row, added by
 // component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, BKELDO25.DLG,
 // BIMOEN25.DLG; and component 1's ED#E2.BCS.
+//
+// On EET (component 3) the Fate Spirit and the pocket plane use
+// tob/dlg/eet_fatesp.d and tob/baf/eet_ar4500.baf (the Elara who exists is
+// moved; ED#E2T only if she was never created), ED#E225.BCS gets
+// tob/baf/eet_tob_xp.baf on top, and the ToB rows go into 25DIALOG.2DA and
+// 25BANTER.2DA (lib/eet.tpa). ED#E2T.CRE is copied from ED#E2.CRE, so its
+// script name is ED#ELARA there.
 
 // -----------------------------------------------------------------------------
 // Scripts and dialogue
@@ -23,18 +30,37 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/ED#E25.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/aldric.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters.d~
-COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/fatesp.d~
+// The Fate Spirit's reply and the pocket plane's summoning block. On EET the
+// Elara who already exists is moved instead (tob/dlg/eet_fatesp.d,
+// tob/baf/eet_ar4500.baf); on BG2:EE ED#E2T is always created.
+ACTION_IF ed_eet BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/eet_fatesp.d~
+END ELSE BEGIN
+  COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/fatesp.d~
+END
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/baf/ED#E225.baf~
+// EET: the ToB XP floor and the hold while AR4500 fixes up a moved Elara.
+ACTION_IF ed_eet BEGIN
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/eet_tob_xp.baf~
+END
 COPY ~ED_Elara/tob/baf/acct.baf~ ~override/ED#ACCT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
-// Summoning: the pocket plane creates her once the Fate Spirit has been asked.
-EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
+// Summoning: the pocket plane creates her once the Fate Spirit has been asked
+// (on EET: moves her if she exists, else creates ED#E2T).
+ACTION_IF ed_eet BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/eet_ar4500.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  EXTEND_TOP ~AR4500.BCS~ ~ED_Elara/tob/baf/ar4500.baf~
+END
 // Epilogue: on top, so the vanilla EndCredits block cannot run first.
 EXTEND_TOP ~AR6200.BCS~ ~ED_Elara/tob/baf/ar6200.baf~ EVALUATE_BUFFER
 // Safety net: an Elara carried over from SoA gets the ToB override script
-// even if the engine did not set it from PDIALOG.2DA.
+// even if the engine did not set it from PDIALOG.2DA. On EET this block is the
+// mechanism, not a safety net: EET's 25DIALOG.2DA has no override column
+// (POST, JOIN and DREAM only), and EET's AR4000 sets the ToB override script
+// only for its own NPCs. It switches at chapter 19 there (%ed_ch_7%).
 EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/tob/baf/e2_switch.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------

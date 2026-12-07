@@ -1,0 +1,27 @@
+// EET only: added to the top of her ToB override script ED#E225.BCS by
+// lib/tob.tpa (EXTEND_TOP, after it is compiled).
+//
+// The ToB XP floor, as EET's own XP_ToB block (EET_functions.tph): in the
+// party with less than 2500000 XP, raised once (LOCALS). It matters for the
+// Elara the pocket plane moves from SoA (tob/baf/eet_ar4500.baf); ED#E2T
+// starts at 2500000.
+IF
+  Global("ED#EETTobXP","LOCALS",0)
+  InParty(Myself)
+  XPLT(Myself,2500000)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#EETTobXP","LOCALS",1)
+    ChangeStat(Myself,XP,2500000,SET)
+    Continue()
+END
+
+// Moved to the pocket plane and not yet fixed up by AR4500 (ED#EETTobMoved 1):
+// do nothing, so the summoned greeting below cannot start with her SoA
+// dialogue. No Continue(): this pass ends here.
+IF
+  Global("ED#EETTobMoved","GLOBAL",1)
+THEN
+  RESPONSE #100
+    NoAction()
+END

@@ -47,5 +47,17 @@ O="$WORK/out"
 gate_all "$O" "$O/$S2304.baf" "$O/$S2400.baf" "$O/NEB.d $O/TAZOK.d"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC.d" "$O/BVICON.d" "$O/BEDWIN.d"
 
+# A never-recruited BG1 Elara leaves once BG1 is over (chapter 8 on): her first
+# block. On EET SoA creates another ED#ELARA; on BG:EE the chapter never passes
+# 7 in BG1 areas, and with SoD only an Elara who was in the party is moved.
+python3 -I - "$O/ED#ELARA.baf" <<'EOF2' || fail "ED#ELARA.BCS: the first block is not !InPartyAllowDead/ED#ElaraTalkTimerStarted 0/CHAPTER > 7 -> DestroySelf()"
+import re, sys
+t = open(sys.argv[1], encoding="latin-1").read()
+m = re.search(r"^IF\n(.*?)^THEN\n(.*?)^END", t, re.M | re.S)
+tr = sorted(l.strip().lower() for l in m.group(1).splitlines() if l.strip()) if m else []
+ac = [l.strip().lower() for l in m.group(2).splitlines() if l.strip() and not l.strip().startswith("RESPONSE")] if m else []
+sys.exit(0 if tr == sorted(['!inpartyallowdead(myself)', 'global("ed#elaratalktimerstarted","global",0)', 'globalgt("chapter","global",7)']) and ac == ["destroyself()"] else 1)
+EOF2
+
 [ "$FAILED" = 0 ] && echo "bg1-checks: all checks passed"
 exit $FAILED

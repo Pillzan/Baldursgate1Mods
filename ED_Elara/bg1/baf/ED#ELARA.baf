@@ -22,6 +22,28 @@
 // (BDSODTRN, on BG:EE with SoD and on EET) sets SOD_fromimport 1. She has no
 // talks in SoD.
 
+// A BG1 Elara who never joined the party leaves once BG1 is over (CHAPTER 8
+// on: SoD, and on EET also SoA and ToB). On EET the party can walk back into
+// BG1 areas, and SoA creates an Elara of its own (bg2/baf/eet_spawn.baf, case
+// 2) with the same script name: without this block the one left waiting in
+// the spawn area would be a second copy. An Elara who was ever in the party
+// is never touched: that one is the Elara SoD and SoA move on.
+// "Never joined" is ED#ElaraTalkTimerStarted 0: only this script sets it, in
+// the block below, on her first pass in the party. BeenInParty cannot be used:
+// it takes a script name, not an object (BeenInParty(Myself) would test a
+// creature named "Myself"), and BeenInParty("ED#ELARA") is also true when the
+// SoA Elara of that name has joined.
+// On BG:EE without SoD the chapter never passes 7; with SoD the BG1 areas
+// cannot be reached after chapter 7 and nothing moves a never-recruited Elara.
+IF
+  !InPartyAllowDead(Myself)
+  Global("ED#ElaraTalkTimerStarted","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",7)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
 // Start the first timer when she first joins.
 IF
   InParty(Myself)

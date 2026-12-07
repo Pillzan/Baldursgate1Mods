@@ -11,7 +11,10 @@
 //           unloaded SoD area, where object triggers and ActionOverride are
 //           not proven to reach her.
 //   case 2  never in the party, alive: the level 9 creature ED#E2.CRE (script
-//           name ED#ELARA on EET) is created, as on BG2:EE.
+//           name ED#ELARA on EET) is created, as on BG2:EE, and made global
+//           at once (MakeGlobalOverride, as in EET's Modder's Notes), so ToB's
+//           pocket plane can MoveGlobal her (tob/baf/eet_ar4500.baf) even if
+//           she never joined.
 //   case 3  dead: nothing.
 // Then, once she stands in this area (ED#EETMoved 1, AreaCheckObject), one
 // block makes her the SoA Elara (scripts, dialogue, EA, Dawn's Promise) and
@@ -71,6 +74,7 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2Spawned","GLOBAL",1)
     CreateCreature("ED#E2",[%ed_bg2_x%.%ed_bg2_y%],%ed_bg2_face%)
+    ActionOverride("%ed_dv%",MakeGlobalOverride())
     Continue()
 END
 

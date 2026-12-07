@@ -11,7 +11,7 @@
 # never used as a script name, and that BG1 talks, spawns and interjections stop
 # after chapter 7 (chapter-gate.sh), and the SoD rejoin blocks in BD0101/BD7100/BD3000
 # and ED#ELARP's SoD states, and her SoD banters and interjections (sod-gate.sh),
-# and the SoD to SoA move (eet-soa-gate.py). Exit 0 = pass; otherwise prints "check: <reason>"
+# and the SoD to SoA move (eet-soa-gate.py), and ToB (eet-tob-gate.py). Exit 0 = pass; otherwise prints "check: <reason>"
 # lines and exits 1. With ED_CHECK_KEEP=DIR the decompiled files are copied to
 # DIR for review.
 #
@@ -138,6 +138,11 @@ done
 for f in $PATCHED; do
   [ -f "$OV/$f" ] && copy_up "$OV/$f" || fail "override/$f missing"
 done
+# EET's ToB start, which the mod does not patch: checked to never name her.
+for f in AR4000.BCS; do
+  g=$(find "$OV" -maxdepth 1 -type f -iname "$f" | head -1)
+  [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
+done
 # BG2304's area script, named in the ARE header (0x94) as lib/bg1.tpa reads it.
 SPAWN_SCRIPT=$(python3 -I -c '
 import sys; d = open(sys.argv[1], "rb").read()
@@ -237,6 +242,9 @@ perl -e '
 
 # --- SoD to SoA (lib/eet.tpa): AR0903 spawn, arrest, K#TELBGT, reunion, caravan --
 python3 -I "$REPO_DIR/tools/tests/eet-soa-gate.py" "$O" || FAILED=1
+
+# --- ToB on EET (lib/tob.tpa, lib/eet.tpa): Fate Spirit, AR4500, ED#E225 ----
+python3 -I "$REPO_DIR/tools/tests/eet-tob-gate.py" "$O" || FAILED=1
 
 # --- ToB chapters: vanilla 9 is 21 on EET -----------------------------------------
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"

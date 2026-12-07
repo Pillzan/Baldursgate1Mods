@@ -1,0 +1,70 @@
+// EET only, used by lib/tob.tpa instead of tob/baf/ar4500.baf (EXTEND_TOP of
+// AR4500.BCS, EVALUATE_BUFFER). The pocket plane brings Elara once the Fate
+// Spirit has been asked for her (tob/dlg/eet_fatesp.d), at the vanilla
+// summoning point. On EET she is always summonable, as on BG2:EE:
+//
+//   creature case  she exists: SoA's AR0903 created or moved her
+//                  (ED#E2Spawned 1; bg2/baf/eet_spawn.baf makes even a never
+//                  recruited stranger global), or she was in the party in BG1
+//                  or SoD and SoA never got as far as AR0903 (BeenInParty).
+//                  The same creature is moved here (MoveGlobal), as EET
+//                  moves its own NPCs in AR4500. ED#EETTobMoved 1.
+//   stranger case  she was never created (ED#E2Spawned 0) and never joined, for
+//                  example a game started in ToB: ED#E2T (script name ED#ELARA
+//                  on EET) is created, as on BG2:EE.
+//
+// The creature case only moves her (she is in an unloaded SoA area until
+// then); once she stands here, a second block makes her the ToB Elara:
+// override script ED#E225, dialogue ED#E25P, talked-to count 0 (ED#EETTobMoved
+// 2). ED#E225 holds her greeting while ED#EETTobMoved is 1. ED#E25P then picks
+// summoned_known or summoned_stranger by ED#E2Met, as for ED#E2T. The XP floor
+// (2500000, EET's XP_ToB) is in ED#E225 (tob/baf/eet_tob_xp.baf).
+//
+// Never while she is in the party (FATESP's reply also needs !InParty and
+// !InMyArea, so she is never summoned from the party or the pocket plane).
+
+// Creature case: move her here.
+IF
+  Global("ED#E2Summoned","GLOBAL",1)
+  Global("ED#E2SpawnPlane","GLOBAL",0)
+  OR(2)
+    Global("ED#E2Spawned","GLOBAL",1)
+    BeenInParty("%ed_dv%")
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2SpawnPlane","GLOBAL",1)
+    SetGlobal("ED#EETTobMoved","GLOBAL",1)
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    Wait(2)
+    MoveGlobal("AR4500","%ed_dv%",[1999.1218])
+END
+
+// Creature case, once she is here: make her the ToB Elara.
+IF
+  Global("ED#EETTobMoved","GLOBAL",1)
+  AreaCheckObject("AR4500","%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#EETTobMoved","GLOBAL",2)
+    ActionOverride("%ed_dv%",ChangeAIScript("ED#E225",OVERRIDE))
+    ActionOverride("%ed_dv%",SetDialogue("ED#E25P"))
+    ActionOverride("%ed_dv%",SetNumTimesTalkedTo(0))
+    ActionOverride("%ed_dv%",Face(S))
+END
+
+// Stranger case: never created and never in the party.
+IF
+  Global("ED#E2Summoned","GLOBAL",1)
+  Global("ED#E2SpawnPlane","GLOBAL",0)
+  Global("ED#E2Spawned","GLOBAL",0)
+  !BeenInParty("%ed_dv%")
+  !Dead("%ed_dv%")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2SpawnPlane","GLOBAL",1)
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    Wait(2)
+    CreateCreature("ED#E2T",[1999.1218],S)
+END
