@@ -1,10 +1,10 @@
 # Elara Dawnshield
 
-*A Paladin of Torm for Baldur's Gate: Enhanced Edition and Baldur's Gate II: Enhanced Edition*
+*A Paladin of Torm for Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition and the Enhanced Edition Trilogy*
 
 <img src="Elara.png" alt="Elara Dawnshield" width="300">
 
-Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and, since version 0.3.0, Throne of Bhaal). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
+Elara Dawnshield is a joinable companion for Baldur's Gate: Enhanced Edition and, since version 0.2.0, for Baldur's Gate II: Enhanced Edition (Shadows of Amn and, since version 0.3.0, Throne of Bhaal). Since version 0.6.0 she also plays in Siege of Dragonspear and in the Enhanced Edition Trilogy (EET). She is 24 years old, the daughter of a blacksmith from Elturel, and a sworn servant of Torm.
 
 She is courageous, warm and honourable. She is also more human than the stern paladins of legend. She laughs at her own cooking, she doubts herself, and she listens.
 
@@ -69,6 +69,16 @@ If the Fate Spirit brings her, she arrives as a level 12 Paladin with 2,500,000 
 
 When the order's verdict reaches her, her sword is reforged. Dawn's Promise +3 deals 4 extra damage to undead and gives +1 to all saving throws. Only Elara can wield it.
 
+## Siege of Dragonspear and the Enhanced Edition Trilogy
+
+Since version 0.6.0 Elara can follow you from Baldur's Gate into Siege of Dragonspear, and from there into Shadows of Amn and Throne of Bhaal.
+
+- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. In SoD she has no quest and no friendship talks. She has five banters with SoD's companions (Corwin, Glint, Voghiln and M'Khiin) and six interjections, from the dukes' briefing to the arrest for Skie's murder.
+- **The Enhanced Edition Trilogy.** On EET, one installation carries her through the whole campaign: you can recruit her in Baldur's Gate, meet her again in SoD, find her in Shadows of Amn (she remembers how you parted) and bring her back through the Fate Spirit in Throne of Bhaal. Her talks, quests and romance work as described above.
+- **Install order.** Install the EET component before `EET_end`, together with your other NPC mods. The installer offers it only on EET, and refuses it after `EET_end`.
+
+If you do not play EET, nothing changes for you: the installer offers the same components as before.
+
 ## In the party
 
 ### In Baldur's Gate
@@ -118,19 +128,24 @@ All of her dialogue is written text in the style of the original game. She speak
 
 ## Installation
 
-You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition (Shadows of Amn), or both. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this.
+You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, the Enhanced Edition Trilogy (EET), or several of them. If you own Siege of Dragonspear on Steam or GOG, merge it into Baldur's Gate first with [DLC Merger](https://github.com/Argent77/A7-DlcMerger). WeiDU mods need this. For EET, install EET first.
 
-The same download works for both games. Unzip it into the game you want her in. The installer shows only the component that fits that game.
+The same download works for every game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download `ED_Elara-v0.5.0.zip` from the [latest release](../../releases/latest).
+1. Download `ED_Elara-v0.6.0.zip` from the [latest release](../../releases/latest).
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
      ```bash
      xattr -dr com.apple.quarantine setup-ED_Elara setup-ED_Elara.command ED_Elara
      ```
-   - On Windows or Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) and rename it to `setup-ED_Elara.exe` (Windows) or `setup-ED_Elara` (Linux). Then run it.
-4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component. On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component.
-5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District.
+   - On Windows, double-click `setup-ED_Elara.exe`. It is the official WeiDU v251 and is included in the zip.
+   - On Linux, get [WeiDU](https://github.com/WeiDUorg/weidu/releases) for your system, rename it to `setup-ED_Elara` and run it.
+4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Elara Dawnshield in the Enhanced Edition Trilogy (EET)". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Elara, and install `EET_end` again.
+5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District. On EET, start a new game.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
+
+## For other mod authors
+
+If you write content that involves Elara, see [CROSSMOD.md](CROSSMOD.md): her script names, dialogue file names, the effect of `EET_end` and the globals you can read.

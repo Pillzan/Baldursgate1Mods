@@ -1,0 +1,65 @@
+# Elara Dawnshield: notes for other mods (crossmod)
+
+This file is for modders who want to write content that involves Elara, for example a banter, a romance or an interjection from another companion. It describes the names you can rely on. The names are stable: a later version of Elara will not rename them.
+
+## Which names exist where
+
+Elara has one script name in every game and campaign, but her dialogue files differ per game. The table lists them as they are on disk **before `EET_end` runs**.
+
+| | BG:EE (component 0) | BG2:EE (components 1, 2) | EET (component 3) |
+|---|---|---|---|
+| Script name | `ED#ELARA` | `ED#E2` | `ED#ELARA` in every campaign |
+| First meeting, reunion | `ED#ELARA` | `ED#E2` | `ED#ELARA` (BG1), `ED#E2` (SoA) |
+| Post (dismissed) | `ED#ELARP` | `ED#E2P` (SoA), `ED#E25P` (ToB) | all of these |
+| Joined (talks, interjections) | `ED#ELARJ` | `ED#E2J` (SoA), `ED#E25J` (ToB) | all of these |
+| Banter | `ED#ELARB` | `ED#E2B` (SoA), `ED#E25B` (ToB) | all of these |
+
+On BG:EE with Siege of Dragonspear merged, her SoD interjection states are in `ED#ELARJ`. On EET they are in `ED#E2J`.
+
+The creature resources are `ED#ELARA.CRE` (BG1), `ED#E2.CRE` (SoA) and `ED#E2T.CRE` (ToB, if she is summoned for the first time). On EET the script name of all of them is `ED#ELARA`, so `InParty("ED#ELARA")`, `Dead("ED#ELARA")` and `ActionOverride("ED#ELARA", ...)` work in every campaign. On BG2:EE (not EET) her script name is `ED#E2`.
+
+## What `EET_end` does to the dialogue names
+
+`EET_end` reads `CAMPAIGN.2DA` and merges the join dialogues that share a script name into the first one it finds, which for Elara is `ED#E2J`:
+
+- `ED#ELARJ` and `ED#E25J` are appended to `ED#E2J`, each once.
+- The NPC tables (`BGDIALOG`, `BDDIALOG`, `PDIALOG`, `25DIALOG` and their banter tables) and every transfer into the merged files are rewritten to point at `ED#E2J`.
+
+So the names in the table are valid before `EET_end` runs, and only then. Your mod must install **before `EET_end`**. Then your `EXTERN`, `I_C_T`, `CHAIN` and `ADD_TRANS_TARGET` references to `ED#ELARJ` and `ED#E25J` are rewritten together with ours. Do not refer to `ED#E2J` for BG1 or SoD content: the state numbers of the merged file are not the numbers of the original files.
+
+Elara's own component 3 refuses to install if `EET_end` is already installed.
+
+## Globals you can read
+
+All globals use the `GLOBAL` scope. Read them, do not write them.
+
+| Global | Game | Meaning |
+|---|---|---|
+| `ED#ElaraSpawned` | BG1 | 1 once she has been created in the Friendly Arm Inn temple |
+| `ED#ElaraMet` | BG1 | 1 after the first conversation |
+| `ED#ElaraKickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
+| `ED#ElaraTalk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
+| `ED#E1Quest` | BG1 | Her quest, act 1: 0 none, 1 lead given, 2 done |
+| `ED#E1Hask` | BG1 | Outcome: 0 none yet, 1 killed, 2 handed to the Flaming Fist, 3 spared |
+| `ED#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
+| `ED#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
+| `ED#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |
+| `ED#E2Spawned` | SoA | 1 once she has been created (`AR0903`) or moved there |
+| `ED#E2Met` | SoA | 1 after the first conversation in SoA |
+| `ED#E2KickedOut` | SoA | 1 while she is dismissed |
+| `ED#E2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 10 = talks 1-5 done, 20 = all done |
+| `ED#E2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 36 = all done |
+| `ED#E2RomActive` | SoA | 0 not started, 1 active, 2 ended by the player, 3 withdrawn (another romance became active) |
+| `ED#E2Quest` | SoA | The hearing: 0 none, 1 summoned, 2 won, 3 lost |
+| `ED#E2Caravan` | SoA | Her quest, act 2: 0 none, 8 done (see `DEVELOPMENT.md` for the steps in between) |
+| `ED#E2Varrel` | SoA | Outcome: 0 none yet, 1 killed, 2 handed to the Council's guard, 3 spared for the shield |
+| `ED#E2Summoned` | ToB | 1 once the Fate Spirit has been asked to bring her |
+| `ED#E2Tob` | ToB | ToB friendship talk counter: odd = a talk is ready |
+| `ED#E2TobRom` | ToB | ToB romance talk counter: odd = a talk is ready |
+| `ED#E2Verdict` | ToB | The order's verdict: 1 ready, 2 read |
+| `ED#E2TobCar` | ToB | Her quest, act 3: 0 none, 1 lead ready, 2 lead heard, 3 done, 4 ended unfinished |
+| `ED#E2Coll` | ToB | Outcome: 0 not judged, 1 killed, 2 handed to Torm's temple, 3 let go |
+
+Global names of one-time banters and interjections follow `ED#ElaraB<Name>` / `ED#Elara<Name>` (BG1), `ED#E2B<Name>` / `ED#E2I1`-`ED#E2I8` (SoA) and `ED#SoDB<Name>` / `ED#SoDI1`-`ED#SoDI6` (SoD).
+
+For the full list and what each value means, read the source: the `.d` and `.baf` files under `ED_Elara/bg1`, `bg2` and `tob`.

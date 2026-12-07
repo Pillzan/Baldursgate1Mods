@@ -41,17 +41,24 @@
 //   ED#COLLM.BCS  their shared script, ED#BULW3.ITM  The Awakened Bulwark of
 //   Elturel (Large Shield +3), ED#COLLI.ITM  The Morning Sunburst (an amulet)
 //
-// Component 3, EET: components 0, 1 and 2 in one, compiled with the EET values
+// Component 3, EET (v0.6.0): the BG1 Elara, her SoD part, the SoA Elara and the
+// ToB Elara in one install (GAME_IS eet; refused if EET_end is installed). It is
+// components 0, 1 and 2 in one, compiled with the EET values
 // of lib/platform.tpa (script name ED#ELARA throughout), plus lib/eet.tpa for
 // the NPC tables (BGDIALOG, BDDIALOG, PDIALOG, 25DIALOG and their banter
 // tables). Install it before EET_end. On EET it also patches SoD's arrest
 // cutscene BDCUT61.BCS and EET's SoD-to-SoA script K#TELBGT.BCS, and AR0903's
 // spawn moves her from SoD instead of creating her (bg2/baf/eet_*.baf).
 //
+// Version v0.6.0 added component 3 and the SoD part of component 0. Component 3
+// installs only on EET and must be installed before EET_end. For crossmod
+// authors: CROSSMOD.md.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
-// Patched vanilla resources, all in place and restored on uninstall:
+// Patched vanilla resources, all in place and restored on uninstall (lists:
+// tools/tests/bg1-files.txt, sod-files.txt, eet-files.txt):
 //   BG:EE:  PDIALOG.2DA, INTERDIA.2DA, the spawn area's script (AR2304.BCS,
 //           created, since vanilla has none), the caravan's area scripts
 //           (AR1900.BCS, AR2400.BCS), seven companion banter files
@@ -65,12 +72,23 @@
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
 //           AR6200.BCS, AR6000.BCS (Abazigal's Lair), BKELDO25.DLG,
 //           BIMOEN25.DLG, and component 1's ED#E2.BCS.
+//   SoD (component 0 with SoD merged, v0.6.0; also in component 3): BD0101.BCS,
+//           BD3000.BCS, BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA (created on BG:EE),
+//           BDCORWIB.DLG and BDGLINTB.DLG (created) and eight SoD dialogues:
+//           BDBENCE, BDCAELAR, BDCORWIJ, BDHEPHER, BDLIIA, BDMKHIIJ, BDSTONEH,
+//           BDVOGHIJ.
+//   EET (component 3, v0.6.0): the BG1 resources under EET's names (BG1900.BCS,
+//           BG2304.BCS, BG2400.BCS, BGDIALOG.2DA, BGBANTER.2DA, NEB_.DLG,
+//           TAZOK_.DLG, BEDWIN_.DLG, BMINSC_.DLG and so on), the NPC tables
+//           25DIALOG.2DA and 25BANTER.2DA, BDCUT61.BCS (the SoD arrest) and
+//           K#TELBGT.BCS (SoD to SoA), in addition to the SoD, SoA and ToB
+//           files above.
 // All added text is text only: no sounds are added.
 // =============================================================================
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.5.0~
+VERSION ~v0.6.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
