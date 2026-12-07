@@ -825,24 +825,27 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
   'Dead("ED#COLL")' 'InParty(Myself)' 'Global("ED#E2TobCar","GLOBAL",2)' 'Global("ED#E2Coll","GLOBAL",1)' 'NumDeadGT("ED#COLLM",5)' \
   'IsValidForPartyDialogue(Myself)' 'IsValidForPartyDialogue(Player1)' 'CombatCounter(0)' '!See([ENEMY])' 'StartDialogNoSet(Player1)'
 /usr/bin/awk '
-  /^IF/ { c = area = raise = nd = k = kd = 0 }
+  /^IF/ { c = area = raise = nd = k = kd = sd = 0 }
   index($0, "Global(\"ED#E2Coll\",\"GLOBAL\",") { c = 1 }
+  index($0, "StartDialog") { sd = 1 }
   index($0, "AreaCheck(") { area = 1 }
   index($0, "SetGlobal(") || index($0, "IncrementGlobal(") { raise = 1 }
   { t = $0; sub(/[ \t]*\/\/.*$/, "", t); gsub(/^[ \t]+|[ \t]+$/, "", t)
     if (t == "NumDeadGT(\"ED#COLLM\",5)") nd = 1
     if (t == "Global(\"ED#E2Coll\",\"GLOBAL\",1)") k = 1
     if (t == "Dead(\"ED#COLL\")") kd = 1 }
-  /^END/ { if (c) { seen++; if (area || raise || !nd || (k && !kd)) bad = 1 } }
+  /^END/ { if (c && sd) { seen++; if (area || raise || !nd || (k && !kd)) bad = 1 } }
   END { exit (bad || seen != 3) }' "$T/ED#E225.baf" ||
   { echo "check: ED#E225: the close start blocks are not exactly three, or one checks AreaCheck, raises a counter, lacks the dead band, or (kill) the dead collector"; FAILED=1; }
 # ED#E25J: one close state per outcome, with the start block's conditions; each
 # path through a close sets ED#E2TobCar 3, restarts the ToB timer, gives the
 # XP, closes the journal and gives ED#BULWK3 exactly once: after destroying
-# ED#BULWK on Player1-6 (ActionOverride, never TakePartyItem) when the party
-# has it, straight otherwise. The hoard item
-# ED#COLLI is given on 2 and 3 (he walked out with his), never on the kill
-# (it is on his body).
+# ED#BULWK on Player1-6 in place (ActionOverride, never TakePartyItem) when
+# the party has it, straight otherwise (a copy in a bag of holding is swept up
+# by ED#E225 afterwards, checked below). The kill close opens with one line and then
+# names the chain per callback (Varrel, Hask alone, neither): three states,
+# each with both paths. The hoard item ED#COLLI is given on 2 and 3 (he walked
+# out with his), never on the kill (it is on his body).
 /usr/bin/awk '
   function unneg(s, x,   p, q, hit) { p = index(s, x); hit = 0
     while (p) { if (p == 1 || substr(s, p - 1, 1) != "!") hit = 1; q = index(substr(s, p + 1), x); p = q ? p + q : 0 }
@@ -890,7 +893,7 @@ block_has_all "$T/ED#E225.baf" "ED#E225: no safe close start block for the kill 
     }
   }
   END { if (!bad && (states != 3 || got[1] != 1 || got[2] != 1 || got[3] != 1)) bad = "want exactly one close state per outcome (ED#E2Coll 1, 2, 3)"
-        if (!bad && (paths != 6 || gives != 6 || takes != 3)) bad = "want two paths per close state (with and without ED#BULWK), each giving ED#BULWK3"
+        if (!bad && (paths != 10 || gives != 10 || takes != 5)) bad = "want two paths (with and without ED#BULWK) per close state and per kill callback state, each giving ED#BULWK3"
         if (bad) print bad; exit (bad != "") }' "$T/ED#E25J.d" > "$WORK/close.txt" ||
   { echo "check: ED#E25J close: $(cat "$WORK/close.txt")"; FAILED=1; }
 /usr/bin/grep -q 'take it from his body' "$GAME_DIR/lang/en_US/dialog.tlk" ||
@@ -953,6 +956,121 @@ ok = ok and (u(0x18) & 0x44) == 0x44 and not (u(0x18) & 0x10)
 ok = ok and (0, 2, 0) in eq and all((op, 2, 0) in eq for op in (33, 34, 35, 36, 37)) and (101, 0, 216) in eq
 sys.exit(0 if ok else 1)
 PY
+
+# --- The collector, act 3: release review fixes (v0.5.0) ---------------------
+# 1. Mercy is final. Hostile after outcome 2 or 3 (a party area spell, an
+#    attack), he is made neutral again, his actions cleared and his leaving
+#    re-armed (on 2 he steps back out of the fight first). The thief combat AI
+#    backstop is only for 0 and 1, so it can never override his EscapeArea().
+for v in 2 3; do
+  block_has_all "$CB" "ED#COLL.BCS: hostile after ED#E2Coll $v, he is not made neutral again with his actions cleared and his leaving re-armed" \
+    'Allegiance(Myself,ENEMY)' "Global(\"ED#E2Coll\",\"GLOBAL\",$v)" 'ChangeEnemyAlly(Myself,NEUTRAL)' \
+    'ClearActions(Myself)' 'SetGlobal("ED#CollLeaving","LOCALS",0)'
+done
+block_has_all "$CB" "ED#COLL.BCS: made neutral again on ED#E2Coll 2, he does not step back out of the fight to [1650.1000]" \
+  'Global("ED#E2Coll","GLOBAL",2)' 'ChangeEnemyAlly(Myself,NEUTRAL)' 'MoveToPoint([1650.1000])'
+blocks_with_need "$CB" "ED#COLL.BCS: the thief combat AI backstop can fire after a mercy choice (want only ED#E2Coll 0 or 1)" \
+  'Allegiance(Myself,ENEMY)' 'ChangeAIScript("CTHIE20B",DEFAULT)' 'Global("ED#E2Coll","GLOBAL",0)'
+blocks_with_need "$CB" "ED#COLL.BCS: the thief combat AI backstop can fire after a mercy choice (want only ED#E2Coll 0 or 1)" \
+  'Allegiance(Myself,ENEMY)' 'ChangeAIScript("CTHIE20B",DEFAULT)' 'Global("ED#E2Coll","GLOBAL",1)'
+
+# 2. Chapter 10 (vanilla CUT248A: the Throne, no way back to AR6000). A lead
+#    still ready is dropped (1 -> 0) before the start block can play it; an
+#    act not won is closed in the journal at the terminal 4, which no epilogue
+#    block reads as done. A won act (band dead, and on a kill the collector
+#    too, with ED#E2Coll set) is left for the close.
+block_has_all "$T/ED#E225.baf" "ED#E225: a lead still ready in Chapter 10 is not dropped (ED#E2TobCar 1 -> 0)" \
+  'GlobalGT("Chapter","GLOBAL",9)' 'Global("ED#E2TobCar","GLOBAL",1)' 'SetGlobal("ED#E2TobCar","GLOBAL",0)'
+/usr/bin/awk '
+  index($0, "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",0)") && !drop { drop = NR }
+  index($0, "OR(16)") && !start { start = NR }
+  END { exit !(drop && start && drop < start) }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the Chapter 10 lead drop is not above the start block"; FAILED=1; }
+for c in '!NumDeadGT("ED#COLLM",5)' 'Global("ED#E2Coll","GLOBAL",0)' '!Dead("ED#COLL")'; do
+  block_has_all "$T/ED#E225.baf" "ED#E225: in Chapter 10 an act 3 not won ($c) is not closed (ED#E2TobCar 2 -> 4, journal closed)" \
+    "$c" 'GlobalGT("Chapter","GLOBAL",9)' 'Global("ED#E2TobCar","GLOBAL",2)' 'SetGlobal("ED#E2TobCar","GLOBAL",4)' \
+    'EraseJournalEntry(' 'AddJournalEntry(' 'QUEST_DONE'
+done
+block_has_all "$T/ED#E225.baf" "ED#E225: the Chapter 10 close-out for a kill not finished does not need ED#E2Coll 1" \
+  '!Dead("ED#COLL")' 'Global("ED#E2Coll","GLOBAL",1)' 'SetGlobal("ED#E2TobCar","GLOBAL",4)'
+/usr/bin/awk '
+  /^IF ~/ { tr = ""; intrig = 1 }
+  intrig { tr = tr $0 "\n"
+    if (index($0, "THEN BEGIN")) { intrig = 0
+      if (index(tr, "Global(\"ED#E2TobCar\",\"GLOBAL\",1)") && index(tr, "Global(\"Chapter\",\"GLOBAL\",9)")) found = 1 } }
+  END { exit !found }' "$T/ED#E25J.d" ||
+  { echo "check: ED#E25J: the lead state does not need Chapter 9"; FAILED=1; }
+for s in 'before we face Balthazar' 'no road back to Abazigal'; do
+  /usr/bin/grep -q "$s" "$GAME_DIR/lang/en_US/dialog.tlk" ||
+    { echo "check: dialog.tlk lacks the act 3 Chapter 10 journal text \"$s\""; FAILED=1; }
+done
+
+# 3. Removed without dying, the band or the collector would never raise their
+#    death variables and the close would never play: all five creature files
+#    are immune to Imprisonment (opcode 211) and petrification (134), by
+#    permanent opcode 101 effects on the creature.
+python3 - "$O"/ED#COLL.CRE "$O"/ED#COLLC.CRE "$O"/ED#COLLW.CRE "$O"/ED#COLLP.CRE "$O"/ED#COLLB.CRE <<'PY3' ||
+import struct, sys
+bad = 0
+for f in sys.argv[1:]:
+    try:
+        d = open(f, 'rb').read()
+    except OSError:
+        bad = 1; continue
+    u = lambda o, fm='<I': struct.unpack(fm, d[o:o + struct.calcsize(fm)])[0]
+    off, n, v2 = u(0x2c4), u(0x2c8), d[0x33]
+    if v2:
+        fx = [(u(off + k * 0x108 + 8), u(off + k * 0x108 + 0x18)) for k in range(n)]
+    else:
+        fx = [(u(off + k * 0x30, '<H'), u(off + k * 0x30 + 8)) for k in range(n)]
+    for op in (211, 134):
+        if (101, op) not in fx:
+            print(f.rsplit('/', 1)[-1], 'lacks immunity to opcode', op); bad = 1
+sys.exit(bad)
+PY3
+  { echo "check: the collector or his band can be imprisoned or petrified (want opcode 101 against 211 and 134)"; FAILED=1; }
+
+# 4. A copy of the old Bulwark in a bag of holding: PartyHasItem sees it, the
+#    close's in-place DestroyItem on Player1-6 does not. Once the act is done
+#    (3), ED#E225 pulls any copy left in the party to Elara and destroys it.
+block_has_all "$T/ED#E225.baf" "ED#E225: no sweep of an old Bulwark left in the party after the close (ED#E2TobCar 3: TakePartyItem, then her DestroyItem)" \
+  'PartyHasItem("ED#BULWK")' 'Global("ED#E2TobCar","GLOBAL",3)' 'TakePartyItem("ED#BULWK")' 'DestroyItem("ED#BULWK")'
+/usr/bin/awk '
+  /^IF/ { s = 0 }
+  index($0, "TakePartyItem(\"ED#BULWK\")") { s = NR }
+  s && index($0, "DestroyItem(\"ED#BULWK\")") && !index($0, "ActionOverride") { ok = 1 }
+  END { exit !ok }' "$T/ED#E225.baf" ||
+  { echo "check: ED#E225: the Bulwark sweep does not destroy what TakePartyItem took (her own DestroyItem after it)"; FAILED=1; }
+
+# 5a. The kill close names the chain per callback: Varrel, Hask alone, neither.
+trans_exists "$T/ED#E25J.d" "ED#E25J: the kill close has no line for Varrel (ED#E2Varrel > 0)" \
+  '=GlobalGT("ED#E2Varrel","GLOBAL",0)' 'GOTO'
+trans_exists "$T/ED#E25J.d" "ED#E25J: the kill close has no line for Hask alone (ED#E2Varrel 0, ED#E2Hask > 0)" \
+  '=GlobalGT("ED#E2Hask","GLOBAL",0)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)'
+trans_exists "$T/ED#E25J.d" "ED#E25J: the kill close has no line without a callback (ED#E2Varrel and ED#E2Hask 0)" \
+  '!GlobalGT("ED#E2Hask","GLOBAL",0)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)'
+for s in 'whose gold was waiting at the far end' 'he has paid for that as well' 'I would rather start before I think better of it'; do
+  /usr/bin/grep -q "$s" "$GAME_DIR/lang/en_US/dialog.tlk" ||
+    { echo "check: dialog.tlk lacks the act 3 variant line \"$s\""; FAILED=1; }
+done
+# 5b. Talked to again after the temple choice: one line while his band
+#     fights, another once it is dead.
+/usr/bin/awk '
+  /^IF ~/ { tr = ""; intrig = 1 }
+  intrig { tr = tr $0 "\n"
+    if (index($0, "THEN BEGIN")) { intrig = 0
+      if (index(tr, "Global(\"ED#E2Coll\",\"GLOBAL\",2)")) {
+        if (index(tr, "!NumDeadGT(\"ED#COLLM\",5)")) a = 1; else if (index(tr, "NumDeadGT(\"ED#COLLM\",5)")) b = 1 } } }
+  END { exit !(a && b) }' "$CD" ||
+  { echo "check: ED#COLL: no separate after-temple lines for the band alive and dead"; FAILED=1; }
+# 5c. SoA closed in ToB from 4 (the warehouse lead heard, Varrel never
+#     judged): recorded, so the lead does not retell the story.
+block_has_all "$T/ED#E225.baf" "ED#E225: closing ED#E2Caravan 4 does not record that the SoA lead was heard (ED#E2CarLeadHeard)" \
+  'Global("ED#E2Caravan","GLOBAL",4)' 'SetGlobal("ED#E2CarLeadHeard","GLOBAL",1)' 'SetGlobal("ED#E2Caravan","GLOBAL",9)'
+trans_exists "$T/ED#E25J.d" "ED#E25J: the lead retells the story to a player who heard the SoA lead (ED#E2CarLeadHeard 1)" \
+  '!Global("ED#E2CarLeadHeard","GLOBAL",1)' 'Global("ED#E2Caravan","GLOBAL",9)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)'
+trans_exists "$T/ED#E25J.d" "ED#E25J: the lead has no short variant for a player who heard the SoA lead (ED#E2CarLeadHeard 1, ED#E2Varrel 0)" \
+  '=Global("ED#E2CarLeadHeard","GLOBAL",1)' '!GlobalGT("ED#E2Varrel","GLOBAL",0)' '!PartyHasItem("ED#BULWK")'
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

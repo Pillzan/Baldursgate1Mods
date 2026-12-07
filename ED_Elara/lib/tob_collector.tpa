@@ -12,7 +12,9 @@
 //
 // Act 3 track ED#E2TobCar: 0 none, 1 lead ready (raised by ED#E225), 2 lead
 // heard (the band waits in AR6000, Abazigal's Lair), 3 done (Elara's close,
-// tob/dlg/collector_close.d: XP, ED#BULWK3 and the hoard item ED#COLLI).
+// tob/dlg/collector_close.d: XP, ED#BULWK3 and the hoard item ED#COLLI), 4
+// the trail ended unfinished in Chapter 10 (ED#E225 closes the journal; no
+// way back to AR6000 from the Throne).
 //
 // Act 3, the encounter (below): ED#E2TobCarSpawned 1 once the band is created
 // (tob/baf/ar6000.baf, also the map note: ED#E2TobCarNote); ED#E2Coll, set by
@@ -45,6 +47,25 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/collector_lead.d~
 // while neutral; his override script gives him the vanilla thief AI CTHIE20B
 // once he is hostile (tob/baf/coll.baf). THAC0 13; saves SAVEROG.2DA at level
 // 16 (10/8/9/13/9).
+// Every death the close waits for must be a real death: ED#COLLM (his band)
+// and ED#COLL (him) are only raised when a creature dies. Imprisonment (opcode
+// 211) removes a creature for good without killing it, and petrification
+// (opcode 134) leaves a statue that never dies unless shattered, so either
+// would leave act 3 unfinishable. All seven creatures (patched in below) are
+// made immune to both, permanently, by opcode 101 effects on the creature.
+// Maze (opcode 213) is left alone: it ends on its own.
+DEFINE_PATCH_MACRO ~ed_coll_no_removal~ BEGIN
+  PATCH_FOR_EACH ed_imm_op IN 211 134 BEGIN
+    LPF ADD_CRE_EFFECT INT_VAR
+      opcode = 101
+      target = 1
+      timing = 9
+      parameter2 = ed_imm_op
+      probability1 = 100
+    END
+  END
+END
+
 COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   SAY NAME1 @4630
   SAY NAME2 @4630
@@ -69,6 +90,7 @@ COPY_EXISTING ~TOBPAR01.CRE~ ~override/ED#COLL.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL
   WRITE_ASCII 0x280 ~ED#COLL~ #32   // script name / death variable
   WRITE_ASCII 0x2cc ~ED#COLL~ #8    // dialogue
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   // His own gear (TOBPAR01's) is undroppable (item flag bit 3), so a kill
   // earns no more than mercy. ED#COLLI, added further down, stays droppable.
   READ_LONG 0x2bc ed_items_off
@@ -109,6 +131,7 @@ COPY_EXISTING ~YARMY01.CRE~ ~override/ED#COLLC.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
   WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   BUT_ONLY
 
 // War mage (ED#COLLW): YARMY03 (Yaga-Shura's army mage with its memorized
@@ -138,6 +161,7 @@ COPY_EXISTING ~YARMY03.CRE~ ~override/ED#COLLW.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
   WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   BUT_ONLY
 
 // Priest of Cyric (ED#COLLP): SHUGPR01 (a ToB human cleric with memorized
@@ -168,6 +192,7 @@ COPY_EXISTING ~SHUGPR01.CRE~ ~override/ED#COLLP.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
   WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   BUT_ONLY
 
 // Bowmen (ED#COLLB, created three times): YARMY02 (Yaga-Shura's army archer:
@@ -197,6 +222,7 @@ COPY_EXISTING ~YARMY02.CRE~ ~override/ED#COLLB.CRE~
   WRITE_BYTE  0x270 128             // EA: NEUTRAL (see collm.baf)
   WRITE_ASCII 0x280 ~ED#COLLM~ #32  // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   BUT_ONLY
 
 // -----------------------------------------------------------------------------

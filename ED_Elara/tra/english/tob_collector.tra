@@ -52,10 +52,10 @@ We left Athkatla before the Bulwark could be recovered from Ammon Varrel's wareh
 // Journal: "The Collector" (UNSOLVED_JOURNAL), with the shield and without it.
 @4626 = ~The Collector
 
-A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collector of holy relics from Calimport, wants the Bulwark of Elturel, the shield Elara carries, and his hired men have been watching us. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard. Elara wants to face him there before his men come for the shield. She must be in the party when we go.~
+A priest of Torm from Elturel brought Elara a letter. Ishaq yn Dalaar, a collector of holy relics from Calimport, wants the Bulwark of Elturel, the shield Elara carries, and his hired men have been watching us. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard. Elara wants to face him there before his men come for the shield. She must be in the party when we go. We must deal with him before we face Balthazar in Amkethran: once the road leads on to the Throne of Bhaal, there is no coming back here.~
 @4627 = ~The Collector
 
-A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go.~
+A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, the reliquary shield of Torm's temple that was lost with Elara's caravan, is in the hands of Ishaq yn Dalaar, a collector of holy relics from Calimport. He is camped with a band of hired swords on the open ground below Abazigal's Lair, east of Amkethran in the southeast of the world map, where the place is now shown. He came there to bargain for the dragon's hoard, and he carries the shield in his baggage. Elara means to take it back. She must be in the party when we go. We must deal with him before we face Balthazar in Amkethran: once the road leads on to the Throne of Bhaal, there is no coming back here.~
 
 // --- The collector and his band (tob/dlg/collector.d, lib/tob_collector.tpa) ---
 // Names.
@@ -104,8 +104,10 @@ A priest of Torm from Elturel brought Elara a letter. The Bulwark of Elturel, th
 @4670 = ~(He looks at the bodies of the people he hired, then sets down his cup.) Such a waste. It seems I must defend my purchases myself.~
 @4671 = ~Torm's temple? (He looks at the bodies of his hired swords and sighs.) It seems I have no one left to argue with you. Very well. I will go to your temple of my own will, and my factors in Calimport will meet me there with better lawyers than yours.~
 @4672 = ~Leave it all? (He steps carefully around the bodies of his hired swords and looks at his chests for a long moment.) Things can be bought again. Lives, it seems, cannot. Very well. Good day to you.~
-// Talked to again after the choice.
+// Talked to again after the choice: the temple while his band fights, the
+// temple once it is dead, and let go.
 @4673 = ~I gave my word, and I will keep it, once my people have stopped dying for me.~
+@4675 = ~My word is given, and I am keeping it. Torm's temple is a long walk from here, and I would rather start before I think better of it.~
 @4674 = ~We are done. Leave me my dignity, at least; it is the one thing I never paid for.~
 // Journal: "The Collector" after the choice, while a fight remains.
 @4680 = ~The Collector
@@ -124,8 +126,13 @@ We found Ishaq yn Dalaar camped on the open ground below Abazigal's Lair, east o
 @4685 = ~Ishaq yn Dalaar's camp~
 
 // --- The close (tob/dlg/collector_close.d, ED#E25J) ---
-// Killed (ED#E2Coll 1): Elara, then the hoard item on his body.
-@4700 = ~(Elara stands over Ishaq yn Dalaar's body for a long moment, then kneels and closes his eyes.) Hask on the ravine road, Varrel in Athkatla, and now the man who paid them both. That is the end of the chain, <CHARNAME>. I thought I would feel more than tired.~
+// Killed (ED#E2Coll 1): Elara at his body, then the chain per callback
+// (@4708 Varrel, @4709 Hask alone, @4710 neither), then the hoard item on his
+// body (@4701).
+@4700 = ~(Elara stands over Ishaq yn Dalaar's body for a long moment, then kneels and closes his eyes.) It is over.~
+@4708 = ~Hask on the ravine road, Varrel in Athkatla, and now the man who paid them both. That is the end of the chain, <CHARNAME>. I thought I would feel more than tired.~
+@4709 = ~Hask on the ravine road, and now the man whose gold was waiting at the far end of it. That is the end of the chain, <CHARNAME>. I thought I would feel more than tired.~
+@4710 = ~He never drew a sword on the ravine road. He only paid for what the swords took, and now he has paid for that as well. That is the end of the chain, <CHARNAME>. I thought I would feel more than tired.~
 @4701 = ~(She looks at the dead man's purse and the silk bundle at his belt.) He carried one of his purchases to the end: a sunburst pendant of rose-gold, stolen from the Song of the Morning, Lathander's house in Beregost. I know it. The high priest there blessed travellers with it on feast days. If you have not already, take it from his body, <CHARNAME>. The Morninglord's priests would rather it stand against the dark than lie on a dead man, and I will write to Beregost and tell them who carries it.~
 // Handed to Torm's temple (ED#E2Coll 2).
 @4702 = ~(Elara looks toward the road Ishaq yn Dalaar took, toward Torm's temple and whatever judgement waits for him there.) He kept his word. I did not expect that. Perhaps even a man who has bought everything can learn that some debts are not paid in gold. (She turns to his abandoned chests.) His relics stay with us. I will send each one home to the temple it was taken from.~
@@ -147,6 +154,11 @@ Ishaq yn Dalaar's hired band lies dead on the open ground below Abazigal's Lair,
 @4722 = ~The Collector
 
 We let Ishaq yn Dalaar go with empty hands, and his hired band died below Abazigal's Lair, east of Amkethran, for a hoard none of them will spend. When the fight was over, the Bulwark of Elturel woke in Elara's hands, stronger than before. She will carry it home to Torm's temple in Elturel when our road ends, and send the relics he left behind back to the temples they were stolen from. One of them, a sunburst pendant stolen from the Song of the Morning, Lathander's temple in Beregost, she gave to us to carry against the dark.~
+// Journal: "The Collector" closed unfinished in Chapter 10 (tob/baf/ED#E225.baf,
+// ED#E2TobCar 2 -> 4).
+@4723 = ~The Collector
+
+We never settled the matter of the Bulwark with Ishaq yn Dalaar. Now the road has led us on to the Throne of Bhaal, and there is no road back to Abazigal's Lair, east of Amkethran. Elara has let it go. What becomes of the shield now is in Torm's hands, she says, and she still speaks seven names after her prayers.~
 
 // --- The rewards (lib/tob_collector.tpa) ---
 // The Awakened Bulwark (ED#BULWK3.ITM).

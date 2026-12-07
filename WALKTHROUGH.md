@@ -130,13 +130,13 @@ Throne of Bhaal closes what Shadows of Amn left open, so nothing is lost. If you
 
 ### How it starts
 
-Act 3 starts in **Chapter 9**, once you have reached Amkethran after the siege of Saradush, when Elara is in the party and you are not in the pocket plane. It comes some time after her previous talk, and after any verdict or caravan talk that is already waiting. It does not start once you have gone to the Throne of Bhaal for the last battles (Chapter 10), because from there you cannot travel back. Finish it before then. Elara tells you that a priest of Torm from Elturel found her with a letter from the keeper of the temple's reliquary. Hired men have been watching the party. The man behind them is **Ishaq yn Dalaar**, a collector of holy relics from Calimport, who wants the **Bulwark of Elturel**.
+Act 3 starts in **Chapter 9**, once you have reached Amkethran after the siege of Saradush, when Elara is in the party and you are not in the pocket plane. It comes some time after her previous talk, and after any verdict or caravan talk that is already waiting. It does not start once you have gone to the Throne of Bhaal for the last battles (Chapter 10), because from there you cannot travel back. Finish it before you face Balthazar in Amkethran: the journal says so too. If you go on to the Throne with the collector not yet dealt with, the journal entry is closed there and the shield stays as it was. Elara tells you that a priest of Torm from Elturel found her with a letter from the keeper of the temple's reliquary. Hired men have been watching the party. The man behind them is **Ishaq yn Dalaar**, a collector of holy relics from Calimport, who wants the **Bulwark of Elturel**.
 
-What she says depends on what became of the shield. If you carry it, he wants to buy it. If it was lost or sold, he has it. If Varrel was never judged, she first tells the story of the caravan again in a few lines. Either way, the journal gets the entry **The Collector**.
+What she says depends on what became of the shield. If you carry it, he wants to buy it. If it was lost or sold, he has it. If Varrel was never judged and you never followed his trail in Shadows of Amn, she first tells the story of the caravan again in a few lines. Either way, the journal gets the entry **The Collector**.
 
 ### The camp: Abazigal's Lair
 
-The journal says where to go: the open ground below **Abazigal's Lair**, east of Amkethran, in the southeast of the world map. The place is marked on the map once Elara has told you about it, and the camp has its own map note. Elara must be in the party when you arrive.
+The journal says where to go: the open ground below **Abazigal's Lair**, east of Amkethran, in the southeast of the world map. The place is marked on the world map once Elara has told you about it. When you arrive there, the camp also gets its own note on the area map: **Ishaq yn Dalaar's camp**. Elara must be in the party when you arrive.
 
 The collector sits under an awning with a band of six: Kesra the Sand Lion (a fighter), Jhamal the Kindler (a war mage), Malvek, Priest of Cyric, and three bowmen. They don't attack on sight.
 
@@ -150,7 +150,7 @@ Ishaq offers you **50,000 gold** for the Bulwark if you have it. If he has it, h
 | **"You will give yourself up to Torm's temple."** | Ishaq agrees and steps back, but his hired band fights. When it is over he walks out to give himself up. |
 | **"Leave your relics, and you can walk away."** | Ishaq agrees and steps back, but the band was promised a share of the hoard and fights. When it is over he leaves with empty hands and his relics stay behind. |
 
-There is always a fight with his band. If you choose the temple or let him go, Ishaq himself does not fight. If his band is already dead when you choose, he gives in without ceremony. Once you have spared him, he keeps out of the fight and cannot be killed, so a stray spell does not undo your choice.
+There is always a fight with his band. If you choose the temple or let him go, Ishaq himself does not fight. If his band is already dead when you choose, he gives in without ceremony. Once you have spared him, he keeps out of the fight and cannot be killed, so a stray spell does not undo your choice. If one of your spells or arrows makes him hostile, he turns peaceful again at once and goes on his way.
 
 ### The ending and the rewards
 

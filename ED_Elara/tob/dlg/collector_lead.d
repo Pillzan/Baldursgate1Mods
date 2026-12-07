@@ -15,8 +15,12 @@
 //                         had it and the party parted with it)
 //   Varrel sold it        no shield, ED#E2Varrel 0; told with the Bulwark's
 //                         story when the player never heard of it
-//                         (ED#E2Caravan 0-2, or 9: the SoA lead never played or
-//                         was closed in ToB), without it otherwise
+//                         (ED#E2Caravan 0-2, or 9 closed in ToB from 2 or 3:
+//                         the SoA lead never played), without it otherwise
+//                         (ED#E2Caravan 3-8, or 9 closed in ToB from 4:
+//                         ED#E2CarLeadHeard 1, the warehouse lead was heard)
+// The state needs Chapter 9: in Chapter 10 Abazigal's Lair cannot be reached,
+// and ED#E225 drops a lead still ready (1 -> 0) before it can start.
 // Then where he is: camped below Abazigal's Lair (AR6000). Every reply sets
 // ED#E2TobCar 2, ED#E2TobCarShield (1 in the shield branch, 0 otherwise),
 // restarts ED#E2TobTimer, reveals AR6000 on the world map (Balthazar normally
@@ -24,7 +28,8 @@
 
 APPEND ~ED#E25J~
 
-IF ~Global("ED#E2TobCar","GLOBAL",1)~ THEN BEGIN ed_tcl
+IF ~Global("ED#E2TobCar","GLOBAL",1)
+Global("Chapter","GLOBAL",9)~ THEN BEGIN ed_tcl
   SAY @4602
   IF ~PartyHasItem("ED#BULWK") Global("ED#E2Varrel","GLOBAL",1)~ THEN GOTO ed_tcl_s1
   IF ~PartyHasItem("ED#BULWK") Global("ED#E2Varrel","GLOBAL",2)~ THEN GOTO ed_tcl_s2
@@ -34,8 +39,9 @@ IF ~Global("ED#E2TobCar","GLOBAL",1)~ THEN BEGIN ed_tcl
   IF ~!PartyHasItem("ED#BULWK") Global("ED#E2Caravan","GLOBAL",9) Global("ED#E2Varrel","GLOBAL",2)~ THEN GOTO ed_tcl_w2
   IF ~!PartyHasItem("ED#BULWK") Global("ED#E2Caravan","GLOBAL",9) GlobalGT("ED#E2Varrel","GLOBAL",2)~ THEN GOTO ed_tcl_w3
   IF ~!PartyHasItem("ED#BULWK") !Global("ED#E2Caravan","GLOBAL",9) GlobalGT("ED#E2Varrel","GLOBAL",0)~ THEN GOTO ed_tcl_lost
-  IF ~!PartyHasItem("ED#BULWK") !GlobalGT("ED#E2Varrel","GLOBAL",0) OR(2) !GlobalGT("ED#E2Caravan","GLOBAL",2) Global("ED#E2Caravan","GLOBAL",9)~ THEN GOTO ed_tcl_tell
+  IF ~!PartyHasItem("ED#BULWK") !GlobalGT("ED#E2Varrel","GLOBAL",0) !Global("ED#E2CarLeadHeard","GLOBAL",1) OR(2) !GlobalGT("ED#E2Caravan","GLOBAL",2) Global("ED#E2Caravan","GLOBAL",9)~ THEN GOTO ed_tcl_tell
   IF ~!PartyHasItem("ED#BULWK") !GlobalGT("ED#E2Varrel","GLOBAL",0) GlobalGT("ED#E2Caravan","GLOBAL",2) !Global("ED#E2Caravan","GLOBAL",9)~ THEN GOTO ed_tcl_sold
+  IF ~!PartyHasItem("ED#BULWK") !GlobalGT("ED#E2Varrel","GLOBAL",0) Global("ED#E2CarLeadHeard","GLOBAL",1)~ THEN GOTO ed_tcl_sold
 END
 
 // --- She has the shield ------------------------------------------------------

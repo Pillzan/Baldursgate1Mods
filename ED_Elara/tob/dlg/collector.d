@@ -157,9 +157,17 @@ IF ~~ THEN BEGIN c_spare_nomen
   IF ~~ THEN EXIT
 END
 
-// Talked to again after the choice.
-IF ~Global("ED#E2Coll","GLOBAL",2)~ THEN BEGIN c_after_temple
+// Talked to again after the choice. On the temple path, one line while his
+// band still fights and another once it is dead (he is on his way out).
+IF ~Global("ED#E2Coll","GLOBAL",2)
+!NumDeadGT("ED#COLLM",5)~ THEN BEGIN c_after_temple
   SAY @4673
+  IF ~~ THEN EXIT
+END
+
+IF ~Global("ED#E2Coll","GLOBAL",2)
+NumDeadGT("ED#COLLM",5)~ THEN BEGIN c_after_temple_nomen
+  SAY @4675
   IF ~~ THEN EXIT
 END
 

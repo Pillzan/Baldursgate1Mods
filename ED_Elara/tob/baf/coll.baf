@@ -11,8 +11,10 @@
 // catches an effect that gets past the protection.
 //
 // He has no class or default script while neutral: the vanilla thief AI would
-// run between his own blocks and cancel EscapeArea(). Once hostile he gets the
-// vanilla ToB thief combat script CTHIE20B in the default slot.
+// run between his own blocks and cancel EscapeArea(). Hostile before or on
+// the kill choice (0 or 1), he gets the vanilla ToB thief combat script
+// CTHIE20B in the default slot; hostile after a mercy choice (2 or 3), he is
+// made neutral again (below).
 
 // Attacked before the talk: he fights (his band follows, collm.baf).
 IF
@@ -25,10 +27,46 @@ THEN
     ChangeAIScript("CTHIE20B",DEFAULT)
 END
 
-// Backstop: hostile by any other route (the attack block and the kill outcome
-// set the thief combat AI together with Enemy()), once.
+// Mercy is final. After the temple (2) or let-go (3) choice he only leaves,
+// but the engine still turns a neutral creature hostile when the party hurts
+// it (an area spell meant for his band, a stray arrow, a deliberate attack).
+// Protected by ED#COLLS he cannot die, so a hostile Ishaq would never be
+// beaten, and the close (which needs !See([ENEMY])) could not play near him.
+// He is made neutral again at once, his actions cleared, and his leaving
+// re-armed: on 2 he first steps back out of the fight to [1650.1000] (see
+// below); the leaving blocks queue EscapeArea() again.
 IF
   Allegiance(Myself,ENEMY)
+  Global("ED#E2Coll","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ClearActions(Myself)
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    ChangeAIScript("",DEFAULT)
+    SetGlobal("ED#CollLeaving","LOCALS",0)
+    MoveToPoint([1650.1000])
+END
+
+IF
+  Allegiance(Myself,ENEMY)
+  Global("ED#E2Coll","GLOBAL",3)
+THEN
+  RESPONSE #100
+    ClearActions(Myself)
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    ChangeAIScript("",DEFAULT)
+    SetGlobal("ED#CollLeaving","LOCALS",0)
+END
+
+// Backstop: hostile by any other route before or on the kill choice (the
+// attack block and the kill outcome set the thief combat AI together with
+// Enemy()), once. Never after a mercy choice (above): the thief AI would
+// override his EscapeArea().
+IF
+  Allegiance(Myself,ENEMY)
+  OR(2)
+    Global("ED#E2Coll","GLOBAL",0)
+    Global("ED#E2Coll","GLOBAL",1)
   Global("ED#CollAI","LOCALS",0)
 THEN
   RESPONSE #100

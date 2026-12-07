@@ -32,8 +32,12 @@
 //   ED#E2TobCar       act 3, the collector: 0 none, 1 lead ready
 //                     (tob/dlg/collector_lead.d), 2 lead heard, 3 done
 //                     (the close, tob/dlg/collector_close.d, started
-//                     below once the fight is won)
+//                     below once the fight is won), 4 the trail ended
+//                     unfinished in Chapter 10 (journal closed); a lead
+//                     still ready (1) in Chapter 10 goes back to 0
 //   ED#E2TobCarShield 1 = the party had ED#BULWK when the lead played
+//   ED#E2CarLeadHeard 1 = SoA was closed here from ED#E2Caravan 4: the player
+//                     heard the SoA lead, so act 3's lead does not retell it
 //
 // As in SoA, a counter is only raised while nothing else is ready, romance
 // before friendship, and the talk's replies make it even again and restart
@@ -207,13 +211,16 @@ END
 
 // Act 2 left at 4 (the warehouse fight not fought, or Varrel judged without
 // her close): the shield was never recovered and was gone when Elara sent for
-// it. ED#E2Varrel keeps its value for act 3's lead text.
+// it. ED#E2Varrel keeps its value for act 3's lead text, and
+// ED#E2CarLeadHeard records that the player heard the SoA lead (Varrel, the
+// warehouse, the Bulwark), so the lead does not retell the story.
 IF
   InParty(Myself)
   Global("ED#E2Caravan","GLOBAL",4)
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Caravan","GLOBAL",9)
+    SetGlobal("ED#E2CarLeadHeard","GLOBAL",1)
     EraseJournalEntry(@3290)
     EraseJournalEntry(@3291)
     AddJournalEntry(@4601,QUEST_DONE)
@@ -242,6 +249,108 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Caravan","GLOBAL",7)
+END
+
+// =============================================================================
+// ACT 3 AFTER THE CLOSE: no old Bulwark beside the new one
+// =============================================================================
+// The close (tob/dlg/collector_close.d) destroys ED#BULWK in place on
+// Player1-6, but PartyHasItem also sees a copy inside a bag of holding, which
+// DestroyItem on a creature does not reach. Once the act is done (3), and a
+// round after the close so that the in-place destroys have run, any copy
+// still in the party is pulled to Elara (TakePartyItem searches bags) and
+// destroyed. The block fires again whenever a copy turns up (one that
+// dropped at her feet because her pack was full, and was picked up again).
+IF
+  Global("ED#E2TobCar","GLOBAL",3)
+  Global("ED#E2BulwkSweep","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2BulwkSweep","LOCALS",1)
+    SetGlobalTimer("ED#E2BulwkSweepT","LOCALS",6)
+END
+
+IF
+  InParty(Myself)
+  Global("ED#E2TobCar","GLOBAL",3)
+  Global("ED#E2BulwkSweep","LOCALS",1)
+  GlobalTimerExpired("ED#E2BulwkSweepT","LOCALS")
+  PartyHasItem("ED#BULWK")
+THEN
+  RESPONSE #100
+    TakePartyItem("ED#BULWK")
+    DestroyItem("ED#BULWK")
+END
+
+// =============================================================================
+// ACT 3 IN CHAPTER 10 (the collector, tob/dlg/collector_lead.d)
+// =============================================================================
+// Chapter 10 starts when the Solar sends the party to the Throne of Bhaal
+// (vanilla CUT248A); Abazigal's Lair (AR6000) can no longer be reached.
+
+// A lead raised late in Chapter 9 and never played is dropped: the player has
+// no journal entry yet. Above the start block, so it never plays here.
+IF
+  GlobalGT("Chapter","GLOBAL",9)
+  Global("ED#E2TobCar","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCar","GLOBAL",0)
+END
+
+// A lead heard but an act not won (his band not all dead; never judged; or
+// judged for a kill with Ishaq still alive): the trail ends. The open entry
+// is replaced by a closing one and the track ends at 4, which no epilogue
+// block reads as done (tob/baf/ar6200.baf picks ED#EP5-8 only on 3). A won
+// act (ED#E2Coll 2 or 3 with the band dead, or 1 with Ishaq dead too) is left
+// for the close below, wherever the party is.
+IF
+  GlobalGT("Chapter","GLOBAL",9)
+  Global("ED#E2TobCar","GLOBAL",2)
+  !NumDeadGT("ED#COLLM",5)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCar","GLOBAL",4)
+    EraseJournalEntry(@4626)
+    EraseJournalEntry(@4627)
+    EraseJournalEntry(@4680)
+    EraseJournalEntry(@4681)
+    EraseJournalEntry(@4682)
+    EraseJournalEntry(@4683)
+    AddJournalEntry(@4723,QUEST_DONE)
+END
+
+IF
+  GlobalGT("Chapter","GLOBAL",9)
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2Coll","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCar","GLOBAL",4)
+    EraseJournalEntry(@4626)
+    EraseJournalEntry(@4627)
+    EraseJournalEntry(@4680)
+    EraseJournalEntry(@4681)
+    EraseJournalEntry(@4682)
+    EraseJournalEntry(@4683)
+    AddJournalEntry(@4723,QUEST_DONE)
+END
+
+IF
+  GlobalGT("Chapter","GLOBAL",9)
+  Global("ED#E2TobCar","GLOBAL",2)
+  Global("ED#E2Coll","GLOBAL",1)
+  !Dead("ED#COLL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobCar","GLOBAL",4)
+    EraseJournalEntry(@4626)
+    EraseJournalEntry(@4627)
+    EraseJournalEntry(@4680)
+    EraseJournalEntry(@4681)
+    EraseJournalEntry(@4682)
+    EraseJournalEntry(@4683)
+    AddJournalEntry(@4723,QUEST_DONE)
 END
 
 // =============================================================================
