@@ -24,6 +24,21 @@ and exits 1 on a failure.
                     partner is unmet the turn is skipped (counter +2, no dialogue)
   talkb_text        the talk text is in bg1_group.tra at @9000 + 20*(n-1), and
                     inside @9000-@9199
+
+Her four flirt conversations (counter ED#ElaraFlirtTalk, bg1/dlg/flirt_group.d):
+
+  flirt_gates       F1-F4 carry exactly the gates of the design, in the start
+                    state and in the raise block, with both BG1 gates; one
+                    FTimer start block, one F4 timer block, one start block
+  flirt_no_old_write nothing reachable from an F state writes ED#ElaraFlirt,
+                    ED#ElaraFlirtEnd or ED#ElaraTalk9
+  flirt_raise_idle  every F raise block needs ED#ElaraTalk and ED#ElaraTalkB
+                    even (no odd value of either) and the expired FTimer
+  flirt_counter     only the "keep going" reply of F1-F3 adds 1 to ED#ElaraFlirt2
+                    (once per conversation); F4 and every other state never
+                    write it; every opening reply adds 1 to ED#ElaraFlirtTalk
+  flirt_text        the text is in bg1_group.tra at @9200 + 40*(n-1), inside
+                    @9200-@9399, nothing hardcoded; ed_flirt_delay = 3600
 """
 import os
 import re
@@ -217,8 +232,8 @@ else:
     if len(defined) != len(set(defined)):
         fail("talkb_text: bg1_group.tra defines a number twice")
     text = [x for x in defined if 9000 <= x <= 9199]
-    if any(x for x in defined if 9000 <= x <= 9499 and not (9000 <= x <= 9199)):
-        fail("talkb_text: bg1_group.tra holds Elara numbers outside @9000-@9199 (the flirt range comes later)")
+    if any(x for x in defined if 9000 <= x <= 9499 and not (9000 <= x <= 9399)):
+        fail("talkb_text: bg1_group.tra holds Elara numbers outside @9000-@9399 (talks @9000-@9199, flirt conversations @9200-@9399)")
     used = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", src))})
     for x in used:
         if x not in defined:
@@ -235,6 +250,203 @@ else:
             fail("talkb_text: talkb%d does not open with @%d" % (n, base))
     if re.search(r"SAY\s+~", src) or re.search(r"REPLY\s+~", src):
         fail("talkb_text: talks_group.d has hardcoded text")
+
+# =============================================================================
+# Flirt conversations F1-F4
+# =============================================================================
+FC = r'(?<![!\w])Global\("ED#ElaraFlirtTalk","GLOBAL",(\d+)\)'
+FTIMER = 'RealSetGlobalTimer("ED#ElaraFTimer"'
+WRITE_FLIRT = r'(?:SetGlobal|IncrementGlobal)\("ED#Elara(?:Flirt|FlirtEnd|Talk9)"'
+SAFE = ("IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])")
+EARLY = ('GlobalLT("ED#ElaraTalk9","GLOBAL",2)', 'Global("ED#ElaraFlirtEnd","GLOBAL",0)')
+FGATES = {
+    1: ('GlobalGT("ED#ElaraFlirt","GLOBAL",0)', 'GlobalGT("CHAPTER","GLOBAL",1)') + EARLY,
+    2: ('GlobalGT("ED#ElaraFlirt","GLOBAL",1)', 'GlobalGT("CHAPTER","GLOBAL",2)') + EARLY,
+    3: ('GlobalGT("ED#ElaraFlirt","GLOBAL",2)', 'GlobalGT("CHAPTER","GLOBAL",4)') + EARLY,
+    4: ('Global("ED#ElaraTalk9","GLOBAL",2)', 'Global("ED#ElaraFlirtEnd","GLOBAL",1)', 'Global("CHAPTER","GLOBAL",7)'),
+}
+
+flirt2_ok = set()
+fstarts = {}
+for n, (trig, body) in states.items():
+    for v in re.findall(FC, trig):
+        if int(v) % 2:
+            fstarts.setdefault(int(v), []).append(n)
+
+for v in (1, 3, 5, 7):
+    t = (v + 1) // 2
+    if len(fstarts.get(v, [])) != 1:
+        fail("flirt_gates: no F%d: %d states start on ED#ElaraFlirtTalk %d in %s" % (t, len(fstarts.get(v, [])), v, join))
+        continue
+    n = fstarts[v][0]
+    trig, body = states[n]
+    for g in BG1 + FGATES[t]:
+        if g not in trig:
+            fail("flirt_gates: F%d has no %s in its trigger" % (t, g))
+    if t < 4 and 'Global("ED#ElaraFlirtEnd","GLOBAL",1)' in trig:
+        fail("flirt_gates: F%d must not need ED#ElaraFlirtEnd 1" % t)
+    # The opening line can run on into a second state (SAY @a = @b); the two
+    # replies are in the first state, from the opener on, that has any.
+    seen, todo, rstate = set(), [n], None
+    while todo:
+        k = todo.pop(0)
+        if k in seen or k not in states:
+            continue
+        seen.add(k)
+        if rstate is None and "THEN REPLY" in states[k][1]:
+            rstate = k
+        todo += [int(x) for x in re.findall(r"GOTO (\d+)", states[k][1])]
+    rbody = states[rstate][1] if rstate is not None else ""
+    if t < 4 and rstate is not None:
+        flirt2_ok.add(rstate)
+    replies = re.findall(r"THEN REPLY [^\n]*?DO ~([^~]*)~", rbody)
+    if len(re.findall(r"THEN REPLY", rbody)) != 2 or len(replies) != 2:
+        fail("flirt_counter: F%d has %d replies with actions (want 2)" % (t, len(re.findall(r"THEN REPLY", rbody))))
+    keep = 0
+    for act in replies:
+        if 'IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)' not in act:
+            fail("flirt_counter: F%d has an opening reply that does not add 1 to ED#ElaraFlirtTalk" % t)
+        if t < 4 and FTIMER not in act:
+            fail("flirt_counter: F%d has an opening reply that does not restart ED#ElaraFTimer" % t)
+        if 'IncrementGlobal("ED#ElaraFlirt2","GLOBAL",1)' in act:
+            keep += 1
+        if re.search(r'ED#ElaraFlirt2', act) and 'IncrementGlobal("ED#ElaraFlirt2","GLOBAL",1)' not in act:
+            fail("flirt_counter: F%d writes ED#ElaraFlirt2 other than by adding 1" % t)
+    if t < 4 and keep != 1:
+        fail("flirt_counter: F%d has %d replies that add 1 to ED#ElaraFlirt2 (want exactly 1, the keep-going reply)" % (t, keep))
+    if t == 4 and keep:
+        fail("flirt_counter: F4 must not write ED#ElaraFlirt2")
+    for k in seen:
+        if re.search(WRITE_FLIRT, states[k][1]):
+            fail("flirt_no_old_write: F%d (state %d) writes ED#ElaraFlirt, ED#ElaraFlirtEnd or ED#ElaraTalk9" % (t, k))
+        if k not in (n, rstate) and re.search(r'IncrementGlobal\("ED#ElaraFlirt2"|ED#ElaraFlirtTalk', states[k][1]):
+            fail("flirt_counter: F%d answer state %d writes ED#ElaraFlirt2 or ED#ElaraFlirtTalk" % (t, k))
+
+# ED#ElaraFlirt2 is written only in F1-F3, and read nowhere in BG1
+for n, (trig, body) in states.items():
+    if "ED#ElaraFlirt2" in body and n not in flirt2_ok:
+        fail("flirt_counter: state %d writes ED#ElaraFlirt2 outside F1-F3" % n)
+    if "ED#ElaraFlirt2" in trig:
+        fail("flirt_counter: state %d reads ED#ElaraFlirt2 (a BG2 seed, read nowhere in BG1)" % n)
+if re.search(r"(?<![\w])(?:Global|GlobalGT|GlobalLT)\w*\(\"ED#ElaraFlirt2\"", baf):
+    fail("flirt_counter: ED#ELARA.baf reads ED#ElaraFlirt2")
+
+fraise, ftimer, f4timer, fsettle, fbegin = {}, [], [], [], []
+for i, (_, b) in enumerate(blocks):
+    if 'IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)' in b:
+        vs = [int(v) for v in re.findall(FC, b)]
+        if len(vs) != 1 or vs[0] % 2:
+            fail("flirt_gates: a flirt raise block does not test exactly one even ED#ElaraFlirtTalk:\n" + b.strip())
+        else:
+            fraise.setdefault(vs[0], []).append(i)
+    elif FTIMER in b and 'ED#ElaraFTimerStarted' in b:
+        ftimer.append(i)
+    elif FTIMER in b and 'ED#ElaraF4Started' in b:
+        f4timer.append(i)
+    elif 'SetGlobal("ED#ElaraFlirtTalk"' in b:
+        fsettle.append(i)
+    elif "StartDialog" in b and re.search(FC, b):
+        fbegin.append(i)
+
+for v in (0, 2, 4, 6):
+    t = v // 2 + 1
+    if len(fraise.get(v, [])) != 1:
+        fail("flirt_gates: %d raise blocks for F%d (ED#ElaraFlirtTalk %d), want 1" % (len(fraise.get(v, [])), t, v))
+        continue
+    b = blocks[fraise[v][0]][1]
+    for g in BG1 + FGATES[t] + ("InParty(Myself)", 'RealGlobalTimerExpired("ED#ElaraFTimer","GLOBAL")'):
+        if g not in b:
+            fail("flirt_gates: the F%d raise block has no %s" % (t, g))
+    if t == 4 and 'Global("ED#ElaraF4Started","GLOBAL",1)' not in b:
+        fail("flirt_gates: the F4 raise block does not wait for ED#ElaraF4Started 1")
+    for k in range(1, 16, 2):
+        for ctr in ("ED#ElaraTalk", "ED#ElaraTalkB"):
+            if '!Global("%s","GLOBAL",%d)' % (ctr, k) not in b:
+                fail("flirt_raise_idle: the F%d raise block does not need !Global(\"%s\",\"GLOBAL\",%d)" % (t, ctr, k))
+    if re.search(WRITE_FLIRT, b):
+        fail("flirt_no_old_write: the F%d raise block writes an old flirt global" % t)
+
+if len(ftimer) != 1:
+    fail("flirt_gates: %d blocks start ED#ElaraFTimer on her first pass (want 1)" % len(ftimer))
+else:
+    b = blocks[ftimer[0]][1]
+    for g in BG1 + ("InParty(Myself)", 'Global("ED#ElaraFTimerStarted","GLOBAL",0)', 'GlobalGT("ED#ElaraFlirt","GLOBAL",0)',
+                    'SetGlobal("ED#ElaraFTimerStarted","GLOBAL",1)'):
+        if g not in b:
+            fail("flirt_gates: the FTimer start block has no %s" % g)
+if len(f4timer) != 1:
+    fail("flirt_gates: %d blocks start the F4 delay (want 1)" % len(f4timer))
+else:
+    b = blocks[f4timer[0]][1]
+    for g in BG1 + FGATES[4] + ("InParty(Myself)", 'Global("ED#ElaraF4Started","GLOBAL",0)', 'SetGlobal("ED#ElaraF4Started","GLOBAL",1)'):
+        if g not in b:
+            fail("flirt_gates: the F4 delay block has no %s" % g)
+if len(fsettle) != 1:
+    fail("flirt_gates: %d settle blocks (want 1: talk 9 done moves ED#ElaraFlirtTalk below 6 to 6)" % len(fsettle))
+else:
+    b = blocks[fsettle[0]][1]
+    for g in BG1 + ("InParty(Myself)", 'Global("ED#ElaraTalk9","GLOBAL",2)', 'GlobalLT("ED#ElaraFlirtTalk","GLOBAL",6)',
+                    'SetGlobal("ED#ElaraFlirtTalk","GLOBAL",6)'):
+        if g not in b:
+            fail("flirt_gates: the settle block has no %s" % g)
+if len(fbegin) != 1:
+    fail("flirt_gates: %d start blocks for ED#ElaraFlirtTalk (want 1)" % len(fbegin))
+else:
+    b = blocks[fbegin[0]][1]
+    vals = sorted(int(v) for v in re.findall(FC, b))
+    if vals != [1, 3, 5, 7]:
+        fail("flirt_gates: the flirt start block does not name ED#ElaraFlirtTalk 1, 3, 5, 7: %s" % vals)
+    for g in BG1 + SAFE + ('!Global("ED#ElaraTalk9","GLOBAL",1)', "InParty(Myself)"):
+        if g not in b:
+            fail("flirt_gates: the flirt start block has no %s" % g)
+    later = [i for i in begins]
+    if later and fbegin[0] < max(later):
+        fail("flirt_gates: the flirt start block comes before the talk start blocks")
+    if fraise and any(fbegin[0] < r for rs in fraise.values() for r in rs):
+        fail("flirt_gates: the flirt start block comes before a flirt raise block")
+if fsettle and fraise and any(fsettle[0] > r for rs in fraise.values() for r in rs):
+    fail("flirt_gates: the settle block comes after a flirt raise block")
+allb = [i for rs in fraise.values() for i in rs] + ftimer + f4timer + fsettle
+if allb and old_raise and min(allb) < max(old_raise):
+    fail("flirt_gates: a flirt block comes before an old raise block")
+if allb and raises and min(allb) < max(raises + skips):
+    fail("flirt_gates: a flirt block comes before a B raise or skip block")
+if fbegin and begins and fbegin[0] < begins[0]:
+    fail("flirt_gates: the flirt start block comes before the B start block")
+if "ED#ElaraFlirtTalk" in baf and not re.search(r"RealSetGlobalTimer\(\"ED#ElaraFTimer\",\"GLOBAL\",(?:TWELVE_HOURS|3600)\)", baf):
+    fail("flirt_gates: ED#ElaraFTimer is never started with ed_flirt_delay (3600 s)")
+
+# --- the text ----------------------------------------------------------------
+fsrc = rd(os.path.join(repo, "ED_Elara", "bg1", "dlg", "flirt_group.d"))
+cfg = rd(os.path.join(repo, "ED_Elara", "lib", "config.tpa"))
+if fsrc is None or tra is None:
+    fail("flirt_text: flirt_group.d or bg1_group.tra is missing")
+else:
+    defined = [int(x) for x in re.findall(r"^@(\d+)\s*=", tra, re.M)]
+    ftext = [x for x in defined if 9200 <= x <= 9399]
+    used = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", fsrc))})
+    for x in used:
+        if x not in defined:
+            fail("flirt_text: flirt_group.d uses @%d, which bg1_group.tra does not define" % x)
+        elif not 9200 <= x <= 9399:
+            fail("flirt_text: flirt_group.d uses @%d, outside @9200-@9399" % x)
+    for x in ftext:
+        if x not in used:
+            fail("flirt_text: @%d is defined but never used" % x)
+    for n in range(1, 5):
+        base = 9200 + 40 * (n - 1)
+        m = re.search(r"BEGIN flirt%d\n\s*SAY @(\d+)" % n, fsrc)
+        if not m or int(m.group(1)) != base:
+            fail("flirt_text: flirt%d does not open with @%d" % (n, base))
+        mine = [x for x in used if base <= x < base + 40]
+        if not mine:
+            fail("flirt_text: F%d uses no text inside @%d-@%d" % (n, base, base + 39))
+    if re.search(r"SAY\s+~", fsrc) or re.search(r"REPLY\s+~", fsrc):
+        fail("flirt_text: flirt_group.d has hardcoded text")
+    if re.search(r"\bsquire\b", tra[tra.find("@9200"):] if "@9200" in tra else "", re.I):
+        fail("flirt_text: the flirt text mentions a squire (Elara was never a squire in BG1)")
+if cfg is None or not re.search(r"^OUTER_SET\s+ed_flirt_delay\s*=\s*3600\b", cfg, re.M):
+    fail("flirt_text: lib/config.tpa has no ed_flirt_delay = 3600")
 
 if not failed:
     print("group-gate: all checks passed")

@@ -82,3 +82,51 @@
 @9145 = ~That is kind, and I will keep it. But a company is made of people, and people keep changing, and some days I cannot see the shape of it. Iron holds still. You strike it, and what you meant is what you have. I think that is what I miss.~
 @9146 = ~A clasp, I think, for your cloak. Plain, with no ornament, and sound enough that it would never open by itself. I would make it slowly. (She stops, a little embarrassed.) It is not much. But I would know that something I had made was holding something of yours together. I would like that.~
 @9147 = ~Perhaps one day. The road gives no anvils, but it does give time, and a fire. And I have not forgotten how.~
+
+// =============================================================================
+// Her four flirt conversations (bg1/dlg/flirt_group.d). Range @9200-@9399:
+// conversation n starts at @9200 + 40 * (n - 1): the opening line and its
+// second part (+0, +1), the "keep going" reply and the cooling reply (+2, +3,
+// F4: the two replies), the answers (+4, +5 and +6, +7). Words, looks and a
+// held hand, nothing more. They work for every player character.
+// =============================================================================
+
+// --- F1: she lingers after sparring ---
+@9200 = ~(Elara lowers the practice blade, but does not sheathe it. The others have gone to the fire. She has stayed a step closer than the drill needs.) You dropped your guard on the left, <CHARNAME>. Twice, just now. Either you are tired, or you were looking at something other than my sword.~
+@9201 = ~I only ask because I would like to know which. It would change what I teach you.~
+@9202 = ~The second one. I am not sorry.~
+@9203 = ~Tired. It has been a long road.~
+@9204 = ~(The practice blade becomes very interesting all at once.) That is... a direct answer. I ought to have braced for it. (She clears her throat.) Then I will admit I did not look away either, and leave the lesson for another day.~
+@9205 = ~Go and eat something. I will come in a moment. I only have to put this away, and the weapon rack is a very long way off.~
+@9206 = ~(Something eases in her face, and something else, for a heartbeat, falls.) Of course. Forgive me, I should not have kept you from the fire. (She sheathes the blade at last.)~
+@9207 = ~If you want company on the road, I do not mind giving it. I should like you to know that. Rest well.~
+
+// --- F2: a walk at dusk ---
+@9240 = ~(She falls into step beside you at the edge of camp, where the light has gone gold and long.) I was going to walk the perimeter before dark. It is not a patrol; no one has asked me to. I only find I think better when I walk.~
+@9241 = ~I have never asked anyone to come with me on a walk that was not a patrol. I am not certain how it is done. Would you like to?~
+@9242 = ~Lead on. I'd walk with you with or without a perimeter.~
+@9243 = ~I'll keep you company as far as the road bends. Then I should rest.~
+@9244 = ~(Her hand brushes yours as you fall into step. Neither of you moves it away.) Then we shall walk until the light fails, and I will pretend I am checking the hedges. It is a good pretense. I have had practice at pretending to be busy.~
+@9245 = ~I have been very ordinary all my life, and yet this does not feel ordinary. I do not know what to call it. I think I would rather not call it anything yet.~
+@9246 = ~(She nods, a little too quickly.) As far as the bend, then. That is a good distance. A sensible distance.~
+@9247 = ~Thank you for coming at all. I will remember that you did, even if I walk the rest alone.~
+
+// --- F3: she asks whether the player meant it ---
+@9280 = ~May I ask you something, <CHARNAME>, and have a true answer? It will not be a comfortable question for either of us.~
+@9281 = ~When you said what you said to me, in the road, at the fire, I have turned it over since like a coin. I am a poor judge of such things. I was raised among swords and prayers, and neither of them says what a person means. So I must ask: did you mean it?~
+@9282 = ~Every word. I'd say it again.~
+@9283 = ~I meant it kindly. I am not sure I know what comes of it.~
+@9284 = ~(She breathes out, long and slow, as if she had been holding it since the Friendly Arm.) Then I may stop pretending I did not hope. (Carefully, she takes your hand and looks at it, not at you.) My hands are hard. Forge-callused, and no good at holding anything gently. I will try.~
+@9285 = ~I am not asking for more than you have given. Only that you stay close enough to say it again, when I have learned how to answer.~
+@9286 = ~(She nods slowly, and her smile comes a little late, but it is real.) Kindly. Yes. I can accept kindly. It is better than most things I was given.~
+@9287 = ~I will not press you, and I will not run, either. Torm teaches patience as a virtue. I find I have a great deal of it, when it is for you.~
+
+// --- F4: after the peak, Chapter 7: she will remember this in Amn ---
+@9320 = ~(Elara sits beside you at the edge of the light, a hand's breadth between you. The fire is low. For a while she says nothing at all.) I have been thinking about afterwards. Not the city, not Sarevok. After.~
+@9321 = ~If a knight's road leads anywhere after this, it leads to the Order of the Radiant Heart, in Athkatla, in Amn. I do not know what the order will make of me, or what I will make of it. But I will remember this, <CHARNAME>. The road, the stew, your hand. I will remember it in Amn, in whatever hall they give me. I wanted you to know that, so that you would not have to wonder.~
+@9322 = ~Then I will find you in Amn.~
+@9323 = ~Let us live through the city first. Then we'll see.~
+@9324 = ~(She does not answer at once. When she does, her voice is very quiet.) Do not promise what you cannot keep for my sake. I would rather you came because you chose to. But if you do, ask for me at the Order of the Radiant Heart. They will learn the name.~
+@9325 = ~Rest, <CHARNAME>. I will take the watch.~
+@9326 = ~(A small, steady smile.) Of course. One road at a time. I only did not want the words to go unsaid, in case I was too proud to say them later.~
+@9327 = ~Rest. We will both need it.~

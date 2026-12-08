@@ -24,6 +24,11 @@ OUTER_SPRINT ed_voice        ~FEMALE8~
 // 2700 = 45 minutes of play.
 OUTER_SET    ed_talk_delay   = 2700
 
+// Real-time seconds between her four flirt conversations (bg1/dlg/flirt_group.d).
+// They have their own timer and wait while any ordinary talk is ready.
+// 3600 = one hour of play.
+OUTER_SET    ed_flirt_delay  = 3600
+
 // Real-time seconds from Elara's first moment in the party in Chapter 7 until
 // talk 9 (bg1/dlg/talk9.d, her answer to the Bhaal reveal) is ready. Chapter 7
 // is short, so this is much shorter than ed_talk_delay. 600 = 10 minutes.
