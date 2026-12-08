@@ -6,7 +6,7 @@
 #
 # CHECK is one of the names below, or "all". DIR holds ED#E2J.d (her joined
 # dialogue; on EET it is the merged one) and the installed interjection
-# targets, decompiled (PPDEMON.d and so on). CHAPTER_OFFSET is 0 on BG2:EE and
+# targets, decompiled (SUELHAN.d and so on). CHAPTER_OFFSET is 0 on BG2:EE and
 # 12 on EET (%ed_ch_n% = n + offset). Prints "check: <reason>" lines and exits
 # 1 on failure. Later tasks of v0.13.0 add their lists to the tables below.
 #
@@ -52,18 +52,89 @@ ELARA_SOA = [("ARAN", 1), ("BODHI", 0), ("GAELAN", 26), ("HENDAK", 14), ("HPRELA
              ("PPIRENI2", 35), ("PPSAEM2", 0)]
 FORBIDDEN_SOA = set(ISOLDE_SOA) | set(ELARA_SOA)
 
+# Every state that a transition of an Isolde-hooked state (ISOLDE_SOA) enters
+# directly, in any file (GOTO or EXTERN). Elara must not hook one: the two would
+# speak in consecutive exchanges (SHAGHO02 7 -> SHAGHO01 8). Read from the
+# decompiled vanilla dialogues of BG2:EE.
+ISOLDE_NEXT = {
+    ('AERIEJ', 88),
+    ('ANOMENJ', 222),
+    ('ARAN', 25),
+    ('BODHI', 7),
+    ('BODHI', 8),
+    ('BODHI', 9),
+    ('BODHI', 133),
+    ('BODHI2', 1),
+    ('BODHI2', 2),
+    ('BODHI2', 3),
+    ('DORNJ', 832),
+    ('DORNJ', 833),
+    ('FIRKRA01', 6),
+    ('FIRKRA01', 7),
+    ('FIRKRA01', 8),
+    ('FUAGNON', 7),
+    ('GAAL', 3),
+    ('GAAL', 5),
+    ('GAAL', 7),
+    ('GAAL', 28),
+    ('GAELAN', 25),
+    ('GAELAN', 26),
+    ('GAELAN', 27),
+    ('HEXXATJ', 594),
+    ('HLKANG', 1),
+    ('HMELVIN', 1),
+    ('HMELVIN', 5),
+    ('ILLASERA', 8),
+    ('INSPECT', 10),
+    ('INSPECT', 11),
+    ('INSPECT', 12),
+    ('JAHEIRAJ', 408),
+    ('KAMIR', 3),
+    ('KAMIR', 10),
+    ('KAMIR', 11),
+    ('KELDORJ', 154),
+    ('KORGANJ', 98),
+    ('KPCAPT01', 1),
+    ('KPCAPT01', 8),
+    ('KPCAPT01', 47),
+    ('LESTER', 2),
+    ('MAZZYJ', 149),
+    ('MINSCJ', 126),
+    ('MOOK', 15),
+    ('PPBODHI3', 8),
+    ('PPIRENI1', 3),
+    ('PPIRENI1', 11),
+    ('PPIRENI2', 34),
+    ('RASAADJ', 780),
+    ('SCSAIN', 4),
+    ('SHAGHO01', 8),
+    ('SUELHAN', 4),
+    ('SUELLE', 2),
+    ('TRSKIN01', 2),
+    ('TRSKIN01', 3),
+    ('UDARDUL', 11),
+    ('UDPHAE01', 14),
+    ('UDPHAE01', 16),
+    ('UDPHAE01', 18),
+    ('UDPHAE01', 20),
+    ('UDSILVER', 11),
+    ('UHMAY01', 134),
+    ('VALYGARJ', 59),
+    ('YOSHJ', 76),
+}
+
 # The 21 new SoA interjections: (n, file, state, first text @, group). The
 # group is "main" (10) or "side" (11). Text @ of the first line; a hook with
 # status variants has three more lines after it (plain, knight, fallen).
 REACTIONS_SOA = [
-    (1, "PPDEMON", 0, 7500, "main"),
+    (1, "SUELHAN", 20, 7500, "main"),
     (2, "PPIMOEN", 3, 7508, "main"),
     (3, "PPSAEM3", 1, 7516, "main"),
     (4, "UDSOLA01", 30, 7524, "main"),
     (5, "C6DRIZZ1", 7, 7532, "main"),
     (6, "UDSILVER", 17, 7540, "main"),
     (7, "SUDEMIN", 22, 7548, "main"),
-    (8, "SUELLI", 16, 7556, "main"),
+    (8, "SUELLE", 17, 7556, "main"),
     (9, "C6BODHI", 5, 7564, "main"),
     (10, "SUJON", 3, 7572, "main"),
     (11, "KPCAPT01", 4, 7580, "side"),
@@ -73,8 +144,8 @@ REACTIONS_SOA = [
     (15, "TOLGER", 18, 7612, "side"),
     (16, "TRGENI01", 7, 7620, "side"),
     (17, "UHMAY01", 7, 7628, "side"),
-    (18, "SHAGHO01", 8, 7636, "side"),
-    (19, "FIRKRA02", 12, 7644, "side"),
+    (18, "SHAGHO01", 11, 7636, "side"),
+    (19, "FIRKRA02", 7, 7644, "side"),
     (20, "UDSVIR03", 4, 7652, "side"),
     (21, "GARREN", 15, 7660, "side"),
 ]
@@ -161,11 +232,17 @@ def reactions():
         for (g, t) in ISOLDE_SOA:
             if g == f and abs(t - s) <= 2:
                 fail(f"{what}: within 2 states of Isolde's hook {g} {t}")
+        if (f, s) in ISOLDE_NEXT:
+            fail(f"{what}: the state is entered directly from an Isolde hook (back to back)")
         S = dstates(f)
         if S is None:
             fail(f"{what}: {f}.d was not decompiled"); continue
         if s not in S:
             fail(f"{what}: {f}.d has no state {s}"); continue
+        for x in S[s]["trans"]:
+            tgt = x["ext"] if x["ext"] else (f, x["goto"]) if x["goto"] is not None else None
+            if tgt in set(ISOLDE_SOA):
+                fail(f"{what}: the state leads directly into Isolde's hook {tgt[0]} {tgt[1]}")
         g0 = f'Global("ED#E2RX{n}","GLOBAL",0)'
         g1 = f'SetGlobal("ED#E2RX{n}","GLOBAL",1)'
         entering = [t for t in S[s]["trans"] if g0 in t["trig"]]

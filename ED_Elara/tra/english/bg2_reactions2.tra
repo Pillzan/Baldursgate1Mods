@@ -4,11 +4,11 @@
 // status in play have three more lines: +1 plain (neither knighted nor fallen),
 // +2 knighted, +3 fallen. Text only.
 
-// --- 1. The demon on the Spellhold path (PPDEMON 0) ---
-@7500 = ~(Elara's grip tightens on her sword hilt.) Sacrifice. Every voice that ever wanted something from me used that word, <CHARNAME>. Be careful what you give it.~
-@7501 = ~Torm asks sacrifice of the proud, not of the frightened. This thing asks it of everyone, and I do not trust a voice that cannot tell the difference.~
-@7502 = ~I knelt a whole night in the dark for my spurs, and I know what real sacrifice costs. This is only a voice trying to sound as if it did.~
-@7503 = ~I have already given up the thing I loved best, once. I will not pay twice for a voice in the dark.~
+// --- 1. The guardians walk the streets of Suldanessellar (SUELHAN 20) ---
+@7500 = ~(Elara watches the guardians' light move down the street, and her voice drops.) Warriors so long ascended that they are legend, and still they keep watch over the people they served.~
+@7501 = ~Every squire dreams of being remembered like that, <CHARNAME>. I would settle for being remembered kindly.~
+@7502 = ~I knelt in the dark for my own spurs, and I thought I understood what the word guardian asked of me. I think I had only begun to.~
+@7503 = ~I swore to be that, once. I shall go on guarding what I can, whether or not anyone is left to call it an oath.~
 
 // --- 2. Imoen in the asylum (PPIMOEN 3) ---
 @7508 = ~(Elara's breath catches.) That is Imoen's mouth, <CHARNAME>, and somebody else's words. We are getting her out of here, if I have to carry her. And I shall apologise to every door in this place for the ones I break on the way.~
@@ -28,8 +28,8 @@
 // --- 7. Ellesime's judgment of the exiles (SUDEMIN 22) ---
 @7548 = ~(Elara listens with her head bowed.) Outcast, so they might learn what they lost. I cannot tell whether that is justice or only grief with a ruling attached. My father says home is the one place that cannot send you away. I am no longer sure he is right.~
 
-// --- 8. Ellesime speaks to <CHARNAME> (SUELLI 16) ---
-@7556 = ~(Elara's voice is hushed.) She is asking you, <CHARNAME>, not him. Whatever you answer, please answer it honestly. Torm would ask the same of you, and so, I think, would I.~
+// --- 8. Ellesime asks Joneleth about their love (SUELLE 17) ---
+@7556 = ~(Elara's voice is hushed.) She loved him, and she is still saying so while he stands there with her Tree in his hands. Whatever he has become, <CHARNAME>, I think that is the hardest thing to hear. I do not pretend I feel nothing for them both. I will still fight.~
 
 // --- 9. Bodhi's last breath (C6BODHI 5, I_C_T2: the speaker's actions stay with Bodhi) ---
 @7564 = ~(Elara lowers her blade.) She held on to her life like a child on a ledge. I will not mourn her, <CHARNAME>, and I will not cheer either. Torm can decide the rest. I hope we are a good deal nearer to your soul than we were an hour ago.~
@@ -52,8 +52,8 @@
 // --- 13. Mae'Var tests Lin's honesty (MAEVAR 6) ---
 @7596 = ~(Elara's jaw sets as she looks at the man on the floor.) "Fear will keep you honest." Fear keeps people quiet, Mae'Var, and that is all. I am staying silent for <CHARNAME>'s sake, and I would like that noted.~
 
-// --- 14. The frightened witness hiding from the skinner's work (TRSKIN02 9) ---
-@7604 = ~(Elara kneels so she is no taller than the frightened woman.) You are safe with us. You have my word, and it has been tested by worse than a back room. (To you, quietly.) Whatever did this, <CHARNAME>, it is hunting its own people.~
+// --- 14. Tiris, hiding from the thing that hunted him (TRSKIN02 9) ---
+@7604 = ~(Elara crouches so that she is no taller than the frightened man.) You are safe with us. You have my word, and it has been tested by worse than a back room. (To you, quietly.) It told him it would find him, <CHARNAME>. A man who has been promised that should not be left alone with it.~
 
 // --- 15. The hunters want Valygar delivered (TOLGER 18) ---
 @7612 = ~(Elara's voice is cold.) "So be it." Valygar is a man, not a parcel, and I will not be the hands that deliver him.~
@@ -67,10 +67,10 @@
 // --- 17. The villagers of the Umar Hills (UHMAY01 7) ---
 @7628 = ~(Elara smiles at the villager.) Lathander, Torm. I think the gods work in company more than the temples admit. (To you, softly.) Whatever they need, <CHARNAME>, I would like to hear it before we speak of rewards.~
 
-// --- 18. Amuana's bones (SHAGHO01 8) ---
-@7636 = ~(Elara's eyes are bright.) A grave, <CHARNAME>. That is all they are asking. I have made worse promises for much less cause. Let us bring her home.~
+// --- 18. The party agrees to fetch Amuana's bones (SHAGHO01 11) ---
+@7636 = ~(Elara's eyes are bright.) A grave, <CHARNAME>. That is all they asked of us. Thank you for saying yes. I would have said it myself, and apologised to you afterwards. Let us bring her home.~
 
-// --- 19. Firkraag speaks of the child of Bhaal (FIRKRA02 12) ---
+// --- 19. Firkraag speaks of the child of Bhaal (FIRKRA02 7) ---
 @7644 = ~(Elara steps forward, sword raised.) You speak of <CHARNAME> as a curiosity, dragon. A curiosity does not walk into your lair and ask you to answer for a man's stolen home. It is considered rude to strike one's host. I shall apologise later.~
 
 // --- 20. The svirfneblin elder entrusts the party (UDSVIR03 4) ---

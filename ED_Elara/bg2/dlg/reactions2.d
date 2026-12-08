@@ -14,14 +14,14 @@
 // of Isolde's hooks in the same file (tools/tests/wave3b-gate.py checks both).
 //
 //  N  Dialogue  State  Beat
-//  1  PPDEMON   0      Spellhold: the demon's path, 'only through sacrifice' (status variants)
+//  1  SUELHAN   20     Suldanessellar: Elhan sees the Guardians awake (status variants)
 //  2  PPIMOEN   3      Spellhold: Imoen does not know her own name
 //  3  PPSAEM3   1      Brynnlaw: Saemon has no ship
 //  4  UDSOLA01  30     Ust Natha: Solaufein's job, the matron mother's daughter
 //  5  C6DRIZZ1  7      Underdark: Drizzt and the stolen scimitars
 //  6  UDSILVER  17     Underdark: Adalon's stolen eggs
 //  7  SUDEMIN   22     Suldanessellar: the judgment of the exiles
-//  8  SUELLI    16     Suldanessellar: Ellesime asks about love
+//  8  SUELLE    17     Suldanessellar: Ellesime asks Joneleth about their love
 //  9  C6BODHI   5      Underdark: Bodhi dies
 // 10  SUJON     3      Suldanessellar: Irenicus before the Tree
 // 11  KPCAPT01  4      De'Arnise Hold: the captain's account (status variants)
@@ -31,8 +31,8 @@
 // 15  TOLGER    18     Valygar: the hunters want him delivered (status variants)
 // 16  TRGENI01  7      Trademeet: the rakshasa's hunt
 // 17  UHMAY01   7      Umar Hills: a village begs for help
-// 18  SHAGHO01  8      Shade Lord's wolves: Amuana's bones
-// 19  FIRKRA02  12     Windspear Hills: Firkraag on the child of Bhaal
+// 18  SHAGHO01  11     Shade Lord's wolves: the party agrees to fetch Amuana's bones
+// 19  FIRKRA02  7      Windspear Hills: Firkraag on the child of Bhaal
 // 20  UDSVIR03  4      Underdark: the svirfneblin elder
 // 21  GARREN    15     Windspear Hills: Garren's lost lands
 //
@@ -40,8 +40,8 @@
 // plain (everything else; redeemed is plain in SoA, where it cannot occur). The
 // three conditions exclude each other.
 
-// 1. Spellhold: the demon's path, 'only through sacrifice'.
-I_C_T ~PPDEMON~ 0 ED#E2RX1
+// 1. Suldanessellar: Elhan sees the Guardians awake.
+I_C_T ~SUELHAN~ 20 ED#E2RX1
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7500
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Knight","GLOBAL",1) OR(2) !Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Redeemed","GLOBAL",1)~ THEN @7501
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Knight","GLOBAL",1)~ THEN @7502
@@ -78,8 +78,8 @@ I_C_T ~SUDEMIN~ 22 ED#E2RX7
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7548
 END
 
-// 8. Suldanessellar: Ellesime asks about love.
-I_C_T ~SUELLI~ 16 ED#E2RX8
+// 8. Suldanessellar: Ellesime asks Joneleth about their love.
+I_C_T ~SUELLE~ 17 ED#E2RX8
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7556
 END
 
@@ -137,13 +137,13 @@ I_C_T ~UHMAY01~ 7 ED#E2RX17
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7628
 END
 
-// 18. Shade Lord's wolves: Amuana's bones.
-I_C_T ~SHAGHO01~ 8 ED#E2RX18
+// 18. Shade Lord's wolves: the party agrees to fetch Amuana's bones.
+I_C_T ~SHAGHO01~ 11 ED#E2RX18
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7636
 END
 
 // 19. Windspear Hills: Firkraag on the child of Bhaal.
-I_C_T ~FIRKRA02~ 12 ED#E2RX19
+I_C_T ~FIRKRA02~ 7 ED#E2RX19
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @7644
 END
 
