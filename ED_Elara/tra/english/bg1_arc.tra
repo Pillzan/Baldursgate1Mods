@@ -2,16 +2,16 @@
 // Range @6000-@6099. Each banter has an opening, a second Elara line that asks
 // something, three replies (one serious, one teasing, one light) and her answers.
 
-// --- 1: squire years in Elturel (ED#Arc 0) ---
-@6000 = ~I have been thinking about my squire years, <CHARNAME>. Not the heroic parts, because there were none. For six years I carried another person's shield, and I believe I spent half of them cold. Ser Hale rose before the sun, and so did I. A squire who sleeps through her knight's dawn is not much of a squire.~
-@6001 = ~I oiled his harness. I learned which of his horses bit and which only sulked. I ate whatever the cook forgot to hide. He never once said "well done". When he was pleased he said nothing at all, and it took me three years to learn to hear that as praise.~
-@6002 = ~Did you ever serve anyone, <CHARNAME>? Gorion, perhaps? You strike me as someone taught by a patient hand.~
-@6003 = ~Gorion was patient. More than I deserved, most days.~
-@6004 = ~Six years of dawns, and you are still the last one ready in the morning.~
-@6005 = ~Which of the horses bit?~
-@6006 = ~Patient hands are rarer than good swords. I hope you thanked him while you could. I did not thank Ser Hale nearly enough. Once I hid his left gauntlet for a whole morning, out of spite, and he sat through a council of the Hellriders wearing only the right. Nobody dared mention it, and neither did he.~
-@6007 = ~(She laughs, caught.) Mornings are my one rebellion. Six years of being shouted awake, and now that nobody shouts I take my revenge on the sun, one late minute at a time. Do not tell the others. They think I am a pillar of discipline.~
-@6008 = ~Dame Grey, a mare with a grudge against the whole world. She bit the stable boy, the farrier and once a visiting bishop. She was also the most honest creature in the yard, and I miss her more than I would like to admit.~
+// --- 1: the smith's daughter who wanted to be a knight (ED#Arc 0) ---
+@6000 = ~I have been thinking about when I was small, <CHARNAME>. Whenever the Hellriders rode out of Elturel, I stood at the roadside until the last horse was gone. I was never one of them. I was the girl who held their reins for a copper while they argued with the farrier, and I thought it the finest work in the city.~
+@6001 = ~Nobody taught me anything, you understand. I learned by watching: how a rider sits, how a knight lowers her chin before a charge. Then I went home and practised with a broom handle until it split. I was very certain I was going to be a knight by spring. I was eleven, and it was not spring for a long time.~
+@6002 = ~Did you ever want to be something you were not allowed to be, <CHARNAME>? Or did Gorion simply tell you what you were going to be?~
+@6003 = ~Gorion let me choose, mostly. I was luckier than most.~
+@6004 = ~A broom handle? Torm help the broom. And the roadside is a long way from the saddle.~
+@6005 = ~Did the Hellriders ever notice you?~
+@6006 = ~Then you were luckier than I was, and I am glad of it. Mine were told what to want by whoever held the coin, and I wanted the one thing nobody would sell me. I think I would have been very hard to teach, if anyone had offered. I did not know how to ask.~
+@6007 = ~(She laughs, caught.) Far, yes, and I walked it slowly. But the broom was not the only thing I swung. There was a real sword once, a plain one, made for me and not for a soldier. I will tell you about it when I trust you not to call it a toy.~
+@6008 = ~Once. A captain with a grey moustache stopped his horse and said, "Mind the hooves, girl." I thought about that for a month. He had looked at me, and I had not been in the way. It was the kindest thing anyone in a saddle ever said to me.~
 
 // --- 2: the scar, and what people assume (ED#Arc 1) ---
 @6010 = ~A man at the last inn bought me a drink and asked whether I took this in a duel over a lady's honour. Last week a boy asked if it was a dragon. A woman in Beregost told her daughter, quite loudly, that it was a curse, and that the girl should be good or she would get one too.~
