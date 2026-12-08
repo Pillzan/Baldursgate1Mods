@@ -99,3 +99,53 @@ END
 I_C_T ~TAMOKO~ 20 ED#ElaraTamoko
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @485
 END
+
+// --- Side moments (v0.10.0, life arc stage 1) --------------------------------
+// Seven scenes where Isolde Ashveil speaks and Elara did not. States read from
+// the decompiled vanilla dialogues of BG:EE (with SoD) and EET: same file names
+// and states on both. None of the interjected transitions runs an action that
+// belongs to the speaker, so plain I_C_T is safe (KORAX 0 is left alone: its
+// replies run Enemy() and EscapeArea(), which would run on Elara).
+
+// The ghost of Ulcaster asks for his school's lost tomes. State 4's only
+// transition is a journal entry, which does not depend on who speaks.
+I_C_T ~ULCAST~ 4 ED#ElaraIUlcaster
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6100
+END
+
+// Prism, carving his masterpiece in the emerald-eyed rock (state 0 has the
+// player's replies: she speaks before them; they carry no actions).
+I_C_T ~PRISM~ 0 ED#ElaraIPrism
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6101
+END
+
+// Ender Sai, the prisoner in the bandit camp (state 0 has the player's replies,
+// without actions).
+I_C_T ~ENDER~ 0 ED#ElaraIEnder
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6102
+END
+
+// Duke Eltan, safe in the Harbor Master's building. State 1's only action sets
+// the global EltanMove, which is harmless whoever runs it. Not state 0 (the
+// rescue): its transitions give the party items and then DestroySelf().
+I_C_T ~DELTAN2~ 1 ED#ElaraIEltan
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6103
+END
+
+// Winski Perorate on how he tutored Sarevok (state 1: the answer to "what was
+// your role?", before the replies; they carry no actions).
+I_C_T ~WINSKI~ 1 ED#ElaraIWinski
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6104
+END
+
+// Angelo sits in judgement (state 0 has the player's replies, no actions: the
+// executions belong to later states).
+I_C_T ~ANGELO~ 0 ED#ElaraIAngelo
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6105
+END
+
+// Cythandria declares her devotion to Sarevok (state 1; the replies have no
+// actions, the minions are created in later states).
+I_C_T ~CYTHAN~ 1 ED#ElaraICythandria
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6106
+END

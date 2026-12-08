@@ -50,3 +50,28 @@
 
 // TAMOKO 20 - Tamoko in the Undercity, before she fights
 @485 = ~<CHARNAME>, wait. She told us the truth when she had no need to. If there is a way to end this without her blood, I beg you, find it.~
+
+// --- Side moments, life arc stage 1 (@6100-@6199) ---
+// Her reactions to seven scenes where Isolde speaks and she did not. Each is
+// about her: the smith's daughter who wanted to be a knight (bg1_arc.tra).
+
+// ULCAST 4 - the ghost of Ulcaster asks for his school's lost tomes
+@6100 = ~(Elara's voice is soft.) A whole school, and all that is left of it is a ghost asking for a book. I never sat in a classroom in my life, <CHARNAME>; whatever I know, I took from the roadside. I would carry a tome up out of that rubble for him, if only to say I had held one of his.~
+
+// PRISM 0 - Prism, carving his masterpiece
+@6101 = ~He has left his shop, his commissions, everything he owned, for one piece of work. (Elara shakes her head slowly.) I stood at a roadside for years, watching the thing I wanted ride past, and never dared give up a single thing to reach it. I cannot decide whether to pity him or envy him, <CHARNAME>.~
+
+// ENDER 0 - Ender Sai, the prisoner in Tazok's tent
+@6102 = ~He speaks as though someone else has already decided how this ends. I know that tone, <CHARNAME>; I spent years at a roadside waiting to be told what I might be. Let us at least listen before we choose for him.~
+
+// DELTAN2 1 - Duke Eltan, safe in the Harbor Master's building
+@6103 = ~A duke of the Flaming Fist, and he trusts a handful of strangers with the whole city. (Dryly.) I held a captain's reins for a copper once, and he counted his change twice. I like this one, <CHARNAME>.~
+
+// WINSKI 1 - Winski Perorate on how he tutored Sarevok
+@6104 = ~A teacher who gave his best pupil everything but a conscience. (Quietly.) I had no teacher at all, <CHARNAME>, and for years I thought that was my great misfortune. I begin to wonder what I was spared.~
+
+// ANGELO 0 - Angelo sits in judgement over the party
+@6105 = ~A commander who jokes about being our executioner. I used to believe a captain's badge was proof of a good heart, <CHARNAME>. I would have liked to keep that belief a little longer.~
+
+// CYTHAN 1 - Cythandria declares her devotion to Sarevok
+@6106 = ~She has stayed beside him since before he knew what he was, and she still begs to be chosen again. (Elara's mouth tightens, not unkindly.) I wanted so badly to be counted by people who rode past that I can almost follow her. Almost, <CHARNAME>.~

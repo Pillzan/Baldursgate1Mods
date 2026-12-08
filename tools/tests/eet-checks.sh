@@ -236,7 +236,7 @@ has "$WORK/elar.d" "AreaCheck(\"BG2600\")" "ED#ELAR*.DLG have no BG2600 (Candlek
 hasnot "$WORK/elar.d" "AreaCheck(\"AR26" "ED#ELAR*.DLG check AR26xx instead of BG26xx"
 
 # --- BG1 content closes after chapter 7 (the party can return to BG1 areas) ----
-gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d"
+gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.d" "$O/$J1.d"
 # Her BG1 talk states: in ED#ELARJ, which EET_end merges into ED#E2J.
 gate_talk_states "$O/$J1.d"
 gate_flirt "$O/$J1.d"

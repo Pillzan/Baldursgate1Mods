@@ -32,8 +32,9 @@ gate_blocks() {
 }
 
 # gate_ict_transitions FILE...: the vanilla transition into ED#ELARJ holds the
-# I_C_T trigger. Each of the sixteen BG1 interjections (eight since v0.7.0 in
-# the main plot) must be found, with the gate.
+# I_C_T trigger. Each of the twenty-three BG1 interjections (eight since v0.7.0
+# in the main plot, seven since v0.10.0 in the side moments) must be found, with
+# the gate.
 gate_ict_transitions() {
   r=$(perl -0777 -ne '
     while (/IF ~([^~]*)~\s*THEN DO ~SetGlobal\("(ED#Elara\w+)","GLOBAL",1\)/gi) {
@@ -42,11 +43,30 @@ gate_ict_transitions() {
     }
     END { print scalar(keys %seen), " ", join(",", sort keys %bad), "\n" }' "$@" 2>&1)
   n=${r%% *}; bad=${r#* }
-  [ "$n" = 16 ] || fail "I_C_T: found $n of 16 BG1 interjection transitions"
+  [ "$n" = 23 ] || fail "I_C_T: found $n of 23 BG1 interjection transitions"
   [ -z "$bad" ] || fail "I_C_T transitions without GlobalLT(\"CHAPTER\",\"GLOBAL\",8): $bad"
 }
 
-# gate_all OUTDIR ELARA_SCRIPT_NAME SPAWN_BAF HASK_BAF: the whole set.
+# gate_reactions OUTDIR J_D: the seven side-moment reactions (v0.10.0). Each
+# vanilla dialogue holds its played-once global, and the decompiled ED#ELARJ
+# holds her line (a phrase of the text) in the same install.
+gate_reactions() {
+  [ -f "$2" ] || { fail "gate_reactions: $2 was not decompiled"; return; }
+  while IFS='|' read -r dlg glob phrase; do
+    /usr/bin/grep -qF "SetGlobal(\"$glob\",\"GLOBAL\",1)" "$1/$dlg.d" 2>/dev/null || fail "$dlg.DLG has no Elara interjection ($glob)"
+    /usr/bin/grep -qF "$phrase" "$2" || fail "ED#ELARJ has no line for $glob (\"$phrase\")"
+  done <<'EOT'
+ULCAST|ED#ElaraIUlcaster|I never sat in a classroom
+PRISM|ED#ElaraIPrism|pity him or envy him
+ENDER|ED#ElaraIEnder|waiting to be told what I might be
+DELTAN2|ED#ElaraIEltan|held a captain's reins
+WINSKI|ED#ElaraIWinski|I had no teacher at all
+ANGELO|ED#ElaraIAngelo|captain's badge
+CYTHAN|ED#ElaraICythandria|to be counted by people who rode past
+EOT
+}
+
+# gate_all OUTDIR ELARA_SCRIPT_NAME SPAWN_BAF HASK_BAF NEB_TAZOK_D J_D: the whole set.
 # OUTDIR holds ED#ELARA.baf and the decompiled interjected dialogues.
 gate_all() {
   gate_blocks "$1/ED#ELARA.baf" 'IncrementGlobal("ED#ElaraTalk"' "ED#ELARA.BCS talk raise"
@@ -58,7 +78,8 @@ gate_all() {
   talk9_order "$1/ED#ELARA.baf"
   gate_blocks "$2" 'CreateCreature("ED#ELARA"' "Elara spawn block"
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
-  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d "$1"/BELT.d "$1"/KOVERA.d "$1"/RIELTA.d "$1"/SAREVO.d "$1"/SCAR.d "$1"/SLYTHE.d "$1"/TAMOKO.d "$1"/TETHTO.d $4
+  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d "$1"/BELT.d "$1"/KOVERA.d "$1"/RIELTA.d "$1"/SAREVO.d "$1"/SCAR.d "$1"/SLYTHE.d "$1"/TAMOKO.d "$1"/TETHTO.d "$1"/ULCAST.d "$1"/PRISM.d "$1"/ENDER.d "$1"/DELTAN2.d "$1"/WINSKI.d "$1"/ANGELO.d "$1"/CYTHAN.d $4
+  gate_reactions "$1" "$5"
 }
 
 # gate_banters FILE...: Elara's eight BG1 banters (globals ED#ElaraB*, in

@@ -85,6 +85,13 @@ SCAR.DLG
 SLYTHE.DLG
 TAMOKO.DLG
 TETHTO.DLG
+ULCAST.DLG
+PRISM.DLG
+ENDER.DLG
+DELTAN2.DLG
+WINSKI.DLG
+ANGELO.DLG
+CYTHAN.DLG
 
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
@@ -116,4 +123,11 @@ TETHTO.DLG
 # patched: SLYTHE.DLG
 # patched: TAMOKO.DLG
 # patched: TETHTO.DLG
+# patched: ULCAST.DLG
+# patched: PRISM.DLG
+# patched: ENDER.DLG
+# patched: DELTAN2.DLG
+# patched: WINSKI.DLG
+# patched: ANGELO.DLG
+# patched: CYTHAN.DLG
 # patched: AR0100.BCS
