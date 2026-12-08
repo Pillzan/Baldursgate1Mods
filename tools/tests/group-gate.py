@@ -357,6 +357,8 @@ for v in (0, 2, 4, 6):
     for g in BG1 + FGATES[t] + ("InParty(Myself)", 'RealGlobalTimerExpired("ED#ElaraFTimer","GLOBAL")'):
         if g not in b:
             fail("flirt_gates: the F%d raise block has no %s" % (t, g))
+    if t < 4 and 'Global("ED#ElaraTalk9","GLOBAL",0)' not in b:
+        fail("flirt_raise_idle: the F%d raise block does not need Global(\"ED#ElaraTalk9\",\"GLOBAL\",0) (talk 9 not ready)" % t)
     if t == 4 and 'Global("ED#ElaraF4Started","GLOBAL",1)' not in b:
         fail("flirt_gates: the F4 raise block does not wait for ED#ElaraF4Started 1")
     for k in range(1, 16, 2):

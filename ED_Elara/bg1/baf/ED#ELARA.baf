@@ -366,7 +366,8 @@ END
 //   ED#ElaraF4Started  F4's own delay after talk 9 (%ed_talk9_delay% s on the same timer)
 //
 // F1-F3 need ED#ElaraFlirt 1+ / 2+ / 3+ and CHAPTER above 1 / 2 / 4, and talk 9
-// not yet played with ED#ElaraFlirtEnd 0. F4 needs talk 9 played (ED#ElaraTalk9
+// not yet played with ED#ElaraFlirtEnd 0. The F1-F3 raise blocks also need
+// ED#ElaraTalk9 0 (not ready), or the settle block would drop a raised one. F4 needs talk 9 played (ED#ElaraTalk9
 // 2), the peak confirmed (ED#ElaraFlirtEnd 1) and CHAPTER 7. A flirt
 // conversation is raised only when no ordinary talk is ready: ED#ElaraTalk and
 // ED#ElaraTalkB are both even. They come after the B raise blocks above and
@@ -420,6 +421,7 @@ IF
   GlobalGT("ED#ElaraFlirt","GLOBAL",0)
   GlobalGT("CHAPTER","GLOBAL",1)
   GlobalLT("ED#ElaraTalk9","GLOBAL",2)
+  Global("ED#ElaraTalk9","GLOBAL",0)
   Global("ED#ElaraFlirtEnd","GLOBAL",0)
   Global("ED#ElaraFlirtTalk","GLOBAL",0)
   !Global("ED#ElaraTalk","GLOBAL",1)
@@ -451,6 +453,7 @@ IF
   GlobalGT("ED#ElaraFlirt","GLOBAL",1)
   GlobalGT("CHAPTER","GLOBAL",2)
   GlobalLT("ED#ElaraTalk9","GLOBAL",2)
+  Global("ED#ElaraTalk9","GLOBAL",0)
   Global("ED#ElaraFlirtEnd","GLOBAL",0)
   Global("ED#ElaraFlirtTalk","GLOBAL",2)
   !Global("ED#ElaraTalk","GLOBAL",1)
@@ -482,6 +485,7 @@ IF
   GlobalGT("ED#ElaraFlirt","GLOBAL",2)
   GlobalGT("CHAPTER","GLOBAL",4)
   GlobalLT("ED#ElaraTalk9","GLOBAL",2)
+  Global("ED#ElaraTalk9","GLOBAL",0)
   Global("ED#ElaraFlirtEnd","GLOBAL",0)
   Global("ED#ElaraFlirtTalk","GLOBAL",4)
   !Global("ED#ElaraTalk","GLOBAL",1)
