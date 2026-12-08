@@ -62,11 +62,33 @@
 #    in AR5000 counts NumDeadGT or !Exists of the soldiers, the creatures'
 #    scripts leave on 3 and 4.
 #  - lance_old_save: nothing of the lance fires past Chapter 8 with ED#E2Lance 0.
+#  - tob_order: "Letters from Elturel", ToB half, and the four new ToB talks
+#    (tob/dlg/letters.d, tob/dlg/talks2.d, tob/baf/eltm.baf; text @8200-@8399 of
+#    tob_talks2.tra and @8400-@8499 of tob_letters.tra; the blocks "LETTERS
+#    FROM ELTUREL" and "THE NEW TALKS" of ED#E225.baf). Needs ED#E225.baf,
+#    ED#ELTM.baf, ED#ELTM.d and her ToB join file in DIR. The queue is the
+#    courier (ED#E2TobLetter 1) > Story B > the aftermath (ED#E2LanceAfter) > T1
+#    soul > T2 knight/fall > T3 after the war > the letter's close (ED#E2TobLetter
+#    3) > T4 quiet (Chapter 10). Each raise waits for the previous thread to be
+#    done (2) or impossible, carries the safety, rivalry and mature guards and
+#    waits for every other talk; none of them can be true while the lance lead
+#    can fire (simulated over ED#E2Lance, the chapter and her status); the older
+#    raises and the lance start blocks wait for the new ready flags and the
+#    courier; each opener state carries the start guards and each reply sets
+#    the talk's global to 2 and restarts the talk timer.
+#  - letter_old_save: with ED#E2Letter 0 or 1 in ToB a block of ED#E225 sets 9;
+#    the opening "first word in years" is exclusive with the one for a letter
+#    she sent (2 or 3); the courier needs Chapter 8 or 9 and is reset when it is
+#    gone or Chapter 10 begins, and leaves by itself.
+#  - status_variants and romance_gate also cover the new states: the father's
+#    reply (knighted, fallen, redeemed, plain), the tone line, the soul talk
+#    (ED#E2SoulStance), the knight/fall talk, the lance in T3, the father echo
+#    of the aftermath and the romance lines of the letter, the aftermath, T3 and T4.
 import os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 repo = os.path.dirname(os.path.dirname(here))
-CHECKS = ("reactions", "status_variants", "romance_gate", "banters", "letter_gate", "lance_gate", "lance_close_paths", "lance_old_save")
+CHECKS = ("reactions", "status_variants", "romance_gate", "banters", "letter_gate", "lance_gate", "lance_close_paths", "lance_old_save", "tob_order", "letter_old_save")
 if sys.argv[1:2] == ["targets"]:
     pass
 elif len(sys.argv) < 3 or sys.argv[1] not in CHECKS + ("all",):
@@ -245,6 +267,10 @@ STATUS_GROUPS = [
     # the speaker.
     ("ToB reaction 3",    (8018, 8019, 8017), True, "TOBJ"),
     ("Keldorn banter",    (8162, 8163, 8164, 8165), True, "BKELDO25"),
+    # ToB, Letters from Elturel and the knight/fall talk (knight, fallen,
+    # redeemed, plain), in her join file.
+    ("Father's reply",    (8407, 8408, 8409, 8410), True, "TOBJ"),
+    ("Knight/fall talk",  (8251, 8252, 8253, 8254), True, "TOBJ"),
 ]
 # The six SoA banters: (flag suffix, script name, opener file, first line @,
 # [(file, @) of every line of the banter]). Variant lines (STATUS_GROUPS) are
@@ -271,8 +297,8 @@ ROM = 'Global("ED#E2RomActive","GLOBAL",1)'
 # The ToB kiss of "Ser Elara's First Command": the player's reply (@8556) and
 # her answer (@8563) are reached only with her romance active and no open
 # rivalry freeze (lance_gate reads these).
-ROMANCE_REPLIES_TOB = [8556]
-ROMANCE_STATES_TOB = [8563]
+ROMANCE_REPLIES_TOB = [8556, 8423, 8207, 8280, 8438, 8439, 8440]
+ROMANCE_STATES_TOB = [8563, 8419, 8424, 8208, 8281, 8297, 8437, 8441, 8442, 8443]
 
 # =============================================================================
 # Readers
@@ -495,6 +521,7 @@ def status_variants():
                     fail(f"status_variants ({what}): {on or 'no variant'} at {A}, want exactly one")
                     break
     lance_variants()
+    tob_variants()
 
 # =============================================================================
 # romance_gate
@@ -895,16 +922,316 @@ def lance_old_save():
             if any(x.startswith("CreateCreature(") and "ED#" in x for x in a) and (G("Chapter", 8 + off) not in c or G("ED#E2Lance", 0) not in c):
                 fail("lance_old_save: AR5000 creates lance creatures without Chapter 8 exactly and ED#E2Lance 0")
 
+
+# =============================================================================
+# tob_order, letter_old_save and the new talks' variants: Letters from Elturel
+# (ToB) and the four new ToB talks
+# =============================================================================
+TOB_NEW_READY = [NG("ED#E2TobLetter", 3), NG("ED#E2LanceAfter", 1)] + [NG(f"ED#E2TobT{i}", 1) for i in (1, 2, 3, 4)]
+TOB_TIMER = 'RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")'
+RIV_GUARDS = [G("ED#MaturePending", 0), G("IS#RivFreeze", 0), NG("IS#RivTalk", 1), NG("IS#RivTalk", 2)]
+
+def eltm_target():
+    """The name of her ToB join file that the courier's dialogue goes to."""
+    S = dstates("ED#ELTM")
+    for st in (S or {}).values():
+        for x in st["trans"]:
+            if x["ext"] and x["ext"][0] in tob_js(): return x["ext"][0]
+    return None
+
+def join_of_talks():
+    n = eltm_target()
+    if n is None:
+        for c in tob_js():
+            S = dstates(c)
+            if S and any("ED#E2TobT1" in st["trig"] for st in S.values()): n = c; break
+    if n is None:
+        fail("tob_order: no ToB join file holds the new talks (ED#ELTM.d goes nowhere?)"); return None, None
+    return n, dstates(n)
+
+def entered(jn, k):
+    """Every trigger under which state K of JN can be entered: its own, and the
+    transitions of any file that GOTO or EXTERN to it."""
+    S = dstates(jn)
+    out = [S[k]["trig"]] if S[k]["trig"].strip() else []
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".d"): continue
+        T = dstates(fn[:-2])
+        for st in (T or {}).values():
+            for x in st["trans"]:
+                if (fn[:-2] == jn and x["goto"] == k) or (x["ext"] and x["ext"] == (jn, k)):
+                    out.append(x["trig"])
+    return out
+
+def variant_group(what, jn, S, refs, labels, domain, want=None):
+    """The states that say REFS (one each) are entered under triggers that are
+    exclusive and cover DOMAIN: exactly the labels WANT(A) says (default: one)."""
+    ks = []
+    for r in refs:
+        h = states_with(S, r, what)
+        if len(h) != 1:
+            if h: fail(f"{what}: @{r} is said by {len(h)} states, want 1")
+            return
+        ks.append(h[0])
+    ents = [entered(jn, k) for k in ks]
+    for k, e, label in zip(ks, ents, labels):
+        if not e: fail(f"{what}: the {label} state {k} is never entered")
+        elif any(not x.strip() for x in e): fail(f"{what}: the {label} state {k} is entered unconditionally")
+    if any(not e or any(not x.strip() for x in e) for e in ents): return
+    for A in domain:
+        on = [label for label, e in zip(labels, ents) if any(ev(x, A) for x in e)]
+        exp = want(A) if want else None
+        if exp is None:
+            if len(on) != 1: fail(f"{what}: {on or 'no variant'} at {A}, want exactly one"); return
+        elif sorted(on) != sorted(exp):
+            fail(f"{what}: {on or 'no variant'} at {A}, want {exp or 'none'}"); return
+
+def dom(**kw):
+    """The cross product of the given variable ranges, as dicts."""
+    out = [{}]
+    for name, vals in kw.items():
+        out = [dict(o, **{name.replace("__", "#"): v}) for o in out for v in vals]
+    return out
+
+def tob_variants():
+    jn, S = join_of_talks()
+    if S is None: return
+    # T1: by ED#E2SoulStance (1 supportive, 2 cold, anything else).
+    variant_group("status_variants (soul talk)", jn, S, (8231, 8232, 8233), ("supportive", "cold", "other"),
+                  dom(ED__E2SoulStance=range(0, 4)))
+    # T3: the lance only if ED#E2Lance 2.
+    variant_group("status_variants (after the war)", jn, S, (8271, 8272), ("lance", "no lance"),
+                  dom(ED__E2Lance=range(0, 5)),
+                  want=lambda A: ["lance"] if A["ED#E2Lance"] == 2 else ["no lance"])
+    # The aftermath: opening by Lance 2 or 3 (only with ED#E2LanceAfter 1); the
+    # echo of the father's letter only if it was read (ED#E2TobLetter 2 or more).
+    D = dom(ED__E2Lance=(2, 3), ED__E2LanceAfter=(1,), ED__E2TobLetter=range(0, 5))
+    for pair, who in (((8209, 8210), "she stayed"), ((8218, 8219), "the player refused")):
+        variant_group(f"status_variants (aftermath, {who})", jn, S, pair, ("father echo", "no echo"), D,
+                      want=lambda A: ["father echo"] if A["ED#E2TobLetter"] >= 2 else ["no echo"])
+    for ref, lance in ((8200, 2), (8211, 3)):
+        variant_group("status_variants (aftermath opening)", jn, S, (ref,), ("opening",),
+                      dom(ED__E2Lance=range(0, 5), ED__E2LanceAfter=range(0, 3)),
+                      want=lambda A, lance=lance: ["opening"] if A["ED#E2Lance"] == lance and A["ED#E2LanceAfter"] == 1 else [])
+    # The tone line: one of 1, 2, 3; none at 0 (she never wrote).
+    tones = (8411, 8412, 8413)
+    ks = [states_with(S, r, "status_variants (tone)") for r in tones]
+    if all(len(h) == 1 for h in ks):
+        ents = [entered(jn, h[0]) for h in ks]
+        for v in range(0, 4):
+            A = {"ED#E2LetterTone": v}
+            on = [r for r, e in zip(tones, ents) if any(ev(x, A) for x in e)]
+            if on != ([tones[v - 1]] if v else []):
+                fail(f"status_variants (tone line): {on} at ED#E2LetterTone {v}")
+    # The closing talk: friendship or romance, never both and never neither, at
+    # IS#RivFreeze 0 (the only value the talk can start with). The T4 closing
+    # reads the same predicate.
+    for pair, what in (((8437, 8430), "the letter's closing talk"), ((8297, 8298), "the quiet talk")):
+        variant_group(f"status_variants ({what})", jn, S, pair, ("romance", "friendship"),
+                      dom(ED__E2RomActive=range(0, 4), IS__RivFreeze=(0,)),
+                      want=lambda A: ["romance"] if A["ED#E2RomActive"] == 1 else ["friendship"])
+    variant_group("status_variants (the quiet talk, a rivalry open)", jn, S, (8297, 8298), ("romance", "friendship"),
+                  dom(ED__E2RomActive=range(0, 4), IS__RivFreeze=(1, 2)),
+                  want=lambda A: ["friendship"])
+    # After the reading: the romance variant (@8419) or the plain one (@8415).
+    variant_group("status_variants (after the letter)", jn, S, (8419, 8415), ("romance", "friendship"),
+                  dom(ED__E2RomActive=range(0, 4), IS__RivFreeze=(0, 1)),
+                  want=lambda A: ["romance"] if A["ED#E2RomActive"] == 1 and A["IS#RivFreeze"] == 0 else ["friendship"])
+
+def tob_order():
+    bl = baf_blocks("ED#E225.baf")
+    if not bl: return
+    names = tob_js()
+    iso = "IS#ISOL" if off else "IS#I2"
+    iso_free = {G("IS#MaturePending", 0), f'!InParty("{iso}")'}
+    ch8, ch9 = 8 + off, 9 + off
+    def idx(pred): return [i for i, (c, a) in enumerate(bl) if pred(c, a)]
+    def sets(var, v): return lambda c, a: f'SetGlobal("{var}","GLOBAL",{v})' in a
+    def one(what, ix):
+        if len(ix) != 1: fail(f"tob_order: {len(ix)} blocks for {what}, want 1"); return None
+        return ix[0]
+    def needs(what, c, atoms):
+        for n in atoms:
+            if n not in c: fail(f"tob_order: {what} lacks {n}")
+        if iso_free not in or_sets(c): fail(f"tob_order: {what} has no OR(2) of IS#MaturePending 0 / Isolde not in the party")
+    OTHER = TOB_OTHER_READY + TOB_NEW_READY
+    # --- the courier
+    sp = one("creating the courier", idx(lambda c, a: any(x.startswith('CreateCreatureObjectOffScreen("ED#ELTM"') for x in a)))
+    if sp is not None:
+        c, a = bl[sp]
+        needs("the courier's spawn block", c, SAFETY + [TOB_TIMER, G("ED#E2TobLetter", 0), f'!GlobalGT("Chapter","GLOBAL",{ch9})', "AreaType(OUTDOOR)",
+              NG("ED#E2Lance", 1), NG("ED#E2TobCar", 2), NG("ED#E2Aldric", 1), NG("ED#E2Aldric", 4)] + OTHER
+              + [f'!AreaCheck("{x}")' for x in ("AR4500", "AR4000", "AR6200", "AR5000")])
+        if G("ED#E2TobLetter", 1).replace("Global", "SetGlobal") not in a: fail("tob_order: the spawn block does not set ED#E2TobLetter 1")
+        if not any(x.startswith('RealSetGlobalTimer("ED#E2TobTimer"') for x in a):
+            fail("tob_order: the spawn block does not restart the talk timer (it would share a rest window with a collector beat)")
+    # --- the lance blocks wait for the courier; the older raises for the new ready flags
+    lead = idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2Lance", 0) in c)
+    choice = idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2Lance", 1) in c)
+    for i in lead + choice:
+        if NG("ED#E2TobLetter", 1) not in bl[i][0]: fail(f"tob_order: lance block #{i} does not wait for the courier ({NG('ED#E2TobLetter', 1)})")
+    for i in lead:
+        if sp is not None and sp > i: fail("tob_order: the courier's spawn block is below the lance lead (the letter arrives first)")
+    old = idx(lambda c, a: TOB_TIMER in c and any(x.startswith(("IncrementGlobal(\"ED#E2Tob", "SetGlobal(\"ED#E2Caravan\",\"GLOBAL\",7)", "SetGlobal(\"ED#E2TobCar\",\"GLOBAL\",1)")) for x in a))
+    if len(old) < 8: fail(f"tob_order: only {len(old)} older raise blocks found, want at least 8")
+    for i in old:
+        for n in TOB_NEW_READY:
+            if n not in bl[i][0]: fail(f"tob_order: older raise block #{i} does not wait for {n[1:]}")
+    col = idx(lambda c, a: 'SetGlobal("ED#E2TobCar","GLOBAL",1)' in a and TOB_TIMER in c)
+    for i in col:
+        if NG("ED#E2TobLetter", 1) not in bl[i][0]: fail("tob_order: the collector's lead raise does not wait for the courier")
+    # --- the queue
+    LCLEAR = {G("ED#E2Lance", 2), G("ED#E2Lance", 3), G("ED#E2Lance", 4), f'GlobalGT("Chapter","GLOBAL",{ch8})', NG("ED#E2Knight", 1)}
+    chain = [
+        ("the aftermath raise (the player refused)", sets("ED#E2LanceAfter", 1), [G("ED#E2Lance", 3), G("ED#E2LanceAfter", 0)], []),
+        ("T1 (soul)", sets("ED#E2TobT1", 1), [G("ED#E2TobT1", 0), NG("ED#E2LanceAfter", 1)],
+         [{f'GlobalGT("ED#E2TobLetter","GLOBAL",1)', f'GlobalGT("Chapter","GLOBAL",{ch9})'}, LCLEAR, {NG("ED#E2Lance", 3), G("ED#E2LanceAfter", 2)}]),
+        ("T2 (knight/fall)", sets("ED#E2TobT2", 1), [G("ED#E2TobT1", 2), G("ED#E2TobT2", 0)], []),
+        ("T3 (after the war)", sets("ED#E2TobT3", 1), [G("ED#E2TobT2", 2), G("ED#E2TobT3", 0)], []),
+        ("the letter's close", sets("ED#E2TobLetter", 3), [G("ED#E2TobLetter", 2), G("ED#E2TobT3", 2)], []),
+        ("T4 (quiet)", sets("ED#E2TobT4", 1), [G("ED#E2TobT3", 2), G("ED#E2TobT4", 0), f'GlobalGT("Chapter","GLOBAL",{ch9})'],
+         [{G("ED#E2TobLetter", 4), G("ED#E2TobLetter", 0)}]),
+    ]
+    at = []
+    for what, pred, atoms, ors in chain:
+        i = one(what, idx(pred))
+        if i is None: at.append(None); continue
+        at.append(i)
+        c, a = bl[i]
+        needs(f"the raise of {what}", c, SAFETY + [TOB_TIMER] + atoms + OTHER)
+        for o in ors:
+            if o not in or_sets(c): fail(f"tob_order: the raise of {what} has no OR of exactly {sorted(o)}")
+        if any(x.startswith("StartDialog") for x in a): fail(f"tob_order: the raise of {what} starts a dialogue")
+    if None not in at:
+        if at != sorted(at): fail(f"tob_order: the raises are not in queue order (blocks {at})")
+        if col and min(col) > at[0]: fail("tob_order: the new raises are above the collector's lead raise")
+        talks = [i for i in old if any(x.startswith('IncrementGlobal("ED#E2Tob') for x in bl[i][1])]
+        if talks and min(talks) < at[-1]: fail("tob_order: the new raises are below an older romance or friendship raise")
+        for i in lead + choice:
+            if i > min(at): fail("tob_order: a lance start block is below a new raise (Story B goes first)")
+    # --- the aftermath arms a timer and starts; the new talks start
+    arm = one("arming the aftermath timer", idx(lambda c, a: G("ED#E2Lance", 2) in c and G("ED#E2LanceAfter", 1) in c and any(x.startswith('RealSetGlobalTimer("ED#E2TobTimer"') for x in a)))
+    st_af = one("starting the aftermath", idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2LanceAfter", 1) in c))
+    if st_af is not None:
+        c, a = bl[st_af]
+        needs("the aftermath start block", c, SAFETY + [G("ED#E2LanceAfter", 1), TOB_TIMER, 'RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")', '!AreaCheck("AR5000")'] + TOB_OTHER_READY
+              + [n for n in TOB_NEW_READY if n != NG("ED#E2LanceAfter", 1)])
+        if {G("ED#E2Lance", 2), G("ED#E2Lance", 3)} not in or_sets(c): fail("tob_order: the aftermath start block has no OR of Lance 2 and 3")
+    st_new = one("starting the new talks", idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2TobT1", 1) in sum([list(s) for s in or_sets(c)], [])))
+    if st_new is not None:
+        c, a = bl[st_new]
+        needs("the new talks' start block", c, SAFETY + TOB_OTHER_READY)
+        if {G("ED#E2TobLetter", 3)} | {G(f"ED#E2TobT{i}", 1) for i in (1, 2, 3, 4)} not in or_sets(c):
+            fail("tob_order: the new talks' start block has no OR of the letter's close and T1-T4")
+    # --- never ready while the lance lead can fire: simulate T1's raise
+    if at and at[1] is not None:
+        c = bl[at[1]][0]
+        for lance in range(0, 5):
+            for chapter in (ch8, ch9, ch9 + 1):
+                for knight in (0, 1):
+                    for quest in ((2, 3) if not knight else (2,)):
+                        for letter in range(0, 5):
+                            for after in range(0, 3):
+                                A = {"ED#E2Lance": lance, "Chapter": chapter, "ED#E2Knight": knight, "ED#E2Quest": quest,
+                                     "ED#E2TobLetter": letter, "ED#E2LanceAfter": after, "ED#E2TobT1": 0}
+                                lead_can_fire = lance == 0 and knight == 1 and quest != 3 and chapter == ch8
+                                if lead_can_fire and ev("\n".join(c), A):
+                                    fail(f"tob_order: T1 can become ready while the lance lead can fire ({A})"); return
+    # --- the dialogue
+    jn, S = join_of_talks()
+    if S is None: return
+    for i in (1, 2, 3, 4):
+        flag = f"ED#E2TobT{i}"
+        op = [k for k, s in S.items() if G(flag, 1) in tl(s["trig"])]
+        if len(op) != 1: fail(f"tob_order: {len(op)} states of {jn} open on {flag} 1, want 1"); continue
+        for n in RIV_GUARDS:
+            if n not in tl(S[op[0]]["trig"]): fail(f"tob_order: the opening state of {flag} lacks {n} (a click on her would offer it early)")
+        reps = [x for s in S.values() for x in s["trans"] if f'SetGlobal("{flag}","GLOBAL",2)' in x["do"]]
+        if len(reps) < 3: fail(f"tob_order: {len(reps)} replies set {flag} to 2, want at least 3")
+        for x in reps:
+            if 'RealSetGlobalTimer("ED#E2TobTimer"' not in x["do"]: fail(f"tob_order: a reply of {flag} does not restart the talk timer")
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith(".d") and re.search(r'SetGlobal\("' + flag + r'","GLOBAL",1\)', rd(fn)): fail(f"tob_order: {fn} sets {flag} to 1 (only ED#E225 raises it)")
+    for what, var, val, nmin in (("the aftermath", "ED#E2LanceAfter", 2, 4), ("the letter's close", "ED#E2TobLetter", 4, 6)):
+        reps = [x for s in S.values() for x in s["trans"] if f'SetGlobal("{var}","GLOBAL",{val})' in x["do"]]
+        if len(reps) < nmin: fail(f"tob_order: {len(reps)} replies set {var} to {val} ({what}), want at least {nmin}")
+        for x in reps:
+            if 'RealSetGlobalTimer("ED#E2TobTimer"' not in x["do"]: fail(f"tob_order: a reply of {what} does not restart the talk timer")
+    for var, v in (("ED#E2LanceAfter", 1), ("ED#E2TobLetter", 3)):
+        op = [k for k, s in S.items() if G(var, v) in tl(s["trig"])]
+        if len(op) != 2:
+            fail(f"tob_order: {len(op)} states of {jn} open on {var} {v}, want 2")
+        for k in op:
+            for n in RIV_GUARDS:
+                if n not in tl(S[k]["trig"]): fail(f"tob_order: an opening state of {var} {v} lacks {n}")
+    # Romance lines of the aftermath, T3 and T4 and the letter are covered by romance_gate.
+    # The courier's dialogue.
+    L = dstates("ED#ELTM")
+    if L is None: fail("tob_order: ED#ELTM.d was not decompiled"); return
+    op = [k for k, s in L.items() if G("ED#E2TobLetter", 1) in tl(s["trig"])]
+    if len(op) != 1: fail(f"tob_order: {len(op)} states of ED#ELTM open on ED#E2TobLetter 1, want 1"); return
+    for n in RIV_GUARDS + [f'IsValidForPartyDialogue("{"ED#ELARA" if off else "ED#E2"}")']:
+        if n not in tl(L[op[0]]["trig"]): fail(f"tob_order: the courier's opening state lacks {n}")
+    openers = [h for r in (8404, 8405) for h in states_with(S, r, "tob_order (the courier's exits)")]
+    ends = [x for k, s in L.items() for x in s["trans"] if x["ext"] and x["ext"][0] == jn and x["ext"][1] in openers]
+    if len(ends) != 2: fail(f"tob_order: the courier's talk has {len(ends)} exits to her join file, want 2 (she wrote, first word)")
+    for x in ends:
+        if 'SetGlobal("ED#E2TobLetter","GLOBAL",2)' not in x["do"] or 'RealSetGlobalTimer("ED#E2TobTimer"' not in x["do"]:
+            fail(f"tob_order: an exit of the courier's talk does not set ED#E2TobLetter 2 and restart the timer ({x['do']})")
+    # The courier's script: starts the talk, leaves.
+    E = baf_blocks("ED#ELTM.baf")
+    if E:
+        starts = [(c, a) for c, a in E if any(is_start(x) for x in a)]
+        if len(starts) != 1: fail(f"tob_order: ED#ELTM.baf has {len(starts)} start blocks, want 1")
+        for c, a in starts:
+            for n in RIV_GUARDS + [G("ED#E2TobLetter", 1), "CombatCounter(0)"]:
+                if n not in c: fail(f"tob_order: the courier's start block lacks {n}")
+        if not any(("EscapeArea()" in a or "DestroySelf()" in a) for c, a in E): fail("tob_order: the courier never leaves (ED#ELTM.baf)")
+
+def letter_old_save():
+    bl = baf_blocks("ED#E225.baf")
+    if not bl: return
+    ch9 = 9 + off
+    nine = [(i, c, a) for i, (c, a) in enumerate(bl) if 'SetGlobal("ED#E2Letter","GLOBAL",9)' in a]
+    if len(nine) != 1: fail(f"letter_old_save: {len(nine)} blocks of ED#E225 set ED#E2Letter 9, want 1")
+    for i, c, a in nine:
+        if {G("ED#E2Letter", 0), G("ED#E2Letter", 1)} not in or_sets(c): fail("letter_old_save: the block that sets ED#E2Letter 9 has no OR of Letter 0 and 1")
+        if "InParty(Myself)" not in c: fail("letter_old_save: the block that sets ED#E2Letter 9 lacks InParty(Myself)")
+    others = [i for i, (c, a) in enumerate(bl) if any(x.startswith('SetGlobal("ED#E2Letter"') for x in a) and 'SetGlobal("ED#E2Letter","GLOBAL",9)' not in a]
+    if others: fail("letter_old_save: ED#E225 sets ED#E2Letter to something else than 9")
+    # The courier needs Chapter 8 or 9; a lost courier and Chapter 10 reset the track.
+    sp = [(c, a) for c, a in bl if any(x.startswith('CreateCreatureObjectOffScreen("ED#ELTM"') for x in a)]
+    for c, a in sp:
+        if f'!GlobalGT("Chapter","GLOBAL",{ch9})' not in c: fail("letter_old_save: the courier can be spawned after Chapter 9")
+    reset = [(c, a) for c, a in bl if 'SetGlobal("ED#E2TobLetter","GLOBAL",0)' in a]
+    if not any(G("ED#E2TobLetter", 1) in c and '!InMyArea("ED#ELTM")' in c and 'RealGlobalTimerExpired("ED#E2TobLetterT","GLOBAL")' in c for c, a in reset):
+        fail("letter_old_save: no block resets ED#E2TobLetter 1 to 0 when the courier is gone")
+    if not any(G("ED#E2TobLetter", 1) in c and f'GlobalGT("Chapter","GLOBAL",{ch9})' in c for c, a in reset):
+        fail("letter_old_save: no block resets ED#E2TobLetter 1 to 0 in Chapter 10")
+    E = baf_blocks("ED#ELTM.baf")
+    if E and not any(f'GlobalGT("Chapter","GLOBAL",{ch9})' in sum([list(s) for s in or_sets(c)], []) and any("EscapeArea()" in x for x in a) for c, a in E):
+        fail("letter_old_save: the courier does not leave in Chapter 10")
+    # The two openings: she wrote (ED#E2Letter 2 or 3), first word in years (the rest).
+    jn, S = join_of_talks()
+    if S is None: return
+    variant_group("letter_old_save (opening)", jn, S, (8404, 8405), ("she wrote", "first word"),
+                  dom(ED__E2Letter=(0, 1, 2, 3, 9)),
+                  want=lambda A: ["she wrote"] if A["ED#E2Letter"] in (2, 3) else ["first word"])
+    # A reply that refers to her letter only sits in the "she wrote" opening and the tone lines.
+    t0 = tra_text(8405) or ""
+    if re.search(r"\b(wrote to him|my letter|I sent)\b", t0): fail("letter_old_save: the first-word opening refers to a letter she sent")
+
 if sys.argv[1] == "targets":
     # The vanilla dialogues the interjections hang on, one per line (the shell
     # checks decompile these from the installed game).
     # SoA targets, then the ToB ones and the ToB banter files (the shell checks
     # copy each from override/ and decompile it next to ED#E2J.d).
-    print("\n".join(sorted({r[1] for r in REACTIONS_SOA} | {r[1] for r in REACTIONS_TOB} | {b[2] for b in BANTERS_TOB} | {"ED#LANC", "ED#REFU"})))
+    print("\n".join(sorted({r[1] for r in REACTIONS_SOA} | {r[1] for r in REACTIONS_TOB} | {b[2] for b in BANTERS_TOB} | {"ED#LANC", "ED#REFU", "ED#ELTM"})))
     sys.exit(0)
 for c in which:
     {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate, "banters": banters, "letter_gate": letter_gate,
-     "lance_gate": lance_gate, "lance_close_paths": lance_close_paths, "lance_old_save": lance_old_save}[c]()
+     "lance_gate": lance_gate, "lance_close_paths": lance_close_paths, "lance_old_save": lance_old_save,
+     "tob_order": tob_order, "letter_old_save": letter_old_save}[c]()
 for b in bad:
     print("check:", b)
 sys.exit(1 if bad else 0)

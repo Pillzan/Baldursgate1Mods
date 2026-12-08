@@ -65,6 +65,11 @@ END
 COPY ~ED_Elara/tob/baf/acct.baf~ ~override/ED#ACCT.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
+// The courier from Elturel (Letters from Elturel, ToB half): her override
+// script; the creature and the dialogue are added at the end of this file.
+COPY ~ED_Elara/tob/baf/eltm.baf~ ~override/ED#ELTM.BCS~
+  EVALUATE_BUFFER
+  COMPILE_BAF_TO_BCS
 
 // Summoning: the pocket plane creates her once the Fate Spirit has been asked
 // (on EET: moves her if she exists, else creates ED#E2T).
@@ -220,3 +225,32 @@ INCLUDE ~ED_Elara/lib/tob_collector.tpa~
 // Saradush. Needs ed_coll_no_removal from tob_collector.tpa.
 // -----------------------------------------------------------------------------
 INCLUDE ~ED_Elara/lib/tob_lance.tpa~
+
+// -----------------------------------------------------------------------------
+// "Letters from Elturel", ToB half (v0.13.0): the courier ED#ELTM brings her
+// father's reply (tob/dlg/letters.d, tob/baf/eltm.baf, text tob_letters.tra
+// @8400-@8499), and the four new talks and the aftermath of the lance
+// (tob/dlg/talks2.d, text tob_talks2.tra @8200-@8399). Scheduling:
+// tob/baf/ED#E225.baf. The courier is a copy of the vanilla Saradush commoner
+// DPMALE (as the refugees are of DPFEMALE) with her own name, scripts and
+// dialogue; every other script slot is cleared, she gives no XP, and she is
+// neutral.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~DPMALE.CRE~ ~override/ED#ELTM.CRE~
+  SAY NAME1 @8400
+  SAY NAME2 @8400
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_ASCII 0x248 ~ED#ELTM~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#ELTM~ #32   // script name / death variable
+  WRITE_ASCII 0x2cc ~ED#ELTM~ #8    // dialogue
+  BUT_ONLY
+
+// The courier's dialogue, her reading with Elara and the closing talk (states
+// of ED#E25J, after ED#E25J and the lance exist), and the new talks.
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/letters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks2.d~

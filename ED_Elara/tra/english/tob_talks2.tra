@@ -1,0 +1,94 @@
+// Elara's new talks in Throne of Bhaal (v0.13.0), appended to ED#E25J by
+// tob/dlg/talks2.d. Range @8200-@8399 is reserved for this file. Scheduling:
+// tob/baf/ED#E225.baf. The queue: the aftermath of "Ser Elara's First Command",
+// then the soul talk, the knight/fall talk, the after-the-war talk and, in
+// Chapter 10, the quiet talk before the Throne.
+//   @8200-@8219  the aftermath (ED#E2LanceAfter 1): she stayed (ED#E2Lance 2)
+//                or the player refused (3); a closing line that echoes her
+//                father's letter only if it was read (ED#E2TobLetter 2 or more)
+//   @8230-@8241  the soul talk (ED#E2TobT1), by ED#E2SoulStance (@8241 is the
+//                state that reads it: the opener reads no plot global)
+//   @8250-@8261  the knight/fall talk (ED#E2TobT2), by her status
+//   @8270-@8281  the after-the-war talk (ED#E2TobT3); the lance only if
+//                ED#E2Lance 2
+//   @8290-@8298  the quiet talk before the Throne (ED#E2TobT4)
+
+// --- The aftermath: she stayed (ED#E2Lance 2) ---
+@8200 = ~(Elara has the knight's spurs in her lap. She has not put them on.) <CHARNAME>, may I say something about Saradush? I have been turning it over since the plaza. The captain put the seal in my hand and I gave it back, and I have been waiting to feel the loss. It has not come. What came was worse: a quiet. As though I had put down something that was not mine to carry, and did not yet know what to do with my hands.~
+@8201 = ~Do you regret it?~
+@8202 = ~The order may hold it against you.~
+@8203 = ~I am glad you stayed.~
+@8204 = ~(She weighs it honestly.) A little. I will not lie to a door, let alone to you. A lance is a hard thing to put down once it is yours. But I put it down with my own hands, and that is not the same as losing it. I think regret and certainty can live in one house. They simply do not share a room.~
+@8205 = ~(A short laugh.) Prelates hold things against people for a living. They will write a letter, and I will answer it. Torm answered mine already, in my prayer last night, as plainly as I have ever heard Him: the oath was kept. Not the order's oath. Mine.~
+@8206 = ~(Her ears go red.) Do not say it so easily, or I shall start to believe I chose well and become insufferable. But I am glad too. It would have been a fine, clean thing to lead them to safety. I would have wondered the whole road what was happening to you.~
+@8207 = ~I would not have let you go.~
+@8208 = ~(She is quiet for a moment, and the spurs go still.) No. I do not think you would. And I did not ask you to, and you did not ask me to stay, and still here we are. I think that is what the Tenets would call a vow, if anyone had written it down.~
+@8209 = ~(She tucks the spurs into her belt.) Father wrote that a smith finishes the job in front of him before he goes looking for a bigger one. I think he would have called the lance a bigger job, and the plaza the one in front of me. I wonder if he would say I chose well. (A breath.) He would say I was stubborn, and that he knew where I got it.~
+@8210 = ~(She tucks the spurs into her belt.) The lance will wait; the captain said so, and I believe him. When this is over I shall go to them and see what is left of the oath they wanted me to command. I should like to. I should also like, very much, for nobody to need me to be brave for a week.~
+
+// --- The aftermath: the player refused (ED#E2Lance 3) ---
+@8211 = ~(Elara is sitting apart from the fire, sharpening a blade that is already sharp.) <CHARNAME>. The plaza. I said I would not speak of it again, and I have kept that as long as I could. The lance went on without me. I do not know whether the captain lived, or his knights. I have not asked the road. I would like to say something and have you not answer straight away.~
+@8212 = ~I am sorry. I could not see a way through.~
+@8213 = ~We cannot stop for every cause, Elara.~
+@8214 = ~Tell me what you need.~
+@8215 = ~(She nods slowly.) I know. You carry a heavier thing than I do, and I forget it, and I should not. I am not angry. I am sorry that I needed it so much. A knight is supposed to do what is right. I think I am learning that what is right and what can be done in a day are two different bars.~
+@8216 = ~(She puts the whetstone down.) No. No, we cannot. That is the arithmetic of this road and I have always hated it. I am not asking you to hate it too. I am asking you not to tell me it was nothing.~
+@8217 = ~(A small, tired smile.) Only that. That you ask. It is more than most people give a knight.~
+@8218 = ~(She sets the stone away.) Father wrote that a man cannot mend every blade in the street and still make the one on his own anvil. I thought of it in the plaza, and afterwards, and I thought: he would have turned his back on that wall too, and not slept for a month. So I am in good company, and bad sleep.~
+@8219 = ~(She sets the stone away.) The lance will go on without me, the way lances do. I hope its captain forgives me for staying behind a wall I could not hold. For now I have decided to forgive myself. It is a new thing. I may need to practise.~
+
+// --- The soul talk (ED#E2TobT1) ---
+@8230 = ~(She watches you across the fire for a long moment, and then, almost shyly:) The stillness is gone. Did you know? Since Spellhold I have watched your shadow lean the wrong way at night. It has stopped leaning.~
+@8241 = ~You have your soul back, <CHARNAME>, whatever else Bhaal left in you, and I find I can look at you without counting my breaths.~
+// By ED#E2SoulStance: 1 supportive, 2 cold, anything else (the talk in SoA never played).
+@8231 = ~(Gently.) I told you I would not condemn what I did not understand. I am glad I kept to it. I was afraid of the wrong thing, I think: not of your darkness, but of what I would do if I decided it was a monster's. I would have had to choose. I did not have to, and I thank Torm for it every morning.~
+@8232 = ~(Her mouth tightens.) You told me once to do what my oath demanded. I have thought about that more than you know. I would not have done it, you understand. But I could not find the words to say so then, and so you carried it alone through the Underdark. That is the one thing I would take back, if I could take back one.~
+@8233 = ~(She shrugs, embarrassed.) I never did say it aloud, did I? That I was afraid of you, in the dark. I will say it now, when it cannot hurt. I was a little afraid. Not of you. Of what I might have to do about you. I am glad I never found out.~
+@8240 = ~Tell me honestly, <CHARNAME>. How does it feel, to have it back?~
+@8234 = ~Heavier than I expected. But mine.~
+@8235 = ~Like waking in a house I thought I had lost. I am glad you stayed in it.~
+@8236 = ~I still feel a hole. I am not sure it ever fills.~
+@8237 = ~(She nods slowly.) Mine. Yes. That is the word that matters. A soul you carry is one you are answerable for, and a paladin knows the weight of that better than most. I think you will carry it well.~
+@8238 = ~(She smiles, small and pleased.) I was never going anywhere. I told myself I stayed for the oath, at first. It took me far too long to admit I stayed because the house was worth keeping a candle in.~
+@8239 = ~(Soberly.) Then it is a hole with its edges worn smooth, and you have learned to walk around it. I will not pretend it is nothing. I will say only that I have never once seen you fall into it, and I have been watching.~
+
+// --- The knight/fall talk (ED#E2TobT2) ---
+@8250 = ~(Elara sits down beside you and pushes her hair back.) Do you ever think about what I am, <CHARNAME>? Not what I was, and not what I am meant to be. What I am tonight, with a sword and a god and nobody else's rules in the way?~
+// By her status, in this order: knighted, fallen (not redeemed), redeemed, plain.
+@8251 = ~(She is wearing the spurs. She keeps glancing at them, and then at you, as though checking whether you have noticed.) A knight of the Radiant Heart. I have decided to say it aloud once a day until it stops sounding like somebody else's name. Ser Elara Dawnshield. (A wince.) It sounds like a ledger entry. I am told that passes.~
+@8252 = ~(She sits with her hands open on her knees, palms up, as one does when carrying nothing.) I have been a fallen paladin for a long while now, and I think I have worked out what it is. It is not an absence. It is a weight with the name taken off. I still wake at the hour I used to pray. I still reach for the light in my sword, and I find a little, as if Torm had left a lamp burning in a house He no longer lives in.~
+@8253 = ~(She turns her sword over, watching the gold run along the fuller.) I fell, and I stood up, and the thing I keep not saying is that I am not the paladin who fell. She was afraid of failing. I am afraid of forgetting what failing was like. (A rueful smile.) That is a better fear to have, I think. It makes me kinder at the gate.~
+@8254 = ~(She whets her blade, stops, and turns the stone in her hands.) Neither a knight nor a ruin. I have been thinking about that in the evenings. I am a squire of an order I have not seen in a year, with a sword that burns for a god who has said nothing. Most days it is enough. Some days I would like a word for what I am.~
+@8255 = ~What do you think? Honestly.~
+@8256 = ~You are exactly who you chose to be.~
+@8257 = ~Does it matter what the order calls you?~
+@8258 = ~Whatever you are, I would follow you.~
+@8259 = ~(She looks at her hands.) Chose. Yes. That is a generous word for a road made of mistakes and stubbornness, but I will take it. A person may be what they chose, even by accident, if they go on choosing it tomorrow.~
+@8260 = ~(A short laugh.) Only to the people who file things. The sky does not care what is stitched on my cloak, nor the ground, nor the sword when it burns. Some days I need the title the way an anvil needs a floor. Most days I stand quite well without it.~
+@8261 = ~(Softly.) Then I shall try to be worth following. Torm help me, it is a heavier thing than command.~
+
+// --- The after-the-war talk (ED#E2TobT3) ---
+@8270 = ~(She has a map of the Sword Coast she has no use for, and her finger is tracing the road to Elturel.) After the Throne, <CHARNAME>. Not the Throne itself: the day after. Have you let yourself picture one? I have a list. It is a ridiculous list. A night's sleep with no armour on. Soup. Somebody arguing about the price of iron. A door that I do not have to apologise to.~
+// The lance, only if she stayed with the player in Saradush (ED#E2Lance 2); otherwise the plain line.
+@8271 = ~And the lance, of course. The captain said it would be mine when the war was done. I am afraid of it, a little, and I want it very much, both at once. I have decided that is simply what a first command feels like.~
+@8272 = ~And whatever work the order finds for me, if it still wants me. Or a smith's work, if it does not. Iron is honest. I would not mind an honest year.~
+@8273 = ~Well? You have heard my list. Ask me anything, and I shall tell you whether it is on it.~
+@8274 = ~Where will you go first?~
+@8275 = ~Wherever it is, I will be near.~
+@8276 = ~You will not be allowed a quiet life, you know.~
+@8277 = ~Elturel. (Quickly.) To the forge, not the temple. The temple I can visit any day of the week and be given a sermon. The forge I can visit once, and be given soup. I know which I mean to have first.~
+@8278 = ~(She looks up, steady.) Near is all I ever wanted from a road. Near, and not alone.~
+@8279 = ~(A tired grin.) No. The world has never allowed it. But a quiet hour in a loud life is the only kind I have ever managed, and I have grown fond of them.~
+@8280 = ~Will there be room for me in that quiet?~
+@8281 = ~(She turns, and for once does not blush.) There is a stool at the forge that nobody has sat on since I left. I have never said that to anyone. I think it has been waiting for a particular person.~
+
+// --- The quiet talk before the Throne (ED#E2TobT4, Chapter 10) ---
+@8290 = ~(The camp is hushed, in the way of places that know what lies ahead. Elara has laid her armour out piece by piece on the grass, as she did the night before her first battle, and she is not looking at any of it.) I used to think the night before a battle was for prayer. It is for noticing. The creak of a boot. Your breathing. How loud one's own pulse is. I have noticed a great many things tonight, <CHARNAME>, and the loudest is that I am not afraid.~
+@8291 = ~You should be. I am.~
+@8292 = ~Not afraid of the Throne, or of what I will choose?~
+@8293 = ~Keep it close. I need someone steady tomorrow.~
+@8294 = ~(She nods slowly.) Then we are two people who are afraid, side by side, which is what courage looks like when nobody is painting it. I shall be afraid beside you. That is something I can do.~
+@8295 = ~Of neither. Of you, once, in the dark; but the choice I have not feared, because I think you have already made it and not yet told yourself. It is not the choice I watch. It is the one who makes it, and I have watched you for a long time.~
+@8296 = ~(She straightens.) Steady I can be. It is the one thing a paladin and a smith's daughter have in common: you put your weight where it will not move, and you let the rest of the world turn.~
+@8297 = ~(She takes your hand and does not speak for a long time.) Whatever the Throne asks of you, you will have had this: someone holding your hand on the grass the night before, with the armour still unbuckled. Remember it when you have to choose. Will you?~
+@8298 = ~(She claps your shoulder once, hard, the way knights do.) Sleep, if you can. I will take the first watch, and the second, and the third if you need it.~

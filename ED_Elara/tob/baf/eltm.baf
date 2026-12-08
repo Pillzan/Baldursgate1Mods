@@ -1,0 +1,50 @@
+// The courier from Elturel (ED#ELTM.CRE), compiled to ED#ELTM.BCS as her
+// override script. Created off screen near the party by Elara's ToB override
+// script (tob/baf/ED#E225.baf) with ED#E2TobLetter 1; her dialogue
+// (tob/dlg/letters.d) sets 2 (the letter is read). Compiled with
+// EVALUATE_BUFFER (%ed_dv%, %ed_ch_9%).
+//
+// She walks up to the party and starts the talk once Elara can take part. She
+// leaves at once if the letter was read (anything but 1), if Elara is no
+// longer in the party or in her area (a courier left behind in another
+// exterior; ED#E225 starts over), or in Chapter 10, when no letter can arrive
+// any more. Never hostile, never killed by the mod.
+
+IF
+  OR(4)
+    !Global("ED#E2TobLetter","GLOBAL",1)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
+    !InParty("%ed_dv%")
+    !InMyArea("%ed_dv%")
+  Global("ED#EltmLeaving","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#EltmLeaving","LOCALS",1)
+    EscapeArea()
+END
+
+IF
+  Global("ED#E2TobLetter","GLOBAL",1)
+  Global("ED#EltmLeaving","LOCALS",0)
+  See(Player1)
+  InParty("%ed_dv%")
+  IsValidForPartyDialogue("%ed_dv%")
+  IsValidForPartyDialogue(Player1)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    StartDialogNoSet(Player1)
+END
+
+IF
+  Global("ED#E2TobLetter","GLOBAL",1)
+  Global("ED#EltmLeaving","LOCALS",0)
+  !See(Player1)
+THEN
+  RESPONSE #100
+    MoveToObject(Player1)
+END
