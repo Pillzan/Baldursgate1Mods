@@ -293,5 +293,18 @@ python3 -I "$REPO_DIR/tools/tests/eet-tob-gate.py" "$O" || FAILED=1
 has "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",21)" "ED#E225.BCS has no chapter 21 check"
 hasnot "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",9)" "ED#E225.BCS still uses chapter 9"
 
+# --- Life-arc counter ED#Arc: floors 20/30/40 in ED#E2, 50 in ED#E225 only (chapters +12), 10 in the SoD areas ---
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$O/ED#E2.baf" 20 'GlobalGT("Chapter","GLOBAL",13)' || FAILED=1
+arc_floor "$O/ED#E2.baf" 30 'GlobalGT("Chapter","GLOBAL",15)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$O/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$O/ED#E225.baf" 50 || FAILED=1
+arc_no_set "$O/ED#E2.baf" 50 || FAILED=1
+for v in 20 30 40; do arc_no_set "$O/ED#E225.baf" $v || FAILED=1; done
+arc_min_gate "$O/ED#E2B.d" 20 || FAILED=1
+arc_floor "$O/BD0101.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
+arc_floor "$O/BD7100.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
+arc_floor "$O/BD3000.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "eet-checks: all checks passed"
 exit $FAILED

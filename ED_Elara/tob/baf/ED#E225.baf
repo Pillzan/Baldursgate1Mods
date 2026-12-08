@@ -9,6 +9,7 @@
 //   ED#E2SpawnPlane   1 once AR4500 has created ED#E2T
 //   ED#E2Absentia     1 = the SoA hearing never ended; her name was cleared
 //                     while she was away (ED#E2Quest set to 2)
+//   ED#Arc            life-arc counter, raised to 50 here (see ED#E2.baf)
 //   ED#E2Redeemed     1 = she fell in SoA and was redeemed in the verdict talk
 //   ED#E2TFell        LOCALS: 1 once a summoned fallen Elara has been made to fall
 //   ED#E2TobTimer     real-time delay between ToB talks (%ed_tob_talk_delay% s)
@@ -122,6 +123,16 @@ THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",-1)
     RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+END
+
+// Life arc floor (ED#Arc, see DEVELOPMENT.md): stage 6, Throne of Bhaal. Only
+// raises, so a save from before the arcs, or an Elara first met in ToB, starts
+// here. One SetGlobal, no Continue(). The SoA floors (20-40) are in ED#E2.
+IF
+  GlobalLT("ED#Arc","GLOBAL",50)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#Arc","GLOBAL",50)
 END
 
 // =============================================================================

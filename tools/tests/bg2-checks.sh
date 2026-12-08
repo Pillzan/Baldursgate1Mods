@@ -465,6 +465,22 @@ done
 has "$T/FATESP.d" 'SetGlobal("ED#E2Summoned","GLOBAL",1)' "FATESP: no reply that summons Elara"
 block_has "$T/AR4500.baf" 'Global("ED#E2Summoned","GLOBAL",1)' 'CreateCreature("ED#E2T"' "AR4500: no block creating ED#E2T"
 block_has "$T/ED#E2.baf" 'GlobalGT("Chapter","GLOBAL",7)' 'ChangeAIScript("ED#E225",OVERRIDE)' "ED#E2.BCS: no switch to ED#E225 in ToB"
+# ---------------------------------------------------------------------------
+# Life-arc counter ED#Arc: the floors of SoA (20, 30, 40) in ED#E2.BCS and of
+# ToB (50) in ED#E225.BCS only. Chapters are SoA's own here (ed_ch_n = n).
+# ---------------------------------------------------------------------------
+. "$REPO_DIR/tools/tests/arc-gate.sh"
+arc_floor "$T/ED#E2.baf" 20 'GlobalGT("Chapter","GLOBAL",1)' || FAILED=1
+arc_floor "$T/ED#E2.baf" 30 'GlobalGT("Chapter","GLOBAL",3)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$T/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$T/ED#E225.baf" 50 || FAILED=1
+arc_no_set "$T/ED#E2.baf" 50 || FAILED=1
+arc_no_set "$T/ED#E225.baf" 20 || FAILED=1
+arc_no_set "$T/ED#E225.baf" 30 || FAILED=1
+arc_no_set "$T/ED#E225.baf" 40 || FAILED=1
+arc_min_gate "$WORK/out/ED#E2B.d" 20 || FAILED=1
+arc_min_gate "$T/ED#E25B.d" 50 || FAILED=1
+
 # Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and
 # four more for a finished act 3 (ED#E2TobCar 3) placed before them.
 for n in 1 2 3 4 5 6 7 8; do
