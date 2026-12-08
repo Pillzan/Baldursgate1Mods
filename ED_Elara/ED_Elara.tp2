@@ -117,7 +117,10 @@
 //           (one interjection each).
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
 //           AR6200.BCS, AR6000.BCS (Abazigal's Lair), BKELDO25.DLG,
-//           BIMOEN25.DLG, and component 1's ED#E2.BCS.
+//           BIMOEN25.DLG, BVICON25.DLG (v0.13.0), nine vanilla dialogues
+//           (one interjection each, v0.13.0: SARMEL01 twice, GROMNIR, YAGA01,
+//           BALTH, FINMEL01, FINSOL01, AMELM01, AMSAEMON, TOBPAR01) and
+//           component 1's ED#E2.BCS.
 //   SoD (component 0 with SoD merged, v0.6.0; also in component 3): BD0101.BCS,
 //           BD3000.BCS, BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA (created on BG:EE),
 //           BDCORWIB.DLG, BDGLINTB.DLG, BDDORNB.DLG and BDNEERAB.DLG (created)
@@ -159,6 +162,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/tob_talks.tra~
   ~ED_Elara/tra/english/tob_aldric.tra~
   ~ED_Elara/tra/english/tob_banters.tra~
+  ~ED_Elara/tra/english/tob_reactions.tra~
   ~ED_Elara/tra/english/tob_arc.tra~
   ~ED_Elara/tra/english/tob_collector.tra~
   ~ED_Elara/tra/english/bg1_elara.tra~

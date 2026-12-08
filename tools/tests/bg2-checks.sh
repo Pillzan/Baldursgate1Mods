@@ -1216,11 +1216,14 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start 
 # and the knighting vigil (ED#E2P, BALDUR and the ToB cleanup in ED#E225).
 cp "$T/ED#E225.baf" "$WORK/out/" 2>/dev/null || { echo "check: ED#E225.baf was not decompiled"; FAILED=1; }
 cp "$T/ED#E25J.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25J.d was not decompiled"; FAILED=1; }
-[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$ED_CHECK_KEEP/" 2>/dev/null
+cp "$T/ED#E25B.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25B.d was not decompiled"; FAILED=1; }
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$T/ED#E25B.d" "$ED_CHECK_KEEP/" 2>/dev/null
 python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
 
-# Wave 3 part 2 (v0.13.0): the 21 SoA reactions (bg2/dlg/reactions2.d). The
-# installed targets are decompiled next to ED#E2J.d; wave3b-gate.py lists them.
+# Wave 3 part 2 (v0.13.0): the 21 SoA reactions (bg2/dlg/reactions2.d), the
+# 10 ToB reactions (tob/dlg/reactions.d) and the three ToB banters (tob/dlg/
+# banters2.d). The installed targets are decompiled next to ED#E2J.d,
+# ED#E25J.d and ED#E25B.d; wave3b-gate.py lists them.
 RX_FILES=$(python3 -I "$REPO_DIR/tools/tests/wave3b-gate.py" targets)
 for f in $RX_FILES; do
   cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" || { echo "check: override/$f.DLG missing (SoA reactions)"; FAILED=1; }
@@ -1231,6 +1234,7 @@ done
 python3 -I "$REPO_DIR/tools/tests/wave3b-gate.py" all "$WORK/out" 0 || FAILED=1
 # Her reactions never run the speaker's actions (I_C_T2 on C6BODHI 5).
 python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$WORK/out" "$REPO_DIR/ED_Elara/bg2/dlg/reactions2.d" ED#E2J || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$WORK/out" "$REPO_DIR/ED_Elara/tob/dlg/reactions.d" ED#E25J,ED#E2J || FAILED=1
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

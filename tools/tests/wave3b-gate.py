@@ -145,6 +145,42 @@ ISOLDE_NEXT = {
     ('YOSHJ', 76),
 }
 
+# Isolde's ToB hooks (spec "Reactions: what to hook"). Elara has none in ToB.
+# SAHKNG01 36 is a Sahuagin-king state of SoA; it is listed by the spec and
+# stays forbidden here for safety.
+ISOLDE_TOB = [("ABAZIGAL", 1), ("BALTH", 20), ("BALTH", 29), ("FINMEL01", 1), ("FINSOL01", 15), ("GROMNIR", 4),
+              ("SAHKNG01", 36), ("SARMEL01", 64), ("SENDAI", 13), ("YAGA01", 2)]
+ELARA_TOB = []
+FORBIDDEN_TOB = set(ISOLDE_TOB) | set(ELARA_TOB)
+# Every state that a transition of an Isolde-hooked ToB state enters directly
+# (GOTO or EXTERN), read from the decompiled vanilla dialogues of BG2:EE.
+ISOLDE_NEXT_TOB = {
+    ('ABAZIGAL', 2),
+    ('BALTH', 21), ('BALTH', 30),
+    ('FINMEL01', 2), ('FINMEL01', 3), ('FINMEL01', 4),
+    ('FINSOL01', 16),
+    ('IMOEN2J', 21), ('JANJ', 163), ('NALIAJ', 279), ('SAHKNG01', 37),
+    ('SARMEL01', 33), ('SARMEL01', 65), ('SARMEL01', 66), ('SARMEL01', 67),
+    ('SENDAI', 14),
+    ('YAGA01', 3),
+}
+
+# The 10 new ToB interjections: (n, file, state, first text @). Reaction n
+# starts at @8000 + 8*(n-1); a hook with status variants has three more lines
+# after it (plain, knighted, fallen).
+REACTIONS_TOB = [
+    (1, "SARMEL01", 7, 8000),
+    (2, "GROMNIR", 1, 8008),
+    (3, "SARMEL01", 39, 8016),
+    (4, "YAGA01", 5, 8024),
+    (5, "BALTH", 24, 8032),
+    (6, "FINMEL01", 5, 8040),
+    (7, "FINSOL01", 5, 8048),
+    (8, "AMELM01", 5, 8056),
+    (9, "AMSAEMON", 14, 8064),
+    (10, "TOBPAR01", 0, 8072),
+]
+
 # The 21 new SoA interjections: (n, file, state, first text @, group). The
 # group is "main" (10) or "side" (11). Text @ of the first line; a hook with
 # status variants has three more lines after it (plain, knight, fallen).
@@ -187,6 +223,11 @@ STATUS_GROUPS = [
     # "I have fallen, and I am not ashamed of the road" (fallen), and the plain
     # one that covers every other realistic save.
     ("SoA letter body",   (7861, 7862, 7863), True),
+    # ToB: the Saradush refugees (reaction 3: knight, fallen, plain) and
+    # Keldorn's line to her (knight, fallen, redeemed, plain), in the file of
+    # the speaker.
+    ("ToB reaction 3",    (8018, 8019, 8017), True, "TOBJ"),
+    ("Keldorn banter",    (8162, 8163, 8164, 8165), True, "BKELDO25"),
 ]
 # The six SoA banters: (flag suffix, script name, opener file, first line @,
 # [(file, @) of every line of the banter]). Variant lines (STATUS_GROUPS) are
@@ -198,6 +239,14 @@ BANTERS = [
     ("HaerDalis", "HaerDalis", "BHAERDA", 7730, [("BHAERDA", 7730), ("ED#E2B", 7731), ("BHAERDA", 7732), ("ED#E2B", 7733), ("BHAERDA", 7734), ("ED#E2B", 7735), ("ED#E2B", 7739), ("BHAERDA", 7740)]),
     ("Cernd",     "Cernd",     "ED#E2B",  7745, [("ED#E2B", 7745), ("BCERND", 7746), ("ED#E2B", 7747), ("BCERND", 7748), ("ED#E2B", 7749), ("BCERND", 7750), ("ED#E2B", 7751), ("BCERND", 7752)]),
     ("Korgan",    "Korgan",    "BKORGAN", 7755, [("BKORGAN", 7755), ("ED#E2B", 7756), ("BKORGAN", 7757), ("ED#E2B", 7758), ("BKORGAN", 7759), ("ED#E2B", 7760), ("ED#E2B", 7764), ("BKORGAN", 7765)]),
+]
+# The three ToB banters: (flag suffix, script name, opener file, first line @,
+# [(file, @) of every line of the banter]). The flag is ED#E25B<suffix>; her own
+# lines are in ED#E25B.
+BANTERS_TOB = [
+    ("Imoen",   "Imoen2",   "BIMOEN25", 8150, [("BIMOEN25", 8150), ("ED#E25B", 8151), ("BIMOEN25", 8152), ("ED#E25B", 8153), ("BIMOEN25", 8154), ("ED#E25B", 8155), ("BIMOEN25", 8156)]),
+    ("Keldorn", "Keldorn",  "BKELDO25", 8160, [("BKELDO25", 8160), ("ED#E25B", 8161), ("ED#E25B", 8166), ("BKELDO25", 8167), ("ED#E25B", 8168)]),
+    ("Viconia", "Viconia",  "BVICON25", 8180, [("BVICON25", 8180), ("ED#E25B", 8181), ("BVICON25", 8182), ("ED#E25B", 8183), ("BVICON25", 8184), ("ED#E25B", 8185), ("BVICON25", 8186)]),
 ]
 # Strings of lines that need ED#E2RomActive 1.
 ROMANCE_REFS = [7867]
@@ -254,26 +303,30 @@ def states_with(S, n, what):
 # =============================================================================
 # reactions
 # =============================================================================
-def reactions():
-    J = dstates("ED#E2J")
-    if J is None:
-        fail("reactions: ED#E2J.d was not decompiled"); return
-    ns = [r[0] for r in REACTIONS_SOA]
-    if ns != list(range(1, 22)): fail("reactions: REACTIONS_SOA is not 21 hooks numbered 1-21")
-    if sum(r[4] == "main" for r in REACTIONS_SOA) != 10 or sum(r[4] == "side" for r in REACTIONS_SOA) != 11:
-        fail("reactions: want 10 main-plot and 11 side-quest hooks")
+def tob_js():
+    """The names her ToB join file can have in DIR: ED#E25J, or ED#E2J once EET_end
+    merged it (the ED#E25J file may stay behind there, unused: the merged
+    dialogue's transitions go to ED#E2J)."""
+    return tuple(n for n in ("ED#E25J", "ED#E2J") if rd(n + ".d") is not None)
+
+def reaction_set(label, rows, jnames, first_n, forbidden, isolde, nxt, lo, hi, prefix, owners):
+    """One set of interjections. ROWS are (n, file, state, first @, ...); JNAMES
+    are the files her lines may be in (the entering transition names the one)."""
+    if not jnames:
+        fail(f"{label}: no join file was decompiled"); return
     seen_at = {}
-    for n, f, s, ref, grp in REACTIONS_SOA:
-        what = f"reaction {n} ({f} {s})"
-        if not 7500 <= ref <= 7699: fail(f"{what}: first line @{ref} is outside @7500-@7699")
+    for row in rows:
+        n, f, s, ref = row[:4]
+        what = f"{label} {n} ({f} {s})"
+        if not lo <= ref <= hi: fail(f"{what}: first line @{ref} is outside @{lo}-@{hi}")
         if (f, s) in seen_at: fail(f"{what}: the state is also hooked by reaction {seen_at[(f, s)]}")
         seen_at[(f, s)] = n
-        if (f, s) in FORBIDDEN_SOA:
+        if (f, s) in forbidden:
             fail(f"{what}: the state is already hooked by Isolde or Elara")
-        for (g, t) in ISOLDE_SOA:
+        for (g, t) in isolde:
             if g == f and abs(t - s) <= 2:
                 fail(f"{what}: within 2 states of Isolde's hook {g} {t}")
-        if (f, s) in ISOLDE_NEXT:
+        if (f, s) in nxt:
             fail(f"{what}: the state is entered directly from an Isolde hook (back to back)")
         S = dstates(f)
         if S is None:
@@ -282,36 +335,47 @@ def reactions():
             fail(f"{what}: {f}.d has no state {s}"); continue
         for x in S[s]["trans"]:
             tgt = x["ext"] if x["ext"] else (f, x["goto"]) if x["goto"] is not None else None
-            if tgt in set(ISOLDE_SOA):
+            if tgt in set(isolde):
                 fail(f"{what}: the state leads directly into Isolde's hook {tgt[0]} {tgt[1]}")
-        g0 = f'Global("ED#E2RX{n}","GLOBAL",0)'
-        g1 = f'SetGlobal("ED#E2RX{n}","GLOBAL",1)'
+        g0 = f'Global("{prefix}{n}","GLOBAL",0)'
+        g1 = f'SetGlobal("{prefix}{n}","GLOBAL",1)'
         entering = [t for t in S[s]["trans"] if g0 in t["trig"]]
         if len(entering) != 1:
             fail(f"{what}: {len(entering)} transitions are guarded by {g0}, want 1"); continue
         t = entering[0]
         if g1 not in t["do"]:
-            fail(f"{what}: the entering transition does not set ED#E2RX{n} to 1")
+            fail(f"{what}: the entering transition does not set {prefix}{n} to 1")
         if "IsValidForPartyDialogue(" not in t["trig"]:
             fail(f"{what}: the entering transition does not check IsValidForPartyDialogue")
-        sets = [(k, i) for k, st in S.items() for i, x in enumerate(st["trans"]) if f'"ED#E2RX{n}","GLOBAL",1)' in x["do"]]
+        sets = [(k, i) for k, st in S.items() for i, x in enumerate(st["trans"]) if f'"{prefix}{n}","GLOBAL",1)' in x["do"]]
         if len(sets) != 1:
-            fail(f"{what}: ED#E2RX{n} is set in {len(sets)} transitions of {f}, want 1")
-        if t["ext"] is None or t["ext"][0] != "ED#E2J":
-            fail(f"{what}: the entering transition does not go to ED#E2J"); continue
+            fail(f"{what}: {prefix}{n} is set in {len(sets)} transitions of {f}, want 1")
+        if t["ext"] is None or t["ext"][0] not in jnames:
+            fail(f"{what}: the entering transition does not go to {'/'.join(jnames)}"); continue
+        jname = t["ext"][0]
+        J = dstates(jname)
         k = t["ext"][1]
         tx = tra_text(ref)
         if tx is None: fail(f"{what}: @{ref} is not in any tra"); continue
         if k not in J or tx not in J[k]["say"]:
-            fail(f"{what}: ED#E2J state {k} does not say @{ref}")
-    # No hook set another one's global anywhere in DIR.
+            fail(f"{what}: {jname} state {k} does not say @{ref}")
+    # No hook sets another one's global anywhere in DIR.
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".d"): continue
         t = open(os.path.join(d, fn), encoding="latin-1").read()
-        for m in set(re.findall(r'SetGlobal\("ED#E2RX(\d+)","GLOBAL",1\)', t)):
-            owner = [r for r in REACTIONS_SOA if r[0] == int(m)]
-            if owner and owner[0][1] + ".d" != fn and fn != "ED#E2J.d":
-                fail(f"reactions: {fn} sets ED#E2RX{m}, which belongs to {owner[0][1]}")
+        for m in set(re.findall(r'SetGlobal\("' + re.escape(prefix) + r'(\d+)","GLOBAL",1\)', t)):
+            owner = [r for r in rows if r[0] == int(m)]
+            if owner and owner[0][1] + ".d" != fn and fn[:-2] not in owners:
+                fail(f"{label}: {fn} sets {prefix}{m}, which belongs to {owner[0][1]}")
+
+def reactions():
+    ns = [r[0] for r in REACTIONS_SOA]
+    if ns != list(range(1, 22)): fail("reactions: REACTIONS_SOA is not 21 hooks numbered 1-21")
+    if sum(r[4] == "main" for r in REACTIONS_SOA) != 10 or sum(r[4] == "side" for r in REACTIONS_SOA) != 11:
+        fail("reactions: want 10 main-plot and 11 side-quest hooks")
+    reaction_set("reaction", REACTIONS_SOA, ("ED#E2J",), 1, FORBIDDEN_SOA, ISOLDE_SOA, ISOLDE_NEXT, 7500, 7699, "ED#E2RX", ("ED#E2J",))
+    if [r[0] for r in REACTIONS_TOB] != list(range(1, 11)): fail("reactions: REACTIONS_TOB is not 10 hooks numbered 1-10")
+    reaction_set("ToB reaction", REACTIONS_TOB, tob_js(), 1, FORBIDDEN_TOB, ISOLDE_TOB, ISOLDE_NEXT_TOB, 8000, 8149, "ED#E25RX", ("ED#E2J", "ED#E25J"))
 
 # =============================================================================
 # status_variants
@@ -370,13 +434,21 @@ def entries_in(f, k):
     return out
 
 def status_variants():
-    J = dstates("ED#E2J")
-    if J is None:
-        fail("status_variants: ED#E2J.d was not decompiled"); return
     for grp in STATUS_GROUPS:
         what, refs, redeemed = grp[:3]
         fname = grp[3] if len(grp) > 3 else None
-        S = J if fname is None else dstates(fname)
+        if fname == "TOBJ":
+            # The join file that says the first line (see tob_js).
+            tx0 = tra_text(refs[0])
+            fname = next((n for n in tob_js() if any(tx0 and tx0 in st["say"] for st in dstates(n).values())), None)
+            if fname is None:
+                fail(f"status_variants ({what}): no ToB join file says @{refs[0]}"); continue
+        # No file name: her SoA join file; the join file's own states, whose
+        # entries are read from the file itself (J), not from the others.
+        J = dstates("ED#E2J") if fname in (None, "ED#E2J") else dstates(fname) if fname in ("ED#E25J",) else None
+        if fname is None and J is None:
+            fail("status_variants: ED#E2J.d was not decompiled"); return
+        S = J if J is not None else dstates(fname)
         if S is None:
             fail(f"status_variants ({what}): {fname}.d was not decompiled"); continue
         ks = []
@@ -387,15 +459,16 @@ def status_variants():
                 break
             ks.append(h[0])
         else:
-            ent = [entries(J, k) if fname is None else entries_in(fname, k) for k in ks]
-            for k, e, label in zip(ks, ent, ("knight", "fallen", "plain")):
+            labels = ("knight", "fallen", "redeemed", "plain") if len(refs) == 4 else ("knight", "fallen", "plain")
+            ent = [entries(J, k) if J is not None else entries_in(fname, k) for k in ks]
+            for k, e, label in zip(ks, ent, labels):
                 if not e:
                     fail(f"status_variants ({what}): the {label} state {k} is never entered")
                 elif any(not t.strip() for t in e):
                     fail(f"status_variants ({what}): the {label} state {k} is entered unconditionally")
             if any(not e for e in ent) or any(not t.strip() for e in ent for t in e): continue
             for A in realistic(redeemed):
-                on = [label for label, e in zip(("knight", "fallen", "plain"), ent) if any(ev(t, A) for t in e)]
+                on = [label for label, e in zip(labels, ent) if any(ev(t, A) for t in e)]
                 if len(on) != 1:
                     fail(f"status_variants ({what}): {on or 'no variant'} at {A}, want exactly one")
                     break
@@ -413,19 +486,21 @@ def romance_gate():
             if not e or any(ROM not in t for t in e):
                 fail(f"romance_gate: @{r} (state {k}) can be entered without ED#E2RomActive 1")
 
-def banters():
-    E2B = dstates("ED#E2B")
+def banter_set(label, table, count, lo, hi, prefix, elara_file):
+    E2B = dstates(elara_file)
     if E2B is None:
-        fail("banters: ED#E2B.d was not decompiled"); return
-    if len(BANTERS) != 6: fail("banters: BANTERS is not six banters")
+        fail(f"{label}: {elara_file}.d was not decompiled"); return
+    if len(table) != count: fail(f"{label}: the table is not {count} banters")
     files = {}
     def F(name):
         if name not in files: files[name] = dstates(name)
         return files[name]
-    for suffix, script, opener, first, lines in BANTERS:
-        what = f"banter {suffix}"
-        flag = f"ED#E2B{suffix}"
-        if not 7700 <= first <= 7849: fail(f"{what}: first line @{first} is outside @7700-@7849")
+    for suffix, script, opener, first, lines in table:
+        what = f"{label} {suffix}"
+        flag = f"{prefix}{suffix}"
+        if not lo <= first <= hi: fail(f"{what}: first line @{first} is outside @{lo}-@{hi}")
+        for fn, ref in lines:
+            if not lo <= ref <= hi: fail(f"{what}: line @{ref} is outside @{lo}-@{hi}")
         S = F(opener)
         if S is None:
             fail(f"{what}: {opener}.d was not decompiled"); continue
@@ -459,9 +534,13 @@ def banters():
     for fn in sorted(os.listdir(d)):
         if not fn.endswith(".d"): continue
         t = open(os.path.join(d, fn), encoding="latin-1").read()
-        for suffix, script, opener, first, lines in BANTERS:
-            if f'SetGlobal("ED#E2B{suffix}"' in t and fn[:-2] != opener:
-                fail(f"banter {suffix}: {fn} sets ED#E2B{suffix}, want only {opener}.d")
+        for suffix, script, opener, first, lines in table:
+            if f'SetGlobal("{prefix}{suffix}"' in t and fn[:-2] != opener:
+                fail(f"{label} {suffix}: {fn} sets {prefix}{suffix}, want only {opener}.d")
+
+def banters():
+    banter_set("banter", BANTERS, 6, 7700, 7849, "ED#E2B", "ED#E2B")
+    banter_set("ToB banter", BANTERS_TOB, 3, 8150, 8199, "ED#E25B", "ED#E25B")
 
 # =============================================================================
 # letter_gate
@@ -582,7 +661,9 @@ def letter_gate():
 if sys.argv[1] == "targets":
     # The vanilla dialogues the interjections hang on, one per line (the shell
     # checks decompile these from the installed game).
-    print("\n".join(sorted({r[1] for r in REACTIONS_SOA})))
+    # SoA targets, then the ToB ones and the ToB banter files (the shell checks
+    # copy each from override/ and decompile it next to ED#E2J.d).
+    print("\n".join(sorted({r[1] for r in REACTIONS_SOA} | {r[1] for r in REACTIONS_TOB} | {b[2] for b in BANTERS_TOB})))
     sys.exit(0)
 for c in which:
     {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate, "banters": banters, "letter_gate": letter_gate}[c]()

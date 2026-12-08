@@ -13,7 +13,9 @@
 //
 // Patched vanilla resources: PDIALOG.2DA and INTERDIA.2DA (her row, added by
 // component 1), FATESP.DLG, AR4500.BCS, AR6200.BCS, BKELDO25.DLG,
-// BIMOEN25.DLG; and component 1's ED#E2.BCS.
+// BIMOEN25.DLG, BVICON25.DLG; the ten reaction targets (SARMEL01, GROMNIR,
+// YAGA01, BALTH, FINMEL01, FINSOL01, AMELM01, AMSAEMON, TOBPAR01; v0.13.0);
+// and component 1's ED#E2.BCS.
 //
 // On EET (component 3) the Fate Spirit and the pocket plane use
 // tob/dlg/eet_fatesp.d and tob/baf/eet_ar4500.baf (the Elara who exists is
@@ -33,6 +35,11 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters.d~
 // Life-arc banters (stage 6): two with the player appended to ED#E25B, and CHAINs
 // with Sarevok (BSAREV25) and Jaheira (BJAHEI25), who open them.
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/arc.d~
+// Reactions (10 I_C_T on ToB plot states, reactions.d, @8000-@8149) and three
+// more banters (Imoen, Keldorn, Viconia; banters2.d, @8150-@8199), v0.13.0. Her
+// lines become states of ED#E25J and ED#E25B.
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/reactions.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters2.d~
 // The Fate Spirit's reply and the pocket plane's summoning block. On EET the
 // Elara who already exists is moved instead (tob/dlg/eet_fatesp.d,
 // tob/baf/eet_ar4500.baf); on BG2:EE ED#E2T is always created.
