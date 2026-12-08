@@ -30,6 +30,9 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/ED#E25.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/talks.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/aldric.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/banters.d~
+// Life-arc banters (stage 6): two with the player appended to ED#E25B, and CHAINs
+// with Sarevok (BSAREV25) and Jaheira (BJAHEI25), who open them.
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/arc.d~
 // The Fate Spirit's reply and the pocket plane's summoning block. On EET the
 // Elara who already exists is moved instead (tob/dlg/eet_fatesp.d,
 // tob/baf/eet_ar4500.baf); on BG2:EE ED#E2T is always created.

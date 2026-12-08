@@ -60,6 +60,7 @@ The Throne of Bhaal component carries Elara to the end of the Bhaalspawn saga. I
 - **The romance goes on**, with five more talks, if you followed it in Shadows of Amn.
 - **The last act of her quest.** The trail of the caravan reaches the desert below Abazigal's Lair, where a collector of holy relics waits with a hired band. The choice is yours again, and the rewards are an awakened Bulwark of Elturel, with a second charge ability that only Elara can use, and an amulet for the whole party. The journal tells you where to go.
 - **Banters** with Sarevok, Jaheira, Keldorn and Imoen.
+- **Her life story goes on.** Two more talks with you about the seven names she says every night, and what it means to stop paying for them and start living, then a conversation each with Sarevok and Jaheira about harm done and grief carried. They play whatever became of her hearing and of the romance.
 - **An epilogue** that depends on her story: the hearing, the verdict, the romance, your own last choice and the end of her quest.
 
 ### In Throne of Bhaal

@@ -36,7 +36,7 @@ done
 # Banters and interjections (Task 7): Elara's banter file, the companions'
 # banter files and the interjection targets as installed (out/), and the
 # vanilla targets straight from the game's BIFFs (van/), to compare state counts.
-BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY"
+BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY BSAREV25 BJAHEI25"
 IJ_FILES="BODHI GAELAN ARAN PPIRENI2 HENDAK MARIA HPRELATE PPSAEM2"
 mkdir "$WORK/van"
 for f in ED#E2B $BANTER_FILES $IJ_FILES; do
@@ -500,6 +500,25 @@ for f in BKELDOR BANOMEN BMAZZY; do
   hasnot "$WORK/out/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
 done
 arc_min_gate "$T/ED#E25B.d" 50 || FAILED=1
+# ToB arc banters (tob/dlg/arc.d, stage 6): two with the player in ED#E25B at ED#Arc
+# 50 and 51, each raising it by one; Sarevok (BSAREV25, above 49) and Jaheira
+# (BJAHEI25, above 50) open their own chains, gated on the stage and on their
+# played-once global, and never set ED#Arc. No opening state reads the romance
+# or the hearing, so an ended romance or a fallen Elara still plays them; banter 2
+# reads ED#E2RomActive only inside the dialogue, for its closing line.
+arc_player_states "$T/ED#E25B.d" 50 2 'IsValidForPartyDialogue("ED#E2")' 'See("ED#E2")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
+for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:50; do
+  f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
+  has "$WORK/out/$f.d" "SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" "$f: arc banter ED#ArcB$g is not opened here"
+  /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
+    /^IF/ { x = y = z = 0 }
+    { if (index($0, a)) x = 1; if (index($0, b)) y = 1; if (index($0, c)) z = 1 }
+    /^END/ { if (x && y && z) found = 1 }
+    END { exit !found }' "$WORK/out/$f.d" || { echo "check: $f: arc banter ED#ArcB$g is not gated on ED#Arc above $n"; FAILED=1; }
+  hasnot "$WORK/out/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
+done
+arc_open_free "$T/ED#E25B.d" || FAILED=1
+has "$T/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
 
 # Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and
 # four more for a finished act 3 (ED#E2TobCar 3) placed before them.

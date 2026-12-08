@@ -73,3 +73,20 @@ arc_player_states() {
     exit $bad' "$aps_start" "$aps_count" < "$aps_file" ||
     { echo "check: $(basename "$aps_file"): ED#Arc banter states $aps_start..$((aps_start + aps_count - 1)) are not all present and each raising by one"; return 1; }
 }
+
+# arc_open_free FILE.d: no opening state of the decompiled banter file FILE
+# that reads ED#Arc also reads the romance (ED#E2RomActive) or the hearing
+# (ED#E2Quest, ED#E2Redeemed, ED#E2Verdict): an arc banter must still play after a
+# romance has ended or the rivalry is decided against her, and for a fallen
+# or restored Elara. Variants belong inside the dialogue.
+arc_open_free() {
+  [ -f "$1" ] || { echo "check: arc openers: $1 was not decompiled"; return 1; }
+  /usr/bin/perl -0777 -e '
+    local $/; my $t = <STDIN>; my $bad = 0;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) {
+      my $trig = $1;
+      next unless $trig =~ /ED#Arc/;
+      if ($trig =~ /ED#E2(?:RomActive|Quest|Redeemed|Verdict)/) { print "check: an arc banter opens on the romance or the hearing: ", join(" ", split /\s+/, $trig), "\n"; $bad = 1 } }
+    exit $bad' < "$1" ||
+    { echo "check: $(basename "$1"): an arc banter opener reads the romance or the hearing"; return 1; }
+}

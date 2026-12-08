@@ -317,6 +317,21 @@ done
 for f in BKELDOR BANOMEN BMAZZY; do
   hasnot "$O/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
 done
+# ToB arc banters (tob/dlg/arc.d): two with the player in ED#E25B (her ToB banter file on EET
+# too), Sarevok (BSAREV25) and Jaheira (BJAHEI25) chains gated on the stage
+arc_min_gate "$O/ED#E25B.d" 50 || FAILED=1
+arc_player_states "$O/ED#E25B.d" 50 2 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
+arc_open_free "$O/ED#E25B.d" || FAILED=1
+has "$O/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
+for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:50; do
+  f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
+  /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
+    /^IF/ { x = y = z = 0 }
+    { if (index($0, a)) x = 1; if (index($0, b)) y = 1; if (index($0, c)) z = 1 }
+    /^END/ { if (x && y && z) found = 1 }
+    END { exit !found }' "$O/$f.d" || fail "$f: arc banter ED#ArcB$g is not gated on ED#Arc above $n"
+  hasnot "$O/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
+done
 arc_player_states "$O/ED#ELARB.d" 0 4 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 arc_floor "$O/BD0101.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/BD7100.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1

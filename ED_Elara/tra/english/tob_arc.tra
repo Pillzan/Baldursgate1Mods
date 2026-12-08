@@ -1,0 +1,53 @@
+// Life arc, Throne of Bhaal (stage 6): two banters with the player in ED#E25B and
+// two with companions (tob/dlg/arc.d). Range @6600-@6799.
+// Player 1: @6600-@6619, player 2: @6620-@6649, Sarevok: @6650-@6669,
+// Jaheira: @6670-@6689.
+// Canon used: the seven names she says every night (bg2_friendship.tra @1626,
+// bg2_caravan.tra @3260-@3271), the ravine road she judged too narrow (@1625,
+// @3201), Khalid's death. The text never names her standing (squire, knight,
+// fallen, restored) or Torm's favor, so it reads the same for every verdict,
+// and the only romance line is the closing one of banter 2.
+
+// --- Player 1 (ED#Arc 50): the names, said for the last time as a duty ---
+@6600 = ~I said the names again last night, <CHARNAME>, and somewhere around the fourth I noticed how I was saying them. Quickly. Evenly. The way one polishes a vambrace, same order, same cloth, so that it will be done and one may go to bed. And at the end a small, cold feeling, as if someone had marked a ledger and found me adequate for one more day.~
+@6601 = ~I have kept that ledger for years. I used to believe someone else held the pen. (She laughs, not happily.) Nobody did. I have been sitting alone at my own tally, paying a debt to seven people who never once asked me for it, and who would not have known how to collect.~
+@6602 = ~So tonight I mean to say them one last time as a duty. Slowly, every name, and properly. And then I shall put the ledger down. Not the names; I could not put those down if I tried, and I do not wish to. Only the arithmetic. Is that foolish? I cannot tell whether I am growing up or only growing tired.~
+@6603 = ~Nobody has to collect. You can remember them without paying.~
+@6604 = ~Do you want company while you say them?~
+@6605 = ~Which one are you hoping it is?~
+@6606 = ~(She lets out a breath she seems to have held for some time.) Remember without paying. Yes. I think I knew it with my head a long while ago, and I am only now catching up with my hands. Thank you. I shall try to keep the remembering and lose the sums.~
+@6607 = ~(She looks surprised, then pleased, then a little shy about being either.) I would like that. It need not be a speech; you need not even stay awake, though it would be generous. It has been a long time since anyone sat nearby while I did it. I always thought it was the sort of thing one does alone, like being sick.~
+@6608 = ~Growing up, I hope. (A crooked smile.) Though from the inside the two feel remarkably alike. If I wake tomorrow and feel lighter, I shall call it the first. If I wake and feel nothing at all, I shall blame the cooking and call it the second.~
+
+// --- Player 2 (ED#Arc 51): she has let them go, and chooses to live ---
+@6620 = ~I said them last night, as I told you I would. All seven, slowly, to the end. And then I did something I have not done in years, <CHARNAME>: I stopped. No cold little check at the finish. I lay there and listened to the camp, where someone was snoring, and I shall not say who, for the party's dignity. I was not afraid of the quiet.~
+@6621 = ~This morning I woke up hungry. That is the whole of it. I ate, and not until the last mouthful did it occur to me that I had enjoyed it. For years I ate as though I were serving a sentence. I finished my own cooking today, and I want it known that no one made me.~
+@6622 = ~What I keep waiting for is the guilt. It will tap me on the shoulder: how dare you, with seven in the ground. It has not come. Does that mean I did it wrongly, or only that it was easier than I feared?~
+@6623 = ~You did it rightly. Guilt was never what kept them close.~
+@6624 = ~If the guilt comes, we will sit with it together.~
+@6625 = ~What did you do with the rest of the morning?~
+@6626 = ~(Quietly.) I think you are right. The names were never what bound me. It was the fear that without the weight I would stop being the sort of woman who remembers. And here I am, remembering, with both hands free.~
+@6627 = ~I shall hold you to that. (A small smile.) And I shall try to remember that guilt, if it comes, is a visitor and not a verdict. It may sit by the fire. It does not get to take the watch.~
+@6628 = ~I mended a strap. I sat in the sun for the length of a whole sentence, felt guilty about it, caught myself, and sat a little longer to make up for it. (She laughs.) A ridiculous sort of progress. I am told it is the usual kind.~
+@6629 = ~(She glances at you, and color rises in her face.) You were the first thing I thought of when I woke. Not as someone to guard or to pray for. Only that I wanted to see you, for no better reason than wanting. It is a very good reason, I find.~
+@6630 = ~(She smiles, plainly happy.) The names stay with me, <CHARNAME>. They always will. But I mean to be a woman they would have liked to meet, and not only one who is sorry. I think that is the better memorial. It is certainly more work.~
+
+// --- Sarevok (ED#Arc above 49): two people who have done harm and must live after it (Sarevok opens) ---
+@6650 = ~You mutter, Dawnshield. At night, when you think the camp asleep. Seven names, always in the same order. I know the sound. I kept a list of my own once, though mine was of the men I meant to remove.~
+@6651 = ~I did not know I was overheard. It is not a list of enemies, Sarevok. It is seven people who died on a road I chose.~
+@6652 = ~A road you misjudged. Mine were chosen, every one, and I walked them with my eyes open. I will not pretend the two weigh the same. (A thin smile.) Still, you are the only person I know who counts a mistake as a murder, and I know several murderers who count murder as a mistake.~
+@6653 = ~No, they do not weigh the same. But I think they leave a similar shadow. I will ask you plainly, since you dislike being handled. What do you do with yours, when the camp is quiet?~
+@6654 = ~(A long pause.) I count. Not names. There are too many, and some I never learned. I count the days I have left, and what each might be spent on, and whether it was a better spend than the last. It is an accountant's penance, and a poor one. It pays no one.~
+@6655 = ~I have kept such a ledger myself. I am only beginning to suspect the debt does not shrink however long one pays. If it is anything, it is a reason to make the days count for someone who is still here. That is the only coin I think the dead accept.~
+@6656 = ~Spare me the sermon. (He is silent a moment.) But I will not call it wasted. Do go on with the names, Dawnshield. In a camp full of Bhaalspawn and bickering companions, it is the most civilized sound we have.~
+@6657 = ~I shall endeavor to remain civilized. And Sarevok? Spend the days well. I would rather not have your name on my list.~
+
+// --- Jaheira (ED#Arc above 50): grief and going on (Jaheira opens) ---
+@6670 = ~You have been quieter than usual, girl. Not sulking; I know your sulking, it comes with sighing. This is something else. You look like a woman who has set down a pack and keeps reaching for the strap.~
+@6671 = ~That is exactly what it feels like. I have set down something I carried every night for years, and my hands do not know what to do with themselves. (A pause.) You lost Khalid. How did you go on? I do not know how else to ask it.~
+@6672 = ~Badly. (She says it without self-pity.) At first I counted the days like a prisoner. Then like a miser, afraid to spend one. And then there came a morning when I realized I had not thought of him until noon, and I was so angry with myself that I did not eat that day.~
+@6673 = ~Angry at forgetting.~
+@6674 = ~Because it felt like losing him a second time. It took me a long while to see it was the opposite. Grief that never lets up is not the measure of love, only of how well one can hide in it. The days I do not think of him are the days I am well enough to carry him properly. He is no lighter. I am stronger.~
+@6675 = ~I am afraid of that morning. The one where I wake and find I have not thought of them until noon.~
+@6676 = ~It will come. You will forgive yourself for it in your own time, and not before. Do not hurry it, and do not punish it. (Gruffly.) And do not look at me like that. I am not your mother. I am only old enough to be one, which is quite different.~
+@6677 = ~(A faint smile.) Yes, ma'am. Thank you, Jaheira. Truly.~
