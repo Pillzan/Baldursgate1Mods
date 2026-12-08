@@ -116,9 +116,11 @@ END
 BEGIN ~ED#E2P~
 
 // While she keeps the order's vigil (ED#E2Vigil 2, she left the party for the
-// order's hall) only the busy line opens; the return talk (3) is appended by
-// bg2/dlg/romance2.d. Neither dismissal nor rejoining is offered then.
-IF ~Global("ED#E2Vigil","GLOBAL",2)~ THEN BEGIN ed_vigil_busy
+// order's hall, and the two-day ED#E2VigilTimer still runs) only the busy line
+// opens. Once the two days are over, or once she is back beside the party
+// (3), the return talk opens instead (appended by bg2/dlg/romance2.d). Neither dismissal nor rejoining is offered then.
+IF ~Global("ED#E2Vigil","GLOBAL",2)
+!GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")~ THEN BEGIN ed_vigil_busy
   SAY @7290
   IF ~~ THEN EXIT
 END

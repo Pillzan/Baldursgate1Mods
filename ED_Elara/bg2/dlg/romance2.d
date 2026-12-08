@@ -19,12 +19,19 @@
 // bg2/baf/ED#E2.baf for ED#E2Vigil, ED#E2VigilTimer and ED#E2Knight:
 //   ED#E2J  ed_vigil_19 (won, romance), ed_vigil_farewell (won, no romance):
 //           every reply sets ED#E2Vigil 2 and the two-day ED#E2VigilTimer;
-//           the exit makes her leave the party for the order's hall.
+//           the exit makes her leave the party for the order's hall. Each
+//           opening has a twin for a dead Prelate Wessalen (Dead("hprelate"),
+//           the vanilla HPRELATE.CRE death variable): no line names him then,
+//           and the hall's senior knight gives the accolade. Talk 19's
+//           Chapter 6 line names Bodhi only while she lives (Dead("c6bodhi"),
+//           the Chapter 6 Bodhi's death variable, as vanilla AR0809 checks).
 //           ed_vigil_19f (lost, romance): every reply sets ED#E2Vigil 9; she
 //           stays. On EET each opening also needs %ed_soa_only% (ED#E2J is
 //           her ToB join file there too).
-//   ED#E2P  ed_vigil_return (ED#E2Vigil 3, romance: the kiss) and
-//           ed_vigil_return_hello (no romance), then the news and the
+//   ED#E2P  ed_vigil_return (romance: the kiss) and ed_vigil_return_hello
+//           (no romance), for ED#E2Vigil 3 (the world script moved her beside
+//           the party) or for ED#E2Vigil 2 with the two days over (the player
+//           finds her in the hall first), then the news and the
 //           rejoining: JoinParty() only with a free slot (NumInPartyLT(6));
 //           otherwise, or if the player asks, she waits at the Temple District
 //           spot (ed_bg2_wait_*) with ED#E2KickedOut 1, where the post
@@ -278,6 +285,7 @@ APPEND ~ED#E2J~
 IF ~Global("ED#E2Vigil","GLOBAL",1)
 Global("ED#E2Quest","GLOBAL",2)
 Global("ED#E2RomActive","GLOBAL",1)
+!Dead("hprelate")
 %ed_soa_only%~ THEN BEGIN ed_vigil_19
   SAY @7200
   IF ~~ THEN REPLY @7201 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_19_a
@@ -285,27 +293,54 @@ Global("ED#E2RomActive","GLOBAL",1)
   IF ~~ THEN REPLY @7203 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_19_c
 END
 
+// The same, Prelate Wessalen dead: the order's call comes without his name.
+IF ~Global("ED#E2Vigil","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)
+Global("ED#E2RomActive","GLOBAL",1)
+Dead("hprelate")
+%ed_soa_only%~ THEN BEGIN ed_vigil_19_np
+  SAY @7300
+  IF ~~ THEN REPLY @7201 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_19_a
+  IF ~~ THEN REPLY @7202 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_19_b
+  IF ~~ THEN REPLY @7203 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_19_c
+END
+
 IF ~~ THEN BEGIN ed_vigil_19_a
   SAY @7204
-  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+!Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late_nb
   IF ~!Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_soon
 END
 
 IF ~~ THEN BEGIN ed_vigil_19_b
   SAY @7205
-  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+!Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late_nb
   IF ~!Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_soon
 END
 
 IF ~~ THEN BEGIN ed_vigil_19_c
   SAY @7206
-  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+!Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late
+  IF ~Global("Chapter","GLOBAL",%ed_ch_6%)
+Dead("c6bodhi")~ THEN GOTO ed_vigil_19_late_nb
   IF ~!Global("Chapter","GLOBAL",%ed_ch_6%)~ THEN GOTO ed_vigil_19_soon
 END
 
-// Chapter 6: the order's timing is bad (Bodhi, and Suldanessellar after her).
+// Chapter 6: the order's timing is bad (Bodhi still at large, or the road to
+// whatever comes after her).
 IF ~~ THEN BEGIN ed_vigil_19_late
   SAY @7207
+  IF ~~ THEN GOTO ed_vigil_19_go
+END
+
+IF ~~ THEN BEGIN ed_vigil_19_late_nb
+  SAY @7301
   IF ~~ THEN GOTO ed_vigil_19_go
 END
 
@@ -323,8 +358,19 @@ END
 IF ~Global("ED#E2Vigil","GLOBAL",1)
 Global("ED#E2Quest","GLOBAL",2)
 !Global("ED#E2RomActive","GLOBAL",1)
+!Dead("hprelate")
 %ed_soa_only%~ THEN BEGIN ed_vigil_farewell
   SAY @7220
+  IF ~~ THEN REPLY @7221 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_farewell_a
+  IF ~~ THEN REPLY @7222 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_farewell_b
+END
+
+IF ~Global("ED#E2Vigil","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)
+!Global("ED#E2RomActive","GLOBAL",1)
+Dead("hprelate")
+%ed_soa_only%~ THEN BEGIN ed_vigil_farewell_np
+  SAY @7302
   IF ~~ THEN REPLY @7221 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_farewell_a
   IF ~~ THEN REPLY @7222 DO ~SetGlobal("ED#E2Vigil","GLOBAL",2) SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_vigil_farewell_b
 END
@@ -344,7 +390,8 @@ IF ~~ THEN BEGIN ed_vigil_farewell_go
   IF ~~ THEN DO ~SetLeavePartyDialogueFile() ChangeAIScript("",DEFAULT) LeaveParty() MoveGlobal("%ed_vigil_hall_area%",Myself,[%ed_vigil_hall_x%.%ed_vigil_hall_y%])~ EXIT
 END
 
-// --- Talk 19f (lost, romance): no summons; she stays ---
+// --- Talk 19f (lost, romance): no summons; she stays. Names no one of the
+// order but Melvin, so it needs no dead-Prelate twin. ---
 IF ~Global("ED#E2Vigil","GLOBAL",1)
 Global("ED#E2Quest","GLOBAL",3)
 %ed_soa_only%~ THEN BEGIN ed_vigil_19f
@@ -377,12 +424,20 @@ END // APPEND ED#E2J
 
 // =============================================================================
 // THE KNIGHTING VIGIL: the return (ED#E2P, her post dialogue while she is out
-// of the party). bg2/baf/vigil.baf moves her beside the party (ED#E2Vigil 3);
-// her own script starts this. Clicking her starts it too.
+// of the party). bg2/baf/vigil.baf moves her beside the party (ED#E2Vigil 3)
+// and starts this; her own script retries; clicking her starts it too. In the
+// hall, once the two days are over (ED#E2Vigil 2, timer expired), clicking her
+// starts it as well; before that only the busy line opens (bg2/dlg/ED#E2.d).
+// The triggers read: Vigil 3, or Vigil 2 with the timer expired.
 // =============================================================================
 APPEND ~ED#E2P~
 // Romance: a spontaneous kiss, then "Ser Elara".
-IF ~Global("ED#E2Vigil","GLOBAL",3)
+IF ~OR(2)
+Global("ED#E2Vigil","GLOBAL",3)
+Global("ED#E2Vigil","GLOBAL",2)
+OR(2)
+Global("ED#E2Vigil","GLOBAL",3)
+GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
 Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return
   SAY @7260
   IF ~~ THEN REPLY @7261 GOTO ed_vigil_return_a
@@ -392,21 +447,29 @@ END
 
 IF ~~ THEN BEGIN ed_vigil_return_a
   SAY @7264
-  IF ~~ THEN GOTO ed_vigil_return_news
+  IF ~!Dead("hprelate")~ THEN GOTO ed_vigil_return_news
+  IF ~Dead("hprelate")~ THEN GOTO ed_vigil_return_news_np
 END
 
 IF ~~ THEN BEGIN ed_vigil_return_b
   SAY @7265
-  IF ~~ THEN GOTO ed_vigil_return_news
+  IF ~!Dead("hprelate")~ THEN GOTO ed_vigil_return_news
+  IF ~Dead("hprelate")~ THEN GOTO ed_vigil_return_news_np
 END
 
 IF ~~ THEN BEGIN ed_vigil_return_c
   SAY @7266
-  IF ~~ THEN GOTO ed_vigil_return_news
+  IF ~!Dead("hprelate")~ THEN GOTO ed_vigil_return_news
+  IF ~Dead("hprelate")~ THEN GOTO ed_vigil_return_news_np
 END
 
 // No romance: a warm hello.
-IF ~Global("ED#E2Vigil","GLOBAL",3)
+IF ~OR(2)
+Global("ED#E2Vigil","GLOBAL",3)
+Global("ED#E2Vigil","GLOBAL",2)
+OR(2)
+Global("ED#E2Vigil","GLOBAL",3)
+GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
 !Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return_hello
   SAY @7270
   IF ~~ THEN REPLY @7271 GOTO ed_vigil_return_hello_a
@@ -415,16 +478,26 @@ END
 
 IF ~~ THEN BEGIN ed_vigil_return_hello_a
   SAY @7273
-  IF ~~ THEN GOTO ed_vigil_return_news
+  IF ~!Dead("hprelate")~ THEN GOTO ed_vigil_return_news
+  IF ~Dead("hprelate")~ THEN GOTO ed_vigil_return_news_np
 END
 
 IF ~~ THEN BEGIN ed_vigil_return_hello_b
   SAY @7274
-  IF ~~ THEN GOTO ed_vigil_return_news
+  IF ~!Dead("hprelate")~ THEN GOTO ed_vigil_return_news
+  IF ~Dead("hprelate")~ THEN GOTO ed_vigil_return_news_np
 END
 
 IF ~~ THEN BEGIN ed_vigil_return_news
   SAY @7280 = @7281
+  IF ~NumInPartyLT(6)~ THEN REPLY @7282 DO ~SetGlobal("ED#E2Vigil","GLOBAL",4) SetGlobal("ED#E2Knight","GLOBAL",1) SetGlobal("ED#E2KickedOut","GLOBAL",0) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) JoinParty()~ EXIT
+  IF ~NumInPartyLT(6)~ THEN REPLY @7283 GOTO ed_vigil_return_wait
+  IF ~!NumInPartyLT(6)~ THEN REPLY @7284 GOTO ed_vigil_return_wait
+END
+
+// Prelate Wessalen dead: the hall's senior knight gave the accolade.
+IF ~~ THEN BEGIN ed_vigil_return_news_np
+  SAY @7303 = @7281
   IF ~NumInPartyLT(6)~ THEN REPLY @7282 DO ~SetGlobal("ED#E2Vigil","GLOBAL",4) SetGlobal("ED#E2Knight","GLOBAL",1) SetGlobal("ED#E2KickedOut","GLOBAL",0) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%) JoinParty()~ EXIT
   IF ~NumInPartyLT(6)~ THEN REPLY @7283 GOTO ed_vigil_return_wait
   IF ~!NumInPartyLT(6)~ THEN REPLY @7284 GOTO ed_vigil_return_wait

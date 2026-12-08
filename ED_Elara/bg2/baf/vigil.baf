@@ -6,11 +6,16 @@
 // (%ed_vigil_hall_area%), an area the party is usually not in, so her own
 // script does not run. Once the two-day game timer ED#E2VigilTimer has run
 // out and the party stands in a safe area (ed_vigil_safe_areas) in Chapter 2,
-// 3 or 6, this block moves her next to Player1 and sets ED#E2Vigil 3; her own
-// script then starts the return talk (ED#E2P) as soon as no enemy is in sight.
+// 3 or 6, this block moves her next to Player1, sets ED#E2Vigil 3 and at once
+// makes her start the return talk (ED#E2P) through ActionOverride, so she does
+// not stand beside the party as a creature outside it, where a stray spell or
+// an ambush could kill her before the talk. If that start is lost (the party
+// was busy), her own script starts the talk as soon as no enemy is in sight
+// (bg2/baf/ED#E2.baf, the retry).
 // The same gates as her departure hold: no combat, no pending mature scene
-// (hers or Isolde's), no rivalry freeze or open rivalry choice, the caravan
-// track not mid-act. Away when Chapter 4 begins, she waits in the hall until
+// (hers or Isolde's), no rivalry freeze or open rivalry choice. The caravan
+// track needs no gate here: no step of it can advance while she is out of the
+// party (every caravan raise and the warehouse need her in it). Away when Chapter 4 begins, she waits in the hall until
 // Chapter 6 opens Athkatla again; in ToB her own ToB script ends the vigil
 // (tob/baf/ED#E225.baf).
 //
@@ -27,9 +32,6 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe_p1%
-  OR(2)
-    Global("ED#E2Caravan","GLOBAL",0)
-    Global("ED#E2Caravan","GLOBAL",8)
   Global("ED#E2KickedOut","GLOBAL",0)
   !Dead("%ed_dv%")
   !InParty("%ed_dv%")
@@ -45,6 +47,7 @@ THEN
     SetGlobal("ED#E2Vigil","GLOBAL",3)
     SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
     MoveGlobalObject("%ed_dv%",Player1)
+    ActionOverride("%ed_dv%",StartDialogueNoSet(Player1))
 END
 
 IF
@@ -55,9 +58,6 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe_p1%
-  OR(2)
-    Global("ED#E2Caravan","GLOBAL",0)
-    Global("ED#E2Caravan","GLOBAL",8)
   Global("ED#E2KickedOut","GLOBAL",0)
   !Dead("%ed_dv%")
   !InParty("%ed_dv%")
@@ -72,4 +72,5 @@ THEN
   RESPONSE #100
     SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
     MoveGlobalObject("%ed_dv%",Player1)
+    ActionOverride("%ed_dv%",StartDialogueNoSet(Player1))
 END

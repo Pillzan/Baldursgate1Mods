@@ -207,7 +207,8 @@ VIGIL_READY = [G("ED#E2Vigil", 1)]
 CHAPTERS = {CH(2), CH(3), CH(6)}
 SAFE_HER = {f'AreaCheck("{a}")' for a in SAFE}
 SAFE_P1 = {f'AreaCheckObject("{a}",Player1)' for a in SAFE}
-CARAVAN = {G("ED#E2Caravan", 0), G("ED#E2Caravan", 8)}
+CARAVAN = {G("ED#E2Caravan", 0), G("ED#E2Caravan", 4), G("ED#E2Caravan", 8)}
+CARAVAN4 = {NG("ED#E2Caravan", 4), G("ED#E2CarSpawned", 0)}  # 4 only before the warehouse is sprung
 GUARDS = [G("ED#MaturePending", 0), G("IS#MaturePending", 0), G("IS#RivFreeze", 0),
           NG("IS#RivTalk", 1), NG("IS#RivTalk", 2), "CombatCounter(0)", G("ED#E2KickedOut", 0)]
 SEE = ["!See([ENEMY])", "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)"]
@@ -215,7 +216,7 @@ OTHER_READY = ([NG("ED#E2Friend", v) for v in range(1, 20, 2)] + [NG("ED#E2Rom",
                + [NG("ED#E2After", v) for v in (1, 3, 5)]
                + [NG(*re.findall(r'"([^"]+)","GLOBAL",(\d+)', r)[0]) for r in PLOT_READY])
 
-def check_guards(what, b, safe, see=True):
+def check_guards(what, b, safe, see=True, caravan=True):
     for n in GUARDS + (SEE if see else []):
         if n not in b:
             fail(f"vigil_guards: {what} lacks {n}")
@@ -224,8 +225,10 @@ def check_guards(what, b, safe, see=True):
         fail(f"vigil_guards: {what} has no OR(3) of exactly Chapter 2, 3 and 6")
     if safe not in o:
         fail(f"vigil_guards: {what} has no OR({len(safe)}) of exactly the ed_vigil_safe_areas")
-    if CARAVAN not in o:
-        fail(f"vigil_guards: {what} has no OR(2) of ED#E2Caravan 0 and 8")
+    if caravan and (CARAVAN not in o or CARAVAN4 not in o):
+        fail(f"vigil_guards: {what} does not take ED#E2Caravan 0, 8, or 4 with ED#E2CarSpawned 0")
+    if not caravan and any("ED#E2Caravan" in l for l in b):
+        fail(f"vigil_guards: {what} gates the return on the caravan (it cannot move while she is away)")
 
 def one(bl, what, need):
     hits = [b for b in bl if all(n in b for n in need)]
@@ -255,6 +258,19 @@ for what, b in (("talk 19 raise", r19), ("farewell raise", rfw)):
         fail(f"vigil_old_save: {what} needs a hearing timer or aftermath value: {timers}")
     if any("Chapter" in l and l not in CHAPTERS for l in b):
         fail(f"vigil_old_save: {what} has a chapter condition besides Chapter 2, 3, 6")
+# Block order: aftermath raise > the vigil raises > the caravan opener/lead raise.
+def idx(pred):
+    return [i for i, b in enumerate(blocks) if pred(b)]
+aft = idx(lambda b: 'IncrementGlobal("ED#E2After","GLOBAL",1)' in b)
+car = idx(lambda b: 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' in b and G("ED#E2Caravan", 0) in b)
+vr = [blocks.index(b) for b in (r19, rfw, r19f) if b is not None]
+if not aft or not car or not vr or not (max(aft) < min(vr) and max(vr) < min(car)):
+    fail(f"block order: want aftermath {aft} < vigil raises {vr} < caravan opener {car}")
+for i, b in enumerate(blocks):
+    if 'IncrementGlobal("ED#E2Caravan","GLOBAL",1)' in b:
+        for v in (1, 2, 3):
+            if NG("ED#E2Vigil", v) not in b:
+                fail(f"a caravan raise block (#{i}) does not wait for ED#E2Vigil {v}")
 # Every other raise block waits while a vigil talk is ready.
 for i, b in enumerate(blocks):
     if 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")' in b and any(a.startswith("IncrementGlobal(") or a == 'SetGlobal("ED#E2RomFear","GLOBAL",3)' for a in b):
@@ -273,7 +289,7 @@ if lv and MOVE_HALL not in lv:
 # The return talk is started by her own script once the world script has moved her.
 rs = one(blocks, "return start", [G("ED#E2Vigil", 3), "!InParty(Myself)", "StartDialogNoSet(Player1)"])
 if rs:
-    check_guards("return start", rs, SAFE_HER, see=False)
+    check_guards("return start", rs, SAFE_HER, see=False, caravan=False)
     for n in ["!See([ENEMY])", "IsValidForPartyDialogue(Player1)"]:
         if n not in rs: fail(f"vigil_guards: return start lacks {n}")
 
@@ -284,9 +300,15 @@ ret = one(W, "vigil_return", [G("ED#E2Vigil", 2), MOVE_P1, 'SetGlobal("ED#E2Vigi
 cat = one(W, "vigil_return (catch-up)", [G("ED#E2Vigil", 3), MOVE_P1])
 for what, b in (("vigil_return", ret), ("vigil_return (catch-up)", cat)):
     if b is None: continue
-    check_guards(what, b, SAFE_P1, see=False)
+    check_guards(what, b, SAFE_P1, see=False, caravan=False)
     for n in ['GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")', f'!Dead("{DV}")', f'!InParty("{DV}")', "IsValidForPartyDialogue(Player1)"]:
         if n not in b: fail(f"{what}: lacks {n}")
+    # I-4: the talk starts in the same block as the move, so she never stands
+    # beside the party as a creature outside it.
+    mv = [i for i, l in enumerate(b) if l == MOVE_P1]
+    st_ = [i for i, l in enumerate(b) if re.fullmatch(r'ActionOverride\("%s",StartDialog(?:ue)?NoSet\(Player1\)\)' % re.escape(DV), l)]
+    if not mv or not st_ or st_[0] < mv[0]:
+        fail(f"{what}: does not start the return talk (ActionOverride) right after the move")
 # vigil_chapter4_exit: every world-script block that moves her has the chapter OR.
 for i, b in enumerate(W):
     if any("ED#E2Vigil" in l for l in b) and any(l.startswith("MoveGlobal") for l in b) and CHAPTERS not in ors(b):
@@ -326,8 +348,11 @@ def opening(S, what, need, notneed=()):
 
 JS = dstates(J)
 TWO = ('SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS)', 'SetGlobalTimer("ED#E2VigilTimer","GLOBAL",14400)')
-for what, need, notneed in (("ed_vigil_19", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), G("ED#E2RomActive", 1)], []),
-                            ("ed_vigil_farewell", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), NG("ED#E2RomActive", 1)], [])):
+PRE = 'Dead("hprelate")'
+for what, need, notneed in (("ed_vigil_19", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), G("ED#E2RomActive", 1), "!" + PRE], []),
+                            ("ed_vigil_19 (Prelate dead)", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), G("ED#E2RomActive", 1), PRE], []),
+                            ("ed_vigil_farewell", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), NG("ED#E2RomActive", 1), "!" + PRE], []),
+                            ("ed_vigil_farewell (Prelate dead)", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), NG("ED#E2RomActive", 1), PRE], [])):
     k = opening(JS, what, need, notneed)
     if k is None: continue
     reps = [t for t in JS[k]["trans"] if t["reply"]]
@@ -342,7 +367,7 @@ for what, need, notneed in (("ed_vigil_19", [G("ED#E2Vigil", 1), G("ED#E2Quest",
         for n in ('ChangeAIScript("",DEFAULT)', "LeaveParty()", MOVE_HALL):
             if n not in t["do"]:
                 fail(f"vigil_leave: an exit of {what} does not {n}")
-    if what == "ed_vigil_19":
+    if what.startswith("ed_vigil_19"):
         if not any(has(t["trig"], CH(6)) for s in reach(JS, k) for t in JS[s]["trans"]):
             fail("ed_vigil_19: no branch for Chapter 6 (the bad-timing line)")
 k = opening(JS, "ed_vigil_19f", [G("ED#E2Vigil", 1), G("ED#E2Quest", 3)])
@@ -361,7 +386,8 @@ if off:
             fail("ED#E2J (EET): a vigil state lacks the SoA-only chapter gate")
 
 PS = dstates(read("ED#E2P.d"))
-busy = opening(PS, "ed_vigil_busy", [G("ED#E2Vigil", 2)])
+EXP = 'GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")'
+busy = opening(PS, "ed_vigil_busy", [G("ED#E2Vigil", 2), "!" + EXP])
 if busy and any("JoinParty" in t["do"] or t["goto"] for t in PS[busy]["trans"]):
     fail("ed_vigil_busy: the busy line offers more than an exit")
 for k, s in PS.items():
@@ -375,6 +401,10 @@ if kiss and not re.search(r"(?i)kiss", PS[kiss]["body"].split("IF ~")[0]):
     fail("ed_vigil_return: the romance opening is not a kiss")
 for what, k in (("kiss", kiss), ("hello", hello)):
     if not k: continue
+    # I-3: also opens in the hall once the two days are over (Vigil 2, timer out)
+    tr = PS[k]["trig"]
+    if not (has(tr, G("ED#E2Vigil", 2)) and has(tr, EXP) and re.search(r"OR\(2\)", tr)):
+        fail(f"ed_vigil_return ({what}): does not open for ED#E2Vigil 2 once the timer has expired")
     if "Ser Elara" not in PS[k]["body"].split("IF ~")[0]:
         fail(f"ed_vigil_return ({what}): the opening does not name Ser Elara")
     ends = [t for s in reach(PS, k) for t in PS[s]["trans"] if not t["goto"]]
@@ -395,6 +425,38 @@ for what, k in (("kiss", kiss), ("hello", hello)):
     if not any(t["reply"] and not has(t["trig"], "NumInPartyLT(6)") for s in reach(PS, k) for t in PS[s]["trans"]
                if t["goto"] and any(f'MoveGlobal("{WAIT[0]}"' in u["do"] for u in PS.get(t["goto"], {"trans": []})["trans"])):
         fail(f"vigil_full_party ({what}): no reply leads to the wait spot with a full party")
+# I-2: every vigil line that names the Prelate is gated on Dead("hprelate")
+# either way, and an alive-Prelate line has a dead-Prelate twin. Talk 19's
+# vampire line needs Bodhi alive (Dead("c6bodhi")).
+def vigil_set(S, roots):
+    out = set()
+    for r in roots: out |= set(reach(S, r))
+    return out
+for S, roots in ((JS, [k for k, x in JS.items() if "ED#E2Vigil" in x["trig"]]), (PS, [k for k, x in PS.items() if "ED#E2Vigil" in x["trig"]])):
+    vs = vigil_set(S, roots)
+    def say(k): return S[k]["body"].split("IF ~")[0]
+    for k in vs:
+        if "Prelate" in say(k):
+            if k in roots:
+                tr = S[k]["trig"]
+                if not ("!" + PRE in tr or has(tr, PRE)):
+                    fail(f"vigil Prelate: opening state {k} names him without a Dead(\"hprelate\") gate")
+                elif "!" + PRE in tr:
+                    twin = tr.replace("!" + PRE, PRE)
+                    if not any(x["trig"].split() == twin.split() for x in S.values()):
+                        fail(f"vigil Prelate: opening state {k} has no dead-Prelate twin")
+            for j in vs:
+                for t in S[j]["trans"]:
+                    if t["goto"] == k:
+                        if not ("!" + PRE in t["trig"] or has(t["trig"], PRE)):
+                            fail(f"vigil Prelate: state {j} goes to {k} (names him) without a Dead(\"hprelate\") gate")
+                        elif "!" + PRE in t["trig"] and not any(has(u["trig"], PRE) for u in S[j]["trans"]):
+                            fail(f"vigil Prelate: state {j} has no dead-Prelate branch beside the one to {k}")
+        if re.search(r"(?i)vampire", say(k)):
+            for j in vs:
+                for t in S[j]["trans"]:
+                    if t["goto"] == k and '!Dead("c6bodhi")' not in t["trig"]:
+                        fail(f"vigil Bodhi: state {j} goes to the vampire line {k} without !Dead(\"c6bodhi\")")
 rj = [k for k, s in PS.items() if has(s["trig"], G("ED#E2KickedOut", 1)) and any("JoinParty()" in t["do"] for t in s["trans"])]
 if len(rj) != 1:
     fail(f"vigil_full_party: ED#E2P has {len(rj)} rejoin states for ED#E2KickedOut 1, want 1")

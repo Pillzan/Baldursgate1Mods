@@ -378,122 +378,10 @@ THEN
 END
 
 // =============================================================================
-// CARAVAN TIMER (bg2/dlg/caravan.d), below the aftermath blocks and above the
-// romance ones: act 2 of her caravan quest, "What the Wagons Carried".
-// ED#E2Caravan: 0 none, 1 opener ready, 2 opener heard, 3 lead ready, 4 lead
-// heard (the warehouse encounter is armed), 6 encounter done, 7 last talk
-// ready, 8 done. Only while no friendship, romance (talk 14 included) or
-// aftermath talk is ready; while a caravan talk is ready (1, 3, 7) the other
-// tracks wait in turn.
-// =============================================================================
-
-// Opener (0 -> 1) once the hearing and its aftermath are over, and the lead
-// (2 -> 3): only while Athkatla is open (Chapter 2, 3 or 6). Left in Brynnlaw,
-// Spellhold or the Underdark (Chapter 4-5), the track pauses until Chapter 6.
-IF
-  InParty(Myself)
-  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
-  GlobalGT("ED#E2Quest","GLOBAL",1)
-  Global("ED#E2After","GLOBAL",6)
-  OR(2)
-    Global("ED#E2Caravan","GLOBAL",0)
-    Global("ED#E2Caravan","GLOBAL",2)
-  OR(3)
-    Global("Chapter","GLOBAL",%ed_ch_2%)
-    Global("Chapter","GLOBAL",%ed_ch_3%)
-    Global("Chapter","GLOBAL",%ed_ch_6%)
-  !Global("ED#E2Friend","GLOBAL",1)
-  !Global("ED#E2Friend","GLOBAL",3)
-  !Global("ED#E2Friend","GLOBAL",5)
-  !Global("ED#E2Friend","GLOBAL",7)
-  !Global("ED#E2Friend","GLOBAL",9)
-  !Global("ED#E2Friend","GLOBAL",11)
-  !Global("ED#E2Friend","GLOBAL",13)
-  !Global("ED#E2Friend","GLOBAL",15)
-  !Global("ED#E2Friend","GLOBAL",17)
-  !Global("ED#E2Friend","GLOBAL",19)
-  !Global("ED#E2Rom","GLOBAL",1)
-  !Global("ED#E2Rom","GLOBAL",3)
-  !Global("ED#E2Rom","GLOBAL",5)
-  !Global("ED#E2Rom","GLOBAL",7)
-  !Global("ED#E2Rom","GLOBAL",9)
-  !Global("ED#E2Rom","GLOBAL",11)
-  !Global("ED#E2Rom","GLOBAL",13)
-  !Global("ED#E2Rom","GLOBAL",15)
-  !Global("ED#E2Rom","GLOBAL",17)
-  !Global("ED#E2Rom","GLOBAL",19)
-  !Global("ED#E2Rom","GLOBAL",21)
-  !Global("ED#E2Rom","GLOBAL",23)
-  !Global("ED#E2Rom","GLOBAL",25)
-  !Global("ED#E2Rom","GLOBAL",27)
-  !Global("ED#E2Rom","GLOBAL",29)
-  !Global("ED#E2Rom","GLOBAL",31)
-  !Global("ED#E2Rom","GLOBAL",33)
-  !Global("ED#E2Rom","GLOBAL",35)
-  !Global("ED#E2After","GLOBAL",1)
-  !Global("ED#E2After","GLOBAL",3)
-  !Global("ED#E2After","GLOBAL",5)
-  !Global("ED#E2RomSoul","GLOBAL",1)
-  !Global("ED#E2RomSoul","GLOBAL",3)
-  !Global("ED#E2RomFear","GLOBAL",1)
-  !Global("ED#E2RomFear","GLOBAL",3)
-  !Global("ED#E2RomEve","GLOBAL",1)
-  !Global("ED#E2Vigil","GLOBAL",1)
-THEN
-  RESPONSE #100
-    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
-END
-
-// The last talk (6 -> 7), after the warehouse encounter: any time.
-IF
-  InParty(Myself)
-  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
-  Global("ED#E2Caravan","GLOBAL",6)
-  !Global("ED#E2Friend","GLOBAL",1)
-  !Global("ED#E2Friend","GLOBAL",3)
-  !Global("ED#E2Friend","GLOBAL",5)
-  !Global("ED#E2Friend","GLOBAL",7)
-  !Global("ED#E2Friend","GLOBAL",9)
-  !Global("ED#E2Friend","GLOBAL",11)
-  !Global("ED#E2Friend","GLOBAL",13)
-  !Global("ED#E2Friend","GLOBAL",15)
-  !Global("ED#E2Friend","GLOBAL",17)
-  !Global("ED#E2Friend","GLOBAL",19)
-  !Global("ED#E2Rom","GLOBAL",1)
-  !Global("ED#E2Rom","GLOBAL",3)
-  !Global("ED#E2Rom","GLOBAL",5)
-  !Global("ED#E2Rom","GLOBAL",7)
-  !Global("ED#E2Rom","GLOBAL",9)
-  !Global("ED#E2Rom","GLOBAL",11)
-  !Global("ED#E2Rom","GLOBAL",13)
-  !Global("ED#E2Rom","GLOBAL",15)
-  !Global("ED#E2Rom","GLOBAL",17)
-  !Global("ED#E2Rom","GLOBAL",19)
-  !Global("ED#E2Rom","GLOBAL",21)
-  !Global("ED#E2Rom","GLOBAL",23)
-  !Global("ED#E2Rom","GLOBAL",25)
-  !Global("ED#E2Rom","GLOBAL",27)
-  !Global("ED#E2Rom","GLOBAL",29)
-  !Global("ED#E2Rom","GLOBAL",31)
-  !Global("ED#E2Rom","GLOBAL",33)
-  !Global("ED#E2Rom","GLOBAL",35)
-  !Global("ED#E2After","GLOBAL",1)
-  !Global("ED#E2After","GLOBAL",3)
-  !Global("ED#E2After","GLOBAL",5)
-  !Global("ED#E2RomSoul","GLOBAL",1)
-  !Global("ED#E2RomSoul","GLOBAL",3)
-  !Global("ED#E2RomFear","GLOBAL",1)
-  !Global("ED#E2RomFear","GLOBAL",3)
-  !Global("ED#E2RomEve","GLOBAL",1)
-  !Global("ED#E2Vigil","GLOBAL",1)
-THEN
-  RESPONSE #100
-    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
-END
-
-// =============================================================================
-// THE ORDER'S CALL (bg2/dlg/romance2.d, bg2/baf/vigil.baf), below the caravan
-// blocks and above the romance ones. After a won hearing the order calls her
+// THE ORDER'S CALL (bg2/dlg/romance2.d, bg2/baf/vigil.baf), below the
+// aftermath blocks and above the caravan and romance ones: the hearing's talks
+// finish first, then the order's call comes before the caravan opener and
+// lead, which wait while the vigil runs (ED#E2Vigil 1-3). After a won hearing the order calls her
 // to a two-day vigil and her knighting in its hall; she leaves the party and
 // comes back as Ser Elara. A lost hearing brings no summons: talk 19f instead.
 //   ED#E2Vigil      0 not yet, 1 talk 19, 19f or the farewell ready,
@@ -508,7 +396,8 @@ END
 // (won, no active romance) and 19f (lost, romance) are raised on the talk
 // timer like any talk, and only when the departure may happen: in the party,
 // not dismissed, Chapter 2, 3 or 6, a safe area (ed_vigil_safe_areas,
-// lib/config.tpa), the caravan track not mid-act (0 or 8), no mature scene
+// lib/config.tpa), the caravan track not mid-act (0 not started, 4 with the
+// warehouse not yet sprung: ED#E2CarSpawned 0, or 8 done), no mature scene
 // pending (hers or Isolde's), no rivalry freeze or open rivalry choice
 // (IS#RivTalk 1 or 2), no combat, no enemy in sight, both able to talk, and
 // no other talk ready. The talk's replies set ED#E2Vigil 2 (or 9 for 19f) and
@@ -528,9 +417,6 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(2)
-    Global("ED#E2Caravan","GLOBAL",0)
-    Global("ED#E2Caravan","GLOBAL",8)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
@@ -598,9 +484,13 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(2)
+  OR(3)
     Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2Caravan","GLOBAL",8)
+  OR(2)
+    !Global("ED#E2Caravan","GLOBAL",4)
+    Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
@@ -664,9 +554,13 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(2)
+  OR(3)
     Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2Caravan","GLOBAL",8)
+  OR(2)
+    !Global("ED#E2Caravan","GLOBAL",4)
+    Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
@@ -731,9 +625,13 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(2)
+  OR(3)
     Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2Caravan","GLOBAL",8)
+  OR(2)
+    !Global("ED#E2Caravan","GLOBAL",4)
+    Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
@@ -782,6 +680,124 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Vigil","GLOBAL",1)
+END
+
+// =============================================================================
+// CARAVAN TIMER (bg2/dlg/caravan.d), below the aftermath blocks and above the
+// romance ones: act 2 of her caravan quest, "What the Wagons Carried".
+// ED#E2Caravan: 0 none, 1 opener ready, 2 opener heard, 3 lead ready, 4 lead
+// heard (the warehouse encounter is armed), 6 encounter done, 7 last talk
+// ready, 8 done. Only while no friendship, romance (talk 14 included) or
+// aftermath talk is ready; while a caravan talk is ready (1, 3, 7) the other
+// tracks wait in turn.
+// =============================================================================
+
+// Opener (0 -> 1) once the hearing and its aftermath are over, and the lead
+// (2 -> 3): only while Athkatla is open (Chapter 2, 3 or 6). Left in Brynnlaw,
+// Spellhold or the Underdark (Chapter 4-5), the track pauses until Chapter 6.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  GlobalGT("ED#E2Quest","GLOBAL",1)
+  Global("ED#E2After","GLOBAL",6)
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",2)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",2)
+  !Global("ED#E2Vigil","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
+END
+
+// The last talk (6 -> 7), after the warehouse encounter: any time.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",2)
+  !Global("ED#E2Vigil","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2Caravan","GLOBAL",1)
 END
 
 // =============================================================================
@@ -1310,9 +1326,13 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(2)
+  OR(3)
     Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2Caravan","GLOBAL",8)
+  OR(2)
+    !Global("ED#E2Caravan","GLOBAL",4)
+    Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
