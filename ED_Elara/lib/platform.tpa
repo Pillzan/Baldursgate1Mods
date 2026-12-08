@@ -41,6 +41,13 @@
 //                                                    file EET_end merges every
 //                                                    join file into, see
 //                                                    lib/eet.tpa)
+//   ed_sod_j_<NAME>   BDRASAAJ, BDBAELOJ, BDMINSCJ   RASAADJ, BAELOTHJ, MINSCJ
+//                     (the SoD join files of the companions whose lines
+//                     she opens a banter for: the BDDIALOG.2DA column on
+//                     BG:EE; EET's own BDDIALOG.2DA names the BG1/SoA join
+//                     files and leaves the BD...J ones as empty stubs.
+//                     NAME is RASAAD, BAELOTH, MINSC. Dorn and Neera open
+//                     theirs, from BDDORNB and BDNEERAB.)
 //   ed_soa_only       (empty)                        " GlobalLT("Chapter",
 //                                                    "GLOBAL",20)": extra
 //                                                    trigger for an SoA state
@@ -102,6 +109,9 @@ ACTION_IF ed_eet BEGIN
   OUTER_SPRINT ed_bg1_pdialog  ~BGDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~BGBANTER~
   OUTER_SPRINT ed_sod_join     ~ED#E2J~
+  OUTER_SPRINT ed_sod_j_RASAAD  ~RASAADJ~
+  OUTER_SPRINT ed_sod_j_BAELOTH ~BAELOTHJ~
+  OUTER_SPRINT ed_sod_j_MINSC   ~MINSCJ~
   OUTER_SPRINT ed_soa_only     ~ GlobalLT("Chapter","GLOBAL",%ed_ch_8%)~
   OUTER_SPRINT ed_e2_not_met_bg1 ~Global("ED#ElaraSpawned","GLOBAL",0)~
   OUTER_PATCH_SAVE ed_spawn_area ~%ed_spawn_area%~ BEGIN
@@ -122,6 +132,9 @@ END ELSE BEGIN
   OUTER_SPRINT ed_bg1_pdialog  ~PDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~INTERDIA~
   OUTER_SPRINT ed_sod_join     ~ED#ELARJ~
+  OUTER_SPRINT ed_sod_j_RASAAD  ~BDRASAAJ~
+  OUTER_SPRINT ed_sod_j_BAELOTH ~BDBAELOJ~
+  OUTER_SPRINT ed_sod_j_MINSC   ~BDMINSCJ~
   OUTER_SPRINT ed_soa_only     ~~
   OUTER_SPRINT ed_e2_not_met_bg1 ~~
 END

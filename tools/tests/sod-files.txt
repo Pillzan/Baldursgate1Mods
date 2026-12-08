@@ -6,7 +6,8 @@
 # of games without SoD (BG:EE without it, BG2:EE) are unchanged.
 # BDBANTER.2DA is created: BG:EE's CAMPAIGN.2DA names it for SoD but the game
 # has no such file. BDCORWIB.DLG and BDGLINTB.DLG (Corwin's and Glint's SoD
-# banter files) are created: no SoD game ships them.
+# banter files) are created: no SoD game ships them. So are BDDORNB.DLG and
+# BDNEERAB.DLG (Dorn's and Neera's), which BDBANTER.2DA also names.
 
 BD0101.BCS
 BD3000.BCS
@@ -14,11 +15,16 @@ BD7100.BCS
 BDBENCE.DLG
 BDCAELAR.DLG
 BDCORWIB.DLG
+BDBAELOJ.DLG
 BDCORWIJ.DLG
+BDDORNB.DLG
 BDGLINTB.DLG
 BDHEPHER.DLG
 BDLIIA.DLG
+BDMINSCJ.DLG
 BDMKHIIJ.DLG
+BDNEERAB.DLG
+BDRASAAJ.DLG
 BDSTONEH.DLG
 BDVOGHIJ.DLG
 BDBANTER.2DA
@@ -28,11 +34,14 @@ BDDIALOG.2DA
 # patched: BD3000.BCS
 # patched: BD7100.BCS
 # patched: BDDIALOG.2DA
+# patched: BDBAELOJ.DLG
 # patched: BDBENCE.DLG
 # patched: BDCAELAR.DLG
 # patched: BDCORWIJ.DLG
 # patched: BDHEPHER.DLG
 # patched: BDLIIA.DLG
+# patched: BDMINSCJ.DLG
 # patched: BDMKHIIJ.DLG
+# patched: BDRASAAJ.DLG
 # patched: BDSTONEH.DLG
 # patched: BDVOGHIJ.DLG

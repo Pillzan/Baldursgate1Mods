@@ -125,9 +125,18 @@ sod_dialogue() {
 #    Glint) each open a banter with her, with her lines in ED#ELARB;
 #  - ED#ELARB opens one banter from chapter 8 with each of Voghiln, M'Khiin and
 #    Corwin, with their lines in their SoD join files;
+#  - BDDORNB and BDNEERAB (Dorn's and Neera's banter files, created by the mod
+#    where missing) each open a banter with her (once, ED#SoDBDorn and
+#    ED#SoDBNeera, SoD chapters 8 to 12 only, both can talk and see each
+#    other), with her lines in ED#ELARB;
+#  - ED#ELARB opens one banter with each of Rasaad, Minsc and Baeloth under the
+#    same triggers (ED#SoDBRasaad, ED#SoDBMinsc, ED#SoDBBaeloth), with their
+#    lines in their SoD join files: STYLE bd (BG:EE: BDRASAAJ, BDMINSCJ,
+#    BDBAELOJ) or eet (RASAADJ, MINSCJ, BAELOTHJ), the third argument;
 #  - each of the six SoD scenes has a transfer to JOIN guarded by
 #    InParty("ED#ELARA") and IsValidForPartyDialogue("ED#ELARA").
 sod_talks() {
+  sod_style=${3:-bd}
   for b in BDCORWIB:CORWIN BDGLINTB:GLINT; do
     f=${b%%:*}; dv=${b#*:}
     if [ ! -f "$1/$f.d" ]; then fail "$f.DLG was not decompiled (missing?)"; continue; fi
@@ -151,6 +160,38 @@ sod_talks() {
     done
   else
     fail "ED#ELARB.DLG was not decompiled"
+  fi
+  # The banters with Dorn, Neera (they open) and Rasaad, Minsc, Baeloth (she opens).
+  # Each plays once, in SoD chapters 8 to 12, when both can talk and see each other.
+  for b in BDDORNB:DORN:Dorn BDNEERAB:NEERA:Neera; do
+    f=${b%%:*}; r=${b#*:}; dv=${r%%:*}; n=${r#*:}
+    if [ ! -f "$1/$f.d" ]; then fail "$f.DLG was not decompiled (missing?)"; continue; fi
+    DV=$dv N=$n perl -0777 -ne '
+      while (/^IF ~([^~]*)~ THEN BEGIN \S+(.*?)^END/msg) {
+        my ($t, $b) = ($1, $2);
+        next unless $t =~ /Global\("ED#SoDB$ENV{N}","GLOBAL",0\)/;
+        exit 0 if $t =~ /IsValidForPartyDialogue\("ED#ELARA"\)/ && $t =~ /See\("ED#ELARA"\)/
+               && $t =~ /IsValidForPartyDialogue\("$ENV{DV}"\)/ && $t =~ /See\("$ENV{DV}"\)/
+               && $t =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ && $t =~ /GlobalLT\("CHAPTER","GLOBAL",13\)/
+               && $b =~ /SetGlobal\("ED#SoDB$ENV{N}","GLOBAL",1\)/ && $b =~ /EXTERN ~ED#ELARB~/;
+      }
+      exit 1' "$1/$f.d" || fail "$f.DLG has no ED#SoDB$n banter from $dv (gated to CHAPTER 8-12, both valid and in sight) that goes on in ED#ELARB"
+  done
+  if [ -f "$1/ED#ELARB.d" ]; then
+    if [ "$sod_style" = eet ]; then JR=RASAADJ; JM=MINSCJ; JB=BAELOTHJ; else JR=BDRASAAJ; JM=BDMINSCJ; JB=BDBAELOJ; fi
+    for c in RASAAD:Rasaad:$JR MINSC:Minsc:$JM BAELOTH:Baeloth:$JB; do
+      dv=${c%%:*}; r=${c#*:}; n=${r%%:*}; j=${r#*:}
+      DV=$dv N=$n J=$j perl -0777 -ne '
+        while (/^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN \S+(.*?)^END/msg) {
+          my ($t, $b) = ($1, $2);
+          next unless $t =~ /Global\("ED#SoDB$ENV{N}","GLOBAL",0\)/;
+          exit 0 if $t =~ /IsValidForPartyDialogue\("ED#ELARA"\)/ && $t =~ /See\("ED#ELARA"\)/
+                 && $t =~ /IsValidForPartyDialogue\("$ENV{DV}"\)/ && $t =~ /See\("$ENV{DV}"\)/
+                 && $t =~ /GlobalGT\("CHAPTER","GLOBAL",7\)/ && $t =~ /GlobalLT\("CHAPTER","GLOBAL",13\)/
+                 && $b =~ /SetGlobal\("ED#SoDB$ENV{N}","GLOBAL",1\)/ && $b =~ /EXTERN ~$ENV{J}~/i;
+        }
+        exit 1' "$1/ED#ELARB.d" || fail "ED#ELARB.DLG has no ED#SoDB$n banter with $dv (gated to CHAPTER 8-12, both valid and in sight) that goes on in $j"
+    done
   fi
   for s in BDLIIA:9 BDBENCE:32 BDSTONEH:16 BDCAELAR:46 BDHEPHER:16 BDBENCE:68; do
     f=${s%%:*}; n=${s#*:}
