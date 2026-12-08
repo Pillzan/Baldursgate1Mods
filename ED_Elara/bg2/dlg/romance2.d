@@ -428,18 +428,25 @@ END // APPEND ED#E2J
 // and starts this; her own script retries; clicking her starts it too. In the
 // hall, once the two days are over (ED#E2Vigil 2, timer expired), clicking her
 // starts it as well; before that only the busy line opens (bg2/dlg/ED#E2.d).
-// The triggers read: Vigil 3, or Vigil 2 with the timer expired.
+// Openings: Vigil 3 (she comes to the party) or Vigil 2 with the timer
+// expired (the hall: she rises from before the statue), exclusive pairs.
 // =============================================================================
 APPEND ~ED#E2P~
 // Romance: a spontaneous kiss, then "Ser Elara".
-IF ~OR(2)
-Global("ED#E2Vigil","GLOBAL",3)
-Global("ED#E2Vigil","GLOBAL",2)
-OR(2)
-Global("ED#E2Vigil","GLOBAL",3)
-GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+IF ~Global("ED#E2Vigil","GLOBAL",3)
 Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return
   SAY @7260
+  IF ~~ THEN REPLY @7261 GOTO ed_vigil_return_a
+  IF ~~ THEN REPLY @7262 GOTO ed_vigil_return_b
+  IF ~~ THEN REPLY @7263 GOTO ed_vigil_return_c
+END
+
+// The same, found in the hall once the two days are over: she rises from
+// before the statue instead of running up.
+IF ~Global("ED#E2Vigil","GLOBAL",2)
+GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return_hall
+  SAY @7304
   IF ~~ THEN REPLY @7261 GOTO ed_vigil_return_a
   IF ~~ THEN REPLY @7262 GOTO ed_vigil_return_b
   IF ~~ THEN REPLY @7263 GOTO ed_vigil_return_c
@@ -464,14 +471,17 @@ IF ~~ THEN BEGIN ed_vigil_return_c
 END
 
 // No romance: a warm hello.
-IF ~OR(2)
-Global("ED#E2Vigil","GLOBAL",3)
-Global("ED#E2Vigil","GLOBAL",2)
-OR(2)
-Global("ED#E2Vigil","GLOBAL",3)
-GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+IF ~Global("ED#E2Vigil","GLOBAL",3)
 !Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return_hello
   SAY @7270
+  IF ~~ THEN REPLY @7271 GOTO ed_vigil_return_hello_a
+  IF ~~ THEN REPLY @7272 GOTO ed_vigil_return_hello_b
+END
+
+IF ~Global("ED#E2Vigil","GLOBAL",2)
+GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+!Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_vigil_return_hello_hall
+  SAY @7305
   IF ~~ THEN REPLY @7271 GOTO ed_vigil_return_hello_a
   IF ~~ THEN REPLY @7272 GOTO ed_vigil_return_hello_b
 END

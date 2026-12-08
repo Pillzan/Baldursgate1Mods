@@ -228,7 +228,7 @@ def check_guards(what, b, safe, see=True, caravan=True):
     if caravan and (CARAVAN not in o or CARAVAN4 not in o):
         fail(f"vigil_guards: {what} does not take ED#E2Caravan 0, 8, or 4 with ED#E2CarSpawned 0")
     if not caravan and any("ED#E2Caravan" in l for l in b):
-        fail(f"vigil_guards: {what} gates the return on the caravan (it cannot move while she is away)")
+        fail(f"vigil_guards: {what} has a caravan gate (only the raise may have one)")
 
 def one(bl, what, need):
     hits = [b for b in bl if all(n in b for n in need)]
@@ -277,7 +277,10 @@ for i, b in enumerate(blocks):
         if NG("ED#E2Vigil", 1) not in b:
             fail(f"a raise block (#{i}, {[a for a in b if a.startswith(('Increment', 'SetGlobal'))]}) does not wait for ED#E2Vigil 1")
 st = one(blocks, "vigil talk start", [G("ED#E2Vigil", 1), "InParty(Myself)", "StartDialogNoSet(Player1)"])
-if st: check_guards("vigil talk start", st, SAFE_HER)
+# N-1: no caravan gate at the start (checked at the raise; the warehouse close
+# can move the caravan on while the talk is ready, and a caravan gate here
+# would then hold Vigil 1, and with it every other talk, for good).
+if st: check_guards("vigil talk start", st, SAFE_HER, caravan=False)
 # A ready talk is dropped once Athkatla closes, and 19f once the romance ended.
 one(blocks, "vigil drop (Chapter 4-5, 7+)", [G("ED#E2Vigil", 1), NG("Chapter", ch(2)), NG("Chapter", ch(3)), NG("Chapter", ch(6)), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
 one(blocks, "vigil drop (19f without romance)", [G("ED#E2Vigil", 1), G("ED#E2Quest", 3), NG("ED#E2RomActive", 1), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
@@ -397,14 +400,22 @@ for k, s in PS.items():
         fail(f"ED#E2P: the rejoin state {k} can open during the vigil")
 kiss = opening(PS, "ed_vigil_return (kiss)", [G("ED#E2Vigil", 3), G("ED#E2RomActive", 1)])
 hello = opening(PS, "ed_vigil_return (hello)", [G("ED#E2Vigil", 3), NG("ED#E2RomActive", 1)])
-if kiss and not re.search(r"(?i)kiss", PS[kiss]["body"].split("IF ~")[0]):
-    fail("ed_vigil_return: the romance opening is not a kiss")
-for what, k in (("kiss", kiss), ("hello", hello)):
+# I-3/N-2: in the hall once the two days are over (Vigil 2, timer out) the
+# return opens too, with its own opening (she rises, she does not run up).
+kissh = opening(PS, "ed_vigil_return (kiss, hall)", [G("ED#E2Vigil", 2), EXP, G("ED#E2RomActive", 1)])
+helloh = opening(PS, "ed_vigil_return (hello, hall)", [G("ED#E2Vigil", 2), EXP, NG("ED#E2RomActive", 1)])
+for k in (kiss, kissh):
+    if k and not re.search(r"(?i)kiss", PS[k]["body"].split("IF ~")[0]):
+        fail(f"ed_vigil_return: the romance opening {k} is not a kiss")
+for k in (kissh, helloh):
+    if k and re.search(r"(?i)\brun\b|a run|dead run", PS[k]["body"].split("IF ~")[0]):
+        fail(f"ed_vigil_return: the hall opening {k} has her running up")
+for what, k in (("kiss", kiss), ("hello", hello), ("kiss, hall", kissh), ("hello, hall", helloh)):
     if not k: continue
-    # I-3: also opens in the hall once the two days are over (Vigil 2, timer out)
-    tr = PS[k]["trig"]
-    if not (has(tr, G("ED#E2Vigil", 2)) and has(tr, EXP) and re.search(r"OR\(2\)", tr)):
-        fail(f"ed_vigil_return ({what}): does not open for ED#E2Vigil 2 once the timer has expired")
+    # N-2: the pickup can come days after the dubbing
+    for x in reach(PS, k):
+        if re.search(r"(?i)at dawn|all morning|this morning", PS[x]["body"].split("IF ~")[0]):
+            fail(f"ed_vigil_return ({what}): state {x} dates the dubbing (at dawn / this morning)")
     if "Ser Elara" not in PS[k]["body"].split("IF ~")[0]:
         fail(f"ed_vigil_return ({what}): the opening does not name Ser Elara")
     ends = [t for s in reach(PS, k) for t in PS[s]["trans"] if not t["goto"]]

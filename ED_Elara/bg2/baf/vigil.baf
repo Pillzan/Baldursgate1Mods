@@ -11,7 +11,11 @@
 // not stand beside the party as a creature outside it, where a stray spell or
 // an ambush could kill her before the talk. If that start is lost (the party
 // was busy), her own script starts the talk as soon as no enemy is in sight
-// (bg2/baf/ED#E2.baf, the retry).
+// (bg2/baf/ED#E2.baf, the retry). The forced start skips the "no enemy in
+// sight" check on purpose: the world script has no eyes to test See([ENEMY])
+// with, and a talk that opens at once (pausing the game and ending with her in
+// the party) is safer for her than waiting outside the party. The retry in her
+// own script keeps !See([ENEMY]).
 // The same gates as her departure hold: no combat, no pending mature scene
 // (hers or Isolde's), no rivalry freeze or open rivalry choice. The caravan
 // track needs no gate here: no step of it can advance while she is out of the

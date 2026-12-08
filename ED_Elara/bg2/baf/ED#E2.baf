@@ -1316,7 +1316,10 @@ THEN
 END
 
 // Talk 19, 19f or the farewell is ready (bg2/dlg/romance2.d), under the
-// departure's gates.
+// departure's gates except the caravan one: that was checked when the talk was
+// raised, and the caravan's warehouse close (which has no vigil gate) may move
+// it on meanwhile; with a caravan gate here a ready talk would then never
+// start, and every other talk waits while one is ready.
 IF
   InParty(Myself)
   Global("ED#E2Vigil","GLOBAL",1)
@@ -1326,13 +1329,6 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_3%)
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
-  OR(3)
-    Global("ED#E2Caravan","GLOBAL",0)
-    Global("ED#E2Caravan","GLOBAL",4)
-    Global("ED#E2Caravan","GLOBAL",8)
-  OR(2)
-    !Global("ED#E2Caravan","GLOBAL",4)
-    Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
   Global("IS#MaturePending","GLOBAL",0)
   Global("IS#RivFreeze","GLOBAL",0)
