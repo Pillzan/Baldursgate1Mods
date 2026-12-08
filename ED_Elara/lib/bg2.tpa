@@ -31,6 +31,8 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/friendship.d~   // appends to ED#E2J
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/quest.d~
 // The romance (18 talks): appends states to ED#E2J only.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
+// The plot talks 20-24 (Chapters 4-7): appends states to ED#E2J.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance2.d~
 // Banters: creates ED#E2B and appends CHAIN states to the companions' banter
 // files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters.d~

@@ -20,6 +20,9 @@
 //                          raised (or one extra delay once none is left)
 //   ED#E2RomNight          1 = talk 14 was started after a rest (block below);
 //                          its state in ED#E2J needs it, every reply clears it
+//   ED#E2RomSoul, ED#E2RomFear, ED#E2FearSkip, ED#E2RomEve, ED#E2SoulStance
+//                          plot talks 20-24 (bg2/dlg/romance2.d); see the PLOT
+//                          TALKS block below for the values
 //   ED#E2After             hearing aftermath talks (bg2/dlg/quest.d):
 //                          even = waiting, odd = ready (1,3,5), 6 = done
 //   ED#E2Quest             0 none, 1 summoned, 2 hearing won, 3 lost (fallen)
@@ -360,6 +363,11 @@ IF
   !Global("ED#E2Caravan","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",3)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2After","GLOBAL",1)
@@ -421,6 +429,11 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Caravan","GLOBAL",1)
@@ -462,6 +475,11 @@ IF
   !Global("ED#E2After","GLOBAL",1)
   !Global("ED#E2After","GLOBAL",3)
   !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Caravan","GLOBAL",1)
@@ -509,6 +527,11 @@ IF
   !Global("ED#E2Caravan","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",3)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -548,6 +571,11 @@ IF
   !Global("ED#E2Caravan","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",3)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -564,6 +592,225 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2RomWait","GLOBAL",0)
     RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
+// =============================================================================
+// PLOT TALKS (bg2/dlg/romance2.d): talks 20-24 follow the main plot. They do
+// not continue ED#E2Rom (it stays 36 = talk 18 done); each thread has its own
+// global, raised here on the same timer and the same odd = ready / even =
+// heard discipline (a reply makes it even and restarts ED#E2TalkTimer):
+//   ED#E2RomSoul   0, 1 talk 20 ready, 2 heard, 3 talk 22 ready, 4 heard
+//   ED#E2RomFear   0, 1 talk 21 ready, 2 heard, 3 talk 23 ready, 4 heard,
+//                  9 skipped (Chapter 5 passed without talk 21)
+//   ED#E2FearSkip  1 once talk 21 was skipped (talk 23 has no callback)
+//   ED#E2RomEve    0, 1 talk 24 ready, 2 heard
+//   ED#E2SoulStance 0 unset, 1 supportive, 2 cold (talk 20's replies)
+// Every raise block also needs every other track to have nothing ready, and
+// every older raise block above needs no plot talk ready, so at most one talk
+// is ever waiting. The plot blocks sit below the old romance blocks and above
+// the friendship ones. Chapters: 20 from Chapter 5 on (the soul is surely
+// taken by then), 21 in Chapter 5 only, 23 from Chapter 6, 24 in Chapter 6 or 7.
+// =============================================================================
+
+// Talk 21 is only for Chapter 5: once Chapter 6 has begun it is skipped, and
+// talk 23 plays without the callback to the Underdark.
+IF
+  InParty(Myself)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_5%)
+  Global("ED#E2RomFear","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomFear","GLOBAL",9)
+    SetGlobal("ED#E2FearSkip","GLOBAL",1)
+END
+
+// Talk 21 was ready and Chapter 5 ended before it started: drop it.
+IF
+  InParty(Myself)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_5%)
+  Global("ED#E2RomFear","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomFear","GLOBAL",9)
+    SetGlobal("ED#E2FearSkip","GLOBAL",1)
+    RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
+// Talk 20, the soul: from Chapter 5 on.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_4%)
+  Global("ED#E2RomSoul","GLOBAL",0)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomSoul","GLOBAL",1)
+END
+
+// Talk 21, her fear: Chapter 5 (the Underdark) only.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  Global("Chapter","GLOBAL",%ed_ch_5%)
+  Global("ED#E2RomFear","GLOBAL",0)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomFear","GLOBAL",1)
+END
+
+// Talk 22, the soul resolved: after talk 20.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  Global("ED#E2RomSoul","GLOBAL",2)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomSoul","GLOBAL",1)
+END
+
+// Talk 23, the fear resolved: Chapter 6 or later, after talk 21 (2) or without it (9).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_5%)
+  OR(2)
+    Global("ED#E2RomFear","GLOBAL",2)
+    Global("ED#E2RomFear","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2RomFear","GLOBAL",3)
+END
+
+// Talk 24, the eve of Suldanessellar: Chapter 6 or 7, after talks 22 and 23.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  Global("ED#E2RomSoul","GLOBAL",4)
+  OR(2)
+    Global("ED#E2RomFear","GLOBAL",4)
+    Global("ED#E2RomFear","GLOBAL",9)
+  OR(2)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+    Global("Chapter","GLOBAL",%ed_ch_7%)
+  Global("ED#E2RomEve","GLOBAL",0)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2Caravan","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",3)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomEve","GLOBAL",1)
 END
 
 // =============================================================================
@@ -608,6 +855,11 @@ IF
   !Global("ED#E2Caravan","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",3)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -649,6 +901,11 @@ IF
   !Global("ED#E2Caravan","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",3)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -706,6 +963,25 @@ IF
     Global("ED#E2Rom","GLOBAL",31)
     Global("ED#E2Rom","GLOBAL",33)
     Global("ED#E2Rom","GLOBAL",35)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A plot talk is ready (talks 20-24, bg2/dlg/romance2.d).
+IF
+  InParty(Myself)
+  Global("ED#E2RomActive","GLOBAL",1)
+  OR(5)
+    Global("ED#E2RomSoul","GLOBAL",1)
+    Global("ED#E2RomSoul","GLOBAL",3)
+    Global("ED#E2RomFear","GLOBAL",1)
+    Global("ED#E2RomFear","GLOBAL",3)
+    Global("ED#E2RomEve","GLOBAL",1)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

@@ -1199,5 +1199,8 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep is not bounded (three
 block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start over once no copy is left" \
   '!PartyHasItem("ED#BULWK")' 'GlobalGT("ED#E2BulwkSweep","LOCALS",1)' 'SetGlobal("ED#E2BulwkSweep","LOCALS",1)'
 
+# Wave 3 plot talks 20-24 (bg2/dlg/romance2.d, PLOT TALKS blocks of ED#E2.baf).
+python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
+
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"
