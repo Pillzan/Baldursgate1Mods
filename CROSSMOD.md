@@ -76,7 +76,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2Verdict` | ToB | The order's verdict: 1 ready, 2 read |
 | `ED#E2TobCar` | ToB | Her quest, act 3: 0 none, 1 lead ready, 2 lead heard, 3 done, 4 ended unfinished |
 | `ED#E2Coll` | ToB | Outcome: 0 not judged, 1 killed, 2 handed to Torm's temple, 3 let go |
-| `ED#E2Letter` | SoA, ToB | Her letter to her father (v0.13.0): 0 not yet, 1 the talk is ready, 2 sent, 3 not used, 9 never sent (set in ToB for a save that never wrote) |
+| `ED#E2Letter` | SoA, ToB | Her letter to her father (v0.13.0): 0 not yet, 1 the talk is ready, 2 sent, 3 sent and her second-thoughts line has played, 9 never sent (set in ToB for a save that never wrote). 2 or 3 both mean she wrote |
 | `ED#E2LetterTone` | SoA, ToB | What the player helped her say: 0 unset, 1 plain, 2 warm, 3 defiant |
 | `ED#E2LetterWorry` | SoA | 0, 1 her second-thoughts line is ready, 2 played. Internal helper; do not set it |
 | `ED#E2TobLetter` | ToB | The reply from Elturel: 0 not yet, 1 the courier (`ED#ELTM`) is in the world, 2 the letter is read, 3 her answer is ready, 4 closed |
@@ -87,7 +87,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 
 One-time reactions and banters of v0.13.0 follow the same naming as before: `ED#E2RX1` to `ED#E2RX21` (SoA interjections), `ED#E25RX1` to `ED#E25RX10` (ToB), `ED#E2BJan`, `ED#E2BNalia`, `ED#E2BValygar`, `ED#E2BHaerDalis`, `ED#E2BCernd`, `ED#E2BKorgan` (SoA banters) and `ED#E25BImoen`, `ED#E25BKeldorn`, `ED#E25BViconia` (ToB banters). Each is 0 until played, then 1.
 
-Resources added in v0.13.0 (ToB, component 2 and 3): `ED#ELTM` (the courier), `ED#LANC` (the captain), `ED#LANK` (his knights), `ED#REFU` (refugees), `ED#LANE` and `ED#LANA` (Yaga-Shura's soldiers), with the scripts `ED#LANF.BCS` and `ED#LANM.BCS`; `AR5000.BCS` (Saradush) is patched, `BIMOEN25.DLG`, `BKELDO25.DLG` and `BVICON25.DLG` gain a banter each, and nine vanilla ToB dialogues (ten hooks) and twenty-one SoA hooks get one `I_C_T` each (lists in `tools/tests/bg2-files.txt` and `eet-files.txt`).
+Resources added in v0.13.0 (ToB, component 2 and 3): `ED#ELTM` (the courier), `ED#LANC` (the captain), `ED#LANK` (his knights), `ED#REFU` (refugees), `ED#LANE` and `ED#LANA` (Yaga-Shura's soldiers; all six share the script name and death variable `ED#LANS`), with the scripts `ED#LANF.BCS` and `ED#LANM.BCS`; `AR5000.BCS` (Saradush) is patched, `BIMOEN25.DLG`, `BKELDO25.DLG` and `BVICON25.DLG` gain a banter each, and nine vanilla ToB dialogues (ten hooks) and twenty-one SoA hooks get one `I_C_T` each (lists in `tools/tests/bg2-files.txt` and `eet-files.txt`).
 
 Global names of one-time banters and interjections follow `ED#ElaraB<Name>` / `ED#Elara<Name>` (BG1), `ED#E2B<Name>` / `ED#E2I1`-`ED#E2I8` (SoA) and `ED#SoDB<Name>` / `ED#SoDI1`-`ED#SoDI6` (SoD).
 
@@ -102,7 +102,7 @@ Isolde's mod also changes `ED#E225.BCS` (installed after Elara's component):
 - It adds two blocks on top of the script (`EXTEND_TOP`, `rivals_elara.baf`). The first sets `IS#RivFreeze` to 0 when Elara is in the party and Isolde is not (dismissed, dead, left; Isolde's own script does not run then). The second holds `ED#E2TobRom` while `IS#RivFreeze` is 1, rolling a ready talk back by one, like Elara's own block that drops a ready romance talk when `ED#E2RomActive` is above 1.
 - It rewrites the script in place (decompile and compile again) so that her three `ED#E2TobRom` raise blocks also require `IS#RivFreeze` 0. The install stops if it does not find exactly three.
 
-Elara's v0.13.0 ToB threads (the courier, the lance, the aftermath and the four new talks) each use their own ready flag and wait for the talk timer, not for `ED#E2TobRom`, so Isolde's three-block rewrite still finds exactly the three romance raise blocks. Isolde's mod can read `ED#E2Letter` 2 or `ED#E2TobLetter` 2 to know she has written to or heard from her father, and `ED#E2Lance` to know how Saradush went for a knighted Elara. A mod that wants to start its own ToB talk should wait while `ED#E2TobLetter` is 1 or 3, or any of `ED#E2TobT1` to `ED#E2TobT4`, `ED#E2LanceAfter` is 1, or `ED#E2Letter` is 1 (a ready talk of hers), as her own blocks do.
+Elara's v0.13.0 ToB threads (the courier, the lance, the aftermath and the four new talks) each use their own ready flag and wait for the talk timer, not for `ED#E2TobRom`, so Isolde's three-block rewrite still finds exactly the three romance raise blocks. Isolde's mod can read `ED#E2Letter` 2 or 3 (not 9, which means never sent) and `ED#E2TobLetter` 2 or more to know she has written to or heard from her father, and `ED#E2Lance` to know how Saradush went for a knighted Elara. A mod that wants to start its own ToB talk should wait while `ED#E2TobLetter` is 1 or 3, or any of `ED#E2TobT1` to `ED#E2TobT4`, `ED#E2LanceAfter` is 1, or `ED#E2Letter` is 1, or `ED#E2LetterWorry` is 1 (SoA; a ready talk of hers), as her own blocks do.
 
 It also appends dialogue to `ED#E2B.DLG`, `ED#E25B.DLG` and `ED#E25J.DLG` and puts a block on top of `AR6200.BCS`. Elara's mod does not need to do anything for this. If you change those resources, or the three raise blocks, tell Isolde's author. See Isolde's `CROSSMOD.md` for the globals (`IS#Riv*`).
 
