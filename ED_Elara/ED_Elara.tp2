@@ -72,6 +72,13 @@
 // bg1/dlg/sod_banters.d, text in tra/english/sod.tra) and documents in
 // CROSSMOD.md what Isolde's mod (v0.6.0) changes for its rivalry with Elara.
 //
+// Version v0.10.0 added her life arc: a counter ED#Arc (floors in her override
+// scripts) that orders banters with the player across the saga (bg1/dlg/arc.d,
+// bg2/dlg/arc.d, tob/dlg/arc.d; text in bg1_arc.tra, bg2_arc.tra, tob_arc.tra),
+// seven more BG1 and five more SoD interjections, companion arc banters with
+// Keldorn, Anomen, Mazzy, Sarevok and Jaheira, and the optional component 4,
+// "Mature romance scenes (18+)" (lib/mature.tpa).
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -118,7 +125,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.9.0~
+VERSION ~v0.10.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 

@@ -19,7 +19,8 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **A little flirting.** In four of her talks you can answer with a flirt. She is shy about it, but she warms to it, and in Chapter 7 she says what it means to her. You can keep it as friendship. In Siege of Dragonspear she remembers, and in the Enhanced Edition Trilogy it carries into her romance in Shadows of Amn.
 - **A personal quest** about that caravan, in three acts, in Baldur's Gate, Shadows of Amn and Throne of Bhaal. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
-- **Sixteen interjections.** She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn and the Cloakwood mines to the Iron Throne in Candlekeep, Sarevok's coronation and the Undercity.
+- **Twenty-four interjections** in Baldur's Gate. She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn and the Cloakwood mines to the Iron Throne in Candlekeep, Sarevok's coronation and the Undercity.
+- **A life that unfolds.** Her banters with you follow her own story across the whole saga. In Baldur's Gate she tells you about the smith's daughter who wanted to be a knight. In Shadows of Amn her talks reach further, to the order, her friends and the years behind her. In Throne of Bhaal she looks at who she has become. Some of these talks have a follow-up with a companion, and none of them need her romance. If you meet her late, she picks up the story where the game is, not where she would have begun.
 - **Easy to recruit and re-recruit.** You can dismiss her, tell her where to wait and bring her back at any time.
 - **Fits the original game.** She has her own portrait and biography and uses a built-in female voice. The main characters of her quest have their own portraits too, shown when they speak. All her dialogue is written text.
 - **Safe to install.** WeiDU patches the game files instead of replacing them, and you can uninstall her cleanly.
@@ -43,7 +44,7 @@ The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shado
 - **A quest.** The order calls her to account. A page brings the summons, and the hearing is held in the order's hall. How you answer matters, to her and to you.
 - **Her quest.** If the hearing is behind you, she can finally follow the trail from the ravine to the man in Athkatla who paid for it. It leads to a warehouse at the north end of the Docks, which she marks on your map, and what happens there is up to you. What she says along the way depends on what you tell her became of the man from Baldur's Gate, and the choices you make matter. You do not need to have played her quest in Baldur's Gate. The reward is The Bulwark of Elturel, a relic of her own temple. It is a Large Shield +2 with +1 to saving throws against death, and once per day it casts Remove Fear on the whole party. Only Elara can use it.
 - **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it. Her romance can run alongside any other romance: another companion's romance never ends hers.
-- **Banters with eight companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Viconia and Edwin.
+- **Banters with nine companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Mazzy, Viconia and Edwin. Three new talks with you come with the story of her life, one each with Keldorn, Anomen and Mazzy listening in.
 - **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
 
 Her talks, banters and the hearing are written text only. She uses a built-in female voice, as in Baldur's Gate.
@@ -75,7 +76,7 @@ When the order's verdict reaches her, her sword is reforged. Dawn's Promise +3 d
 
 Since version 0.6.0 Elara can follow you from Baldur's Gate into Siege of Dragonspear, and from there into Shadows of Amn and Throne of Bhaal.
 
-- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. In SoD she has no quest and no friendship talks. She has ten banters with SoD's companions: two with Corwin, and one each with Glint, Voghiln, M'Khiin, Rasaad, Minsc, Dorn, Neera and Baeloth, and six interjections, from the dukes' briefing to the arrest for Skie's murder.
+- **Siege of Dragonspear.** In Baldur's Gate: Enhanced Edition with Siege of Dragonspear merged, she can be met again in the Ducal Palace and in the camps of the march, and recruited again. In SoD she has no quest and no friendship talks. She has ten banters with SoD's companions: two with Corwin, and one each with Glint, Voghiln, M'Khiin, Rasaad, Minsc, Dorn, Neera and Baeloth, and eleven interjections, from the dukes' briefing to the arrest for Skie's murder.
 - **The Enhanced Edition Trilogy.** On EET, one installation carries her through the whole campaign: you can recruit her in Baldur's Gate, meet her again in SoD, find her in Shadows of Amn (she remembers how you parted) and bring her back through the Fate Spirit in Throne of Bhaal. Her talks, quests and romance work as described above.
 - **Install order.** Install the EET component before `EET_end`, together with your other NPC mods. The installer offers it only on EET, and refuses it after `EET_end`.
 
@@ -123,8 +124,9 @@ The sword is a +1 long sword that deals 2 extra damage to undead. Only Elara can
 Elara has a lot to say once you know her.
 
 - **Conversations with you.** She talks with you from time to time as you travel. She tells you about her father's forge, her faith, the night of the ambush, and how fear and law and justice look to someone who has sworn to uphold them. Later in the journey, she begins to find some peace.
+- **Banters with you, over the whole saga.** Four short talks in Baldur's Gate, then one in each stretch of Shadows of Amn and two in Throne of Bhaal. They are about who she is, not about what happens to her, and they come in order, so she never repeats herself. If you start in a later game, they start there.
 - **Banters with companions.** She trades words with Imoen, Khalid, Jaheira, Ajantis, Minsc (and Boo), Viconia and Edwin. Some of these are warm, some are thorny.
-- **Comments in key moments.** She speaks up when you face villains such as Bassilus and his undead "family", the bandit lord Tazok, the child-murderer Neb, and the master of the Cloakwood mines.
+- **Comments in key moments.** She speaks up when you face villains such as Bassilus and his undead "family", the bandit lord Tazok, the child-murderer Neb, and the master of the Cloakwood mines, and she has a word for the ghost of Ulcaster, the sculptor Prism and the prisoner Ender Sai, among others.
 
 All of her dialogue is written text in the style of the original game. She speaks with one of the game's built-in voices.
 
@@ -134,7 +136,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.9.0-windows.zip` or `ED_Elara-v0.9.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.10.0-windows.zip` or `ED_Elara-v0.10.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -146,7 +148,7 @@ The same download works for every supported game. Unzip it into the game you wan
 4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Elara Dawnshield in the Enhanced Edition Trilogy (EET)". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Elara, and install `EET_end` again.
 5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District. On EET, start a new game.
 
-There is one optional component, "Mature romance scenes (18+)", for Shadows of Amn and EET. It is off by default and adds two intimate scenes to her romance: one late in Shadows of Amn and one in Throne of Bhaal. She asks plainly first, and you can answer yes, not tonight, or no, which changes nothing else. The scenes only suggest; they fade out before anything explicit. Install the Throne of Bhaal component before it if you want the second scene.
+There is one optional component, "Mature romance scenes (18+)", for Shadows of Amn and EET. **It is for adult players only.** It is off unless you choose it in the installer, and nothing in the rest of the mod depends on it. It adds two intimate scenes to her romance: one late in Shadows of Amn and one in Throne of Bhaal. She asks plainly first, and you can answer yes, not tonight, or no, which changes nothing else. The scenes only suggest and are sensual in tone; they fade out before anything explicit. Install the Throne of Bhaal component before it if you want the second scene.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 
