@@ -105,6 +105,7 @@ sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 arc_floor "$O/$S0101.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/$S7100.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/$S3000.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
+arc_player_states "$O/ED#ELARB.d" 0 4 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 sod_dialogue "$O/ED#ELARP.d"
 sod_talks "$O" ED#ELARJ bd
 sod_flirt "$O" ED#ELARJ

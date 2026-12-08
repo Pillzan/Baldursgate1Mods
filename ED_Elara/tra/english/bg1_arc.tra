@@ -1,0 +1,47 @@
+// Life arc, stage 1 (BG1): four banters with the player (ED#ELARB, bg1/dlg/arc.d).
+// Range @6000-@6099. Each banter has an opening, a second Elara line that asks
+// something, three replies (one serious, one teasing, one light) and her answers.
+
+// --- 1: squire years in Elturel (ED#Arc 0) ---
+@6000 = ~I have been thinking about my squire years, <CHARNAME>. Not the heroic parts, because there were none. For six years I carried another person's shield, and I believe I spent half of them cold. Ser Hale rose before the sun, and so did I. A squire who sleeps through her knight's dawn is not much of a squire.~
+@6001 = ~I oiled his harness. I learned which of his horses bit and which only sulked. I ate whatever the cook forgot to hide. He never once said "well done". When he was pleased he said nothing at all, and it took me three years to learn to hear that as praise.~
+@6002 = ~Did you ever serve anyone, <CHARNAME>? Gorion, perhaps? You strike me as someone taught by a patient hand.~
+@6003 = ~Gorion was patient. More than I deserved, most days.~
+@6004 = ~Six years of dawns, and you are still the last one ready in the morning.~
+@6005 = ~Which of the horses bit?~
+@6006 = ~Patient hands are rarer than good swords. I hope you thanked him while you could. I did not thank Ser Hale nearly enough. Once I hid his left gauntlet for a whole morning, out of spite, and he sat through a council of the Hellriders wearing only the right. Nobody dared mention it, and neither did he.~
+@6007 = ~(She laughs, caught.) Mornings are my one rebellion. Six years of being shouted awake, and now that nobody shouts I take my revenge on the sun, one late minute at a time. Do not tell the others. They think I am a pillar of discipline.~
+@6008 = ~Dame Grey, a mare with a grudge against the whole world. She bit the stable boy, the farrier and once a visiting bishop. She was also the most honest creature in the yard, and I miss her more than I would like to admit.~
+
+// --- 2: the scar, and what people assume (ED#Arc 1) ---
+@6010 = ~A man at the last inn bought me a drink and asked whether I took this in a duel over a lady's honour. Last week a boy asked if it was a dragon. A woman in Beregost told her daughter, quite loudly, that it was a curse, and that the girl should be good or she would get one too.~
+@6011 = ~I let them think it, you know. That is the shameful part. I smile and say nothing, and for a moment I am the woman in their story, tall and untroubled, with a fine tale to tell. The truth is shorter, and nobody has ever bought me a drink for it.~
+@6012 = ~I am not sure what to do about it. Is it a lie, if I only keep quiet?~
+@6013 = ~You need not correct them. But you need not enjoy the lie either.~
+@6014 = ~A dragon? Next time say it was an owlbear. Owlbears are very fashionable this year.~
+@6015 = ~Which story did you like best?~
+@6016 = ~(She is quiet for a few steps.) That is fair. I will try to hold the silence a little less gladly. It is a small vanity, but I would rather catch it myself than have someone else catch it for me.~
+@6017 = ~An owlbear. (Her mouth twitches.) Yes, I could carry an owlbear. It has the right sort of shoulders. I will say it was an owlbear, and that I won, and that it was very rude about it afterward.~
+@6018 = ~The curse, honestly. It had the best villain. I wanted to ask the woman for the rest of it, and what the girl had to do to avoid it.~
+
+// --- 3: the fear of being ordinary (ED#Arc 2) ---
+@6020 = ~Do you know what I am, <CHARNAME>? A blacksmith's daughter with a decent sword arm and a mark on her cheek. In Elturel there are a hundred of me, and most of them are better at it. I look at the knights of the great Orders, with their names carved over their doors, and I think: there are people who will be remembered.~
+@6021 = ~And then I look at you. Whatever is chasing you, whatever Gorion saw, the whole coast has its eye on you. I walk beside that and wonder what I add. A sturdy back, a loud suit of armour. I fear I am the sort of person people forget to thank.~
+@6022 = ~Tell me I am being foolish. Or tell me I am right. I would sooner know.~
+@6023 = ~Most of the world is held up by people who will never be remembered. I would rather stand with one of them than with a hero.~
+@6024 = ~You apologise to doors, Elara. Nobody forgets that.~
+@6025 = ~I don't think an ordinary person has ever worried this much about it.~
+@6026 = ~(She turns that over for a while.) I have not thought of it as holding anything up. Only as being in the way. Perhaps I could learn to see it your way. I will try, at least on days when the armour is not squeaking.~
+@6027 = ~I... (She winces, then laughs.) The one on the road to Beregost opened by itself, and I thanked it anyway. Fine. I am memorable. But only for the doors.~
+@6028 = ~Hm. That is a clever thing to say, and I suspect it is also kind. I will keep it, and take it out when I need it.~
+
+// --- 4: cooking, and a life not as a paladin (ED#Arc 3) ---
+@6030 = ~I tried to imagine something last night, <CHARNAME>. What I would be if Torm had never called. It is a ridiculous game, but it passes the watch. I decided I would keep an inn.~
+@6031 = ~A small one, a bad one. Clean rooms, a fire that does not smoke, and a cook I would hire and pay well and never allow near my own pot. You would come down the stairs in the morning to the smell of someone else's bread. I know how that sounds.~
+@6032 = ~Do you think it is foolish? I have never said it aloud to anyone.~
+@6033 = ~It sounds like a good life. I would come and stay there.~
+@6034 = ~An inn where the owner is forbidden to cook? Your guests will thank you in advance.~
+@6035 = ~Would the stew be on the menu, as a warning?~
+@6036 = ~(She looks at you for a moment, and then away.) Do not say that kindly. I may begin to plan it. I have vows, and more road than I can see the end of. It is only a game. But thank you. A room is yours there, if it ever stands.~
+@6037 = ~(She laughs.) Then they will eat with nothing but gratitude, and not an unkind word. There would be a sign above the door: "The Cook Is Not the Owner. Please Do Not Ask."~
+@6038 = ~Only on the first night, to establish who is in charge. After that, a ladle on the wall as a warning and a reminder. A paladin's inn would need some discipline.~

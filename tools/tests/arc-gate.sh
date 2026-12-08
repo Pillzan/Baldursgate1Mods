@@ -46,3 +46,30 @@ arc_min_gate() {
     END { exit bad }' "$1" ||
     { echo "check: $(basename "$1") has a state that fires with ED#Arc below $2"; return 1; }
 }
+
+# arc_player_states FILE.d START COUNT REQUIRED...: the positive check for arc
+# banters with the player. For each i in 0..COUNT-1 the decompiled dialogue
+# FILE has exactly one state whose trigger reads Global("ED#Arc","GLOBAL",START+i)
+# and contains each REQUIRED string, and that state's own block (its transitions)
+# has exactly one SetGlobal of ED#Arc, to START+i+1. (arc_min_gate only checks
+# the ED#Arc reads that exist; this proves the four states themselves exist.)
+arc_player_states() {
+  aps_file=$1; aps_start=$2; aps_count=$3; shift 3
+  [ -f "$aps_file" ] || { echo "check: ED#Arc states: $aps_file was not decompiled"; return 1; }
+  APS_REQ=$(printf '%s\t' "$@") /usr/bin/perl -0777 -e '
+    my ($start, $count) = @ARGV[0, 1]; my @req = grep { length } split /\t/, $ENV{APS_REQ};
+    local $/; my $t = <STDIN>; my $bad = 0;
+    my @states;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b(.*?)^END\b/mgs) { push @states, [$1, $2]; }
+    for my $i (0 .. $count - 1) {
+      my $v = $start + $i; my $n = $v + 1;
+      my @m = grep { $_->[0] =~ /(?<!!)Global\("ED#Arc","GLOBAL",$v\)/ } @states;
+      if (@m != 1) { print "check: ED#Arc $v: found " . scalar(@m) . " opening states, want 1\n"; $bad = 1; next }
+      my ($trig, $body) = @{$m[0]};
+      for my $r (@req) { next if index($trig, $r) >= 0; print "check: ED#Arc $v: trigger lacks $r\n"; $bad = 1 }
+      my @sets = $body =~ /SetGlobal\("ED#Arc","GLOBAL",(-?\d+)\)/g;
+      unless (@sets == 1 && $sets[0] == $n) { print "check: ED#Arc $v: state sets ED#Arc to (" . join(",", @sets) . "), want exactly $n\n"; $bad = 1 }
+    }
+    exit $bad' "$aps_start" "$aps_count" < "$aps_file" ||
+    { echo "check: $(basename "$aps_file"): ED#Arc banter states $aps_start..$((aps_start + aps_count - 1)) are not all present and each raising by one"; return 1; }
+}

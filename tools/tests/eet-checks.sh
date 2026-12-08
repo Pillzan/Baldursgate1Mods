@@ -302,6 +302,7 @@ arc_floor "$O/ED#E225.baf" 50 || FAILED=1
 arc_no_set "$O/ED#E2.baf" 50 || FAILED=1
 for v in 20 30 40; do arc_no_set "$O/ED#E225.baf" $v || FAILED=1; done
 arc_min_gate "$O/ED#E2B.d" 20 || FAILED=1
+arc_player_states "$O/ED#ELARB.d" 0 4 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 arc_floor "$O/BD0101.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/BD7100.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/BD3000.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1

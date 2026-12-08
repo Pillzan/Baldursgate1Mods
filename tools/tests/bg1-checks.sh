@@ -18,6 +18,7 @@ OV="$GAME_DIR/override"
 FAILED=0
 fail() { echo "check: $1"; FAILED=1; }
 . "$REPO_DIR/tools/tests/chapter-gate.sh"
+. "$REPO_DIR/tools/tests/arc-gate.sh"
 
 grep -qi '^~ED_ELARA/ED_ELARA.TP2~ #[0-9]* #0 ' "$GAME_DIR/WeiDU.log" || { echo "check: WeiDU.log has no ED_Elara component 0"; exit 1; }
 
@@ -57,6 +58,9 @@ gate_ravine "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/AR1900.baf" "$O/$S2400.baf"
 gate_ravine_fights "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2700.baf" "$O/$S3200.baf" "$O/BALDUR.baf" "$OV"
 gate_peldvale "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2400.baf" "$O/ED#HASKM.baf" "$OV"
 gate_athkatla "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S0118.baf" "$O/$S0100.baf" "$O/BALDUR.baf" "$O" "$OV"
+# Life arc, stage 1: four banters with the player, ED#Arc 0-3, each raising by one.
+arc_player_states "$O/ED#ELARB.d" 0 4 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'GlobalLT("CHAPTER","GLOBAL",8)' 'Global("SOD_fromimport","GLOBAL",0)' 'CombatCounter(0)' '!See([ENEMY])' 'StateCheck("ED#ELARA",STATE_SLEEPING)' || FAILED=1
+arc_min_gate "$O/ED#ELARB.d" 0 || FAILED=1
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC.d" "$O/BVICON.d" "$O/BEDWIN.d"
 
 # A never-recruited BG1 Elara leaves once BG1 is over (chapter 8 on): her first
