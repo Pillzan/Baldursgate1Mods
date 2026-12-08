@@ -297,11 +297,14 @@ hasnot "$O/ED#E225.baf" "GlobalGT(\"Chapter\",\"GLOBAL\",9)" "ED#E225.BCS still 
 . "$REPO_DIR/tools/tests/arc-gate.sh"
 arc_floor "$O/ED#E2.baf" 20 'GlobalGT("Chapter","GLOBAL",13)' || FAILED=1
 arc_floor "$O/ED#E2.baf" 30 'GlobalGT("Chapter","GLOBAL",15)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
-arc_floor "$O/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$O/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",17)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' 'GlobalGT("ED#Arc","GLOBAL",30)' || FAILED=1
 arc_floor "$O/ED#E225.baf" 50 || FAILED=1
 arc_no_set "$O/ED#E2.baf" 50 || FAILED=1
 for v in 20 30 40; do arc_no_set "$O/ED#E225.baf" $v || FAILED=1; done
 arc_min_gate "$O/ED#E2B.d" 20 || FAILED=1
+arc_open_free "$O/ED#E2B.d" || FAILED=1
+arc_hearing_variants "$O/ED#E2B.d" || FAILED=1
+arc_opener_has "$O/BANOMEN.d" Anomen1 'Global("AnomenIsKnight","GLOBAL",1)' || FAILED=1
 # SoA arc banters (arc.d): three with the player in ED#E2B, three chains gated on the stage
 for v in 20 30 40; do
   arc_player_states "$O/ED#E2B.d" $v 1 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
@@ -322,8 +325,11 @@ done
 arc_min_gate "$O/ED#E25B.d" 50 || FAILED=1
 arc_player_states "$O/ED#E25B.d" 50 2 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 arc_open_free "$O/ED#E25B.d" || FAILED=1
+arc_state_body_has "$O/ED#E25B.d" 50 'RealSetGlobalTimer("ED#ArcTobT"' || FAILED=1
+arc_player_states "$O/ED#E25B.d" 51 1 'RealGlobalTimerExpired("ED#ArcTobT","GLOBAL")' || FAILED=1
+has "$O/ED#E25B.d" 'Global("IS#RivFreeze","GLOBAL",0)' "ED#E25B: the romance closing line of arc banter 2 does not check IS#RivFreeze 0"
 has "$O/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
-for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:50; do
+for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:51; do
   f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
   /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
     /^IF/ { x = y = z = 0 }

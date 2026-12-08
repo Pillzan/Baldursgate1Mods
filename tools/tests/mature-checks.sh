@@ -105,12 +105,12 @@ check_installed() {
 
   # Scene 1 (SoA, arc stage 5): offer after a rest, start on the next pass, the
   # morning after. Every one needs the arc, romance and rivalry gates; the
-  # offer and the start also need romance talk 14 to have been answered yes
-  # (ED#E2Rom above 27) and SoA (the chapter).
+  # offer and the start also need romance talk 15 to have been played
+  # (ED#E2Rom above 29; talk 14, the night, is 27) and SoA (the chapter).
   G1='GlobalGT("ED#Arc","GLOBAL",40)'
   GR='Global("ED#E2RomActive","GLOBAL",1)'
   GV='Global("IS#RivFreeze","GLOBAL",0)'
-  GT='GlobalGT("ED#E2Rom","GLOBAL",27)'
+  GT='GlobalGT("ED#E2Rom","GLOBAL",29)'
   block_all "$E2" "ED#E2.BCS: no block that sets ED#Mature1 to 1 on PartyRested() behind the gates" \
     'PartyRested()' 'Global("ED#Mature1","GLOBAL",0)' 'SetGlobal("ED#Mature1","GLOBAL",1)' "$G1" "$GR" "$GV" "$GT"
   block_all "$E2" "ED#E2.BCS: no block that starts the dialogue for ED#Mature1 1 behind the gates" \
@@ -127,15 +127,20 @@ check_installed() {
     for f in "$E225" "$J25"; do [ -s "$f" ] || { fail "could not decompile $(basename "$f")"; return; }; done
     G2='GlobalGT("ED#Arc","GLOBAL",51)'
     GC='GlobalGT("Chapter","GLOBAL",'
+    # IS#RivFreeze is 0 again when Isolde leaves the party, so the scene also needs
+    # the rivalry not pending: her romance not active, or the choice made. Both are
+    # 0 without her mod, which lets the scene play.
+    GP1='!Global("IS#I2RomActive","GLOBAL",1)'
+    GP2='!Global("IS#RivChoice","GLOBAL",0)'
     block_all "$E225" "ED#E225.BCS: no block that sets ED#Mature2 to 1 on PartyRested() behind the gates" \
-      'PartyRested()' 'Global("ED#Mature2","GLOBAL",0)' 'SetGlobal("ED#Mature2","GLOBAL",1)' "$G2" "$GR" "$GV" "$GC"
+      'PartyRested()' 'Global("ED#Mature2","GLOBAL",0)' 'SetGlobal("ED#Mature2","GLOBAL",1)' "$G2" "$GR" "$GV" "$GC" "$GP1" "$GP2"
     block_all "$E225" "ED#E225.BCS: no block that starts the dialogue for ED#Mature2 1 behind the gates" \
-      'Global("ED#Mature2","GLOBAL",1)' 'StartDialogNoSet(Player1)' "$G2" "$GR" "$GV"
+      'Global("ED#Mature2","GLOBAL",1)' 'StartDialogNoSet(Player1)' "$G2" "$GR" "$GV" "$GP1" "$GP2"
     block_all "$E225" "ED#E225.BCS: no block that starts the morning after (ED#Mature2 2, ED#Mature2Morn 1)" \
       'Global("ED#Mature2","GLOBAL",2)' 'Global("ED#Mature2Morn","GLOBAL",1)' 'StartDialogNoSet(Player1)'
     # On EET, EET_end merges the ToB join file into ED#E2J; the state is in one of the two.
     J2="$J25"; /usr/bin/grep -qF 'ED#Mature2' "$J25" || J2="$J"
-    ask_state "$J2" "ED#E25J scene 2" 2 "$G2" "$GR" "$GV"
+    ask_state "$J2" "ED#E25J scene 2" 2 "$G2" "$GR" "$GV" "$GP1" "$GP2"
     has "$J2" 'SetGlobal("ED#Mature2","GLOBAL",2)' "ED#E25J: scene 2 never marks itself played"
     has "$J2" 'FadeToColor' "ED#E25J: scene 2 has no fade"
     has "$J2" 'Global("ED#Mature2Morn","GLOBAL",1)' "ED#E25J: no morning-after state for scene 2"

@@ -9,7 +9,8 @@
 //   ED#Mature2Morn  0, 1 the morning after is ready, 2 said
 //
 // Same shape as scene 1 (bg2/dlg/mature.d). The rivalry gate: no scene while
-// Isolde's rivalry is open (IS#RivFreeze 1), and none once the choice went
+// Isolde's rivalry is open (IS#RivFreeze 1, or IS#RivFreeze 0 only because she is
+// out of the party while her romance is active and the choice not made), and none once the choice went
 // against Elara (Isolde's mod then sets ED#E2RomActive to 2).
 
 APPEND ~ED#E25J~
@@ -17,7 +18,10 @@ APPEND ~ED#E25J~
 IF ~Global("ED#Mature2","GLOBAL",1)
 GlobalGT("ED#Arc","GLOBAL",51)
 Global("ED#E2RomActive","GLOBAL",1)
-Global("IS#RivFreeze","GLOBAL",0)~ THEN BEGIN ed_mat2
+Global("IS#RivFreeze","GLOBAL",0)
+OR(2)
+!Global("IS#I2RomActive","GLOBAL",1)
+!Global("IS#RivChoice","GLOBAL",0)~ THEN BEGIN ed_mat2
   SAY @6860
   IF ~~ THEN REPLY @6861 GOTO ed_mat2_yes
   IF ~~ THEN REPLY @6862 DO ~SetGlobal("ED#Mature2","GLOBAL",0)~ GOTO ed_mat2_later

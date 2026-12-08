@@ -7,9 +7,10 @@
 // only marks ED#Mature1 as pending; the next pass starts the dialogue, so the
 // pass in which the rest ended is not used for both. It does not touch talk
 // 14's own block: that one needs ED#E2Rom 27 (talk 14 waiting for its rest),
-// this one needs it above 27 (talk 14 answered yes), so they never share a
-// rest. "Not tonight" in talk 14 sets 26, which this block also excludes.
-// ED#E2RomNight is 0 again once talk 14 is over; the block also needs it.
+// this one needs it above 29 (talk 14 answered yes and talk 15, the bedroll
+// talk after the hearing, played), so they never share a rest. "Not tonight"
+// in talk 14 sets 26, which this block also excludes. ED#E2RomNight is 0
+// again once talk 14 is over; the block also needs it.
 //
 // The stage-5 arc banter (ED#Arc above 40), the active romance, no open
 // rivalry (IS#RivFreeze is 0 when Isolde's mod is absent) and Shadows of Amn
@@ -38,7 +39,7 @@ IF
   GlobalGT("ED#Arc","GLOBAL",40)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",0)
-  GlobalGT("ED#E2Rom","GLOBAL",27)
+  GlobalGT("ED#E2Rom","GLOBAL",29)
   GlobalLT("Chapter","GLOBAL",%ed_ch_8%)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
@@ -57,7 +58,7 @@ IF
   GlobalGT("ED#Arc","GLOBAL",40)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",0)
-  GlobalGT("ED#E2Rom","GLOBAL",27)
+  GlobalGT("ED#E2Rom","GLOBAL",29)
   Global("ED#E2RomNight","GLOBAL",0)
   GlobalLT("Chapter","GLOBAL",%ed_ch_8%)
 THEN

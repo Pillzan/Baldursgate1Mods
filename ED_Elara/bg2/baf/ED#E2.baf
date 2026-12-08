@@ -151,8 +151,9 @@ END
 // block lifts it to the start of the stage the game has reached, so a save
 // made before the arcs existed (ED#Arc 0), or an Elara first met in SoA, never
 // starts on an earlier stage's banters. Highest stage first. Stage 4 and 5
-// also need the hearing to be over (ED#E2Quest 2 or 3), so stage 4 is not
-// skipped in a game where the hearing comes late. One SetGlobal, no Continue():
+// also need the hearing to be over (ED#E2Quest 2 or 3); stage 5 also needs
+// ED#Arc above 30, i.e. the stage-4 banter has played (or its floor has
+// lifted), so a hearing that comes late in chapter 6+ does not skip stage 4. One SetGlobal, no Continue():
 // the block runs once, then ED#Arc is no longer below its value. The ToB floor
 // (50) is in ED#E225 only; this script runs in SoA on EET as well.
 // =============================================================================
@@ -160,6 +161,7 @@ END
 // Stage 5, SoA late (Chapter 6 or later).
 IF
   GlobalLT("ED#Arc","GLOBAL",40)
+  GlobalGT("ED#Arc","GLOBAL",30)
   GlobalGT("Chapter","GLOBAL",%ed_ch_5%)
   GlobalGT("ED#E2Quest","GLOBAL",1)
 THEN

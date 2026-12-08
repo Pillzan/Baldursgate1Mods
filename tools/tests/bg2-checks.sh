@@ -231,10 +231,10 @@ for pair in BKELDOR:14 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:4 BVICONI:5
     { echo "check: $f.DLG has $now states, want $van vanilla + $added added"; FAILED=1; }
 done
 # ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
-# the SoA arc banters (arc.d): 44 states (a multi-line SAY decompiles to one state
+# the SoA arc banters (arc.d): 46 states (a multi-line SAY decompiles to one state
 # per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 79 ] || { echo "check: ED#E2B has $(states "$B") states (want 79)"; FAILED=1; }
+[ "$(states "$B")" = 81 ] || { echo "check: ED#E2B has $(states "$B") states (want 81)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
 [ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.
@@ -477,13 +477,16 @@ block_has "$T/ED#E2.baf" 'GlobalGT("Chapter","GLOBAL",7)' 'ChangeAIScript("ED#E2
 . "$REPO_DIR/tools/tests/arc-gate.sh"
 arc_floor "$T/ED#E2.baf" 20 'GlobalGT("Chapter","GLOBAL",1)' || FAILED=1
 arc_floor "$T/ED#E2.baf" 30 'GlobalGT("Chapter","GLOBAL",3)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
-arc_floor "$T/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' || FAILED=1
+arc_floor "$T/ED#E2.baf" 40 'GlobalGT("Chapter","GLOBAL",5)' 'GlobalGT("ED#E2Quest","GLOBAL",1)' 'GlobalGT("ED#Arc","GLOBAL",30)' || FAILED=1
 arc_floor "$T/ED#E225.baf" 50 || FAILED=1
 arc_no_set "$T/ED#E2.baf" 50 || FAILED=1
 arc_no_set "$T/ED#E225.baf" 20 || FAILED=1
 arc_no_set "$T/ED#E225.baf" 30 || FAILED=1
 arc_no_set "$T/ED#E225.baf" 40 || FAILED=1
 arc_min_gate "$WORK/out/ED#E2B.d" 20 || FAILED=1
+arc_open_free "$WORK/out/ED#E2B.d" || FAILED=1
+arc_hearing_variants "$WORK/out/ED#E2B.d" || FAILED=1
+arc_opener_has "$WORK/out/BANOMEN.d" Anomen1 'Global("AnomenIsKnight","GLOBAL",1)' || FAILED=1
 # SoA arc banters (bg2/dlg/arc.d): the three player banters in ED#E2B at exact
 # ED#Arc values, each raising it by one; the three companion chains gate on the
 # stage (GlobalGT S-1) and on their own played-once global, and never set ED#Arc.
@@ -505,12 +508,12 @@ done
 arc_min_gate "$T/ED#E25B.d" 50 || FAILED=1
 # ToB arc banters (tob/dlg/arc.d, stage 6): two with the player in ED#E25B at ED#Arc
 # 50 and 51, each raising it by one; Sarevok (BSAREV25, above 49) and Jaheira
-# (BJAHEI25, above 50) open their own chains, gated on the stage and on their
+# (BJAHEI25, above 51, after both player banters) open their own chains, gated on the stage and on their
 # played-once global, and never set ED#Arc. No opening state reads the romance
 # or the hearing, so an ended romance or a fallen Elara still plays them; banter 2
 # reads ED#E2RomActive only inside the dialogue, for its closing line.
 arc_player_states "$T/ED#E25B.d" 50 2 'IsValidForPartyDialogue("ED#E2")' 'See("ED#E2")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
-for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:50; do
+for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:51; do
   f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
   has "$WORK/out/$f.d" "SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" "$f: arc banter ED#ArcB$g is not opened here"
   /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
@@ -521,6 +524,11 @@ for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:50; do
   hasnot "$WORK/out/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
 done
 arc_open_free "$T/ED#E25B.d" || FAILED=1
+# ToB banter 2 is spaced from banter 1 by a real-time timer; its romance closing line
+# also needs no open rivalry (IS#RivFreeze 0); Jaheira's chain needs both banters played
+arc_state_body_has "$T/ED#E25B.d" 50 'RealSetGlobalTimer("ED#ArcTobT"' || FAILED=1
+arc_player_states "$T/ED#E25B.d" 51 1 'RealGlobalTimerExpired("ED#ArcTobT","GLOBAL")' || FAILED=1
+has "$T/ED#E25B.d" 'Global("IS#RivFreeze","GLOBAL",0)' "ED#E25B: the romance closing line of arc banter 2 does not check IS#RivFreeze 0"
 has "$T/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
 
 # Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and

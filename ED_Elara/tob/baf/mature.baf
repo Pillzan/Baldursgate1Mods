@@ -6,13 +6,19 @@
 //
 // Gates: both ToB arc banters have played (ED#Arc above 51), the romance is
 // active, Isolde's rivalry is not open (IS#RivFreeze 1 while both romances run
-// and both women are in the party; 0 when her mod is absent) and the game is
+// and both women are in the party; 0 when her mod is absent). IS#RivFreeze
+// resets to 0 when Isolde leaves the party, so the scene also needs the
+// rivalry not to be pending: Isolde's romance is not active
+// (IS#I2RomActive not 1) or the choice is made (IS#RivChoice not 0). Both
+// globals are 0 when her mod is absent, so the scene plays. And the game is
 // in ToB (Chapter 8 or later; on EET this script is only used in ToB, the
 // chapter keeps it out of SoA all the same). Isolde's mod sets
 // ED#E2RomActive to 2 once the choice went against Elara, so no scene then.
 
-// A pending scene 1 (SoA) is cleared on arrival in ToB, so it is offered again
-// there instead of waiting forever for a script that no longer runs it.
+// A pending scene 1 (SoA) that was not yet answered is reset to 0 on arrival in
+// ToB: scene 1 is SoA only (bg2/baf/mature.baf), so it would wait forever for a
+// script that no longer runs it. It is not offered again in ToB; a played (2)
+// or declined (3) scene 1 is left as it is.
 IF
   Global("ED#Mature1","GLOBAL",1)
   GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
@@ -44,6 +50,9 @@ IF
   GlobalGT("ED#Arc","GLOBAL",51)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",0)
+  OR(2)
+    !Global("IS#I2RomActive","GLOBAL",1)
+    !Global("IS#RivChoice","GLOBAL",0)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
@@ -62,6 +71,9 @@ IF
   GlobalGT("ED#Arc","GLOBAL",51)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",0)
+  OR(2)
+    !Global("IS#I2RomActive","GLOBAL",1)
+    !Global("IS#RivChoice","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("ED#Mature2","GLOBAL",1)

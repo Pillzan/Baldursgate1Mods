@@ -9,14 +9,17 @@
 // Neither the openers nor the text depend on her standing (squire, knight,
 // fallen or restored) or on the romance, so the banters play whatever the
 // verdict and the rivalry. The one exception is the closing line of banter 2,
-// which has a line for an active romance (ED#E2RomActive 1) and one for every
-// other case; the opener of that banter does not read it.
+// which has a line for an active romance (ED#E2RomActive 1 and no open rivalry,
+// IS#RivFreeze 0) and one for every other case; the opener of that banter does
+// not read either. Banter 2 waits for the real-time timer ED#ArcTobT, set when
+// banter 1 ends (ed_tob_talk_delay, as the other ToB talks).
 //
 // Companion banters: CHAINs that never touch ED#Arc. They need the stage to be
 // reached (GlobalGT S-1) and their own played-once global ED#ArcB<Name>1.
-// Sarevok (gate above 49) and Jaheira (above 50, so after the first player
-// banter) open, so their CHAINs live in BSAREV25 and BJAHEI25, the ToB banter
-// files named by INTERDIA.2DA (25FILE).
+// Sarevok (gate above 49) and Jaheira (above 51, so after the second player
+// banter, which is itself spaced from the first by ED#ArcTobT) open, so their
+// CHAINs live in BSAREV25 and BJAHEI25, the ToB banter files named by
+// INTERDIA.2DA (25FILE).
 
 APPEND ~ED#E25B~
 
@@ -28,7 +31,8 @@ CombatCounter(0)
 !See([ENEMY])
 Global("ED#Arc","GLOBAL",50)~ THEN BEGIN ed_arc6_1
   SAY @6600
-  IF ~~ THEN DO ~SetGlobal("ED#Arc","GLOBAL",51)~ GOTO ed_arc6_1_q
+  IF ~~ THEN DO ~SetGlobal("ED#Arc","GLOBAL",51)
+RealSetGlobalTimer("ED#ArcTobT","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_arc6_1_q
 END
 
 IF ~~ THEN BEGIN ed_arc6_1_q
@@ -48,7 +52,8 @@ See("%ed_dv%")
 !StateCheck("%ed_dv%",STATE_SLEEPING)
 CombatCounter(0)
 !See([ENEMY])
-Global("ED#Arc","GLOBAL",51)~ THEN BEGIN ed_arc6_2
+Global("ED#Arc","GLOBAL",51)
+RealGlobalTimerExpired("ED#ArcTobT","GLOBAL")~ THEN BEGIN ed_arc6_2
   SAY @6620
   IF ~~ THEN DO ~SetGlobal("ED#Arc","GLOBAL",52)~ GOTO ed_arc6_2_q
 END
@@ -63,15 +68,18 @@ END
 // Every answer ends the same way: one closing line for an active romance, one
 // for every other case (friendship, a romance that has ended or was never begun).
 IF ~~ THEN BEGIN ed_arc6_2_a SAY @6626
-  IF ~Global("ED#E2RomActive","GLOBAL",1)~ THEN GOTO ed_arc6_2_rom
+  IF ~Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
   IF ~~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_b SAY @6627
-  IF ~Global("ED#E2RomActive","GLOBAL",1)~ THEN GOTO ed_arc6_2_rom
+  IF ~Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
   IF ~~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_c SAY @6628
-  IF ~Global("ED#E2RomActive","GLOBAL",1)~ THEN GOTO ed_arc6_2_rom
+  IF ~Global("ED#E2RomActive","GLOBAL",1)
+Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
   IF ~~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_rom SAY @6629 IF ~~ THEN EXIT END
@@ -95,11 +103,11 @@ Global("ED#ArcBSarevok1","GLOBAL",0)~ THEN ~BSAREV25~ ed_arc6_sarevok
   == ~ED#E25B~ @6657
 EXIT
 
-// --- Jaheira (ED#Arc above 50, after the first player banter): grief and going on
+// --- Jaheira (ED#Arc above 51, after both player banters): grief and going on
 // (Jaheira opens) ----------------------------------------------------------------
 CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
 See("%ed_dv%")
-GlobalGT("ED#Arc","GLOBAL",50)
+GlobalGT("ED#Arc","GLOBAL",51)
 Global("ED#ArcBJaheira1","GLOBAL",0)~ THEN ~BJAHEI25~ ed_arc6_jaheira
   @6670 DO ~SetGlobal("ED#ArcBJaheira1","GLOBAL",1)~
   == ~ED#E25B~ @6671

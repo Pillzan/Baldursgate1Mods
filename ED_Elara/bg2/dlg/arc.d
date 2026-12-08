@@ -62,11 +62,21 @@ END
 IF ~~ THEN BEGIN ed_arc4_1_r
   SAY @6351 = @6352
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc4_1_f
-  IF ~~ THEN GOTO ed_arc4_1_w
+  IF ~Global("ED#E2Quest","GLOBAL",2)
+Global("ED#E2AccuDead","GLOBAL",0)
+Global("ED#E2PrelateDead","GLOBAL",0)~ THEN GOTO ed_arc4_1_w
+  IF ~Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_arc4_1_n
 END
 
 IF ~~ THEN BEGIN ed_arc4_1_w
   SAY @6353 = @6354
+  IF ~~ THEN GOTO ed_arc4_1_q
+END
+
+// ED#E2Quest 2 without a hearing (Ser Aldric or the Prelate died first): the
+// charge was dropped; no hall, no Prelate's speech.
+IF ~~ THEN BEGIN ed_arc4_1_n
+  SAY @6366 = @6367
   IF ~~ THEN GOTO ed_arc4_1_q
 END
 
@@ -79,20 +89,20 @@ IF ~~ THEN BEGIN ed_arc4_1_q
   SAY @6357
   IF ~~ THEN REPLY @6358 GOTO ed_arc4_1_a
   IF ~~ THEN REPLY @6359 GOTO ed_arc4_1_b
-  IF ~~ THEN REPLY @6360 GOTO ed_arc4_1_c
+  IF ~Global("ED#E2PrelateDead","GLOBAL",0)~ THEN REPLY @6360 GOTO ed_arc4_1_c
 END
 
 IF ~~ THEN BEGIN ed_arc4_1_a SAY @6361
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc4_1_cf
-  IF ~~ THEN GOTO ed_arc4_1_cw
+  IF ~Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_arc4_1_cw
 END
 IF ~~ THEN BEGIN ed_arc4_1_b SAY @6362
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc4_1_cf
-  IF ~~ THEN GOTO ed_arc4_1_cw
+  IF ~Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_arc4_1_cw
 END
 IF ~~ THEN BEGIN ed_arc4_1_c SAY @6363
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc4_1_cf
-  IF ~~ THEN GOTO ed_arc4_1_cw
+  IF ~Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_arc4_1_cw
 END
 IF ~~ THEN BEGIN ed_arc4_1_cw SAY @6364 IF ~~ THEN EXIT END
 IF ~~ THEN BEGIN ed_arc4_1_cf SAY @6365 IF ~~ THEN EXIT END
@@ -154,6 +164,7 @@ EXIT
 CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
 See("%ed_dv%")
 GlobalGT("ED#Arc","GLOBAL",29)
+Global("AnomenIsKnight","GLOBAL",1)
 Global("ED#ArcBAnomen1","GLOBAL",0)~ THEN ~BANOMEN~ ed_arc4_anomen
   @6390 DO ~SetGlobal("ED#ArcBAnomen1","GLOBAL",1)~
   == ~ED#E2B~ @6391

@@ -35,7 +35,7 @@
 // --- Stage 4, player (ED#Arc 30): doubt in the order after the hearing ---
 @6350 = ~I never told you about Edric, did I? He had the cot beside Melvin's, my second month in the hall. He laughed too loudly at supper and argued with the old knights about the Tenets, and one morning his cot was stripped. Nobody said why. Nobody said where he had gone. The bell rang, the tabards were folded, and by supper no one spoke his name.~
 @6351 = ~I did not ask. That is the part I keep turning over. Good squires do not ask. I polished my armor and said my prayers and told myself the order knew things I did not.~
-@6352 = ~(She is quiet for a few steps.) I have thought of him a great deal since the hall, <CHARNAME>. More than I have thought of the verdict itself.~
+@6352 = ~(She is quiet for a few steps.) I have thought of him a great deal lately, <CHARNAME>. More than I have thought of the charge against me.~
 @6353 = ~They kept me. The Prelate spoke, the charge fell, and I felt the whole weight of the hall lift off my back. But I keep seeing the faces that did not move. Some were glad for me. Some, I think, were only glad it was not them.~
 @6354 = ~And I am afraid of what being cleared has taught me. That a squire can be sent out and no one will ask why. That I will be careful now for the rest of my life, and call it loyalty.~
 @6355 = ~They sent me out, and I walked down that hall as Edric must have walked it, with my back straight and no one looking at me. I am less angry than I expected. I am ashamed. I wore the tabard for months and never once asked what became of the boy with the loud laugh.~
@@ -47,6 +47,8 @@
 @6361 = ~(She breathes out.) Late, yes. But it is a fair thing to say, and I will take it. I will ask. Not in anger, and not in the hall, perhaps. A letter, to a man who has been kind to me, with a question in it that he cannot pretend not to see.~
 @6362 = ~Perhaps he did. I would be glad to be wrong. I would be gladder still to have asked while it could have mattered. (A small, honest smile.) You are very good at leaving a door open, <CHARNAME>. It is worse than being argued with. I cannot even be cross.~
 @6363 = ~Only his name. Whether the Prelate remembers it, and what it cost him to forget. I do not think he is a cruel man. I think he is a man who found silence easier to carry than an answer, and I do not want to find that I have learned the same habit.~
+@6366 = ~They never held it. The man who made the charge was gone before anyone could be made to say it aloud, and the order let the matter lapse, quietly, as it lets most things lapse. I am cleared, and no one in a hall ever had to look at me.~
+@6367 = ~And I am afraid of what that has taught me. That a charge can be set down as easily as it was taken up, and a squire's name with it, and that I will be careful now for the rest of my life and call it loyalty.~
 @6364 = ~(Lightly.) I am cleared, and I find I am not at peace. I did not think I would resent that. Better to resent it than to sleep well on it.~
 @6365 = ~(Quietly.) Whatever the hall says of me now, I will say Edric's name at the evening prayers, beside the seven. Someone ought to.~
 
@@ -66,7 +68,7 @@
 
 // --- Stage 5, player (ED#Arc 40): what she wants, besides service ---
 @6410 = ~I have a confession, <CHARNAME>, and I would like you not to laugh. I have been drawing a yard in my head. Not a hall's yard with banners. A plain one, behind a wall, with a rack of wooden swords and a pump in the corner. And in it, girls. Eight or ten, the daughters of carters and washerwomen, with their sleeves pushed up and their chins out, and not one of them told she is in the way.~
-@6411 = ~Do you remember the broom handle? Nobody taught the girl who split it. I would be the one who did. I would show her where to put her feet before she had to learn it by falling over them. (She stops.) It is a lovely picture. I have furnished it down to the pump. And then I heard myself, and it is more service. Duty with a better roof. Is there nothing I want that is only mine?~
+@6411 = ~When I was small I swung a broom handle at the roadside, because nobody would hand me a sword, and I split it on a post. Nobody taught that girl anything. I would be the one who did. I would show her where to put her feet before she had to learn it by falling over them. (She stops.) It is a lovely picture. I have furnished it down to the pump. And then I heard myself, and it is more service. Duty with a better roof. Is there nothing I want that is only mine?~
 @6412 = ~I have asked myself honestly, and I came up with very little. Two or three things, and all of them embarrassing. Shall I say them? Or would you tell me first what you think of the yard?~
 @6413 = ~The yard is worth wanting. Wanting to give is still wanting.~
 @6414 = ~Tell me the embarrassing things. I will not laugh.~

@@ -11,8 +11,8 @@
 // fade is over. Not tonight sets ED#Mature1 back to 0, so a later rest offers
 // it again. No sets 3. The gates repeat those of the script: an arc banter of
 // stage 5 has played, the romance is active, Isolde's rivalry is not open
-// (IS#RivFreeze is 0 when her mod is absent) and romance talk 14 has been
-// answered yes (ED#E2Rom above 27).
+// (IS#RivFreeze is 0 when her mod is absent) and romance talk 15 (the
+// bedroll talk after the hearing, ED#E2Rom 29) has been played (ED#E2Rom above 29).
 
 APPEND ~ED#E2J~
 
@@ -20,7 +20,7 @@ IF ~Global("ED#Mature1","GLOBAL",1)
 GlobalGT("ED#Arc","GLOBAL",40)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)
-GlobalGT("ED#E2Rom","GLOBAL",27)~ THEN BEGIN ed_mat1
+GlobalGT("ED#E2Rom","GLOBAL",29)~ THEN BEGIN ed_mat1
   SAY @6800
   IF ~~ THEN REPLY @6801 GOTO ed_mat1_yes
   IF ~~ THEN REPLY @6802 DO ~SetGlobal("ED#Mature1","GLOBAL",0)~ GOTO ed_mat1_later

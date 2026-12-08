@@ -90,3 +90,62 @@ arc_open_free() {
     exit $bad' < "$1" ||
     { echo "check: $(basename "$1"): an arc banter opener reads the romance or the hearing"; return 1; }
 }
+
+# arc_opener_has FILE.d GLOBAL REQUIRED...: the one opening state of the
+# decompiled FILE whose trigger reads Global("ED#ArcB<GLOBAL>","GLOBAL",0) (a
+# companion CHAIN) also contains each REQUIRED string in its trigger.
+arc_opener_has() {
+  aoh_file=$1; aoh_g=$2; shift 2
+  [ -f "$aoh_file" ] || { echo "check: arc chain $aoh_g: $aoh_file was not decompiled"; return 1; }
+  AOH_REQ=$(printf '%s\t' "$@") /usr/bin/perl -0777 -e '
+    my $g = $ARGV[0]; my @req = grep { length } split /\t/, $ENV{AOH_REQ};
+    local $/; my $t = <STDIN>; my $bad = 0; my $n = 0;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b/mg) {
+      my $trig = $1; next unless index($trig, "Global(\"ED#ArcB$g\",\"GLOBAL\",0)") >= 0; $n++;
+      for my $r (@req) { next if index($trig, $r) >= 0; print "check: chain ED#ArcB$g: trigger lacks $r\n"; $bad = 1 } }
+    if ($n != 1) { print "check: chain ED#ArcB$g: found $n opening states, want 1\n"; $bad = 1 }
+    exit $bad' "$aoh_g" < "$aoh_file" ||
+    { echo "check: $(basename "$aoh_file"): the ED#ArcB$aoh_g chain opener is missing a required gate"; return 1; }
+}
+
+# arc_state_body_has FILE.d V STRING: the state of FILE whose trigger reads
+# Global("ED#Arc","GLOBAL",V) has STRING in its own block (its actions).
+arc_state_body_has() {
+  [ -f "$1" ] || { echo "check: ED#Arc $2: $1 was not decompiled"; return 1; }
+  ASB_STR=$3 /usr/bin/perl -0777 -e '
+    my $v = $ARGV[0]; local $/; my $t = <STDIN>; my $ok = 0;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN\b(.*?)^END\b/mgs) {
+      my ($trig, $body) = ($1, $2);
+      next unless $trig =~ /(?<!!)Global\("ED#Arc","GLOBAL",$v\)/;
+      $ok = 1 if index($body, $ENV{ASB_STR}) >= 0 }
+    exit($ok ? 0 : 1)' "$2" < "$1" ||
+    { echo "check: $(basename "$1"): the ED#Arc $2 banter does not contain $3"; return 1; }
+}
+
+# arc_hearing_variants FILE.d: stage 4 (ED#Arc 30) of the decompiled SoA
+# banter file. The state that picks the hearing variant has one transition per
+# case, all conditional (no fall-through default): fallen (ED#E2Quest 3), won
+# with a hearing (ED#E2Quest 2, no one dead) and won without one (ED#E2Quest 2).
+# The question about the Prelate is a reply gated on ED#E2PrelateDead 0.
+arc_hearing_variants() {
+  [ -f "$1" ] || { echo "check: stage 4 variants: $1 was not decompiled"; return 1; }
+  /usr/bin/perl -0777 -e '
+    local $/; my $t = <STDIN>; my $bad = 0; my @r;
+    while ($t =~ /^IF ~~ THEN BEGIN\b(.*?)^END\b/mgs) { my $b = $1;
+      next unless $b =~ /Global\("ED#E2Quest","GLOBAL",3\)/ && $b =~ /ED#E2PrelateDead/;
+      push @r, $b }
+    if (@r != 1) { print "check: stage 4: found " . scalar(@r) . " hearing-variant states, want 1\n"; $bad = 1 }
+    else {
+      my @tr = $r[0] =~ /^\s*IF ~(.*?)~ THEN GOTO/msg;
+      if (@tr != 3) { print "check: stage 4: the variant state has " . scalar(@tr) . " transitions, want 3\n"; $bad = 1 }
+      for my $x (@tr) { if ($x !~ /\S/) { print "check: stage 4: a variant transition has no condition (fall-through default)\n"; $bad = 1 } }
+      my $won = grep { /Global\("ED#E2Quest","GLOBAL",2\)/ } @tr;
+      if ($won != 2) { print "check: stage 4: want two transitions on ED#E2Quest 2 (hearing, no hearing), got $won\n"; $bad = 1 }
+      my $dead = grep { /ED#E2AccuDead/ && /ED#E2PrelateDead/ } @tr;
+      if ($dead != 1) { print "check: stage 4: the hearing variant must read ED#E2AccuDead and ED#E2PrelateDead\n"; $bad = 1 } }
+    my $rep = 0;
+    while ($t =~ /IF ~([^~]*)~ THEN REPLY/g) { $rep++ if $1 =~ /Global\("ED#E2PrelateDead","GLOBAL",0\)/ }
+    if ($rep != 1) { print "check: stage 4: want one reply gated on ED#E2PrelateDead 0 (the Prelate question), got $rep\n"; $bad = 1 }
+    exit $bad' < "$1" ||
+    { echo "check: $(basename "$1"): stage 4 does not branch on whether a hearing was held"; return 1; }
+}
