@@ -7,7 +7,7 @@
 #
 # Runs bg1-checks.sh first, then asserts the SoD rejoin (lib/sod.tpa): her rows
 # in the SoD post-dialogue and banter tables that CAMPAIGN.2DA names (BDDIALOG,
-# BDBANTER, plus Corwin's and Glint's banter files there), the rejoin blocks in the scripts of BD0101, BD7100 and BD3000
+# BDBANTER, plus the banter files of Corwin, Glint, Dorn and Neera there), the rejoin blocks in the scripts of BD0101, BD7100 and BD3000
 # (read from their ARE headers), and ED#ELARP's reunion, camp and chapter 13
 # states, and her SoD banters and interjections (sod-gate.sh).
 # Decompiles into a temporary folder; the game folder is only read. With
@@ -56,7 +56,9 @@ print(f"sod-checks: SoD tables {tables['PDIALOG']} and {tables['INTERDIA']} (CAM
 for t, key, cols in ((tables["PDIALOG"], "ED#ELARA", ["ED#ELARP", "ED#ELARJ", "ED#ELARD"]),
                      (tables["INTERDIA"], "ED#ELARA", ["ED#ELARB"]),
                      (tables["INTERDIA"], "CORWIN", ["BDCORWIB"]),
-                     (tables["INTERDIA"], "GLINT", ["BDGLINTB"])):
+                     (tables["INTERDIA"], "GLINT", ["BDGLINTB"]),
+                     (tables["INTERDIA"], "DORN", ["BDDORNB"]),
+                     (tables["INTERDIA"], "NEERA", ["BDNEERAB"])):
     p = os.path.join(ov, t + ".2DA")
     if not os.path.exists(p):
         print(f"check: override/{t}.2DA missing"); bad = 1; continue
@@ -80,7 +82,7 @@ print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/nu
 }
 S0101=$(area_script BD0101); S7100=$(area_script BD7100); S3000=$(area_script BD3000)
 [ -n "$S0101" ] && [ -n "$S7100" ] && [ -n "$S3000" ] || fail "could not read the area scripts of BD0101 / BD7100 / BD3000"
-for f in ED#ELARP.DLG ED#ELARB.DLG ED#ELARJ.DLG ED#ELARA.BCS BDCORWIB.DLG BDGLINTB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
+for f in ED#ELARP.DLG ED#ELARB.DLG ED#ELARJ.DLG ED#ELARA.BCS BDCORWIB.DLG BDGLINTB.DLG BDDORNB.DLG BDNEERAB.DLG "$S0101.BCS" "$S7100.BCS" "$S3000.BCS"; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 # The SoD scenes with her interjections, from override/ or the merged BIFs.
@@ -99,7 +101,7 @@ sod_move_block "$O/$S0101.baf" BD0101 'Global("ED#SoDMoved","GLOBAL",0)' 1
 sod_move_block "$O/$S7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/$S3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
-sod_talks "$O" ED#ELARJ
+sod_talks "$O" ED#ELARJ bd
 sod_flirt "$O" ED#ELARJ
 
 [ "$FAILED" = 0 ] && echo "sod-checks: all checks passed"

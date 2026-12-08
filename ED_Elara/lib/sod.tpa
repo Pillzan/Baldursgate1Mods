@@ -13,7 +13,8 @@
 // back after the arrest (chapter 13). Points: lib/config.tpa (ed_sod_*).
 //
 // In the party she has five banters with SoD's own companions (Corwin, Glint,
-// Voghiln, M'Khiin) and six interjections in SoD scenes the party cannot miss
+// Voghiln, M'Khiin), five with returning BG1 companions (Dorn and Neera open
+// theirs; she opens those with Rasaad, Minsc and Baeloth) and six interjections in SoD scenes the party cannot miss
 // (bg1/dlg/sod_banters.d, bg1/dlg/sod_interjections.d). No talks or quests.
 //
 // Files:
@@ -28,7 +29,14 @@
 //   BDCORWIB.DLG, BDGLINTB.DLG  Corwin's and Glint's banter files: created
 //                           empty when missing (no SoD game ships them), then
 //                           given the banters they open
+//   BDDORNB.DLG, BDNEERAB.DLG  Dorn's and Neera's banter files: created empty
+//                           when missing (and where Isolde's mod has not made
+//                           them), then given the banters they open
 //   BDCORWIJ, BDVOGHIJ, BDMKHIIJ.DLG  the companions' lines in her banters
+//   BDRASAAJ, BDBAELOJ, BDMINSCJ.DLG  Rasaad's, Baeloth's and Minsc's lines in
+//                           their banters (EET: RASAADJ, BAELOTHJ, MINSCJ;
+//                           ed_sod_j_<NAME>, lib/platform.tpa). Dorn and Neera
+//                           speak from the files they open.
 //   BDLIIA, BDBENCE, BDSTONEH, BDCAELAR, BDHEPHER.DLG  the interjections
 //   BDDIALOG.2DA            her SoD rows (BG:EE; lib/eet.tpa writes them on
 //   BDBANTER.2DA            EET). BDBANTER.2DA is created on BG:EE.
@@ -88,14 +96,15 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod.d~
 // BDBANTER.2DA names BDCORWIB and BDGLINTB as Corwin's and Glint's banter
 // files, but SoD's banters are scripted and no game ships these DLGs. An empty
 // one is created where missing, so the banters these two open can be CHAINed
-// into it, and the engine plays them when it picks Corwin or Glint for a
-// banter (the BDBANTER rows: EET's own; added below on BG:EE).
-ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BEGIN
+// into it, and the engine plays them when it picks Corwin or Glint (or, for
+// the later banters, Dorn or Neera) for a banter (the BDBANTER rows: EET's
+// own; added below on BG:EE).
+ACTION_FOR_EACH ed_sod_bfile IN BDCORWIB BDGLINTB BDDORNB BDNEERAB BEGIN
   ACTION_IF NOT (FILE_EXISTS_IN_GAME ~%ed_sod_bfile%.DLG~) BEGIN
     COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_banter_file.d~
   END
 END
-COMPILE ~ED_Elara/bg1/dlg/sod_banters.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_banters.d~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_interjections.d~
 // The SoD follow-up to the BG1 flirt track (v0.7.0): a talk in her SoD join file.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/sod_flirt.d~
@@ -146,4 +155,9 @@ ACTION_IF NOT ed_eet BEGIN
     UNLESS ~^CORWIN[ %TAB%]~
   APPEND ~%ed_sod_interdia%.2DA~ ~GLINT     BDGLINTB~
     UNLESS ~^GLINT[ %TAB%]~
+  // Dorn's and Neera's, for the banters they open.
+  APPEND ~%ed_sod_interdia%.2DA~ ~DORN      BDDORNB~
+    UNLESS ~^DORN[ %TAB%]~
+  APPEND ~%ed_sod_interdia%.2DA~ ~NEERA     BDNEERAB~
+    UNLESS ~^NEERA[ %TAB%]~
 END

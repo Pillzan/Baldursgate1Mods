@@ -54,6 +54,51 @@
 @843 = ~...You're a hard woman to argue with, Dawnshield.~
 @844 = ~So my father always said.~
 
+// Dorn opens (BDDORNB): oaths broken and kept
+@860 = ~Paladin. You kneel every night before you sleep. I have watched you do it for a week. Does anything ever answer?~
+@861 = ~Not in words, Dorn. It answers in what I find I can bear the next morning. Why do you ask?~
+@862 = ~I have sworn oaths too. Several. I kept the ones that paid.~
+@863 = ~An oath that pays is a contract. An oath is what you keep when it costs everything and no one is left to see you keep it.~
+@864 = ~Pretty. And when keeping it gets the people you swore it to killed?~
+@865 = ~Then I will have failed them, and I will answer for it. I would rather answer for a failure than for a betrayal. I think you know the difference, or you would not have asked.~
+@866 = ~...Save your sermons for the crusaders. But watch your back when you kneel, Dawnshield. Somebody in this camp ought to.~
+
+// Elara opens with Rasaad: Selune and Torm
+@867 = ~Rasaad, I saw you at dawn with your hands raised to the last of the moon. Torm asks of me a vigil and a drawn sword. What does Selune ask of you?~
+@868 = ~That I walk in the dark and carry a light, Elara. Torm asks you to stand and be a wall. I think they are not so different. Both ask us to guard those who cannot guard themselves.~
+@869 = ~A wall does not choose what stands behind it. I fear I have grown used to being a wall, and that little of the woman is left.~
+@870 = ~Then you have forgotten that the Lady goes dark when the moon is thin, and returns. Even a wall may rest, my friend. I do not believe your god asks you to be stone.~
+@871 = ~Torm asks that I be true. I had not thought that truth could be so gentle.~
+@872 = ~Truth needs no iron to be heavy. Come to my dawn exercises tomorrow, if you will. I shall teach you to stand without bracing.~
+@873 = ~I will come. Do not expect me to be graceful in plate.~
+
+// Elara opens with Minsc: Boo
+@874 = ~Minsc, Boo has sat on my pauldron since we broke camp. He has not moved in an hour. Is he well?~
+@875 = ~Boo is judging you, Paladin! Carefully! He has judged the Flaming Fist, a hundred crusaders and one very rude goat, and found the goat lacking.~
+@876 = ~I am relieved to be preferred to the goat. May I ask what he has concluded?~
+@877 = ~Boo says you are a warrior who stands in front of people. In Rashemen a good shield is one that does not fear the blow. You are a very large shield!~
+@878 = ~That is high praise. I shall try to deserve it, and Boo's.~
+@879 = ~Also, Boo asks that you not tell the camp that Minsc wept at the singing last night. A beautiful song! A sad song! Evil must pay for such songs!~
+@880 = ~Your secret is safe with me, Minsc. Torm keeps no list of those who weep at a good song.~
+
+// Neera opens (BDNEERAB): wild magic and discipline
+@881 = ~Paladin! Question! Do you ever do something without a plan? Just do it? Because my magic does that, and I am told it does not count as a plan.~
+@882 = ~Many things, Neera, and I regret most of them. I was taught to measure twice and strike once. In the field, the second measure is often a luxury.~
+@883 = ~Ha! That is what I do, except I skip the measuring, and sometimes I strike a chicken. Once a whole village of chickens. They were quite gracious about it afterwards.~
+@884 = ~Discipline is not never being surprised. It is what you do the moment after. When your magic surges, what do you do?~
+@885 = ~Panic. Then apologise. Then panic a little more, quietly, in my head.~
+@886 = ~Then you have more discipline than you know. Panicking quietly while you apologise is most of the art. The rest is practice, and good company to catch you.~
+@887 = ~...Oh. That was nice. Do you say that to everyone, or do I get a discount?~
+
+// Elara opens with Baeloth: contempt and patience
+@888 = ~Baeloth. Since the last camp you have spoken to me only to complain of the noise my armour makes. If there is something you wish to say, say it plainly.~
+@889 = ~Plainly? Very well, tin saint. You are tedious. All that radiance and no appetite. You carry a sword and a cause and have never once wondered what it is to be hated for the pleasure of it.~
+@890 = ~I know very well what it is to be hated, Baeloth. I merely choose not to enjoy it.~
+@891 = ~A pity. It is the only part worth enjoying. Nobody watches you, paladin. Nobody applauds. You are your own audience, and a dull one.~
+@892 = ~Then I shall be a faithful one. I do not ask you to understand me. I ask only that when blood is drawn, you stand where I can see you, as I will stand where you can.~
+@893 = ~How touching. You mean to guard my back. Do not expect gratitude. Do not expect conversation, either.~
+@894 = ~I expect neither. I will guard it all the same. That is rather the point.~
+
 // --- SoD interjections (bg1/dlg/sod_interjections.d; spoken from ED#ELARJ on
 // BG:EE with SoD, from ED#E2J on EET: ed_sod_join, lib/platform.tpa) ---
 // BDLIIA 9 - the dukes' briefing in the Ducal Palace

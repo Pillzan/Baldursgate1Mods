@@ -137,8 +137,8 @@ copy_up() { # SOURCE-PATH -> out/NAME in upper case
   cp "$1" "$WORK/out/$(basename "$1" | tr '[:lower:]' '[:upper:]')"
 }
 find "$OV" -maxdepth 1 -type f \( -iname 'ED#*.BCS' -o -iname 'ED#*.DLG' \) | while read -r f; do copy_up "$f"; done
-# Corwin's and Glint's SoD banter files, which the mod creates when missing.
-for f in BDCORWIB.DLG BDGLINTB.DLG; do
+# The SoD banter files of Corwin, Glint, Dorn and Neera, which the mod creates when missing.
+for f in BDCORWIB.DLG BDGLINTB.DLG BDDORNB.DLG BDNEERAB.DLG; do
   g=$(find "$OV" -maxdepth 1 -type f -iname "$f" | head -1)
   [ -n "$g" ] && copy_up "$g" || fail "override/$f missing"
 done
@@ -255,13 +255,13 @@ sod_move_block "$O/BD7100.baf" BD7100 'GlobalLT("ED#SoDMoved","GLOBAL",3)' 3
 sod_move_block "$O/BD3000.baf" BD3000 'GlobalLT("ED#SoDMoved","GLOBAL",4)' 4
 sod_dialogue "$O/ED#ELARP.d"
 # Her SoD banters and interjections; BDBANTER.2DA must name Corwin's and
-# Glint's banter files as the ones the mod puts her banters in (EET core's
+# Glint's, Dorn's and Neera's banter files as the ones the mod puts her banters in (EET core's
 # table has these rows; before EET_end it has CRLF line ends).
-sod_talks "$O" ED#E2J
+sod_talks "$O" ED#E2J eet
 sod_flirt "$O" ED#E2J
 python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" talk1 "$O/ED#E2J.d" || FAILED=1
 python3 -I "$REPO_DIR/tools/tests/soa-flirt-gate.py" reunion "$O/ED#E2.d" || FAILED=1
-for r in CORWIN:BDCORWIB GLINT:BDGLINTB; do
+for r in CORWIN:BDCORWIB GLINT:BDGLINTB DORN:BDDORNB NEERA:BDNEERAB; do
   /usr/bin/awk -v k="${r%%:*}" -v v="${r#*:}" '{ sub(/\r$/, "") } NR > 3 && toupper($1) == k && toupper($2) == v { f = 1 } END { exit !f }' \
     "$OV/BDBANTER.2DA" || fail "BDBANTER.2DA has no row '${r%%:*} ${r#*:}'"
 done

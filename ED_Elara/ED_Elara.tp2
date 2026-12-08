@@ -98,9 +98,11 @@
 //           BIMOEN25.DLG, and component 1's ED#E2.BCS.
 //   SoD (component 0 with SoD merged, v0.6.0; also in component 3): BD0101.BCS,
 //           BD3000.BCS, BD7100.BCS, BDDIALOG.2DA, BDBANTER.2DA (created on BG:EE),
-//           BDCORWIB.DLG and BDGLINTB.DLG (created) and eight SoD dialogues:
-//           BDBENCE, BDCAELAR, BDCORWIJ, BDHEPHER, BDLIIA, BDMKHIIJ, BDSTONEH,
-//           BDVOGHIJ.
+//           BDCORWIB.DLG, BDGLINTB.DLG, BDDORNB.DLG and BDNEERAB.DLG (created)
+//           and eleven SoD dialogues: BDBAELOJ, BDBENCE, BDCAELAR, BDCORWIJ,
+//           BDHEPHER, BDLIIA, BDMINSCJ, BDMKHIIJ, BDRASAAJ, BDSTONEH,
+//           BDVOGHIJ (on EET, BAELOTHJ, MINSCJ and RASAADJ stand for the
+//           three BG1 companions' join files).
 //   EET (component 3, v0.6.0): the BG1 resources under EET's names (BG1900.BCS,
 //           BG2304.BCS, BG2400.BCS, BGDIALOG.2DA, BGBANTER.2DA, NEB_.DLG,
 //           TAZOK_.DLG, BEDWIN_.DLG, BMINSC_.DLG and so on), the NPC tables
