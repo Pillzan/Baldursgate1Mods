@@ -63,6 +63,32 @@ OUTER_SPRINT ed_bg2_wait_area ~AR0900~
 OUTER_SET    ed_bg2_wait_x   = 3150
 OUTER_SET    ed_bg2_wait_y   = 3350
 
+// The knighting vigil (wave 3, bg2/dlg/romance2.d, bg2/baf/vigil.baf). After a
+// won hearing the order calls her to a two-day vigil; she leaves the party and
+// keeps it in the order's hall, at the spot where the player first met her,
+// before the Guardian of Torm statue (see ed_bg2_x/_y above: checked against
+// AR0903SR.BMP, every search-map cell within 3 cells of the point is open
+// stone floor, index 4). Her dismissal text already has her keep her vigil
+// there (@1137); she is never in the party and at this spot at once.
+OUTER_SPRINT ed_vigil_hall_area ~AR0903~
+OUTER_SET    ed_vigil_hall_x    = 1150
+OUTER_SET    ed_vigil_hall_y    = 1000
+
+// Where the order's call can come (she leaves) and where she can come back
+// (the world script moves her next to the party): exterior main maps only,
+// checked in the game (ARE area type "outdoor"; names from WORLDMAP.WMP).
+// The Athkatla districts: AR0020 City Gates, AR0300 Docks, AR0400 Slums,
+// AR0500 Bridge District, AR0700 Waukeen's Promenade, AR0900 Temple District,
+// AR1000 Government District (the order's page uses the same seven). The
+// wilderness of Chapters 2-3 and 6: AR1100 Umar Hills, AR1200 Windspear
+// Hills, AR1800 North Forest, AR2000 Trademeet. Left out: AR0800 Graveyard
+// (undead at night), AR1300 de'Arnise Hold and AR1400 Temple Ruins (quest
+// fights at the door), AR1700 Small Teeth Pass and AR1900 Druid Grove
+// (hostile camps), AR2500 Underdark Exit (Chapter 6 opens there with a
+// cutscene), and every interior, dungeon, Brynnlaw (AR1600), Spellhold
+// (AR1500) and the Underdark (AR2100, AR2200).
+OUTER_SPRINT ed_vigil_safe_areas ~AR0020 AR0300 AR0400 AR0500 AR0700 AR0900 AR1000 AR1100 AR1200 AR1800 AR2000~
+
 // Voice: a vanilla player voice column from BG2:EE's CHARSND.2DA, which has
 // no FEMALE5-FEMALE8 (so BG1's FEMALE8 cannot be used). Female voices:
 // FEMALE, FEMALE1-FEMALE4. FEMALE is calm and firm ("Speak.", "It will be

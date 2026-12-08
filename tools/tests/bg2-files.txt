@@ -100,6 +100,7 @@ PPSAEM2.DLG
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
 # patched: AR0903.BCS
+# patched: BALDUR.BCS
 # patched: HPRELATE.DLG
 # patched: KELDORJ.DLG
 # patched: BKELDOR.DLG

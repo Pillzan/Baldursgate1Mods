@@ -20,6 +20,9 @@
 //                          raised (or one extra delay once none is left)
 //   ED#E2RomNight          1 = talk 14 was started after a rest (block below);
 //                          its state in ED#E2J needs it, every reply clears it
+//   ED#E2Vigil, ED#E2VigilTimer, ED#E2Knight
+//                          the knighting vigil (talk 19, 19f, the farewell, the
+//                          return); see THE ORDER'S CALL below
 //   ED#E2RomSoul, ED#E2RomFear, ED#E2FearSkip, ED#E2RomEve, ED#E2SoulStance
 //                          plot talks 20-24 (bg2/dlg/romance2.d); see the PLOT
 //                          TALKS block below for the values
@@ -368,6 +371,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2After","GLOBAL",1)
@@ -434,6 +438,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Caravan","GLOBAL",1)
@@ -480,9 +485,303 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Caravan","GLOBAL",1)
+END
+
+// =============================================================================
+// THE ORDER'S CALL (bg2/dlg/romance2.d, bg2/baf/vigil.baf), below the caravan
+// blocks and above the romance ones. After a won hearing the order calls her
+// to a two-day vigil and her knighting in its hall; she leaves the party and
+// comes back as Ser Elara. A lost hearing brings no summons: talk 19f instead.
+//   ED#E2Vigil      0 not yet, 1 talk 19, 19f or the farewell ready,
+//                   2 away (keeping the vigil in %ed_vigil_hall_area%),
+//                   3 back beside the party, the return talk ready (ED#E2P),
+//                   4 done (rejoined, or waiting at the Temple District spot
+//                   with ED#E2KickedOut 1), 9 talk 19f heard (no departure)
+//   ED#E2VigilTimer game-time timer: two days from her leaving; while she is
+//                   back (3), one game hour between the world script's moves
+//   ED#E2Knight     1 once the vigil is over (the return talk, or ToB's start)
+// Talk 19 (won, romance: ED#E2Rom 36 = talk 18 done), the friendship farewell
+// (won, no active romance) and 19f (lost, romance) are raised on the talk
+// timer like any talk, and only when the departure may happen: in the party,
+// not dismissed, Chapter 2, 3 or 6, a safe area (ed_vigil_safe_areas,
+// lib/config.tpa), the caravan track not mid-act (0 or 8), no mature scene
+// pending (hers or Isolde's), no rivalry freeze or open rivalry choice
+// (IS#RivTalk 1 or 2), no combat, no enemy in sight, both able to talk, and
+// no other talk ready. The talk's replies set ED#E2Vigil 2 (or 9 for 19f) and
+// the two-day timer; its exit makes her leave the party for the hall. The
+// world script (bg2/baf/vigil.baf) brings her back; the blocks here start the
+// return talk once she stands beside the party.
+// =============================================================================
+
+// She is back beside the party (the world script moved her): start the return
+// talk (ED#E2P, her post dialogue while out of the party).
+IF
+  !InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",3)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Player1)
+  InMyArea(Player1)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The departure talk was cut short after its reply (ED#E2Vigil 2) and before
+// its exit: she leaves anyway, as the exit would have made her.
+IF
+  InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetLeavePartyDialogueFile()
+    ChangeAIScript("",DEFAULT)
+    LeaveParty()
+    MoveGlobal("%ed_vigil_hall_area%",Myself,[%ed_vigil_hall_x%.%ed_vigil_hall_y%])
+END
+
+// A ready talk 19, 19f or farewell is dropped when Athkatla closes (Chapter 4
+// or 5, or 7 on): it can be raised again in Chapter 6.
+IF
+  InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",1)
+  !Global("Chapter","GLOBAL",%ed_ch_2%)
+  !Global("Chapter","GLOBAL",%ed_ch_3%)
+  !Global("Chapter","GLOBAL",%ed_ch_6%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",0)
+    RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
+// Talk 19f is a romance talk: dropped if the romance ended while it was ready.
+IF
+  InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",1)
+  Global("ED#E2Quest","GLOBAL",3)
+  !Global("ED#E2RomActive","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",0)
+    RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
+END
+
+// Talk 19, the order's call (won, romance).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2Vigil","GLOBAL",0)
+  Global("ED#E2Quest","GLOBAL",2)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",1)
+END
+
+// The friendship farewell (won, no active romance).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2Vigil","GLOBAL",0)
+  Global("ED#E2Quest","GLOBAL",2)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",1)
+END
+
+// Talk 19f, no summons (lost, romance).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
+  Global("ED#E2Vigil","GLOBAL",0)
+  Global("ED#E2Quest","GLOBAL",3)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("ED#E2Rom","GLOBAL",36)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  !Global("ED#E2Friend","GLOBAL",1)
+  !Global("ED#E2Friend","GLOBAL",3)
+  !Global("ED#E2Friend","GLOBAL",5)
+  !Global("ED#E2Friend","GLOBAL",7)
+  !Global("ED#E2Friend","GLOBAL",9)
+  !Global("ED#E2Friend","GLOBAL",11)
+  !Global("ED#E2Friend","GLOBAL",13)
+  !Global("ED#E2Friend","GLOBAL",15)
+  !Global("ED#E2Friend","GLOBAL",17)
+  !Global("ED#E2Friend","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",1)
+  !Global("ED#E2Rom","GLOBAL",3)
+  !Global("ED#E2Rom","GLOBAL",5)
+  !Global("ED#E2Rom","GLOBAL",7)
+  !Global("ED#E2Rom","GLOBAL",9)
+  !Global("ED#E2Rom","GLOBAL",11)
+  !Global("ED#E2Rom","GLOBAL",13)
+  !Global("ED#E2Rom","GLOBAL",15)
+  !Global("ED#E2Rom","GLOBAL",17)
+  !Global("ED#E2Rom","GLOBAL",19)
+  !Global("ED#E2Rom","GLOBAL",21)
+  !Global("ED#E2Rom","GLOBAL",23)
+  !Global("ED#E2Rom","GLOBAL",25)
+  !Global("ED#E2Rom","GLOBAL",27)
+  !Global("ED#E2Rom","GLOBAL",29)
+  !Global("ED#E2Rom","GLOBAL",31)
+  !Global("ED#E2Rom","GLOBAL",33)
+  !Global("ED#E2Rom","GLOBAL",35)
+  !Global("ED#E2After","GLOBAL",1)
+  !Global("ED#E2After","GLOBAL",3)
+  !Global("ED#E2After","GLOBAL",5)
+  !Global("ED#E2RomSoul","GLOBAL",1)
+  !Global("ED#E2RomSoul","GLOBAL",3)
+  !Global("ED#E2RomFear","GLOBAL",1)
+  !Global("ED#E2RomFear","GLOBAL",3)
+  !Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",1)
 END
 
 // =============================================================================
@@ -532,6 +831,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -576,6 +876,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Rom","GLOBAL",1)
@@ -665,6 +966,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2RomSoul","GLOBAL",1)
@@ -699,6 +1001,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2RomFear","GLOBAL",1)
@@ -732,6 +1035,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2RomSoul","GLOBAL",1)
@@ -768,6 +1072,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("ED#E2RomFear","GLOBAL",3)
@@ -808,6 +1113,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2RomEve","GLOBAL",1)
@@ -860,6 +1166,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -906,6 +1213,7 @@ IF
   !Global("ED#E2RomFear","GLOBAL",1)
   !Global("ED#E2RomFear","GLOBAL",3)
   !Global("ED#E2RomEve","GLOBAL",1)
+  !Global("ED#E2Vigil","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Friend","GLOBAL",1)
@@ -986,6 +1294,34 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// Talk 19, 19f or the farewell is ready (bg2/dlg/romance2.d), under the
+// departure's gates.
+IF
+  InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

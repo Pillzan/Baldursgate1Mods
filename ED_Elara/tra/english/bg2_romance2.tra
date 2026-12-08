@@ -1,5 +1,5 @@
 // Elara's romance follows the plot (Chapters 4-7), talks 20-24 (bg2/dlg/romance2.d).
-// @7000-@7199 are this file's; @7200-@7399 belong to the vigil text added later.
+// @7000-@7199: talks 20-24; @7200-@7399: the knighting vigil (talk 19, 19f, the farewell, the return).
 
 // --- Talk 20 (Chapter 5 or later): the soul ---
 @7000 = ~(Elara has been quiet all evening. She sits down across from you and does not pick up her whetstone.) <CHARNAME>, I have to say something, and I have turned it over so many times that the edges are worn off. Since Spellhold there is a stillness in you that was not there before. Irenicus took your soul, and what he left behind is not empty. When the fire lights your face, sometimes I see something else standing where you are. Patient. Cold. Pleased with itself. A paladin is taught to know evil when it is near. I swore to spend my life fighting it, and I felt it near you. I am frightened, and I am ashamed of being frightened, and I will not pretend to you that I am neither.~
@@ -24,7 +24,7 @@
 @7028 = ~I have no hall to run back to and no oath to hide behind, so the little I have weighs more. That is no excuse. I will do better. I am sorry for the tone, if not for the worry. (She lifts the rope.) I will take the next watch, and I will not be hard on you in it.~
 
 // --- Talk 22: the soul resolved ---
-@7040 = ~(Elara finds you at the edge of the camp,, and this time she sits close.) I have an answer for you, <CHARNAME>. I kept looking for the sin in you, the way you look for rot in a beam, and the harder I looked the less of it I found. What I found instead was every choice you have made since I met you. You kept going when you could have run. You spared people it would have been easy to cut down. I grew up in a forge: you do not judge a blade by the fire that made it, but by what it does in the hand.~
+@7040 = ~(Elara finds you at the edge of the camp, and this time she sits close.) I have an answer for you, <CHARNAME>. I kept looking for the sin in you, the way you look for rot in a beam, and the harder I looked the less of it I found. What I found instead was every choice you have made since I met you. You kept going when you could have run. You spared people it would have been easy to cut down. I grew up in a forge: you do not judge a blade by the fire that made it, but by what it does in the hand.~
 @7041 = ~And what do you see in my hand?~
 @7042 = ~You could have asked me sooner.~
 @7043 = ~Bhaal's blood is still there, Elara. It does not go away.~
@@ -33,7 +33,7 @@
 @7046 = ~No. It does not. (She holds your gaze.) And neither does the part of you that decides what to do with it. I am choosing the one I see, <CHARNAME>. Bhaal's blood or not.~
 @7047 = ~You listened when I came to you frightened, and you did not turn away from it. I will not forget that you made it easy for me to tell the truth.~
 @7048 = ~(Wryly.) You told me to do my duty and be done with it. I was angry for a long while. But I think you wanted to learn whether I would flinch from you, and I did not. I will not now.~
-@7049 = ~Torm teaches that evil is what a hand chooses to do, not what runs in the blood or what a thief takes from it. The stillness Irenicus left in you is a wound, not a will. I have decided what I believe. I swore to fight evil, and I mean to keep that oath. It does not fight you. I will stand next to you when the next dark thing comes.~
+@7049 = ~Torm teaches that evil is what a hand chooses to do. It is not what runs in your blood, and it is not what Irenicus tore out of you. The stillness Irenicus left in you is a wound, not a will. I have decided what I believe. I swore to fight evil, and I mean to keep that oath. It does not fight you. I will stand next to you when the next dark thing comes.~
 @7050 = ~The stillness Irenicus left in you is a wound, not a will. The order would have asked me to give you up for what is in you. The order has also called me fallen, so I am in no mood to take its word for what is evil. I have decided what I believe. I swore to fight evil, and I will. That oath is not against you. I will stand next to you when the next dark thing comes.~
 
 // --- Talk 23: the fear resolved (Chapter 6 or later) ---
@@ -60,3 +60,65 @@
 @7088 = ~(She rises and straightens her tabard.) Ser Elara of the Radiant Heart walks the rest of this road beside you. I have knelt to Torm and I have knelt to you, and I think I have finally learned when not to kneel. Eat, <CHARNAME>. Tomorrow we will need all of it.~
 @7089 = ~(She rises and offers you the bowl.) A squire of the order walks the rest of this road beside you. The order will have its say when this is over; tonight I am only yours. Eat, <CHARNAME>. Tomorrow we will need all of it.~
 @7090 = ~(She rises and offers you the bowl.) A fallen paladin walks the rest of this road beside you, and I find I am not ashamed of it tonight. The order may say what it likes when this is over. Eat, <CHARNAME>. Tomorrow we will need all of it.~
+
+// =============================================================================
+// The knighting vigil (@7200-@7399): talk 19, the friendship farewell, 19f
+// (ED#E2J) and the return and busy lines (ED#E2P).
+// =============================================================================
+
+// --- Talk 19 (won hearing, romance): the order's call ---
+@7200 = ~(Elara comes back from the well at a near run, a folded letter in her fist. The wax on it is the red sun of the Radiant Heart. She stops in front of you, and for a moment she cannot find her voice.) <CHARNAME>. Page Tomas found me with this. The Prelate has called me to the hall, to my vigil. (She swallows.) A night and a day on my knees before Torm, and at the second dawn they lay a sword on my shoulder and I stand up a knight. Ser Elara. I have said those words in my head since I was six years old and sweeping my father's forge. Now they are on paper, and all I can think is that you will not be in that hall.~
+@7201 = ~Go. You have earned this ten times over.~
+@7202 = ~Two days without you. I will be counting them.~
+@7203 = ~Can I not stand in the hall with you?~
+@7204 = ~(She laughs, and it comes out wet.) Ten times over. My father would say once is enough if it is done right. (She holds the letter flat against her tabard, as if the wind might take it.) I am proud, <CHARNAME>. I think I am allowed to be proud of this. Torm can forgive me that much.~
+@7205 = ~(She steps close and rests her forehead against yours, just for a breath.) So will I. I will kneel there and pray for the order and for Torm's justice, and somewhere in the middle I will be praying that you do not get yourself killed while I am gone. Do not make me ride out of my own knighting to drag you off a battlefield.~
+@7206 = ~I asked. (She shakes her head.) The vigil is kept alone, and only knights of the order stand at the dubbing. Melvin will be there, holding my helm and trying not to cry, and you will not. That is the one thing about this day I would change.~
+@7207 = ~(She turns the letter over.) And the order's timing is terrible. You have a vampire to hunt and worse waiting after her, and I am going to kneel in a quiet hall for two days while you do it. I asked the Prelate whether it could wait. He said a knighthood is not a thing you put off for a more convenient week, and that Torm would keep the road for me until I came back. I am choosing to believe him.~
+@7208 = ~The order's timing could be kinder. You still have Imoen to reach, and the gold to do it with. But two days is not long. Keep your blade up and your purse closed, and I will find you the moment it is over.~
+@7209 = ~(She shoulders her pack, and then, because she is Elara, she checks every strap on it twice.) Two days, <CHARNAME>. Then I come back to you. (She walks toward the order's hall without looking back, and you suspect it costs her.)~
+
+// --- The friendship farewell (won hearing, no active romance) ---
+@7220 = ~(Elara comes back from the well with a letter in her fist, sealed with the red sun of the Radiant Heart. She is trying to look calm and failing at it entirely.) <CHARNAME>, the order has called me. Page Tomas brought it. The Prelate wants me in the hall for my vigil: a night and a day before Torm, and a knighthood at the second dawn. (She lets out a breath.) Ser Elara. I have wanted this since I was a little girl watching the riders pass my father's forge. I have to go, and I have to go now, but I did not want to leave without telling you properly.~
+@7221 = ~Go, and come back a knight. We will manage for two days.~
+@7222 = ~Congratulations, Elara. Nobody deserves it more.~
+@7223 = ~(She grins.) Manage, yes. Do not win every fight without me, mind. I would hate to come back and find I was not needed.~
+@7224 = ~(She ducks her head, pleased and embarrassed.) There are a great many squires in that hall who would argue with you. Let them. I will take it, coming from a friend.~
+@7225 = ~(She shoulders her pack.) I will find you when it is done, in the city or out on the roads, wherever you are. Torm keep you, my friend.~
+
+// --- Talk 19f (lost hearing, romance): no summons ---
+@7240 = ~(Elara sits apart with a letter she has plainly read more than once. She holds it out when she sees you looking.) Melvin wrote to me. Two squires of my year are to keep their vigil this tenday. The Prelate is knighting them. (She folds it carefully along the old creases.) I knew it would happen. I am not of the order now. I am not even a paladin. I am a smith's daughter who wanted a sword and a title, and got the sword. That was always the likeliest ending, and I am ashamed of how much it hurts.~
+@7241 = ~You are worth more than a title, Elara.~
+@7242 = ~The order made a mistake. One day it will know it.~
+@7243 = ~Then grieve it. You do not have to be brave about this tonight.~
+@7244 = ~(She almost smiles.) My father said that once, when I came home bruised from the knights' practice yard because I had climbed the fence to watch. He was wrong then; it was the title I wanted. I think I am only starting to believe him now. Give me time to finish believing it.~
+@7245 = ~Perhaps. Or perhaps they saw something true, and I have to live with it. (She turns the letter in her hands.) That is the old doubt, the one I thought Torm had burned out of me. It came back the moment the hall's door closed behind me. I will fight it. I only did not expect to fight it again so soon.~
+@7246 = ~(For a while she says nothing. Then she leans against your shoulder and lets the letter lie in her lap.) Thank you. I will be brave tomorrow. Tonight I will just sit here, if you stay.~
+@7247 = ~(At last she tucks the letter away inside her gambeson.) I am glad for them. I truly am. I will write and tell Melvin so, once my hand is steady enough that he cannot read anything else into it.~
+
+// --- The return (ED#E2P): the kiss (romance) ---
+@7260 = ~(A shout from down the road, and the clatter of plate at a dead run. Elara comes through the crowd with her helm under one arm and her hair coming loose, and she does not slow down. She throws her free arm around your neck and kisses you, hard and laughing, in full view of everyone.) Ser Elara! (She pulls back just far enough to look at you.) Say it. I want to hear you say it first.~
+@7261 = ~Ser Elara. It suits you.~
+@7262 = ~Welcome back, Ser Elara. I missed you.~
+@7263 = ~(Kiss her again.)~
+@7264 = ~(She closes her eyes as if she is tasting it.) It does, does it not? I have heard the Prelate say it, and Melvin, and three old knights who still think I talk too much. It sounds best from you.~
+@7265 = ~I missed you too, every hour of it. Somewhere in the second night I stopped praying for the order and started praying that you were still alive. I think Torm let that one pass.~
+@7266 = ~(When she pulls away this time her face is flushed, and she is grinning like a girl.) The knights would be scandalized. Let them. I am one of them now.~
+
+// --- The return (ED#E2P): a warm hello (no active romance) ---
+@7270 = ~(Someone calls your name across the road. Elara comes toward you at something close to a run, her helm under her arm and a smile she cannot keep off her face.) <CHARNAME>! There you are. (She stops in front of you and straightens, as formal as she can manage, which is not very.) Ser Elara Dawnshield, knight of the Order of the Radiant Heart, reporting back. (Then she laughs.) Gods, I have wanted to say that to someone.~
+@7271 = ~Congratulations, Ser Elara. It is good to see you.~
+@7272 = ~A knight already? Then you will be insufferable.~
+@7273 = ~It is good to see you too. Two days in a quiet hall is a long time when you are used to the road. I kept listening for trouble and hearing only the candles.~
+@7274 = ~(She grins.) Entirely insufferable. I shall expect you to hold doors for me. (She sobers a little.) No. It is the same sword and the same stubborn head. It only has a title now.~
+
+// --- The return (ED#E2P): the news and rejoining (both) ---
+@7280 = ~(She touches the knot of red cord on her shoulder, the mark of a knight of the order, as if to make sure it is still there.) The Prelate gave me the accolade at dawn. I knelt a squire and stood up a knight, and my knees still ache from the stone. Melvin held my helm and cried, though he will deny it. My father will hear it from some merchant before my letter reaches Elturel, and he will pretend he is not proud. (She lets out a long breath.) It is done, <CHARNAME>. The thing I wanted all my life. And the first thing I wanted after it was to come back out here.~
+@7281 = ~So. Have you room in your company for a knight of the Radiant Heart?~
+@7282 = ~Always. Fall in, Ser Elara.~
+@7283 = ~Not just now. Wait for me in the Temple District.~
+@7284 = ~The company is full just now. Wait for me in the Temple District, and I will come for you.~
+@7285 = ~Then I will wait in the square outside the hall, where you can find me. Do not be long. A knight with nothing to do starts polishing things, and I have already polished everything I own.~
+
+// --- ED#E2P while the vigil is running (she is met at the hall) ---
+@7290 = ~(Elara kneels before the statue of Torm, very still, and does not turn her head.) I am keeping my vigil, <CHARNAME>. I cannot leave it, not even for you. When it is over I will find you, wherever you are. Go, please, before I forget how to stay still.~

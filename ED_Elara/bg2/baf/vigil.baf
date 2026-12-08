@@ -1,0 +1,75 @@
+// The knighting vigil's return, on top of the SoA world script
+// (%ed_soa_world%.BCS, lib/platform.tpa; EXTEND_TOP from lib/bg2.tpa,
+// EVALUATE_BUFFER). See bg2/baf/ED#E2.baf (THE ORDER'S CALL) for the globals.
+//
+// While she keeps her vigil (ED#E2Vigil 2) she stands in the order's hall
+// (%ed_vigil_hall_area%), an area the party is usually not in, so her own
+// script does not run. Once the two-day game timer ED#E2VigilTimer has run
+// out and the party stands in a safe area (ed_vigil_safe_areas) in Chapter 2,
+// 3 or 6, this block moves her next to Player1 and sets ED#E2Vigil 3; her own
+// script then starts the return talk (ED#E2P) as soon as no enemy is in sight.
+// The same gates as her departure hold: no combat, no pending mature scene
+// (hers or Isolde's), no rivalry freeze or open rivalry choice, the caravan
+// track not mid-act. Away when Chapter 4 begins, she waits in the hall until
+// Chapter 6 opens Athkatla again; in ToB her own ToB script ends the vigil
+// (tob/baf/ED#E225.baf).
+//
+// Each move re-arms ED#E2VigilTimer for one game hour. If the return talk has
+// not started by then (the party left the area at once, or an enemy stayed in
+// sight), the second block moves her next to the party again, under the same
+// gates. She is never left behind.
+
+IF
+  Global("ED#E2Vigil","GLOBAL",2)
+  GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe_p1%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",3)
+    SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
+    MoveGlobalObject("%ed_dv%",Player1)
+END
+
+IF
+  Global("ED#E2Vigil","GLOBAL",3)
+  GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe_p1%
+  OR(2)
+    Global("ED#E2Caravan","GLOBAL",0)
+    Global("ED#E2Caravan","GLOBAL",8)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  Global("ED#MaturePending","GLOBAL",0)
+  Global("IS#MaturePending","GLOBAL",0)
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
+    MoveGlobalObject("%ed_dv%",Player1)
+END

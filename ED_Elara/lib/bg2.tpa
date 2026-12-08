@@ -49,8 +49,33 @@ COPY ~ED_Elara/bg2/baf/accu.baf~ ~override/ED#ACCU.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS
 
+// The knighting vigil's safe areas (ed_vigil_safe_areas, lib/config.tpa) as
+// one OR() each: ed_vigil_safe for her own script (AreaCheck: she is with the
+// party) and ed_vigil_safe_p1 for the world script (AreaCheckObject on
+// Player1: the world script has no area of its own).
+OUTER_SET    ed_vigil_n = 0
+OUTER_SPRINT ed_vigil_safe_l    ~~
+OUTER_SPRINT ed_vigil_safe_p1_l ~~
+OUTER_PATCH_SAVE ed_vigil_scan ~%ed_vigil_safe_areas%~ BEGIN
+  REPLACE_EVALUATE ~\([A-Za-z0-9]+\)~ BEGIN
+    SET ed_vigil_n += 1
+    SPRINT ed_vigil_safe_l    ~%ed_vigil_safe_l%%LNL%  AreaCheck("%MATCH1%")~
+    SPRINT ed_vigil_safe_p1_l ~%ed_vigil_safe_p1_l%%LNL%  AreaCheckObject("%MATCH1%",Player1)~
+  END ~%MATCH1%~
+END
+ACTION_IF (ed_vigil_n < 1) BEGIN
+  FAIL ~ed_vigil_safe_areas in lib/config.tpa names no area.~
+END
+OUTER_SPRINT ed_vigil_safe    ~OR(%ed_vigil_n%)%ed_vigil_safe_l%~
+OUTER_SPRINT ed_vigil_safe_p1 ~OR(%ed_vigil_n%)%ed_vigil_safe_p1_l%~
+
 // Override script: schedules the friendship, romance and aftermath talks.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/baf/ED#E2.baf~
+
+// The vigil's return (bg2/baf/vigil.baf): her own script does nothing for
+// her while she keeps the vigil in an area the party is not in, so the world
+// script of SoA (%ed_soa_world%, lib/platform.tpa) moves her back.
+EXTEND_TOP ~%ed_soa_world%.BCS~ ~ED_Elara/bg2/baf/vigil.baf~ EVALUATE_BUFFER
 
 // -----------------------------------------------------------------------------
 // Voice: look up the column of %ed_bg2_voice% in CHARSND.2DA, which maps each

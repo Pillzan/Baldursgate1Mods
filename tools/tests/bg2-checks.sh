@@ -22,11 +22,14 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$WORK/$x"; done
 mkdir "$WORK/out"
-for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG ED#ACCU.DLG; do
+# ED#E2P and BALDUR (the SoA world script, bg2/baf/vigil.baf on top) for the
+# vigil checks in wave3-gate.py.
+for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG ED#ACCU.DLG ED#E2P.DLG BALDUR.BCS; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
 done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
-  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG out/ED#ACCU.DLG --out out >/dev/null 2>&1)
+  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG out/ED#ACCU.DLG \
+  out/ED#E2P.DLG out/BALDUR.BCS --out out >/dev/null 2>&1)
 E2="$WORK/out/ED#E2.baf"; MSGR="$WORK/out/ED#MSGR.baf"; J="$WORK/out/ED#E2J.d"
 ACCU="$WORK/out/ED#ACCU.d"
 for f in "$E2" "$MSGR" "$J" "$ACCU"; do
@@ -1199,7 +1202,9 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep is not bounded (three
 block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start over once no copy is left" \
   '!PartyHasItem("ED#BULWK")' 'GlobalGT("ED#E2BulwkSweep","LOCALS",1)' 'SetGlobal("ED#E2BulwkSweep","LOCALS",1)'
 
-# Wave 3 plot talks 20-24 (bg2/dlg/romance2.d, PLOT TALKS blocks of ED#E2.baf).
+# Wave 3 plot talks 20-24 (bg2/dlg/romance2.d, PLOT TALKS blocks of ED#E2.baf)
+# and the knighting vigil (ED#E2P, BALDUR and the ToB cleanup in ED#E225).
+cp "$T/ED#E225.baf" "$WORK/out/" 2>/dev/null || { echo "check: ED#E225.baf was not decompiled"; FAILED=1; }
 python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
 
 [ "$FAILED" = 0 ] || exit 1

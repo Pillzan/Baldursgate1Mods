@@ -1,6 +1,7 @@
 # Checks of the wave 3 plot talks (romance talks 20-24, bg2/dlg/romance2.d and
 # the PLOT TALKS blocks of ED#E2.baf), run by bg2-checks.sh and eet-checks.sh
-# on the decompiled files in DIR (ED#E2.baf and ED#E2J.d):
+# on the decompiled files in DIR (ED#E2.baf and ED#E2J.d; for the vigil also
+# ED#E2P.d, BALDUR.baf and ED#E225.baf):
 #
 #   python3 -I wave3-gate.py DIR [CHAPTER_OFFSET]
 #
@@ -10,7 +11,11 @@
 #  - plot_done_on_reply: every reply of each opening state makes its thread
 #    "heard" and restarts ED#E2TalkTimer.
 #  - plot_exclusive: arc-gate.sh's arc_exclusive_fallbacks on the dialogue.
-#  - plot_mature_free: no plot block or state reads or writes ED#Mature.
+#  - plot_mature_free: no plot block or state reads or writes ED#Mature (the
+#    vigil blocks only wait for ED#MaturePending 0).
+#  - vigil_guards, vigil_old_save, vigil_lost_branch, vigil_leave,
+#    vigil_return, vigil_full_party, vigil_chapter4_exit: the knighting vigil
+#    (talk 19, 19f, the farewell, the return; values from lib/config.tpa).
 import os, re, subprocess, sys
 
 d = sys.argv[1]
@@ -141,14 +146,259 @@ if r.returncode != 0:
     fail("plot_exclusive: " + (r.stdout + r.stderr).strip().replace("\n", " | "))
 
 # plot_mature_free
+# The vigil's blocks wait for ED#MaturePending 0 (the spec's departure gate);
+# that one read is allowed there, nothing else.
 for i, b in enumerate(blocks):
-    if any(g in l for l in b for g in PLOTG) and any("ED#Mature" in l for l in b):
+    m = [l for l in b if "ED#Mature" in l]
+    if any("ED#E2Vigil" in l for l in b):
+        m = [l for l in m if l != 'Global("ED#MaturePending","GLOBAL",0)']
+    if any(g in l for l in b for g in PLOTG) and m:
         fail(f"plot_mature_free: block #{i} of ED#E2.baf reads or writes ED#Mature")
 for trig, body in states:
     if any(g in trig + body for g in PLOTG) and "ED#Mature" in trig + body:
         fail("plot_mature_free: a plot state reads or writes ED#Mature")
 
 os.unlink(JCLEAN.name)
+
+# =============================================================================
+# The knighting vigil (talk 19, 19f, the friendship farewell, the return):
+# ED#E2.baf, ED#E2J.d, ED#E2P.d, the SoA world script BALDUR.baf (vigil.baf
+# on top) and ED#E225.baf (the ToB cleanup), all decompiled into DIR.
+# =============================================================================
+repo = os.path.dirname(os.path.dirname(here))
+cfg = open(os.path.join(repo, "ED_Elara", "lib", "config.tpa"), encoding="latin-1").read()
+def cfgv(name):
+    m = re.search(r'^OUTER_(?:SET|SPRINT)\s+' + re.escape(name) + r'\s*(?:=\s*(\S+)|~([^~]*)~)', cfg, re.M)
+    if not m:
+        fail(f"config.tpa: no {name}"); return ""
+    return (m.group(1) or m.group(2)).strip()
+SAFE = cfgv("ed_vigil_safe_areas").split()
+HALL = (cfgv("ed_vigil_hall_area"), cfgv("ed_vigil_hall_x"), cfgv("ed_vigil_hall_y"))
+WAIT = (cfgv("ed_bg2_wait_area"), cfgv("ed_bg2_wait_x"), cfgv("ed_bg2_wait_y"))
+if HALL[0].upper() != "AR0903":
+    fail(f"config.tpa: ed_vigil_hall_area is {HALL[0]}, want AR0903 (the order's hall)")
+for a in SAFE:
+    if not re.fullmatch(r"AR\d{4}", a):
+        fail(f"config.tpa: ed_vigil_safe_areas has a bad area code {a}")
+# Never Brynnlaw (AR1600), Spellhold (AR1500-AR1599), the Underdark (AR2100-AR2299)
+# or any interior/dungeon map (last two digits not 00, or AR0020 the City Gates).
+for a in SAFE:
+    n = int(a[2:])
+    if a != "AR0020" and n % 100 != 0:
+        fail(f"config.tpa: {a} in ed_vigil_safe_areas is not an exterior main map")
+    if 1500 <= n < 1700 or 2100 <= n < 2300 or n == 2500 or n >= 2600:
+        fail(f"config.tpa: {a} in ed_vigil_safe_areas is outside Chapters 2-3 and 6 wilderness/city")
+DV = "ED#ELARA" if off else "ED#E2"
+
+def blocks_of(text):
+    out = []
+    for m in re.finditer(r'(?ms)^IF\s*$(.*?)^END\s*$', text):
+        t = re.sub(r'[ \t]*//[^\n]*', '', m.group(1))
+        out.append([l.strip() for l in t.splitlines() if l.strip()])
+    return out
+def ors(b):
+    res = []
+    for i, l in enumerate(b):
+        m = re.fullmatch(r"OR\((\d+)\)", l)
+        if m: res.append(set(b[i + 1:i + 1 + int(m.group(1))]))
+    return res
+
+VIGIL_READY = [G("ED#E2Vigil", 1)]
+CHAPTERS = {CH(2), CH(3), CH(6)}
+SAFE_HER = {f'AreaCheck("{a}")' for a in SAFE}
+SAFE_P1 = {f'AreaCheckObject("{a}",Player1)' for a in SAFE}
+CARAVAN = {G("ED#E2Caravan", 0), G("ED#E2Caravan", 8)}
+GUARDS = [G("ED#MaturePending", 0), G("IS#MaturePending", 0), G("IS#RivFreeze", 0),
+          NG("IS#RivTalk", 1), NG("IS#RivTalk", 2), "CombatCounter(0)", G("ED#E2KickedOut", 0)]
+SEE = ["!See([ENEMY])", "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)"]
+OTHER_READY = ([NG("ED#E2Friend", v) for v in range(1, 20, 2)] + [NG("ED#E2Rom", v) for v in range(1, 36, 2)]
+               + [NG("ED#E2After", v) for v in (1, 3, 5)]
+               + [NG(*re.findall(r'"([^"]+)","GLOBAL",(\d+)', r)[0]) for r in PLOT_READY])
+
+def check_guards(what, b, safe, see=True):
+    for n in GUARDS + (SEE if see else []):
+        if n not in b:
+            fail(f"vigil_guards: {what} lacks {n}")
+    o = ors(b)
+    if CHAPTERS not in o:
+        fail(f"vigil_guards: {what} has no OR(3) of exactly Chapter 2, 3 and 6")
+    if safe not in o:
+        fail(f"vigil_guards: {what} has no OR({len(safe)}) of exactly the ed_vigil_safe_areas")
+    if CARAVAN not in o:
+        fail(f"vigil_guards: {what} has no OR(2) of ED#E2Caravan 0 and 8")
+
+def one(bl, what, need):
+    hits = [b for b in bl if all(n in b for n in need)]
+    if len(hits) != 1:
+        fail(f"{what}: found {len(hits)} blocks with {need}, want 1"); return None
+    return hits[0]
+
+RAISE = ['RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")', "InParty(Myself)", G("ED#E2Vigil", 0), 'SetGlobal("ED#E2Vigil","GLOBAL",1)']
+r19 = one(blocks, "talk 19 raise", RAISE + [G("ED#E2Quest", 2), G("ED#E2RomActive", 1)])
+rfw = one(blocks, "farewell raise", RAISE + [G("ED#E2Quest", 2), NG("ED#E2RomActive", 1)])
+r19f = one(blocks, "talk 19f raise", RAISE + [G("ED#E2Quest", 3)])
+for what, b in (("talk 19 raise", r19), ("farewell raise", rfw), ("talk 19f raise", r19f)):
+    if b is None: continue
+    check_guards(what, b, SAFE_HER)
+    for n in OTHER_READY:
+        if n not in b:
+            fail(f"{what}: does not wait for {n[1:]} (another talk ready)")
+for what, b in (("talk 19 raise", r19), ("talk 19f raise", r19f)):
+    if b is not None:
+        if G("ED#E2Rom", 36) not in b or G("ED#E2RomActive", 1) not in b:
+            fail(f"{what}: needs ED#E2Rom 36 and ED#E2RomActive 1 (talk 18 done, romance active)")
+# vigil_old_save: Quest 2 alone (no hearing timer, no aftermath value) in Chapter 2, 3 or 6.
+for what, b in (("talk 19 raise", r19), ("farewell raise", rfw)):
+    if b is None: continue
+    timers = [l for l in b if "Timer" in l and l != 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")']
+    if timers or any(l.startswith(("Global(\"ED#E2After\"", "GlobalGT(\"ED#E2After\"")) for l in b):
+        fail(f"vigil_old_save: {what} needs a hearing timer or aftermath value: {timers}")
+    if any("Chapter" in l and l not in CHAPTERS for l in b):
+        fail(f"vigil_old_save: {what} has a chapter condition besides Chapter 2, 3, 6")
+# Every other raise block waits while a vigil talk is ready.
+for i, b in enumerate(blocks):
+    if 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")' in b and any(a.startswith("IncrementGlobal(") or a == 'SetGlobal("ED#E2RomFear","GLOBAL",3)' for a in b):
+        if NG("ED#E2Vigil", 1) not in b:
+            fail(f"a raise block (#{i}, {[a for a in b if a.startswith(('Increment', 'SetGlobal'))]}) does not wait for ED#E2Vigil 1")
+st = one(blocks, "vigil talk start", [G("ED#E2Vigil", 1), "InParty(Myself)", "StartDialogNoSet(Player1)"])
+if st: check_guards("vigil talk start", st, SAFE_HER)
+# A ready talk is dropped once Athkatla closes, and 19f once the romance ended.
+one(blocks, "vigil drop (Chapter 4-5, 7+)", [G("ED#E2Vigil", 1), NG("Chapter", ch(2)), NG("Chapter", ch(3)), NG("Chapter", ch(6)), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
+one(blocks, "vigil drop (19f without romance)", [G("ED#E2Vigil", 1), G("ED#E2Quest", 3), NG("ED#E2RomActive", 1), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
+# A departure talk cut short leaves her in the party with Vigil 2: she leaves anyway.
+lv = one(blocks, "vigil leave (safety)", ["InParty(Myself)", G("ED#E2Vigil", 2), "LeaveParty()"])
+MOVE_HALL = f'MoveGlobal("{HALL[0]}",Myself,[{HALL[1]}.{HALL[2]}])'
+if lv and MOVE_HALL not in lv:
+    fail(f"vigil_leave: the safety block does not {MOVE_HALL}")
+# The return talk is started by her own script once the world script has moved her.
+rs = one(blocks, "return start", [G("ED#E2Vigil", 3), "!InParty(Myself)", "StartDialogNoSet(Player1)"])
+if rs:
+    check_guards("return start", rs, SAFE_HER, see=False)
+    for n in ["!See([ENEMY])", "IsValidForPartyDialogue(Player1)"]:
+        if n not in rs: fail(f"vigil_guards: return start lacks {n}")
+
+# --- the world script (vigil.baf on top of BALDUR.BCS) ---
+W = blocks_of(read("BALDUR.baf"))
+MOVE_P1 = f'MoveGlobalObject("{DV}",Player1)'
+ret = one(W, "vigil_return", [G("ED#E2Vigil", 2), MOVE_P1, 'SetGlobal("ED#E2Vigil","GLOBAL",3)'])
+cat = one(W, "vigil_return (catch-up)", [G("ED#E2Vigil", 3), MOVE_P1])
+for what, b in (("vigil_return", ret), ("vigil_return (catch-up)", cat)):
+    if b is None: continue
+    check_guards(what, b, SAFE_P1, see=False)
+    for n in ['GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")', f'!Dead("{DV}")', f'!InParty("{DV}")', "IsValidForPartyDialogue(Player1)"]:
+        if n not in b: fail(f"{what}: lacks {n}")
+# vigil_chapter4_exit: every world-script block that moves her has the chapter OR.
+for i, b in enumerate(W):
+    if any("ED#E2Vigil" in l for l in b) and any(l.startswith("MoveGlobal") for l in b) and CHAPTERS not in ors(b):
+        fail(f"vigil_chapter4_exit: world script block #{i} moves her outside Chapter 2, 3, 6")
+for i, b in enumerate(blocks):
+    if any(l in (G("ED#E2Vigil", 2), G("ED#E2Vigil", 3)) for l in b) and "StartDialogNoSet(Player1)" in b and CHAPTERS not in ors(b):
+        fail(f"vigil_chapter4_exit: ED#E2 block #{i} starts the return outside Chapter 2, 3, 6")
+T = blocks_of(read("ED#E225.baf"))
+tc = one(T, "vigil_chapter4_exit (ToB cleanup)", ['SetGlobal("ED#E2Vigil","GLOBAL",4)', 'SetGlobal("ED#E2Knight","GLOBAL",1)'])
+if tc and {G("ED#E2Vigil", 2), G("ED#E2Vigil", 3)} not in ors(tc):
+    fail("vigil_chapter4_exit: the ToB cleanup does not take ED#E2Vigil 2 and 3")
+one(T, "ToB drop of a ready vigil talk", [G("ED#E2Vigil", 1), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
+
+# --- dialogues ---
+def dstates(text):
+    text = re.sub(r'(WEIGHT #-?\d+) /\*.*?\*/\s*', r'\1 ', text, flags=re.S)
+    res = {}
+    for m in re.finditer(r'(?ms)^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN (\d+)\b(.*?)^END\b', text):
+        trans = []
+        for t in re.finditer(r'(?s)^\s*IF ~([^~]*)~ THEN (REPLY #\d+ /\*.*?\*/ )?(?:DO ~([^~]*)~ )?(GOTO (\d+)|EXIT|EXTERN ~[^~]*~ \d+)', m.group(3), re.M):
+            trans.append({"trig": t.group(1), "reply": bool(t.group(2)), "do": t.group(3) or "", "goto": t.group(5), "text": t.group(0)})
+        res[m.group(2)] = {"trig": m.group(1), "body": m.group(3), "trans": trans}
+    return res
+def reach(S, start):
+    seen, todo = [], [start]
+    while todo:
+        s = todo.pop()
+        if s in seen or s not in S: continue
+        seen.append(s)
+        todo += [t["goto"] for t in S[s]["trans"] if t["goto"]]
+    return seen
+def opening(S, what, need, notneed=()):
+    hits = [k for k, s in S.items() if all(has(s["trig"], n) for n in need) and not any(has(s["trig"], n) for n in notneed)]
+    if len(hits) != 1:
+        fail(f"{what}: found {len(hits)} opening states, want 1"); return None
+    return hits[0]
+
+JS = dstates(J)
+TWO = ('SetGlobalTimer("ED#E2VigilTimer","GLOBAL",TWO_DAYS)', 'SetGlobalTimer("ED#E2VigilTimer","GLOBAL",14400)')
+for what, need, notneed in (("ed_vigil_19", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), G("ED#E2RomActive", 1)], []),
+                            ("ed_vigil_farewell", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), NG("ED#E2RomActive", 1)], [])):
+    k = opening(JS, what, need, notneed)
+    if k is None: continue
+    reps = [t for t in JS[k]["trans"] if t["reply"]]
+    if len(reps) < 2: fail(f"vigil_leave: {what} has {len(reps)} replies")
+    for i, t in enumerate(reps):
+        if 'SetGlobal("ED#E2Vigil","GLOBAL",2)' not in t["do"] or not any(x in t["do"] for x in TWO):
+            fail(f"vigil_leave: {what} reply {i + 1} does not set ED#E2Vigil 2 and the two-day ED#E2VigilTimer")
+    exits = [t for s in reach(JS, k) for t in JS[s]["trans"] if not t["goto"]]
+    for t in exits:
+        if "SetLeavePartyDialogueFile()" not in t["do"] and "SetLeavePartyDialogFile()" not in t["do"]:
+            fail(f"vigil_leave: an exit of {what} does not SetLeavePartyDialogueFile()")
+        for n in ('ChangeAIScript("",DEFAULT)', "LeaveParty()", MOVE_HALL):
+            if n not in t["do"]:
+                fail(f"vigil_leave: an exit of {what} does not {n}")
+    if what == "ed_vigil_19":
+        if not any(has(t["trig"], CH(6)) for s in reach(JS, k) for t in JS[s]["trans"]):
+            fail("ed_vigil_19: no branch for Chapter 6 (the bad-timing line)")
+k = opening(JS, "ed_vigil_19f", [G("ED#E2Vigil", 1), G("ED#E2Quest", 3)])
+if k:
+    reps = [t for t in JS[k]["trans"] if t["reply"]]
+    if len(reps) < 2: fail(f"vigil_lost_branch: ed_vigil_19f has {len(reps)} replies")
+    for i, t in enumerate(reps):
+        if 'SetGlobal("ED#E2Vigil","GLOBAL",9)' not in t["do"] or TIMER not in t["do"]:
+            fail(f"vigil_lost_branch: 19f reply {i + 1} does not set ED#E2Vigil 9 and restart ED#E2TalkTimer")
+    for s in reach(JS, k):
+        if "LeaveParty" in JS[s]["body"] or "MoveGlobal" in JS[s]["body"]:
+            fail("vigil_lost_branch: 19f makes her leave")
+if off:
+    for k, s in JS.items():
+        if "ED#E2Vigil" in s["trig"] and 'GlobalLT("Chapter","GLOBAL",20)' not in s["trig"]:
+            fail("ED#E2J (EET): a vigil state lacks the SoA-only chapter gate")
+
+PS = dstates(read("ED#E2P.d"))
+busy = opening(PS, "ed_vigil_busy", [G("ED#E2Vigil", 2)])
+if busy and any("JoinParty" in t["do"] or t["goto"] for t in PS[busy]["trans"]):
+    fail("ed_vigil_busy: the busy line offers more than an exit")
+for k, s in PS.items():
+    if k != busy and has(s["trig"], G("ED#E2KickedOut", 0)) and not (NG("ED#E2Vigil", 2) in s["trig"] and NG("ED#E2Vigil", 3) in s["trig"]):
+        fail(f"ED#E2P: the dismissal state {k} can open during the vigil")
+    if has(s["trig"], G("ED#E2KickedOut", 1)) and not (NG("ED#E2Vigil", 2) in s["trig"] and NG("ED#E2Vigil", 3) in s["trig"]):
+        fail(f"ED#E2P: the rejoin state {k} can open during the vigil")
+kiss = opening(PS, "ed_vigil_return (kiss)", [G("ED#E2Vigil", 3), G("ED#E2RomActive", 1)])
+hello = opening(PS, "ed_vigil_return (hello)", [G("ED#E2Vigil", 3), NG("ED#E2RomActive", 1)])
+if kiss and not re.search(r"(?i)kiss", PS[kiss]["body"].split("IF ~")[0]):
+    fail("ed_vigil_return: the romance opening is not a kiss")
+for what, k in (("kiss", kiss), ("hello", hello)):
+    if not k: continue
+    if "Ser Elara" not in PS[k]["body"].split("IF ~")[0]:
+        fail(f"ed_vigil_return ({what}): the opening does not name Ser Elara")
+    ends = [t for s in reach(PS, k) for t in PS[s]["trans"] if not t["goto"]]
+    joins = [t for t in ends if "JoinParty()" in t["do"]]
+    waits = [t for t in ends if f'MoveGlobal("{WAIT[0]}",Myself,[{WAIT[1]}.{WAIT[2]}])' in t["do"]]
+    if not joins or not waits:
+        fail(f"vigil_full_party ({what}): wants a join end and a wait-spot end, got {len(joins)} and {len(waits)}")
+    for t in ends:
+        if 'SetGlobal("ED#E2Vigil","GLOBAL",4)' not in t["do"] or 'SetGlobal("ED#E2Knight","GLOBAL",1)' not in t["do"]:
+            fail(f"vigil_full_party ({what}): an end does not set ED#E2Vigil 4 and ED#E2Knight 1")
+    for t in joins:
+        if not has(t["trig"], "NumInPartyLT(6)"):
+            fail(f"vigil_full_party ({what}): JoinParty() without NumInPartyLT(6)")
+    for t in waits:
+        if 'SetGlobal("ED#E2KickedOut","GLOBAL",1)' not in t["do"]:
+            fail(f"vigil_full_party ({what}): the wait end does not set ED#E2KickedOut 1 (the post dialogue's rejoin)")
+    # a full party always has a way out: some reply on the path is open without a free slot
+    if not any(t["reply"] and not has(t["trig"], "NumInPartyLT(6)") for s in reach(PS, k) for t in PS[s]["trans"]
+               if t["goto"] and any(f'MoveGlobal("{WAIT[0]}"' in u["do"] for u in PS.get(t["goto"], {"trans": []})["trans"])):
+        fail(f"vigil_full_party ({what}): no reply leads to the wait spot with a full party")
+rj = [k for k, s in PS.items() if has(s["trig"], G("ED#E2KickedOut", 1)) and any("JoinParty()" in t["do"] for t in s["trans"])]
+if len(rj) != 1:
+    fail(f"vigil_full_party: ED#E2P has {len(rj)} rejoin states for ED#E2KickedOut 1, want 1")
+
 for b in bad:
     print("check:", b)
 sys.exit(1 if bad else 0)
