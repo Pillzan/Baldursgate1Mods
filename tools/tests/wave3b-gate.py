@@ -212,7 +212,7 @@ REACTIONS_TOB = [
     (2, "GROMNIR", 1, 8008),
     (3, "SARMEL01", 39, 8016),
     (4, "YAGA01", 5, 8024),
-    (5, "BALTH", 24, 8032),
+    (5, "BALTH", 7, 8032),
     (6, "FINMEL01", 5, 8040),
     (7, "FINSOL01", 5, 8048),
     (8, "AMELM01", 5, 8056),
@@ -265,6 +265,7 @@ STATUS_GROUPS = [
     # ToB: the Saradush refugees (reaction 3: knight, fallen, plain) and
     # Keldorn's line to her (knight, fallen, redeemed, plain), in the file of
     # the speaker.
+    ("ToB reaction 1",    (8002, 8003, 8001), True, "TOBJ"),
     ("ToB reaction 3",    (8018, 8019, 8017), True, "TOBJ"),
     ("Keldorn banter",    (8162, 8163, 8164, 8165), True, "BKELDO25"),
     # ToB, Letters from Elturel and the knight/fall talk (knight, fallen,
@@ -1195,8 +1196,10 @@ def tob_order():
         starts = [(c, a) for c, a in E if any(is_start(x) for x in a)]
         if len(starts) != 1: fail(f"tob_order: ED#ELTM.baf has {len(starts)} start blocks, want 1")
         for c, a in starts:
-            for n in RIV_GUARDS + [G("ED#E2TobLetter", 1), "CombatCounter(0)"]:
+            for n in RIV_GUARDS + [G("ED#E2TobLetter", 1), "CombatCounter(0)", "!See([ENEMY])", G("ED#MaturePending", 0)]:
                 if n not in c: fail(f"tob_order: the courier's start block lacks {n}")
+            if 'Global("IS#MaturePending","GLOBAL",0)' not in c or '!InParty("' not in c:
+                fail("tob_order: the courier's start block lacks the Isolde mature guard")
         if not any(("EscapeArea()" in a or "DestroySelf()" in a) for c, a in E): fail("tob_order: the courier never leaves (ED#ELTM.baf)")
 
 def letter_old_save():

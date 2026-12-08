@@ -5,7 +5,10 @@
 // Banters: @8150-@8199. Text only.
 
 // --- 1. Melissan welcomes you to Saradush (SARMEL01 7) ---
-@8000 = ~(Elara keeps her hand clear of her sword and her eyes on the woman's hands.) "A friend," who is sorry that our welcome was bloody. I cast Detect Evil as we came through the gate, <CHARNAME>. In a town this full of Bhaal's blood it tells me nothing about who means well. I shall be civil. I shall keep count.~
+@8000 = ~(Elara keeps her hand clear of her sword and her eyes on the woman's hands.) She calls herself a friend and says she is sorry that our welcome was bloody. Welcomes are rarely bloody by accident.~
+@8001 = ~I cast Detect Evil as we came through the gate, <CHARNAME>. In a town this full of Bhaal's blood it tells me nothing about who means well. I shall be civil. I shall keep count.~
+@8002 = ~I cast Detect Evil as we came through the gate, <CHARNAME>, and in a town this full of Bhaal's blood it tells me nothing. A knight can be civil and keep count at once. I shall do both.~
+@8003 = ~Torm no longer lends me the spell that would tell me what she is, <CHARNAME>, so I am watching her hands instead. In a town this full of Bhaal's blood, that is all anyone has. I shall be civil. I shall keep count.~
 
 // --- 2. Gromnir's madness (GROMNIR 1) ---
 @8008 = ~(Elara speaks low and careful, as one might to a wounded horse.) He is not wrong that everyone wants something from him, <CHARNAME>. I have seen fear like that: it makes every kindness look like a knife. I will not strike him if we can help it. I do not think he will leave us the choice.~
@@ -19,8 +22,8 @@
 // --- 4. Yaga-Shura, wounded, calls his men (YAGA01 5, I_C_T2) ---
 @8024 = ~(Elara plants her feet and raises her shield.) He bleeds, <CHARNAME>, and he has just said "cannot be defeated" in the voice of a man who has learned otherwise. Let him run for his reinforcements. We shall be standing here when he comes back.~
 
-// --- 5. Balthazar's vow (BALTH 24) ---
-@8032 = ~(Elara steps half in front of you.) He would end the taint by ending every child it touched, and call it mercy. That makes the blood the sin, <CHARNAME>, and not what a person does with it. I have seen what an order does once it believes that, and I have prayed against it ever since. You are not your father. I shall say so to anyone's face, his included.~
+// --- 5. Balthazar's first meeting (BALTH 7) ---
+@8032 = ~(Elara watches the monks on the wall rather than the man.) Saradush is ash a few days behind us, and he guards a locked door and calls it hospitality. I do not like what a man keeps behind a door while the whole country burns, <CHARNAME>. Take his maps. Keep your eyes open, and do not turn your back on that gate.~
 
 // --- 6. Amelyssan: "you have served me" (FINMEL01 5, I_C_T2) ---
 @8040 = ~(Elara's sword comes up.) Served her. Every road, every friend we buried, she wrote down as a debt on your account. Not one more mile of it, <CHARNAME>. Not one more.~
@@ -48,7 +51,7 @@
 
 // --- Banter: Keldorn, one knight to another (Keldorn opens; BKELDO25) ---
 @8160 = ~Elara. Walk with me a moment. In my day nobody asked what a paladin wanted after the war, because the war was the whole of it. I find I should like to ask you.~
-@8161 = ~After the Throne, ser? I... have not allowed myself to picture it. I think I am afraid that if I look, it will go away.~
+@8161 = ~After the Throne, ser? I have only just begun to let myself picture it. I think I am afraid that if I look, it will go away.~
 // His answer: @8162 knighted, @8163 fallen (not redeemed), @8164 redeemed, @8165 neither.
 @8162 = ~Then picture it as a knight. The order will give you a lance, a seal and a place at table, and every year it will ask a little more. I mistook a command for a home for thirty years, Ser Elara. Do not do as I did. Keep a door of your own.~
 @8163 = ~The order has not taken you back, and I will not pretend that a seal can be waved over that. But I judged fallen paladins once, in my youth, and I was wrong about more than one. A fall tells you where you stand. It does not tell you who you are. Do not let anyone confuse the two. Least of all yourself.~

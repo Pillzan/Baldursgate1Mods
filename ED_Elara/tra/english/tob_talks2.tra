@@ -20,7 +20,7 @@
 @8203 = ~I am glad you stayed.~
 @8204 = ~(She weighs it honestly.) A little. I will not lie to a door, let alone to you. A lance is a hard thing to put down once it is yours. But I put it down with my own hands, and that is not the same as losing it. I think regret and certainty can live in one house. They simply do not share a room.~
 @8205 = ~(A short laugh.) Prelates hold things against people for a living. They will write a letter, and I will answer it. Torm answered mine already, in my prayer last night, as plainly as I have ever heard Him: the oath was kept. Not the order's oath. Mine.~
-@8206 = ~(Her ears go red.) Do not say it so easily, or I shall start to believe I chose well and become insufferable. But I am glad too. It would have been a fine, clean thing to lead them to safety. I would have wondered the whole road what was happening to you.~
+@8206 = ~(She looks away.) Do not say it so easily, or I shall start to believe I chose well and become insufferable. But I am glad too. It would have been a fine, clean thing to lead them to safety. I would have wondered the whole road what was happening to you.~
 @8207 = ~I would not have let you go.~
 @8208 = ~(She is quiet for a moment, and the spurs go still.) No. I do not think you would. And I did not ask you to, and you did not ask me to stay, and still here we are. I think that is what the Tenets would call a vow, if anyone had written it down.~
 @8209 = ~(She tucks the spurs into her belt.) Father wrote that a smith finishes the job in front of him before he goes looking for a bigger one. I think he would have called the lance a bigger job, and the plaza the one in front of me. I wonder if he would say I chose well. (A breath.) He would say I was stubborn, and that he knew where I got it.~
@@ -48,7 +48,7 @@
 @8234 = ~Heavier than I expected. But mine.~
 @8235 = ~Like waking in a house I thought I had lost. I am glad you stayed in it.~
 @8236 = ~I still feel a hole. I am not sure it ever fills.~
-@8237 = ~(She nods slowly.) Mine. Yes. That is the word that matters. A soul you carry is one you are answerable for, and a paladin knows the weight of that better than most. I think you will carry it well.~
+@8237 = ~(She nods slowly.) Mine. Yes. That is the word that matters. A soul you carry is one you are answerable for, and anyone who has sworn an oath knows the weight of that. I think you will carry it well.~
 @8238 = ~(She smiles, small and pleased.) I was never going anywhere. I told myself I stayed for the oath, at first. It took me far too long to admit I stayed because the house was worth keeping a candle in.~
 @8239 = ~(Soberly.) Then it is a hole with its edges worn smooth, and you have learned to walk around it. I will not pretend it is nothing. I will say only that I have never once seen you fall into it, and I have been watching.~
 
@@ -71,7 +71,7 @@
 @8270 = ~(She has a map of the Sword Coast she has no use for, and her finger is tracing the road to Elturel.) After the Throne, <CHARNAME>. Not the Throne itself: the day after. Have you let yourself picture one? I have a list. It is a ridiculous list. A night's sleep with no armour on. Soup. Somebody arguing about the price of iron. A door that I do not have to apologise to.~
 // The lance, only if she stayed with the player in Saradush (ED#E2Lance 2); otherwise the plain line.
 @8271 = ~And the lance, of course. The captain said it would be mine when the war was done. I am afraid of it, a little, and I want it very much, both at once. I have decided that is simply what a first command feels like.~
-@8272 = ~And whatever work the order finds for me, if it still wants me. Or a smith's work, if it does not. Iron is honest. I would not mind an honest year.~
+@8272 = ~And whatever work comes after: the order's, or a forge's. Iron is honest. I would not mind an honest year.~
 @8273 = ~Well? You have heard my list. Ask me anything, and I shall tell you whether it is on it.~
 @8274 = ~Where will you go first?~
 @8275 = ~Wherever it is, I will be near.~
@@ -89,6 +89,6 @@
 @8293 = ~Keep it close. I need someone steady tomorrow.~
 @8294 = ~(She nods slowly.) Then we are two people who are afraid, side by side, which is what courage looks like when nobody is painting it. I shall be afraid beside you. That is something I can do.~
 @8295 = ~Of neither. Of you, once, in the dark; but the choice I have not feared, because I think you have already made it and not yet told yourself. It is not the choice I watch. It is the one who makes it, and I have watched you for a long time.~
-@8296 = ~(She straightens.) Steady I can be. It is the one thing a paladin and a smith's daughter have in common: you put your weight where it will not move, and you let the rest of the world turn.~
+@8296 = ~(She straightens.) Steady I can be. It is the one thing a soldier and a smith's daughter have in common: you put your weight where it will not move, and you let the rest of the world turn.~
 @8297 = ~(She takes your hand and does not speak for a long time.) Whatever the Throne asks of you, you will have had this: someone holding your hand on the grass the night before, with the armour still unbuckled. Remember it when you have to choose. Will you?~
 @8298 = ~(She claps your shoulder once, hard, the way knights do.) Sleep, if you can. I will take the first watch, and the second, and the third if you need it.~

@@ -260,11 +260,11 @@ Global("IS#RivFreeze","GLOBAL",0)
 !Global("IS#RivTalk","GLOBAL",1)
 !Global("IS#RivTalk","GLOBAL",2)~ THEN BEGIN ed_t3
   SAY @8270
-  IF ~Global("ED#E2Lance","GLOBAL",2)~ THEN GOTO ed_t3_lance
+  IF ~Global("ED#E2Lance","GLOBAL",2)~ THEN GOTO ed_t3w_lance
   IF ~!Global("ED#E2Lance","GLOBAL",2)~ THEN GOTO ed_t3_nolance
 END
 
-IF ~~ THEN BEGIN ed_t3_lance
+IF ~~ THEN BEGIN ed_t3w_lance
   SAY @8271
   IF ~~ THEN GOTO ed_t3_ask
 END

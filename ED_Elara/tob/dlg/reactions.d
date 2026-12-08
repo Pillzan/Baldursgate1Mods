@@ -20,12 +20,12 @@
 // in the Solar's pocket-plane scenes, where the party is asleep or PlayDead.
 //
 //  N  Dialogue  State  Beat
-//  1  SARMEL01  7      Saradush: Melissan's first greeting
+//  1  SARMEL01  7      Saradush: Melissan's first greeting (status variants)
 //  2  GROMNIR   1      Saradush castle: Gromnir's madness
 //  3  SARMEL01  39     Saradush: "the city can still be saved" (status variants:
 //                      the fallen, not redeemed, Elara speaks of the refugees)
 //  4  YAGA01    5      Saradush walls: Yaga-Shura, wounded, calls his men
-//  5  BALTH     24     Amkethran monastery: Balthazar's vow to end the blood
+//  5  BALTH     7      Amkethran: Balthazar's first meeting and his locked fortress
 //  6  FINMEL01  5      The Throne: Amelyssan, "your essence is mine" (I_C_T2)
 //  7  FINSOL01  5      The Throne: the Solar offers the choice
 //  8  AMELM01   5      Amkethran: Elminster on the havoc of the Bhaalspawn
@@ -36,9 +36,13 @@
 // plain (everything else, redeemed included). The three conditions exclude
 // each other.
 
-// 1. Saradush: Melissan's first greeting.
+// 1. Saradush: Melissan's first greeting. Detect Evil is a paladin spell, so a
+// fallen, not redeemed Elara watches her hands instead (status variants).
 I_C_T ~SARMEL01~ 7 ED#E25RX1
   == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @8000
+  == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Knight","GLOBAL",1) OR(2) !Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Redeemed","GLOBAL",1)~ THEN @8001
+  == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Knight","GLOBAL",1)~ THEN @8002
+  == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Quest","GLOBAL",3) !Global("ED#E2Redeemed","GLOBAL",1)~ THEN @8003
 END
 
 // 2. Saradush castle: Gromnir thinks Melissan has brought an assassin.
@@ -60,8 +64,9 @@ I_C_T2 ~YAGA01~ 5 ED#E25RX4
   == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @8024
 END
 
-// 5. Amkethran: Balthazar will end the blood of Bhaal, and kill the child of it first.
-I_C_T ~BALTH~ 24 ED#E25RX5
+// 5. Amkethran: Balthazar's first meeting, "do not disturb my own activities". Early
+// in the dialogue, far from the confrontation where Isolde speaks twice (BALTH 20, 29).
+I_C_T ~BALTH~ 7 ED#E25RX5
   == ~ED#E25J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @8032
 END
 

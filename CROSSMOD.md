@@ -80,7 +80,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2LetterTone` | SoA, ToB | What the player helped her say: 0 unset, 1 plain, 2 warm, 3 defiant |
 | `ED#E2LetterWorry` | SoA | 0, 1 her second-thoughts line is ready, 2 played. Internal helper; do not set it |
 | `ED#E2TobLetter` | ToB | The reply from Elturel: 0 not yet, 1 the courier (`ED#ELTM`) is in the world, 2 the letter is read, 3 her answer is ready, 4 closed |
-| `ED#E2Lance` | ToB | "Ser Elara's First Command" (Chapter 8, Saradush, only for a knighted Elara): 0 not started, 1 lead accepted, 2 she stayed (the player helped, or won it with her), 3 the player refused, 4 too late (Saradush fell) |
+| `ED#E2Lance` | ToB | "Ser Elara's First Command" (Chapter 8, Saradush, only for a knighted Elara): 0 not started, 1 lead accepted, 2 the fight is won and she declined the command (she stays with the party), 3 the player refused, 4 too late (Saradush fell) |
 | `ED#E2LanceFight` | ToB | 0 not yet, 1 the soldiers fight, 2 they are dead |
 | `ED#E2LanceAfter` | ToB | Her aftermath talk: 0, 1 ready, 2 heard |
 | `ED#E2TobT1` to `ED#E2TobT4` | ToB | The four new ToB talks (soul, knight or fall, after the war, the quiet before the Throne): 0 not yet, 1 ready, 2 heard |

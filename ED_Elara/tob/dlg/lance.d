@@ -12,7 +12,7 @@
 //                    the soldiers are held neutral until the lead is accepted)
 // ED#E2LanceFight    0 not yet, 1 fighting, 2 the soldiers are dead
 // ED#E2LanceAfter    1 once she declined the command: the lance stays hers
-//                    after the war (read by the aftermath talk of a later task)
+//                    after the war (read by the aftermath talk)
 //
 // The lead is started by ED#E225 (one start block, Lance 0) in the plaza of
 // Saradush (AR5000). The choice talk is the captain's: ED#E225 has him start
@@ -97,7 +97,21 @@ IF ~Global("ED#E2Lance","GLOBAL",1)
   IF ~~ THEN EXIT
 END
 
-// Anything else (Elara not there to talk, the offer already answered). A state
+// Before the lead is taken: the siege is still on.
+IF ~Global("ED#E2Lance","GLOBAL",0)~ THEN BEGIN ed_lc_siege
+  SAY @8536
+  IF ~~ THEN EXIT
+END
+
+// After the offer was answered or refused.
+IF ~OR(2)
+Global("ED#E2Lance","GLOBAL",2)
+Global("ED#E2Lance","GLOBAL",3)~ THEN BEGIN ed_lc_bye
+  SAY @8537
+  IF ~~ THEN EXIT
+END
+
+// Anything else (Elara not there to talk after the fight, too late). A state
 // without a trigger is never a starting state: this one says True().
 IF ~True()~ THEN BEGIN ed_lc_alone
   SAY @8531

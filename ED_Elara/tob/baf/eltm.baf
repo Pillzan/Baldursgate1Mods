@@ -2,7 +2,7 @@
 // override script. Created off screen near the party by Elara's ToB override
 // script (tob/baf/ED#E225.baf) with ED#E2TobLetter 1; her dialogue
 // (tob/dlg/letters.d) sets 2 (the letter is read). Compiled with
-// EVALUATE_BUFFER (%ed_dv%, %ed_ch_9%).
+// EVALUATE_BUFFER (%ed_dv%, %ed_ch_9%, %ed_isolde%).
 //
 // She walks up to the party and starts the talk once Elara can take part. She
 // leaves at once if the letter was read (anything but 1), if Elara is no
@@ -31,10 +31,14 @@ IF
   IsValidForPartyDialogue("%ed_dv%")
   IsValidForPartyDialogue(Player1)
   Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
   CombatCounter(0)
+  !See([ENEMY])
 THEN
   RESPONSE #100
     StartDialogNoSet(Player1)

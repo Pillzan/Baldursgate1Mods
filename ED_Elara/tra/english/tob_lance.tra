@@ -36,8 +36,11 @@ Saradush fell while the lance of the Radiant Heart still held the plaza. Whateve
 // --- The captain's dialogue (ED#LANC): before the fight is won, and the offer ---
 @8530 = ~Whoever you are, bless you. They have been at us since dawn. Stay behind my knights and watch the archers!~
 @8531 = ~The ring is broken. My offer is for Ser Elara. Speak to her.~
+// Before the lead is taken (Lance 0), and after the offer was answered or refused (Lance 2, 3).
+@8536 = ~Stand back, stranger! The ring is closing and I need every knight on the wall, not at a conversation. Keep clear of the archers.~
+@8537 = ~(The captain does not look up from his wounded.) Go on, then. The wall is ours, and we have work to do on it.~
 // His offer, after the fight.
-@8532 = ~Ser Elara, I saw your spurs from the wall. I am Captain Aldous Merrow, and this was a lance of nine when we came to Saradush. Four are left of us, and a boy with a broken leg. The city will not stand another day. I am too old to lead it out of here and too proud to leave it with nobody. Take command of it. Here is the seal.~
+@8532 = ~Ser Elara, I saw your spurs from the wall. I am Captain Aldous Merrow, and this was a lance of nine when we came to Saradush. Three of us are left, and a boy with a broken leg. The city will not stand another day. I am too old to lead it out of here and too proud to leave it with nobody. Take command of it. Here is the seal.~
 @8533 = ~Captain, you honour me beyond anything I have earned. But I cannot take it. I am sworn to <CHARNAME>'s road, and it does not end in Saradush.~
 @8534 = ~Then you will keep it for later. A lance is not a command to be carried like a banner, Ser Elara. It is a home. It will be yours when this war is done, if you want it. I will see to it.~
 @8535 = ~Walk well, ser. And whatever you are called after this, the Radiant Heart was glad of you today.~

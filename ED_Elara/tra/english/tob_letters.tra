@@ -16,7 +16,7 @@
 
 // --- The courier ---
 @8401 = ~(The courier wears the sun of the Radiant Heart at the collar and the dust of a long road everywhere else, and has been asking after you at every cookfire.) I was told to look for a paladin with a smith's shoulders and a habit of apologising to doors. Elara Dawnshield? I have a letter for you from Elturel.~
-@8402 = ~(She goes very still. Then, to you, not taking her eyes from the letter.) Elturel. Through a war, in the year of all years. <CHARNAME>, would you stay while I open it? I should like someone here.~
+@8402 = ~(She goes very still. Then, to you, not taking her eyes from the courier's hands.) Elturel. Through a war, in the year of all years. <CHARNAME>, would you stay while I open it? I should like someone here.~
 @8403 = ~(The courier holds out a folded page, the wax pressed with a hammer and an anvil.) It was paid for twice, once to find you and once to put it into no hands but yours. I am to wait for no answer. Torm keep you both.~
 
 // --- The opening, exclusive: she wrote (ED#E2Letter 2 or 3) or she did not (9) ---
@@ -53,12 +53,12 @@
 @8425 = ~(The courier shifts the letter to the other hand.) For Elara Dawnshield only, I am afraid. I will wait until she can take it.~
 
 // --- The closing talk (ED#E2TobLetter 3): she writes back ---
-@8430 = ~(She has a folded page in one hand and a pen in the other, and the look of someone who has finally stopped apologising to herself.) <CHARNAME>, I wrote back. I wrote it three times and kept the third. It says that I am well. That I am coming home when the Throne has done with us, if it lets me. And that the bellows should not be mended with another bucket of tar. (A tired smile.) Will you hear it?~
+@8430 = ~(She has a folded page in one hand and a pen in the other, and the look of someone who has finally stopped apologising to herself.) <CHARNAME>, I wrote back. I wrote it three times and kept the third. It says that I am well. That I am coming home when the Throne has done with us, if it lets me. And that he is to keep the bellows mended. (A tired smile.) Will you hear it?~
 @8431 = ~Read it to me.~
 @8432 = ~Keep it short. He will treasure the short one.~
 @8433 = ~Send my regards to the bellows.~
-@8434 = ~(She reads, and the page shakes only a little.) "Father. I am coming. Not yet; there is a war and a god's throne in between, and the road is long. But I am coming, and when I do you will have to make room for a bad-tempered mule of a daughter who talks to doors. Mend the bellows. Eat something that is not bread. Elara." (She folds it.) There.~
-@8435 = ~(She laughs.) Short. Yes. It is three lines on the road and one on the bellows. He will read it three times and then go and sharpen something. I have said that before. It remains true.~
+@8434 = ~(She reads, and the page shakes only a little.) "Father. I am coming. Not yet; there is a war and a god's throne in between, and the road is long. But I am coming, and when I do you will have to make room for a bad-tempered mule of a daughter who talks to doors. Keep the bellows mended. Eat something that is not bread. Elara." (She folds it.) There.~
+@8435 = ~(She laughs.) Short. Yes. It is three lines on the road and one on the bellows. He will read it three times and then go and sharpen something.~
 @8436 = ~(She snorts.) I shall tell him the bellows send their regards. He will say bellows have no regards, and then he will say it again to the customers.~
 @8437 = ~(She holds a folded page and has not sealed it.) <CHARNAME>, I wrote back, and there is a line at the end that I cannot decide on. Would you come to Elturel, one day? Not as my captain, or my... not as anything but yourself. He would have to look at you across his own table, and so would I, in that kitchen, where I have only ever been a girl. I have written "I may bring someone." If you say no, I will strike it out, and the page will be none the worse.~
 @8438 = ~Yes. I would like to see where you were made.~
