@@ -43,3 +43,45 @@ END
 I_C_T ~BDBENCE~ 68 ED#SoDI6
   == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @855
 END
+
+// --- Life arc, stage 2: the war (v0.10.0) -------------------------------------
+// Five more scenes where Isolde Ashveil speaks and Elara did not, each about
+// the real war and the first time others look to her. States read from the
+// decompiled vanilla dialogues of BG:EE with SoD and of EET (same on both). I_C_T
+// copies the state's transitions onto her line, so each state was checked for
+// actions that would misfire when she speaks: none of the five has Enemy(),
+// EscapeArea(), item gives or creature changes; the only actions are
+// SetGlobal("bd_plot") in BDCAELAR 50's replies, which do not depend on the
+// speaker. Isolde interjects in the same states; the two lines follow one
+// another. Played once each (ED#SoDI7-ED#SoDI11).
+
+// 7. Ducal Palace (bd0103): Liia Jannath says the blades were poisoned but she
+//    believes she can save Imoen. State 2 has the player's replies (EXTERN to
+//    BDSCHAEL and GOTOs, no actions); she speaks before them.
+I_C_T ~BDLIIA~ 2 ED#SoDI7
+  == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @6200
+END
+
+// 8. Caelar at the Winding Water (bd1000): the Dragonspear dead who cannot die.
+//    The replies are GOTOs without actions.
+I_C_T ~BDCAELAR~ 26 ED#SoDI8
+  == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @6201
+END
+
+// 9. Coalition camp (bd3000): Corporal Duncan, "The crusade attacks! The
+//    northern edge of the camp's aflame!" Three replies, no actions, all GOTO 56.
+I_C_T ~BDBENCE~ 55 ED#SoDI9
+  == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @6202
+END
+
+// 10. Dragonspear's vault (bd4300): Caelar, "the sacrifices I made ... all of
+//     them worthwhile." Replies only set bd_plot (harmless whoever speaks).
+I_C_T ~BDCAELAR~ 50 ED#SoDI10
+  == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @6203
+END
+
+// 11. Avernus (bd4700): Hephernaan reveals Aun Argent, the one soul Caelar
+//     ever cared for. Replies are EXTERN and GOTO, no actions.
+I_C_T ~BDHEPHER~ 19 ED#SoDI11
+  == ~%ed_sod_join%~ IF ~InParty("ED#ELARA") IsValidForPartyDialogue("ED#ELARA")~ THEN @6204
+END

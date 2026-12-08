@@ -133,7 +133,8 @@ sod_dialogue() {
 #    same triggers (ED#SoDBRasaad, ED#SoDBMinsc, ED#SoDBBaeloth), with their
 #    lines in their SoD join files: STYLE bd (BG:EE: BDRASAAJ, BDMINSCJ,
 #    BDBAELOJ) or eet (RASAADJ, MINSCJ, BAELOTHJ), the third argument;
-#  - each of the six SoD scenes has a transfer to JOIN guarded by
+#  - each of the eleven SoD scenes (six from v0.9.0, five life-arc reactions: BDLIIA 2,
+#    BDCAELAR 26 and 50, BDBENCE 55, BDHEPHER 19) has a transfer to JOIN guarded by
 #    InParty("ED#ELARA") and IsValidForPartyDialogue("ED#ELARA").
 sod_talks() {
   sod_style=${3:-bd}
@@ -193,7 +194,7 @@ sod_talks() {
         exit 1' "$1/ED#ELARB.d" || fail "ED#ELARB.DLG has no ED#SoDB$n banter with $dv (gated to CHAPTER 8-12, both valid and in sight) that goes on in $j"
     done
   fi
-  for s in BDLIIA:9 BDBENCE:32 BDSTONEH:16 BDCAELAR:46 BDHEPHER:16 BDBENCE:68; do
+  for s in BDLIIA:9 BDBENCE:32 BDSTONEH:16 BDCAELAR:46 BDHEPHER:16 BDBENCE:68 BDLIIA:2 BDCAELAR:26 BDBENCE:55 BDCAELAR:50 BDHEPHER:19; do
     f=${s%%:*}; n=${s#*:}
     if [ ! -f "$1/$f.d" ]; then fail "$f.DLG was not decompiled"; continue; fi
     N=$n J=$2 perl -0777 -ne '
