@@ -562,9 +562,21 @@ nb = [b for b in eb if 'Global("ED#E1Say3","GLOBAL",1)' in b and "StartDialog" i
 need(len(nb) == 1, "ED#ELARA.BCS has %d start blocks for ED#E1Say3, want 1" % len(nb))
 for b in nb:
     t = trig(b)
-    for a in GATES + SAFE + ['InParty(Myself)']:
+    for a in GATES + SAFE + ['InParty(Myself)', 'Global("ED#E1Athkatla","GLOBAL",3)']:
         need(a in t, "the ED#E1Say3 start block lacks %s" % a)
     need(re.search(r'AreaCheck\("(AR|BG)0118"\)', t) is not None, "the ED#E1Say3 start block has no AreaCheck of 0118")
+rb = [b for b in eb if 'SetGlobal("ED#E1Recall","GLOBAL",1)' in b]
+need(len(rb) == 2, "ED#ELARA.BCS has %d blocks that raise ED#E1Recall, want 2 (both leads dead, timer)" % len(rb))
+need(sum(1 for b in rb if 'Dead("ED#E1L1")' in b and 'Dead("ED#E1L2")' in b) == 1, "no ED#E1Recall block for both right leads dead")
+need(sum(1 for b in rb if 'GlobalTimerExpired("ED#E1Tm7","GLOBAL")' in b) == 1, "no ED#E1Recall block for the ED#E1Tm7 timer")
+for b in rb:
+    for a in GATES + ['InParty(Myself)', 'Global("ED#E1Athkatla","GLOBAL",1)', 'Global("ED#E1Recall","GLOBAL",0)']:
+        need(a in trig(b), "an ED#E1Recall block lacks %s" % a)
+rs = [b for b in eb if "StartDialog" in b and 'Global("ED#E1Recall","GLOBAL",1)' in b]
+need(len(rs) == 1, "ED#ELARA.BCS has %d start blocks for ED#E1Recall, want 1" % len(rs))
+for b in rs:
+    for a in GATES + SAFE + ['InParty(Myself)', 'Global("ED#E1Athkatla","GLOBAL",1)']:
+        need(a in trig(b), "the ED#E1Recall start block lacks %s" % a)
 fb = [b for b in eb if 'SetGlobal("ED#E1Reinf","GLOBAL",2)' in b]
 need(len(fb) == 1, "ED#ELARA.BCS has %d old-save fallback blocks (ED#E1Reinf 2), want 1" % len(fb))
 for b in fb:
@@ -587,6 +599,7 @@ for s in ss:
 reps = re.findall(r'THEN REPLY #\d+ DO ~([^~]*SetGlobal\("ED#E1Athkatla","GLOBAL",1\)[^~]*)~ UNSOLVED_JOURNAL #(\d+)', t)
 need(len(reps) == 2 and len({j for a, j in reps}) == 1, "the start state has %d replies that set ED#E1Athkatla 1 and open one journal entry, want 2" % len(reps))
 jstart = reps[0][1] if reps else None
+need(len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",1\)[^~]*SetGlobalTimer\("ED#E1Tm7"', t)) == 2, "the start replies do not both start the ED#E1Tm7 timer")
 need(len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",1\)', t)) == 2, "ED#E1Athkatla is set to 1 in %d places, want 2 (the two replies)" % len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",1\)', t)))
 nr = re.findall(r'THEN REPLY #\d+ DO ~([^~]*SetGlobal\("ED#E1Say3","GLOBAL",0\)[^~]*)~ UNSOLVED_JOURNAL #(\d+)', t)
 need(len(nr) == 2 and len({j for a, j in nr}) == 1, "the note scene has %d replies that clear ED#E1Say3 and open a journal entry, want 2" % len(nr))
@@ -594,6 +607,11 @@ need(any('Global("ED#E1Say3","GLOBAL",1)' in h for h in re.findall(r'IF (?:WEIGH
 for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*Global\("ED#E1Say3","GLOBAL",1\)[^~]*)~ THEN BEGIN ', t):
     for a in GATES: need(a in h, "the note scene state lacks %s" % a)
 jnote = nr[0][1] if nr else None
+rr = re.findall(r'THEN REPLY #\d+ DO ~([^~]*SetGlobal\("ED#E1Recall","GLOBAL",0\)[^~]*)~ UNSOLVED_JOURNAL #(\d+)', t)
+need(len(rr) == 2 and all('SetGlobal("ED#E1Athkatla","GLOBAL",2)' in a and "EraseJournalEntry(%s)" % jstart in a for a, j in rr), "the recall state (ED#E1Recall) has %d replies that set ED#E1Athkatla 2 and replace the start entry, want 2" % len(rr))
+need(len({j for a, j in rr}) == 1, "the recall replies open different journal entries")
+for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*Global\("ED#E1Say3","GLOBAL",1\)[^~]*)~ THEN BEGIN ', t):
+    need('Global("ED#E1Athkatla","GLOBAL",3)' in h, "the note scene state lacks ED#E1Athkatla 3")
 cs = [h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', t) if 'Global("ED#E1Close","GLOBAL",0)' in h]
 need(len(cs) == 3 and all('GlobalGT("ED#E1Reinf","GLOBAL",0)' in h and 'Global("ED#E1Reinf","GLOBAL",1)' not in h for h in cs), "the three close states do not use GlobalGT(ED#E1Reinf,0)")
 
@@ -655,23 +673,26 @@ need(not [b for b in blocks(city) if 'SetGlobal("ED#E1Athkatla"' in b], "the cit
 need(len([b for b in blocks(city) if "ED#E1" in b]) == 1, "the city script has other ED#E1 blocks than the widow's")
 # The answers end a CHAIN whose last speaker is Elara, so the actions sit in her join file.
 wt = flat("%s/ED#E1WID.d" % out) + " " + flat(join)
-need(len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",4\)', wt)) == 2, "the widow's dialogue sets ED#E1Athkatla 4 in %d places, want 2 (return, keep)" % len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",4\)', wt)))
+need(len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",4\)', wt)) == 4, "the widow's dialogue sets ED#E1Athkatla 4 in %d places, want 4 (return, keep; Elara there or dead)" % len(re.findall(r'SetGlobal\("ED#E1Athkatla","GLOBAL",4\)', wt)))
 fin = re.findall(r'THEN DO ~([^~]*SetGlobal\("ED#E1Athkatla","GLOBAL",4\)[^~]*)~ SOLVED_JOURNAL #(\d+)', wt)
-need(len(fin) == 2 and len({j for a, j in fin}) == 2, "the widow's two answers open %d different SOLVED_JOURNAL entries, want 2" % len({j for a, j in fin}))
+need(len(fin) == 4 and len({j for a, j in fin}) == 2, "the widow has %d endings with %d different SOLVED_JOURNAL entries, want 4 (Elara there or dead, return or keep) and 2" % (len(fin), len({j for a, j in fin})))
 gold = {}
 for a, j in fin:
     ring = re.search(r'SetGlobal\("ED#E1Ring","GLOBAL",(\d)\)', a)
     g = re.search(r'GivePartyGold\((\d+)\)', a)
     need(ring is not None and g is not None, "a widow answer lacks ED#E1Ring or GivePartyGold")
     need('GiveItemCreate("ED#WARD"' in a, "a widow answer does not give ED#WARD")
+    need('SetGlobal("ED#E1Say3","GLOBAL",0)' in a, "a widow answer does not clear ED#E1Say3")
     for old in (jstart, jhide, jnote):
         if old: need("EraseJournalEntry(%s)" % old in a, "a widow answer does not erase journal entry %s" % old)
     if ring and g:
-        gold[ring.group(1)] = int(g.group(1))
+        gold.setdefault(ring.group(1), set()).add(int(g.group(1)))
         need(("ReputationInc(1)" in a) == (ring.group(1) == "1"), "ReputationInc(1) only goes with ED#E1Ring 1 (answer %s)" % ring.group(1))
-need(set(gold) == {"0", "1"} and gold.get("1", 0) > gold.get("0", 1) > 0, "the widow's gold: %s, want ED#E1Ring 1 above ED#E1Ring 0, both above 0" % gold)
+need(set(gold) == {"0", "1"} and all(len(v) == 1 for v in gold.values()) and min(gold.get("1", {0})) > min(gold.get("0", {1})) > 0, "the widow's gold: %s, want one amount per ring answer, ED#E1Ring 1 above ED#E1Ring 0, both above 0" % gold)
+need(any('Dead("ED#ELARA")' in h and 'Global("ED#E1Athkatla","GLOBAL",3)' in h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', flat("%s/ED#E1WID.d" % out))), "the widow has no variant for a dead Elara")
+need(any('!Dead("ED#ELARA")' in h and '!IsValidForPartyDialogue("ED#ELARA")' in h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', flat("%s/ED#E1WID.d" % out))), "the widow's waiting state does not exclude a dead Elara")
 wb = blocks("%s/ED#E1WID.baf" % out)
-need(len(wb) == 1 and "StartDialog" in wb[0] and 'Global("ED#E1Athkatla","GLOBAL",3)' in trig(wb[0]) and "IsValidForPartyDialogue" in wb[0], "the widow's script has %d blocks; want one start block (ED#E1Athkatla 3)" % len(wb))
+need(len(wb) == 1 and "StartDialog" in wb[0] and 'Global("ED#E1Athkatla","GLOBAL",3)' in trig(wb[0]) and "IsValidForPartyDialogue" in wb[0] and 'Dead("ED#ELARA")' in trig(wb[0]), "the widow's script has %d blocks; want one start block (ED#E1Athkatla 3)" % len(wb))
 wr = [b for b in blocks(world) if 'Dead("ED#E1WID")' in b]
 need(len(wr) == 1, "the world script has %d widow-dead blocks, want 1" % len(wr))
 for b in wr:
@@ -683,6 +704,7 @@ for b in wr:
 
 # --- The leader ---------------------------------------------------------------------------------
 lt = flat("%s/ED#E1MLD.d" % out)
+need(re.search(r'ED#E1Hask","GLOBAL",2\).*ED#E1Hask","GLOBAL",3\)', lt) is not None, "the captain has no opening for ED#E1Hask 2 or 3 (Hask already dead)")
 need("Enemy()" in lt and "Shout(97)" in lt, "the mercenary leader's dialogue does not turn him hostile and call his men (Shout(97), Enemy())")
 mb = raw("%s/ED#E1MER.baf" % out)
 need("Heard([ANYONE],97)" in mb and "Allegiance(Myself,NEUTRAL)" in mb, "ED#E1MER.BCS is not neutral until shout 97")

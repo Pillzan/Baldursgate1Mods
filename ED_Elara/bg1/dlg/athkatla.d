@@ -21,8 +21,8 @@ APPEND ~ED#ELARJ~
 // Her words after the close (ED#ELARA.BCS starts them from Chapter 5 on).
 IF ~Global("ED#E1Close","GLOBAL",1) Global("ED#E1Athkatla","GLOBAL",0) GlobalGT("CHAPTER","GLOBAL",4) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e6_start
   SAY @5460
-  IF ~~ THEN REPLY @5461 DO ~SetGlobal("ED#E1Athkatla","GLOBAL",1)~ UNSOLVED_JOURNAL @5470 GOTO e6_go1
-  IF ~~ THEN REPLY @5462 DO ~SetGlobal("ED#E1Athkatla","GLOBAL",1)~ UNSOLVED_JOURNAL @5470 GOTO e6_go2
+  IF ~~ THEN REPLY @5461 DO ~SetGlobal("ED#E1Athkatla","GLOBAL",1) SetGlobalTimer("ED#E1Tm7","GLOBAL",21600)~ UNSOLVED_JOURNAL @5470 GOTO e6_go1
+  IF ~~ THEN REPLY @5462 DO ~SetGlobal("ED#E1Athkatla","GLOBAL",1) SetGlobalTimer("ED#E1Tm7","GLOBAL",21600)~ UNSOLVED_JOURNAL @5470 GOTO e6_go2
 END
 
 IF ~~ THEN BEGIN e6_go1
@@ -35,9 +35,22 @@ IF ~~ THEN BEGIN e6_go2
   IF ~~ THEN EXIT
 END
 
+// A wrong guess never blocks: both right leads dead, or three days gone since
+// she began (ED#ELARA.BCS raises ED#E1Recall): she remembers the inn herself.
+IF ~Global("ED#E1Athkatla","GLOBAL",1) Global("ED#E1Recall","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e6_recall
+  SAY @5465
+  IF ~~ THEN REPLY @5466 DO ~SetGlobal("ED#E1Recall","GLOBAL",0) SetGlobal("ED#E1Athkatla","GLOBAL",2) EraseJournalEntry(@5470)~ UNSOLVED_JOURNAL @5471 GOTO e6_recall_end
+  IF ~~ THEN REPLY @5467 DO ~SetGlobal("ED#E1Recall","GLOBAL",0) SetGlobal("ED#E1Athkatla","GLOBAL",2) EraseJournalEntry(@5470)~ UNSOLVED_JOURNAL @5471 GOTO e6_recall_end
+END
+
+IF ~~ THEN BEGIN e6_recall_end
+  SAY @5468
+  IF ~~ THEN EXIT
+END
+
 // The captain's note, read in the back room once the mercenaries are dead.
 // The reply clears the global and replaces the earlier journal entries.
-IF ~Global("ED#E1Say3","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e6_note
+IF ~Global("ED#E1Athkatla","GLOBAL",3) Global("ED#E1Say3","GLOBAL",1) GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN BEGIN e6_note
   SAY @5540 = @5541
   IF ~~ THEN REPLY @5542 DO ~SetGlobal("ED#E1Say3","GLOBAL",0) EraseJournalEntry(@5470) EraseJournalEntry(@5471)~ UNSOLVED_JOURNAL @5472 GOTO e6_note_end
   IF ~~ THEN REPLY @5543 DO ~SetGlobal("ED#E1Say3","GLOBAL",0) EraseJournalEntry(@5470) EraseJournalEntry(@5471)~ UNSOLVED_JOURNAL @5472 GOTO e6_note_end
@@ -140,6 +153,12 @@ END
 // and call his men (shout 97, bg1/baf/athkatla_men.baf).
 BEGIN ~ED#E1MLD~
 
+IF ~Global("ED#E1Athkatla","GLOBAL",2) OR(2) Global("ED#E1Hask","GLOBAL",2) Global("ED#E1Hask","GLOBAL",3)~ THEN BEGIN ml_open_hask
+  SAY @5535
+  IF ~~ THEN REPLY @5531 GOTO ml_a
+  IF ~~ THEN REPLY @5532 GOTO ml_b
+END
+
 IF ~Global("ED#E1Athkatla","GLOBAL",2)~ THEN BEGIN ml_open
   SAY @5530
   IF ~~ THEN REPLY @5531 GOTO ml_a
@@ -168,9 +187,41 @@ IF ~GlobalGT("ED#E1Athkatla","GLOBAL",3)~ THEN BEGIN w_after
   IF ~~ THEN EXIT
 END
 
-IF ~Global("ED#E1Athkatla","GLOBAL",3) !IsValidForPartyDialogue("ED#ELARA")~ THEN BEGIN w_alone
+IF ~Global("ED#E1Athkatla","GLOBAL",3) !IsValidForPartyDialogue("ED#ELARA") !Dead("ED#ELARA")~ THEN BEGIN w_alone
   SAY @5562
   IF ~~ THEN EXIT
+END
+
+// Elara is dead: the same two answers, without her. (ED#E1Athkatla 3 needs no Elara.)
+IF ~Global("ED#E1Athkatla","GLOBAL",3) Dead("ED#ELARA")~ THEN BEGIN w_dead
+  SAY @5563
+  IF ~~ THEN REPLY @5566 GOTO w_return_dead
+  IF ~~ THEN REPLY @5567 GOTO w_keep_dead
+END
+
+IF ~~ THEN BEGIN w_return_dead
+  SAY @5568
+  IF ~~ THEN DO ~SetGlobal("ED#E1Ring","GLOBAL",1)
+SetGlobal("ED#E1Athkatla","GLOBAL",4)
+SetGlobal("ED#E1Say3","GLOBAL",0)
+ReputationInc(1)
+GivePartyGold(400)
+GiveItemCreate("ED#WARD","Player1",1,0,0)
+EraseJournalEntry(@5470)
+EraseJournalEntry(@5471)
+EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5473 EXIT
+END
+
+IF ~~ THEN BEGIN w_keep_dead
+  SAY @5569
+  IF ~~ THEN DO ~SetGlobal("ED#E1Ring","GLOBAL",0)
+SetGlobal("ED#E1Athkatla","GLOBAL",4)
+SetGlobal("ED#E1Say3","GLOBAL",0)
+GivePartyGold(100)
+GiveItemCreate("ED#WARD","Player1",1,0,0)
+EraseJournalEntry(@5470)
+EraseJournalEntry(@5471)
+EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5474 EXIT
 END
 
 CHAIN IF ~Global("ED#E1Athkatla","GLOBAL",3) IsValidForPartyDialogue("ED#ELARA")~ THEN ~ED#E1WID~ w_open
@@ -189,6 +240,7 @@ CHAIN ~ED#E1WID~ w_return
 END
   IF ~~ THEN DO ~SetGlobal("ED#E1Ring","GLOBAL",1)
 SetGlobal("ED#E1Athkatla","GLOBAL",4)
+SetGlobal("ED#E1Say3","GLOBAL",0)
 ReputationInc(1)
 GivePartyGold(400)
 GiveItemCreate("ED#WARD","Player1",1,0,0)
@@ -202,6 +254,7 @@ CHAIN ~ED#E1WID~ w_keep
 END
   IF ~~ THEN DO ~SetGlobal("ED#E1Ring","GLOBAL",0)
 SetGlobal("ED#E1Athkatla","GLOBAL",4)
+SetGlobal("ED#E1Say3","GLOBAL",0)
 GivePartyGold(100)
 GiveItemCreate("ED#WARD","Player1",1,0,0)
 EraseJournalEntry(@5470)

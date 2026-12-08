@@ -1,7 +1,8 @@
 // Isbel Talvesk, Oren Talvesk's widow (ED#E1WID.CRE), compiled to ED#E1WID.BCS.
 // Created on the plaza of the first district by athkatla_city.baf once the
 // mercenaries are dead (ED#E1Athkatla 3). She stands where she is. When she
-// sees the party with Elara, and Elara can talk, she speaks first, once; if
+// sees the party with Elara, and Elara can talk (or Elara is dead: her own
+// variant), she speaks first, once; if
 // the talk is cut short the player can still click her (bg1/dlg/athkatla.d).
 
 IF
@@ -11,7 +12,9 @@ IF
   Global("SOD_fromimport","GLOBAL",0)
   See([PC])
   Range([PC],12)
-  IsValidForPartyDialogue("ED#ELARA")
+  OR(2)
+    IsValidForPartyDialogue("ED#ELARA")
+    Dead("ED#ELARA")
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
 THEN

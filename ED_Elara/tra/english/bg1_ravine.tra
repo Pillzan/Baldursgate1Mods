@@ -71,6 +71,11 @@ At High Hedge we met the sergeant who gave the orders and the scouts he led. A s
 @5463 = ~Thank you. (She lets out a long breath.) It may come to nothing, and I will not pretend I know what we will find. But I would sooner ask the question than wonder about it for the rest of my life.~
 @5464 = ~If it takes us that far, then it does. (A small, tired smile.) But a man in Amn who pays for work in the north must pay through someone here, and that someone is in Baldur's Gate. One city at a time, <CHARNAME>.~
 
+@5465 = ~(She stops in the middle of a sentence, and her face changes.) <CHARNAME>, forgive me. We have asked and asked, and I have been turning one thing over the whole time. The goods that came north came by ship, in chests, and four men always carried them away. Men like that do not carry a chest to a street. They carry it to a house that asks no questions. There is an inn at the far south-east end of the first district with rooms at the back that nobody rents by the night. I think that is where the coin ends.~
+@5466 = ~Then we go there.~
+@5467 = ~Are you sure it is not just a hope?~
+@5468 = ~I am not sure of anything. (A tired smile.) But it is the only door I can think of, and I would rather knock on it than stand in the street. Come.~
+
 // Journal
 @5470 = ~The Ravine Road
 
@@ -80,7 +85,7 @@ The men who ambushed Elara's caravan were paid by someone far from the road, and
 Every autumn a heavy chest came off an Amnian ship in the harbour of Baldur's Gate and was carried away by four hired swords, to an inn at the far south-east end of the first district. A back room behind that inn is where they meet. We should go there and ask them who pays them.~
 @5472 = ~The Ravine Road
 
-The mercenaries in the back room are dead. On their captain was a note from the man who paid them: a merchant of Athkatla, who has never held a sword himself and who does not want his house traced. Elara wants to find Oren Talvesk's widow, Isbel, who now lives near the plaza of the first district of Baldur's Gate, and give her the truth.~
+The mercenaries in the back room are dead. On their captain was a note from the man who paid them: a merchant of Athkatla, who has never held a sword himself and who does not want his house traced. Elara wants to find Oren Talvesk's widow, Isbel, who now lives near the plaza of the first district of Baldur's Gate, and give her the truth. If Elara is not with the party, bring her along.~
 @5473 = ~The Ravine Road
 
 Isbel Talvesk now knows how her husband died. Elara gave her Oren's signet ring, and in return she gave us the Ward, the shield Oren's father carried, and a purse. The man who paid for the ravine is a merchant in Athkatla, and Elara means to find him one day.~
@@ -133,6 +138,7 @@ Isbel Talvesk now knows how her husband died. We kept Oren's signet ring, as pro
 @5531 = ~Who pays you? We want the man behind the ravine.~
 @5532 = ~We are leaving. One way or the other.~
 @5533 = ~(He smiles without any warmth.) Questions cost, and you have asked too many. (He rises, and the five behind him do the same.) Nothing personal. The money is good, and the people who pay it do not like loose ends.~
+@5535 = ~(A broad man in a good coat sits on an upturned crate, a map held flat under three daggers. Five others lean in the corners. He does not stand.) You are the ones who have been asking questions at the docks. Every sailor in Baldur's Gate talks to somebody, and somebody talked to us. (His eyes move to Elara.) And you are the woman from the ravine. Hask thought he would walk away from you, whether the Fist took him or you let him go. He did not. Loose ends do not last, and neither will you.~
 @5534 = ~(He shakes his head slowly.) Leaving was never one of the choices. (He rises, and the five behind him do the same.) You know this room now, and that is all it takes.~
 
 // --- Elara reads the captain's note (@5540-@5549) ---
@@ -155,6 +161,11 @@ Isbel Talvesk now knows how her husband died. We kept Oren's signet ring, as pro
 @5559 = ~(Elara's face is wet.) Thank you, Isbel. I will come to you again when it is finished, and I will bring you the name of the man who did this.~
 @5560 = ~(Elara bows her head to the widow.) I will carry it until the man who paid is named, and then it comes home to you. That is a promise, Isbel, and I keep those.~
 @5561 = ~Thank you again. The Ward is where it should be. Go well, and take care of her.~
+@5563 = ~(A woman in a grey shawl stands at the edge of the plaza with a basket on her arm. She studies you, and her eyes go over your shoulder, looking for someone who is not there.) I am Isbel Talvesk. They told me someone was asking after the Elturel caravan. Is Elara Dawnshield with you? She was the guard, the one who stood at the head of the line.~
+@5566 = ~Elara died before she could come to you, Isbel. The men who killed your husband are dead, and she wanted this to come home. (Hold out Oren's ring.)~
+@5567 = ~Elara died before she could come to you, Isbel. She kept Oren's ring as proof against the man who paid, and we will keep it until he is named.~
+@5568 = ~(She takes the ring, and for a moment she cannot speak.) Thank you. Both of you, the living and the one who is not. Take Oren's father's shield, the Ward. It hung above our stall every morning of his life, and he used to say it had turned more arrows than he had eaten hot dinners. And a purse, for honest work.~
+@5569 = ~(Isbel nods slowly.) Then keep it, and use it to hang the man who paid. Take Oren's father's shield, the Ward, from me. It hung above our stall every morning of his life, and he used to say it had turned more arrows than he had eaten hot dinners. The purse is lighter than it would have been.~
 @5562 = ~(She studies you with tired eyes.) I am waiting for someone, friend. A woman who rode with my husband's caravan, Elara Dawnshield. If you meet her, tell her Isbel Talvesk would like to see her.~
 
 // --- Talvesk's Ward (@5580-@5581) ---

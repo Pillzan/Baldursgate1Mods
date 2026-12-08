@@ -323,6 +323,59 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+// A wrong guess never blocks: if both right leads are dead, or three days have
+// passed since she began (ED#E1Tm7, set in her start talk, bg1/dlg/athkatla.d)
+// and the hideout is still unknown, she remembers the inn herself (ED#E1Recall,
+// her state e6_recall sets ED#E1Athkatla 2).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",0)
+  Dead("ED#E1L1")
+  Dead("ED#E1L2")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Recall","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",0)
+  GlobalTimerExpired("ED#E1Tm7","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Recall","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",1)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",3)
+  !Global("ED#ElaraTalk","GLOBAL",5)
+  !Global("ED#ElaraTalk","GLOBAL",7)
+  !Global("ED#ElaraTalk","GLOBAL",9)
+  !Global("ED#ElaraTalk","GLOBAL",11)
+  !Global("ED#ElaraTalk","GLOBAL",13)
+  !Global("ED#ElaraTalk","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // The three leads (ED#E1L1 the harbour clerk in the harbour master's office,
 // ED#E1L2 the dockhand in the dockside tavern, ED#E1L3 the doorman of the Low
 // Lantern; the last is the dead end) are created once, the first time the
@@ -376,6 +429,7 @@ IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",3)
   Global("ED#E1Say3","GLOBAL",1)
   AreaCheck("%ed_ar%0118")
   !Global("ED#ElaraTalk9","GLOBAL",1)
