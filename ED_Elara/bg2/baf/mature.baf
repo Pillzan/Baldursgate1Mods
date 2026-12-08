@@ -32,8 +32,8 @@ IF
   Global("ED#MaturePending","GLOBAL",7)
   OR(3)
   !Global("IS#I2RomActive","GLOBAL",1)
-  !InParty("%ed_mature_isolde%")
-  Dead("%ed_mature_isolde%")
+  !InParty("%ed_isolde%")
+  Dead("%ed_isolde%")
 THEN
   RESPONSE #100
     SetGlobal("ED#MaturePending","GLOBAL",0)
@@ -69,9 +69,9 @@ IF
   Global("IS#I2Inv3","GLOBAL",1)
   %ed_mature_inn%
   Global("IS#I2RomActive","GLOBAL",1)
-  InParty("%ed_mature_isolde%")
-  IsValidForPartyDialogue("%ed_mature_isolde%")
-  See("%ed_mature_isolde%")
+  InParty("%ed_isolde%")
+  IsValidForPartyDialogue("%ed_isolde%")
+  See("%ed_isolde%")
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
@@ -211,9 +211,9 @@ IF
   Global("IS#I2Inv3","GLOBAL",1)
   %ed_mature_inn%
   Global("IS#I2RomActive","GLOBAL",1)
-  InParty("%ed_mature_isolde%")
-  IsValidForPartyDialogue("%ed_mature_isolde%")
-  See("%ed_mature_isolde%")
+  InParty("%ed_isolde%")
+  IsValidForPartyDialogue("%ed_isolde%")
+  See("%ed_isolde%")
 THEN
   RESPONSE #100
     SetGlobal("ED#MaturePending","GLOBAL",7)

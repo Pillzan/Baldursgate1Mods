@@ -145,10 +145,10 @@
 // The knight variants (ED#E2Knight 1, ED#E2Quest 2): she was knighted in SoA.
 // The verdict letter closes the charge for good and offers a command.
 @4291 = ~"To Ser Elara Dawnshield, Knight of the Order. The charge brought against you is closed for good, and the order will hear no other of its kind. You kept your oath in a company the order did not understand, and you kept it where the order could not follow."~
-@4292 = ~"The accolade stands, and nothing in this letter takes it back. When your road is done, a lance of knights waits for you in this hall, to lead as you see fit. Torm keep you." (She lowers the letter.) A lance of my own. On a road to Bhaal's throne. The Prelate always did have a sense of humor.~
+@4292 = ~"The accolade stands, and the order is proud of it. When your road is done, a lance of knights waits for you in this hall, to lead as you see fit. Torm keep you." (She lowers the letter.) A lance of my own. On a road to Bhaal's throne. The Prelate always did have a sense of humor.~
 @4293 = ~A lance of your own, Ser Elara. The order knows what it has.~
 @4294 = ~(The steel holds the light and does not let it go.) My father forged this blade for a smith's daughter who wanted to be a knight. It seems it was waiting for the day she would lead. Come. We have a road to finish.~
-@4295 = ~The order cleared my name in Athkatla, and knighted me for it. I wonder what the Prelate would say if he could see where his knight has gone. Probably that he expected nothing less.~
+@4295 = ~The order cleared my name in Athkatla, and then knighted me. I wonder what the Prelate would say if he could see where his knight has gone. Probably that he expected nothing less.~
 @4296 = ~Ser Elara. I used to dream of that word when I was a girl at my father's forge, and I have worn it for a while now. It still feels like armor a size too large, and now the order wants me to lead a lance in it. I suppose I will grow into it, or it will grow around me.~
 @4297 = ~I have been thinking about what comes after. The order has promised me a lance of knights of my own. Halls to guard, feast days in Athkatla, riders who will look to me for orders. It is everything I wanted when I first came south.~
-@4298 = ~A commander? (She laughs.) I am promised eight riders and a banner, and I am still learning to keep them out of the mud. But Elturel is a different road. Yes. I think I would like to try.~
+@4298 = ~A commander? (She laughs.) I am promised eight riders and a banner, and I doubt I can keep them out of the mud. But Elturel is a different road. Yes. I think I would like to try.~

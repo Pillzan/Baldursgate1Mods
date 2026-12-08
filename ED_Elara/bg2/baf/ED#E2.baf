@@ -159,9 +159,10 @@ END
 // starts on an earlier stage's banters. Highest stage first. Stage 4 and 5
 // also need the hearing to be over (ED#E2Quest 2 or 3); stage 5 also needs
 // ED#Arc above 30, i.e. the stage-4 banter has played (or its floor has
-// lifted), so a hearing that comes late in chapter 6+ does not skip stage 4. One SetGlobal, no Continue():
-// the block runs once, then ED#Arc is no longer below its value. The ToB floor
-// (50) is in ED#E225 only; this script runs in SoA on EET as well.
+// lifted), so a hearing that comes late in chapter 6+ does not skip stage 4.
+// One SetGlobal, no Continue(): the block runs once, then ED#Arc is no longer
+// below its value. The ToB floor (50) is in ED#E225 only; this script runs in
+// SoA on EET as well.
 // =============================================================================
 
 // Stage 5, SoA late (Chapter 6 or later).
@@ -381,9 +382,9 @@ END
 // THE ORDER'S CALL (bg2/dlg/romance2.d, bg2/baf/vigil.baf), below the
 // aftermath blocks and above the caravan and romance ones: the hearing's talks
 // finish first, then the order's call comes before the caravan opener and
-// lead, which wait while the vigil runs (ED#E2Vigil 1-3). After a won hearing the order calls her
-// to a two-day vigil and her knighting in its hall; she leaves the party and
-// comes back as Ser Elara. A lost hearing brings no summons: talk 19f instead.
+// lead, which wait while the vigil runs (ED#E2Vigil 1-3). After a won hearing
+// the order calls her to a two-day vigil and her knighting in its hall; she
+// leaves the party and comes back as Ser Elara. A lost hearing brings no summons: talk 19f instead.
 //   ED#E2Vigil      0 not yet, 1 talk 19, 19f or the farewell ready,
 //                   2 away (keeping the vigil in %ed_vigil_hall_area%),
 //                   3 back beside the party, the return talk ready (ED#E2P),

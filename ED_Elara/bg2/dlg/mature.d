@@ -316,9 +316,9 @@ GlobalGT("Chapter","GLOBAL",%ed_ch_5%)
 Global("IS#I2Inv3","GLOBAL",1)
 %ed_mature_inn%
 Global("IS#I2RomActive","GLOBAL",1)
-InParty("%ed_mature_isolde%")
-IsValidForPartyDialogue("%ed_mature_isolde%")
-See("%ed_mature_isolde%")~ THEN BEGIN ed_mature_7_open_0
+InParty("%ed_isolde%")
+IsValidForPartyDialogue("%ed_isolde%")
+See("%ed_isolde%")~ THEN BEGIN ed_mature_7_open_0
   SAY @6880
   IF ~~ THEN GOTO ed_mature_7_open_1
 END

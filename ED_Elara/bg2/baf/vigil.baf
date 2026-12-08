@@ -17,11 +17,12 @@
 // the party) is safer for her than waiting outside the party. The retry in her
 // own script keeps !See([ENEMY]).
 // The same gates as her departure hold: no combat, no pending mature scene
-// (hers, or Isolde's while she is in the party), no rivalry freeze or open rivalry choice. The caravan
-// track needs no gate here: no step of it can advance while she is out of the
-// party (every caravan raise and the warehouse need her in it). Away when Chapter 4 begins, she waits in the hall until
-// Chapter 6 opens Athkatla again; in ToB her own ToB script ends the vigil
-// (tob/baf/ED#E225.baf).
+// (hers, or Isolde's while she is in the party), no rivalry freeze or open
+// rivalry choice. The caravan track needs no gate here: no step of it can
+// advance while she is out of the party (every caravan raise and the
+// warehouse need her in it). Away when Chapter 4 begins, she waits in the hall
+// until Chapter 6 opens Athkatla again; in ToB her own ToB script ends the
+// vigil (tob/baf/ED#E225.baf).
 //
 // Each move re-arms ED#E2VigilTimer for one game hour. If the return talk has
 // not started by then (the party left the area at once, or an enemy stayed in

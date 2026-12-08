@@ -79,6 +79,17 @@
 // Keldorn, Anomen, Mazzy, Sarevok and Jaheira, and the optional component 4,
 // "Mature romance scenes (18+)" (lib/mature.tpa).
 //
+// Version v0.12.0 (wave 3, part 1) lengthened the SoA romance with five plot
+// talks (20-24, Chapters 4 to 7: the soul, her fear, the eve of Suldanessellar;
+// threads ED#E2RomSoul, ED#E2RomFear, ED#E2RomEve) and added the knighting
+// vigil (bg2/dlg/romance2.d, bg2/baf/vigil.baf). After a won hearing the order
+// calls her to its hall for two game days (ED#E2Vigil, ED#E2VigilTimer); she
+// returns as Ser Elara (ED#E2Knight 1), with a kiss in a romance, and rejoins.
+// A lost hearing brings talk 19f instead. The ToB and later texts know Ser
+// Elara and the ToB verdict gives her a lance of knights. Adversities never
+// end the romance. Text: tra/english/bg2_romance2.tra (@7000-@7499) and
+// tob_talks.tra (@4291-@4298).
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -125,7 +136,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.11.1~
+VERSION ~v0.12.0~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~ED_Elara/tra/%s~

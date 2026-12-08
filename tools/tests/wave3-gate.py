@@ -11,11 +11,20 @@
 #  - plot_done_on_reply: every reply of each opening state makes its thread
 #    "heard" and restarts ED#E2TalkTimer.
 #  - plot_exclusive: arc-gate.sh's arc_exclusive_fallbacks on the dialogue.
-#  - plot_mature_free: no plot block or state reads or writes ED#Mature (the
-#    vigil blocks only wait for ED#MaturePending 0).
+#  - plot_mature_free: no plot block or state reads or writes ED#Mature. The
+#    vigil blocks read only ED#MaturePending 0 (they wait for "ED#MaturePending
+#    0 and (IS#MaturePending 0 or Isolde not in party)").
+#  - block order: aftermath > vigil > caravan > romance > friendship, and every
+#    other raise block waits while a vigil talk or a plot talk is ready.
+#  - plot_needs_party, rivalry_wait, vigil_before_plot: the plot blocks need
+#    her InParty, wait for the rivalry gates, and talk 19 goes before them.
 #  - vigil_guards, vigil_old_save, vigil_lost_branch, vigil_leave,
-#    vigil_return, vigil_full_party, vigil_chapter4_exit: the knighting vigil
-#    (talk 19, 19f, the farewell, the return; values from lib/config.tpa).
+#    vigil_return, vigil_full_party, vigil_chapter4_exit, no_romance_vigil:
+#    the knighting vigil (talk 19, 19f, the farewell, the return; values from
+#    lib/config.tpa; the world script blocks, the ED#E2P recruit path and the
+#    ToB cleanup in ED#E225.baf), and ed_vigil_19, ed_vigil_busy,
+#    ed_vigil_return: the dialogue states (Prelate lines gated on
+#    Dead("hprelate"), Bodhi on Dead("c6bodhi")).
 #  - tob_knight_variants, knight_squire_audit: after the vigil (ED#E2Knight 1,
 #    ED#E2Quest 2) no ToB or SoA line calls her a squire, the ToB verdict
 #    letter gives her a lance of knights, old saves keep every line and the
@@ -565,7 +574,7 @@ def realistic():
                 for a in (0, 1):
                     if k and q != 2: continue
                     if r and q != 3: continue
-                    if a and q >= 2: continue
+                    if a and q >= 2: continue   # Knight 1 never coexists with Absentia (the vigil needs Quest 2 before ToB)
                     yield {"ED#E2Quest": q, "ED#E2Knight": k, "ED#E2Redeemed": r, "ED#E2Absentia": a}
 def atom_ev(atom, A):
     m = re.fullmatch(r'(!?)(Global|GlobalGT|GlobalLT)\("([^"]+)","GLOBAL",(-?\d+)\)', atom)
@@ -681,7 +690,6 @@ A_KNIGHT = {"ED#E2Quest": 2, "ED#E2Knight": 1, "ED#E2Redeemed": 0, "ED#E2Absenti
 A_OLD = {"ED#E2Quest": 2, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
 A_FALL = {"ED#E2Quest": 3, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
 A_BACK = {"ED#E2Quest": 3, "ED#E2Knight": 0, "ED#E2Redeemed": 1, "ED#E2Absentia": 0}
-A_ABS = {"ED#E2Quest": 1, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 1}
 
 # tob_knight_variants. On EET after EET_end the ToB states are in ED#E2J.
 TOB = {k: v for k, v in KG.items() if k[0] in ("ED#E25J", "ED#E2J") and ("ED#E2Verdict" in v["trig"] or "ED#E2Tob" in v["trig"] or v["trig"].strip() == "")}
