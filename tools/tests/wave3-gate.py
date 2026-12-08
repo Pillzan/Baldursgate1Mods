@@ -209,7 +209,10 @@ SAFE_HER = {f'AreaCheck("{a}")' for a in SAFE}
 SAFE_P1 = {f'AreaCheckObject("{a}",Player1)' for a in SAFE}
 CARAVAN = {G("ED#E2Caravan", 0), G("ED#E2Caravan", 4), G("ED#E2Caravan", 8)}
 CARAVAN4 = {NG("ED#E2Caravan", 4), G("ED#E2CarSpawned", 0)}  # 4 only before the warehouse is sprung
-GUARDS = [G("ED#MaturePending", 0), G("IS#MaturePending", 0), G("IS#RivFreeze", 0),
+ISO = "IS#ISOL" if off else "IS#I2"   # Isolde's script name (her death variable)
+# N-4: Isolde's pending flag holds a vigil talk only while she is in the party.
+ISO_FREE = {G("IS#MaturePending", 0), f'!InParty("{ISO}")'}
+GUARDS = [G("ED#MaturePending", 0), G("IS#RivFreeze", 0),
           NG("IS#RivTalk", 1), NG("IS#RivTalk", 2), "CombatCounter(0)", G("ED#E2KickedOut", 0)]
 SEE = ["!See([ENEMY])", "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)"]
 OTHER_READY = ([NG("ED#E2Friend", v) for v in range(1, 20, 2)] + [NG("ED#E2Rom", v) for v in range(1, 36, 2)]
@@ -221,6 +224,10 @@ def check_guards(what, b, safe, see=True, caravan=True):
         if n not in b:
             fail(f"vigil_guards: {what} lacks {n}")
     o = ors(b)
+    if ISO_FREE not in o:
+        fail(f"vigil_guards: {what} has no OR(2) of IS#MaturePending 0 / Isolde not in the party (N-4)")
+    if b.count(G("IS#MaturePending", 0)) != 1 or any(l.startswith("GlobalGT(\"IS#MaturePending") for l in b):
+        fail(f"vigil_guards: {what} reads IS#MaturePending outside that OR (N-4)")
     if CHAPTERS not in o:
         fail(f"vigil_guards: {what} has no OR(3) of exactly Chapter 2, 3 and 6")
     if safe not in o:
@@ -325,6 +332,61 @@ if tc and {G("ED#E2Vigil", 2), G("ED#E2Vigil", 3)} not in ors(tc):
     fail("vigil_chapter4_exit: the ToB cleanup does not take ED#E2Vigil 2 and 3")
 one(T, "ToB drop of a ready vigil talk", [G("ED#E2Vigil", 1), 'SetGlobal("ED#E2Vigil","GLOBAL",0)'])
 
+# --- Task 3: the vigil and the plot talks together ---
+# A plot raise block is one that raises a plot thread; the plot start starts
+# talk 20-24; the drop and skip blocks only settle a thread.
+def plot_act(b): return any(re.match(r'(IncrementGlobal|SetGlobal)\("ED#E2Rom(Soul|Fear|Eve)"', a) for a in b)
+praise = [i for i, b in enumerate(blocks) if plot_act(b) and 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")' in b]
+pstart = [i for i, b in enumerate(blocks) if "StartDialogNoSet(Player1)" in b and G("ED#E2RomEve", 1) in b and G("ED#E2RomSoul", 1) in b]
+psettle = [i for i, b in enumerate(blocks) if plot_act(b) and i not in praise]
+if len(praise) != 5: fail(f"plot blocks: found {len(praise)} plot raise blocks, want 5")
+if len(pstart) != 1: fail(f"plot blocks: found {len(pstart)} plot start blocks, want 1")
+if len(psettle) != 2: fail(f"plot blocks: found {len(psettle)} plot skip/drop blocks, want 2")
+# vigil_before_plot: in Chapters 2-3 and 6 talk 19 is raised, and started, before
+# any plot talk; it needs no plot state (a ready plot talk only makes it wait),
+# and no plot raise can pass while it is ready (every one waits for Vigil 1).
+vstart = [i for i, b in enumerate(blocks) if b is st]
+if not vr or not praise or not (max(vr) < min(praise + psettle)):
+    fail(f"vigil_before_plot: the vigil raises {vr} must come before the plot blocks {sorted(praise + psettle)}")
+if not vstart or not pstart or not (vstart[0] < pstart[0]):
+    fail(f"vigil_before_plot: the vigil start {vstart} must come before the plot start {pstart}")
+for what, b in (("talk 19 raise", r19), ("farewell raise", rfw), ("talk 19f raise", r19f)):
+    if b is None: continue
+    for l in b:
+        if any(g in l for g in PLOTG) and not l.startswith("!Global("):
+            fail(f"vigil_before_plot: {what} needs plot state {l}; a plot talk may only make it wait")
+for i in praise:
+    if NG("ED#E2Vigil", 1) not in blocks[i]:
+        fail(f"vigil_before_plot: plot raise block #{i} does not wait for ED#E2Vigil 1")
+# plot_needs_party: every plot block needs her InParty. The one state in which
+# she is in the party and about to leave (Vigil 2) is settled by the leave
+# block, which sits before all plot blocks and does not Continue().
+for i in praise + pstart + psettle:
+    if "InParty(Myself)" not in blocks[i]:
+        fail(f"plot_needs_party: plot block #{i} lacks InParty(Myself)")
+    if any(l.startswith("!InParty") for l in blocks[i]):
+        fail(f"plot_needs_party: plot block #{i} has a negated InParty")
+if lv is not None:
+    li = blocks.index(lv)
+    if "Continue()" in lv:
+        fail("plot_needs_party: the vigil leave block continues, so a plot raise could still run at ED#E2Vigil 2")
+    if praise and li > min(praise + pstart + psettle):
+        fail(f"plot_needs_party: the vigil leave block #{li} comes after a plot block")
+# rivalry_wait: the plot raises and start (and the vigil, in check_guards) wait
+# while the rivalry freezes Elara's talks.
+for i in praise + pstart:
+    if G("IS#RivFreeze", 0) not in blocks[i]:
+        fail(f"rivalry_wait: plot block #{i} {[a for a in blocks[i] if a.startswith(('Increment', 'SetGlobal', 'StartDialog'))]} lacks IS#RivFreeze 0")
+# no_romance_vigil: without an active romance the won branch is the farewell
+# and no plot talk is raised or started.
+for i in praise + pstart:
+    if G("ED#E2RomActive", 1) not in blocks[i]:
+        fail(f"no_romance_vigil: plot block #{i} lacks ED#E2RomActive 1")
+if rfw is not None and (NG("ED#E2RomActive", 1) not in rfw or G("ED#E2Rom", 36) in rfw):
+    fail("no_romance_vigil: the farewell raise needs !ED#E2RomActive 1 and no talk-18 gate")
+if r19 is not None and r19 is rfw:
+    fail("no_romance_vigil: talk 19 and the farewell share a raise block")
+
 # --- dialogues ---
 def dstates(text):
     text = re.sub(r'(WEIGHT #-?\d+) /\*.*?\*/\s*', r'\1 ', text, flags=re.S)
@@ -373,6 +435,13 @@ for what, need, notneed in (("ed_vigil_19", [G("ED#E2Vigil", 1), G("ED#E2Quest",
     if what.startswith("ed_vigil_19"):
         if not any(has(t["trig"], CH(6)) for s in reach(JS, k) for t in JS[s]["trans"]):
             fail("ed_vigil_19: no branch for Chapter 6 (the bad-timing line)")
+# no_romance_vigil: the farewell touches no romance or plot state.
+kfw = opening(JS, "ed_vigil_farewell (no romance)", [G("ED#E2Vigil", 1), G("ED#E2Quest", 2), NG("ED#E2RomActive", 1), "!" + PRE])
+if kfw:
+    for x in reach(JS, kfw):
+        txt = JS[x]["body"]
+        if any(g in txt for g in PLOTG) or 'ED#E2Rom"' in txt or "ED#E2RomActive" in txt.replace(NG("ED#E2RomActive", 1), ""):
+            fail(f"no_romance_vigil: farewell state {x} reads or writes a romance or plot global")
 k = opening(JS, "ed_vigil_19f", [G("ED#E2Vigil", 1), G("ED#E2Quest", 3)])
 if k:
     reps = [t for t in JS[k]["trans"] if t["reply"]]

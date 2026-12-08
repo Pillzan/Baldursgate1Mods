@@ -17,7 +17,7 @@
 // the party) is safer for her than waiting outside the party. The retry in her
 // own script keeps !See([ENEMY]).
 // The same gates as her departure hold: no combat, no pending mature scene
-// (hers or Isolde's), no rivalry freeze or open rivalry choice. The caravan
+// (hers, or Isolde's while she is in the party), no rivalry freeze or open rivalry choice. The caravan
 // track needs no gate here: no step of it can advance while she is out of the
 // party (every caravan raise and the warehouse need her in it). Away when Chapter 4 begins, she waits in the hall until
 // Chapter 6 opens Athkatla again; in ToB her own ToB script ends the vigil
@@ -42,7 +42,9 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
@@ -68,7 +70,9 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)

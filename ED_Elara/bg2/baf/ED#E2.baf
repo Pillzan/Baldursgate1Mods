@@ -398,7 +398,8 @@ END
 // not dismissed, Chapter 2, 3 or 6, a safe area (ed_vigil_safe_areas,
 // lib/config.tpa), the caravan track not mid-act (0 not started, 4 with the
 // warehouse not yet sprung: ED#E2CarSpawned 0, or 8 done), no mature scene
-// pending (hers or Isolde's), no rivalry freeze or open rivalry choice
+// pending (hers, or Isolde's while she is in the party: her flag cannot hold the
+// talk once she is dismissed), no rivalry freeze or open rivalry choice
 // (IS#RivTalk 1 or 2), no combat, no enemy in sight, both able to talk, and
 // no other talk ready. The talk's replies set ED#E2Vigil 2 (or 9 for 19f) and
 // the two-day timer; its exit makes her leave the party for the hall. The
@@ -418,7 +419,9 @@ IF
     Global("Chapter","GLOBAL",%ed_ch_6%)
   %ed_vigil_safe%
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
@@ -470,6 +473,36 @@ THEN
     RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)
 END
 
+// Talk 19, 19f or the farewell is ready (bg2/dlg/romance2.d), under the
+// departure's gates except the caravan one: that was checked when the talk was
+// raised, and the caravan's warehouse close (which has no vigil gate) may move
+// it on meanwhile; with a caravan gate here a ready talk would then never
+// start, and every other talk waits while one is ready.
+IF
+  InParty(Myself)
+  Global("ED#E2Vigil","GLOBAL",1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe%
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // Talk 19, the order's call (won, romance).
 IF
   InParty(Myself)
@@ -492,7 +525,9 @@ IF
     !Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
@@ -562,7 +597,9 @@ IF
     !Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
@@ -633,7 +670,9 @@ IF
     !Global("ED#E2Caravan","GLOBAL",4)
     Global("ED#E2CarSpawned","GLOBAL",0)
   Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
   Global("IS#RivFreeze","GLOBAL",0)
   !Global("IS#RivTalk","GLOBAL",1)
   !Global("IS#RivTalk","GLOBAL",2)
@@ -922,7 +961,8 @@ END
 //   ED#E2FearSkip  1 once talk 21 was skipped (talk 23 has no callback)
 //   ED#E2RomEve    0, 1 talk 24 ready, 2 heard
 //   ED#E2SoulStance 0 unset, 1 supportive, 2 cold (talk 20's replies)
-// Every raise block also needs every other track to have nothing ready, and
+// Every plot raise and the plot start wait for IS#RivFreeze 0 (the rivalry's
+// pause). Every raise block also needs every other track to have nothing ready, and
 // every older raise block above needs no plot talk ready, so at most one talk
 // is ever waiting. The plot blocks sit below the old romance blocks and above
 // the friendship ones. Chapters: 20 from Chapter 5 on (the soul is surely
@@ -956,6 +996,7 @@ END
 // Talk 20, the soul: from Chapter 5 on.
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Rom","GLOBAL",36)
@@ -991,6 +1032,7 @@ END
 // Talk 21, her fear: Chapter 5 (the Underdark) only.
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Rom","GLOBAL",36)
@@ -1026,6 +1068,7 @@ END
 // Talk 22, the soul resolved: after talk 20.
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Rom","GLOBAL",36)
@@ -1060,6 +1103,7 @@ END
 // Talk 23, the fear resolved: Chapter 6 or later, after talk 21 (2) or without it (9).
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Rom","GLOBAL",36)
@@ -1097,6 +1141,7 @@ END
 // Talk 24, the eve of Suldanessellar: Chapter 6 or 7, after talks 22 and 23.
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")
   Global("ED#E2RomActive","GLOBAL",1)
   Global("ED#E2Rom","GLOBAL",36)
@@ -1299,6 +1344,7 @@ END
 // A plot talk is ready (talks 20-24, bg2/dlg/romance2.d).
 IF
   InParty(Myself)
+  Global("IS#RivFreeze","GLOBAL",0)
   Global("ED#E2RomActive","GLOBAL",1)
   OR(5)
     Global("ED#E2RomSoul","GLOBAL",1)
@@ -1310,34 +1356,6 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
-THEN
-  RESPONSE #100
-    StartDialogueNoSet(Player1)
-END
-
-// Talk 19, 19f or the farewell is ready (bg2/dlg/romance2.d), under the
-// departure's gates except the caravan one: that was checked when the talk was
-// raised, and the caravan's warehouse close (which has no vigil gate) may move
-// it on meanwhile; with a caravan gate here a ready talk would then never
-// start, and every other talk waits while one is ready.
-IF
-  InParty(Myself)
-  Global("ED#E2Vigil","GLOBAL",1)
-  Global("ED#E2KickedOut","GLOBAL",0)
-  OR(3)
-    Global("Chapter","GLOBAL",%ed_ch_2%)
-    Global("Chapter","GLOBAL",%ed_ch_3%)
-    Global("Chapter","GLOBAL",%ed_ch_6%)
-  %ed_vigil_safe%
-  Global("ED#MaturePending","GLOBAL",0)
-  Global("IS#MaturePending","GLOBAL",0)
-  Global("IS#RivFreeze","GLOBAL",0)
-  !Global("IS#RivTalk","GLOBAL",1)
-  !Global("IS#RivTalk","GLOBAL",2)
-  CombatCounter(0)
-  !See([ENEMY])
-  IsValidForPartyDialogue(Myself)
-  IsValidForPartyDialogue(Player1)
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

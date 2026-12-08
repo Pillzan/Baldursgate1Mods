@@ -72,6 +72,13 @@
 //                                                    that runs in SoA: the
 //                                                    vigil's return
 //                                                    (bg2/baf/vigil.baf)
+//   ed_isolde         IS#I2                          IS#ISOL (Isolde's script
+//                                                    name and death variable:
+//                                                    the vigil waits for her
+//                                                    pending mature scene
+//                                                    only while she is in the
+//                                                    party; lib/mature.tpa
+//                                                    keeps its own copy)
 //
 // The two empty values leave the BG2:EE dialogues byte-identical.
 //
@@ -124,6 +131,7 @@ ACTION_IF ed_eet BEGIN
   OUTER_SPRINT ed_soa_only     ~ GlobalLT("Chapter","GLOBAL",%ed_ch_8%)~
   OUTER_SPRINT ed_e2_not_met_bg1 ~Global("ED#ElaraSpawned","GLOBAL",0)~
   OUTER_SPRINT ed_soa_world    ~BALDUR~
+  OUTER_SPRINT ed_isolde       ~IS#ISOL~
   OUTER_PATCH_SAVE ed_spawn_area ~%ed_spawn_area%~ BEGIN
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~^AR\([0-9][0-9][0-9][0-9]\)$~ ~BG\1~
   END
@@ -148,4 +156,5 @@ END ELSE BEGIN
   OUTER_SPRINT ed_soa_only     ~~
   OUTER_SPRINT ed_e2_not_met_bg1 ~~
   OUTER_SPRINT ed_soa_world    ~BALDUR~
+  OUTER_SPRINT ed_isolde       ~IS#I2~
 END
