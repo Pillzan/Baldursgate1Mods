@@ -42,6 +42,9 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/arc.d~
 // Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
 // target state gains one transition into them.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~
+// Reactions, second batch (v0.13.0): 21 I_C_T on side and main plot states
+// (reactions2.d, @7500-@7699); she speaks through ED#E2J again.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/reactions2.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS

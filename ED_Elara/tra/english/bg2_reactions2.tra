@@ -1,0 +1,80 @@
+// Elara's second batch of SoA interjections (bg2/dlg/reactions2.d), v0.13.0.
+// Range @7500-@7699 is reserved for this file: reaction N starts at
+// @7500 + 8*(N-1). The first line (opener) is always said; hooks with her
+// status in play have three more lines: +1 plain (neither knighted nor fallen),
+// +2 knighted, +3 fallen. Text only.
+
+// --- 1. The demon on the Spellhold path (PPDEMON 0) ---
+@7500 = ~(Elara's grip tightens on her sword hilt.) Sacrifice. Every voice that ever wanted something from me used that word, <CHARNAME>. Be careful what you give it.~
+@7501 = ~Torm asks sacrifice of the proud, not of the frightened. This thing asks it of everyone, and I do not trust a voice that cannot tell the difference.~
+@7502 = ~I knelt a whole night in the dark for my spurs, and I know what real sacrifice costs. This is only a voice trying to sound as if it did.~
+@7503 = ~I have already given up the thing I loved best, once. I will not pay twice for a voice in the dark.~
+
+// --- 2. Imoen in the asylum (PPIMOEN 3) ---
+@7508 = ~(Elara's breath catches.) That is Imoen's mouth, <CHARNAME>, and somebody else's words. We are getting her out of here, if I have to carry her. And I shall apologise to every door in this place for the ones I break on the way.~
+
+// --- 3. Saemon at Brynnlaw: no ship (PPSAEM3 1) ---
+@7516 = ~(Elara folds her arms.) A ship scuttled out of pure malice, and nobody aboard who saw a thing? You have a gift for villains who are never in the room, Master Havarian. <CHARNAME>, I will hear his plan. I will keep my hand on my sword while he gives it.~
+
+// --- 4. Solaufein's job in Ust Natha (UDSOLA01 30) ---
+@7524 = ~(Elara speaks low, for you alone.) Her companions ran and left her to the devourers. Whatever these drow are, <CHARNAME>, somewhere a mother is waiting for her daughter. I will go. I will not pretend I like the company we keep to do it.~
+
+// --- 5. Drizzt in the Underdark (C6DRIZZ1 7) ---
+@7532 = ~(Elara steps forward with her hands open, before anyone can draw.) Drizzt Do'Urden, if this party wronged you, I am sorry for it. <CHARNAME>, I think we owe him an apology before we owe him a fight.~
+
+// --- 6. Adalon's stolen eggs (UDSILVER 17) ---
+@7540 = ~(Elara's face goes pale.) Her eggs. They took a mother's eggs and used them as a chain. <CHARNAME>, whatever else this dragon is to us, that is a cruelty I will not stand beside. I hope we can find them.~
+
+// --- 7. Ellesime's judgment of the exiles (SUDEMIN 22) ---
+@7548 = ~(Elara listens with her head bowed.) Outcast, so they might learn what they lost. I cannot tell whether that is justice or only grief with a ruling attached. My father says home is the one place that cannot send you away. I am no longer sure he is right.~
+
+// --- 8. Ellesime speaks to <CHARNAME> (SUELLI 16) ---
+@7556 = ~(Elara's voice is hushed.) She is asking you, <CHARNAME>, not him. Whatever you answer, please answer it honestly. Torm would ask the same of you, and so, I think, would I.~
+
+// --- 9. Bodhi's last breath (C6BODHI 5, I_C_T2: the speaker's actions stay with Bodhi) ---
+@7564 = ~(Elara lowers her blade.) She held on to her life like a child on a ledge. I will not mourn her, <CHARNAME>, and I will not cheer either. Torm can decide the rest. I hope we are a good deal nearer to your soul than we were an hour ago.~
+
+// --- 10. Irenicus before the Tree (SUJON 3) ---
+@7572 = ~(Elara draws her sword.) He wants to join himself to a living tree and call it a right. For a year I have wondered what sort of man does what he did. Now I know. A hungry one. Let us not feed him, <CHARNAME>.~
+
+// --- 11. The captain of de'Arnise Keep (KPCAPT01 4) ---
+@7580 = ~(Elara bows her head to the captain.) Room to room, to the last man. The order keeps a sermon on soldiers like yours, and I think it has never done them justice.~
+@7581 = ~I hope I am as steady as you when it is my turn to lead soldiers out of a hall that cannot be held.~
+@7582 = ~I wear a knight's spurs now. If I am ever given men to lead, captain, I pray I serve them half as well as you served yours.~
+@7583 = ~I am glad someone brought the survivors out. I swore once to be that person, and I did not keep the oath.~
+
+// --- 12. Lavok, dying (LAVOK 17) ---
+@7588 = ~(Elara kneels beside the dying wizard.) He was holding it back alone the whole time, and I came here ready to hate him.~
+@7589 = ~I will say a prayer for him anyway. Torm hears more than we give Him credit for.~
+@7590 = ~A knight is supposed to know a defender from a villain, and I would have struck down a man for guarding his own door. I shall do better.~
+@7591 = ~Everyone was quick to call me a villain once. It is a hard thing to be, and a harder thing to be wrong about in someone else.~
+
+// --- 13. Mae'Var tests Lin's honesty (MAEVAR 6) ---
+@7596 = ~(Elara's jaw sets as she looks at the man on the floor.) "Fear will keep you honest." Fear keeps people quiet, Mae'Var, and that is all. I am staying silent for <CHARNAME>'s sake, and I would like that noted.~
+
+// --- 14. The frightened witness hiding from the skinner's work (TRSKIN02 9) ---
+@7604 = ~(Elara kneels so she is no taller than the frightened woman.) You are safe with us. You have my word, and it has been tested by worse than a back room. (To you, quietly.) Whatever did this, <CHARNAME>, it is hunting its own people.~
+
+// --- 15. The hunters want Valygar delivered (TOLGER 18) ---
+@7612 = ~(Elara's voice is cold.) "So be it." Valygar is a man, not a parcel, and I will not be the hands that deliver him.~
+@7613 = ~Whatever his family is said to have done, I will not give a man to anyone for a purse, no matter how politely they ask.~
+@7614 = ~I swore that a knight protects whoever asks it. A man hunted in his own woods asks it of me whether he says the words or not.~
+@7615 = ~I know what it is to be a person the law has already decided about. I will not do that to him.~
+
+// --- 16. The rakshasa's hunt at Trademeet (TRGENI01 7) ---
+@7620 = ~(Elara can hardly speak.) Starving a town so that the hunt is more amusing. <CHARNAME>, I have fought many things that wanted to harm people. This one only wants to be entertained. That is worse.~
+
+// --- 17. The villagers of the Umar Hills (UHMAY01 7) ---
+@7628 = ~(Elara smiles at the villager.) Lathander, Torm. I think the gods work in company more than the temples admit. (To you, softly.) Whatever they need, <CHARNAME>, I would like to hear it before we speak of rewards.~
+
+// --- 18. Amuana's bones (SHAGHO01 8) ---
+@7636 = ~(Elara's eyes are bright.) A grave, <CHARNAME>. That is all they are asking. I have made worse promises for much less cause. Let us bring her home.~
+
+// --- 19. Firkraag speaks of the child of Bhaal (FIRKRA02 12) ---
+@7644 = ~(Elara steps forward, sword raised.) You speak of <CHARNAME> as a curiosity, dragon. A curiosity does not walk into your lair and ask you to answer for a man's stolen home. It is considered rude to strike one's host. I shall apologise later.~
+
+// --- 20. The svirfneblin elder entrusts the party (UDSVIR03 4) ---
+@7652 = ~(Elara's voice softens.) He trusts strangers because his own people have paid enough already. That is the sort of trust one should be afraid to disappoint, <CHARNAME>. I mean to be afraid of it.~
+
+// --- 21. Garren Windspear remembers his lands (GARREN 15) ---
+@7660 = ~(Elara listens, troubled.) A man who lost everything in a night, and still keeps his manners. My father would say he had the makings of a smith. Whatever Firkraag did, <CHARNAME>, I think this man deserves an honest accounting.~
