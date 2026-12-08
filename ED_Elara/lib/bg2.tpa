@@ -49,6 +49,9 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~
 // Reactions, second batch (v0.13.0): 21 I_C_T on side and main plot states
 // (reactions2.d, @7500-@7699); she speaks through ED#E2J again.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/reactions2.d~
+// Letters from Elturel, SoA half (v0.13.0): Elara writes to her father
+// (letters.d, @7850-@7999); appends states to ED#E2J.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/letters.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS

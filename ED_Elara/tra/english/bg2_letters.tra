@@ -1,0 +1,36 @@
+// Elara writes to her father (bg2/dlg/letters.d), v0.13.0, SoA half of
+// "Letters from Elturel". Range @7850-@7999 is reserved for this file.
+//   @7850-@7855  the opening: she is about to write; the player's five replies
+//                (three tones: plain, warm, defiant; read it; leave her to it)
+//   @7856-@7860  her answer to each reply, and the reading
+//   @7861-@7863  the body of the letter: knighted, fallen, plain (the plain one
+//                covers every other save)
+//   @7864-@7866  its closing, by the tone the player chose
+//   @7867        the line about the player (romance only)
+//   @7868        the sending (stage direction)
+//   @7870-@7874  the worry line, one talk period later
+
+@7850 = ~Oh. <CHARNAME>. Forgive the candle; I did not hear you come. I have a pen, a clean page, and a letter to my father that I have begun more times than I will admit to. The others are in the fire. I think this one may survive the night. (She turns the page toward you, not quite letting you read it.) Would you help me with it?~
+@7851 = ~Tell him plainly what has happened. He is a smith. He trusts a straight bar.~
+@7852 = ~Tell him you miss him. He will want that more than any title.~
+@7853 = ~Tell him you would do it all again, and that you are not sorry.~
+@7854 = ~Read me what you have so far.~
+@7855 = ~It is yours to write. I will leave you to it.~
+@7856 = ~Plainly. Yes. A straight bar and a true line; he never forgave me a crooked rivet, and I never needed him to. All right. No flourishes. Let me read you what I have.~
+@7857 = ~(She presses her lips together, then laughs, a little unsteadily.) I wrote that in the margin ten times and struck it out ten times. Margins are where a smith's daughter keeps the things she cannot say. I will put it in the middle of the page, where he cannot miss it. Let me read it to you.~
+@7858 = ~(Her chin comes up, the way it does before a charge.) Not sorry. No. I will say it kindly, because he is my father, but I will not say it as an apology. I have apologised to enough doors. Here, listen.~
+@7859 = ~(She clears her throat and reads, low and a little too fast.)~
+@7860 = ~(She smiles, and tucks the pen behind her ear.) Wise. If you stood there I would laugh in the wrong places. A quarter of an hour, no more, and I promise not to tear it up. Truly. I have held a hammer; I can hold a pen.~
+@7861 = ~(She reads.) "Father. I am Ser Elara now. The Order of the Radiant Heart gave me the title in its own hall, before men who did not have to like me, and I was not afraid. You once said a knight is a smith who works on people instead of iron. I think you were right, and I am still learning where to strike."~
+@7862 = ~(She reads.) "Father. I have fallen, and I am not ashamed of the road. The order will tell you I broke my oath. I will tell you I kept the part of it that mattered, and that it cost me the rest. I would rather you heard it from me than from a merchant at your door."~
+@7863 = ~(She reads.) "Father. I am well, and far from Elturel, and I am still the girl who learned to hold a hammer by the neck of it. I have seen more of the world than your forge ever showed me, and I have tried to be careful with it. The roads are long. The company is better than I deserve."~
+@7864 = ~(She reads on.) "I will write again when I can. Mind the forge, and mind yourself. Your daughter, Elara." (She lowers the page.) Short. But it is true, and it will not come back with ink on its face.~
+@7865 = ~(She reads on.) "I miss you. I miss the forge, the soot on everything, the way you hummed off-key while you worked. I miss it more than I thought I would. Please write back, even if it is only to say the bellows need mending. Your daughter, Elara." (She does not look up for a moment.)~
+@7866 = ~(She reads on.) "I know what you will say. I chose this, I would choose it again, and I will not be sorry for it. But I would like you to be proud of me, if you can, and if you cannot, I would still like to hear it from you. Your daughter, Elara." (Her hand is steady. Her voice is not.)~
+@7867 = ~(Quieter.) "There is someone who walks at my side, and I will not hide their name from you. <CHARNAME> has kept faith with me when I gave the world good reason not to. If you ever meet them, be kind. Be as kind as you were to the coal boy who broke your tongs." (She glances up.) Too much? I can strike it out. I will not strike it out, but I can.~
+@7868 = ~(She folds the pages, drips the wax and presses her seal into it. A courier of the Radiant Heart takes the letter for a silver piece, asks nothing and is gone before she has finished apologising to the gate.) There. It is out of my hands. Thank you, <CHARNAME>. Truly.~
+@7870 = ~(She stops short at a doorway, steps aside for a door she has not touched, and murmurs an apology to it before she remembers you are watching.) <CHARNAME>. The letter. It will be nearly at Elturel by now, and I have been counting the days like a squire counting coins. What if he does not answer? What if he does, and it is worse?~
+@7871 = ~He will answer. Fathers do.~
+@7872 = ~Then you will have said it, and that is yours whatever he writes.~
+@7873 = ~(She breathes out.) Fathers do. Yes. Mine will probably answer with three lines about the price of iron and one about my posture. I would take that. Thank you.~
+@7874 = ~(A short, surprised laugh.) Mine whatever he writes. Yes. I needed to hear that I am allowed to have said it. Thank you, <CHARNAME>.~

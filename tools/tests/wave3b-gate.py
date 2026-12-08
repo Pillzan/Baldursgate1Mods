@@ -30,12 +30,26 @@
 #    the file of its speaker. DIR also holds ED#E2B.d and the six companion B
 #    files. On EET the same names apply (the SoA banters are not renamed).
 #  - romance_gate: every line in ROMANCE_REFS is reached only with
-#    ED#E2RomActive 1 (empty until a later task adds its romance lines).
+#    ED#E2RomActive 1 (the lines about the player in the SoA letter, @7867).
+#  - letter_gate: Letters from Elturel, SoA half (bg2/dlg/letters.d, text
+#    @7850-@7999 of bg2_letters.tra; the blocks "LETTERS FROM ELTUREL" of
+#    ED#E2.baf). Needs ED#E2.baf and ED#E2J.d in DIR. The talk is raised
+#    (ED#E2Letter 0 -> 1) only after part 1's outcome is known: won, ED#E2Vigil
+#    4 (back from the vigil) in Chapter 6 or 7; lost, ED#E2Quest 3 with ED#E2Vigil
+#    9 (talk 19f heard) or without a romance and ED#E2Vigil 0 (19f never plays
+#    then), in Chapter 2, 3 or 6, and never while 19f is pending (ED#E2Vigil 1).
+#    The raise and start blocks carry the safety, mature and rivalry guards,
+#    the raise waits for every other talk, every other raise block waits for
+#    ED#E2Letter 1 and ED#E2LetterWorry 1, and below the raise sits the worry
+#    raise (ED#E2Letter 2, one ED#E2TalkTimer period after the letter). The
+#    opening state of ED#E2J (Letter 1) has replies that each set ED#E2Letter 2
+#    and exactly one ED#E2LetterTone (1-3), all three tones being offered; the
+#    worry state sets ED#E2Letter 3 in every reply.
 import os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 repo = os.path.dirname(os.path.dirname(here))
-CHECKS = ("reactions", "status_variants", "romance_gate", "banters")
+CHECKS = ("reactions", "status_variants", "romance_gate", "banters", "letter_gate")
 if sys.argv[1:2] == ["targets"]:
     pass
 elif len(sys.argv) < 3 or sys.argv[1] not in CHECKS + ("all",):
@@ -169,6 +183,10 @@ STATUS_GROUPS = [
     # file of the speaker.
     ("Haer'Dalis banter", (7737, 7738, 7736), True, "BHAERDA"),
     ("Korgan banter",     (7762, 7763, 7761), True, "BKORGAN"),
+    # The body of the letter to her father: "I am Ser Elara now" (knighted),
+    # "I have fallen, and I am not ashamed of the road" (fallen), and the plain
+    # one that covers every other realistic save.
+    ("SoA letter body",   (7861, 7862, 7863), True),
 ]
 # The six SoA banters: (flag suffix, script name, opener file, first line @,
 # [(file, @) of every line of the banter]). Variant lines (STATUS_GROUPS) are
@@ -182,7 +200,7 @@ BANTERS = [
     ("Korgan",    "Korgan",    "BKORGAN", 7755, [("BKORGAN", 7755), ("ED#E2B", 7756), ("BKORGAN", 7757), ("ED#E2B", 7758), ("BKORGAN", 7759), ("ED#E2B", 7760), ("ED#E2B", 7764), ("BKORGAN", 7765)]),
 ]
 # Strings of lines that need ED#E2RomActive 1.
-ROMANCE_REFS = []
+ROMANCE_REFS = [7867]
 ROM = 'Global("ED#E2RomActive","GLOBAL",1)'
 
 # =============================================================================
@@ -445,13 +463,129 @@ def banters():
             if f'SetGlobal("ED#E2B{suffix}"' in t and fn[:-2] != opener:
                 fail(f"banter {suffix}: {fn} sets ED#E2B{suffix}, want only {opener}.d")
 
+# =============================================================================
+# letter_gate
+# =============================================================================
+def G(n, v): return f'Global("{n}","GLOBAL",{v})'
+def NG(n, v): return "!" + G(n, v)
+def CH(n): return G("Chapter", n + off)
+def baf_blocks():
+    t = rd("ED#E2.baf")
+    if t is None:
+        fail("letter_gate: ED#E2.baf was not decompiled"); return []
+    out = []
+    for m in re.finditer(r'(?ms)^IF\s*$(.*?)^THEN\s*$(.*?)^END\s*$', t):
+        c = [l.strip() for l in re.sub(r'[ \t]*//[^\n]*', '', m.group(1)).splitlines() if l.strip()]
+        a = [l.strip() for l in re.sub(r'[ \t]*//[^\n]*', '', m.group(2)).splitlines() if l.strip()]
+        out.append((c, a))
+    return out
+def or_sets(c):
+    return [set(c[i + 1:i + 1 + int(re.fullmatch(r"OR\((\d+)\)", l).group(1))]) for i, l in enumerate(c) if re.fullmatch(r"OR\((\d+)\)", l)]
+TIMER_EXP = 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")'
+OTHER_READY = ([NG("ED#E2Friend", v) for v in range(1, 20, 2)] + [NG("ED#E2Rom", v) for v in range(1, 36, 2)]
+               + [NG("ED#E2After", v) for v in (1, 3, 5)] + [NG("ED#E2Caravan", v) for v in (1, 3, 7)]
+               + [NG("ED#E2RomSoul", 1), NG("ED#E2RomSoul", 3), NG("ED#E2RomFear", 1), NG("ED#E2RomFear", 3), NG("ED#E2RomEve", 1)]
+               + [NG("ED#E2Vigil", v) for v in (1, 2, 3)])
+SAFETY = [G("ED#MaturePending", 0), G("IS#RivFreeze", 0), NG("IS#RivTalk", 1), NG("IS#RivTalk", 2),
+          "CombatCounter(0)", "!See([ENEMY])", "IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)",
+          G("ED#E2KickedOut", 0), "InParty(Myself)"]
+def letter_gate():
+    bl = baf_blocks()
+    if not bl: return
+    iso = "IS#ISOL" if off else "IS#I2"
+    iso_free = {G("IS#MaturePending", 0), f'!InParty("{iso}")'}
+    def guards(what, c):
+        for n in SAFETY:
+            if n not in c: fail(f"letter_gate: {what} lacks {n}")
+        if iso_free not in or_sets(c): fail(f"letter_gate: {what} has no OR(2) of IS#MaturePending 0 / Isolde not in the party")
+    raises = [(c, a) for c, a in bl if 'SetGlobal("ED#E2Letter","GLOBAL",1)' in a]
+    won = [(c, a) for c, a in raises if G("ED#E2Vigil", 4) in c]
+    lost = [(c, a) for c, a in raises if G("ED#E2Quest", 3) in c]
+    if len(raises) != len(won) + len(lost) or not won or not lost:
+        fail(f"letter_gate: want won and lost raise blocks (Vigil 4 / Quest 3), found {len(won)} + {len(lost)} of {len(raises)}")
+    for what, grp, chs, extra in (("won raise", won, {CH(6), CH(7)}, [G("ED#E2Quest", 2)]), ("lost raise", lost, {CH(2), CH(3), CH(6)}, [])):
+        for c, a in grp:
+            guards(what, c)
+            for n in [TIMER_EXP, G("ED#E2Letter", 0)] + OTHER_READY + extra:
+                if n not in c: fail(f"letter_gate: {what} lacks {n}")
+            if chs not in or_sets(c): fail(f"letter_gate: {what} has no OR of exactly chapters {sorted(chs)}")
+            if what == "won raise" and any(l.startswith("Chapter") or "Vigil\",\"GLOBAL\",9" in l for l in c):
+                fail("letter_gate: the won raise mixes in the lost branch")
+    # Lost: either Vigil 9, or no romance and Vigil 0; never Vigil 1 (19f pending).
+    v9 = [x for x in lost if G("ED#E2Vigil", 9) in x[0]]
+    v0 = [x for x in lost if G("ED#E2Vigil", 0) in x[0] and NG("ED#E2RomActive", 1) in x[0]]
+    if len(v9) + len(v0) != len(lost) or not v9 or not v0:
+        fail("letter_gate: the lost raise must be Vigil 9, or Vigil 0 without ED#E2RomActive 1 (one block each)")
+    for c, a in lost + won:
+        for v in (1, 2, 3):
+            if G("ED#E2Vigil", v) in c: fail(f"letter_gate: a raise block requires ED#E2Vigil {v}")
+    # The start block, the chapter drop and the worry raise and start.
+    starts = [(c, a) for c, a in bl if any(x in ("StartDialogNoSet(Player1)", "StartDialogueNoSet(Player1)") for x in a) and G("ED#E2Letter", 1) in c]
+    if len(starts) != 1: fail(f"letter_gate: {len(starts)} start blocks for ED#E2Letter 1, want 1")
+    for c, a in starts: guards("the start block", c)
+    drops = [(c, a) for c, a in bl if 'SetGlobal("ED#E2Letter","GLOBAL",0)' in a and G("ED#E2Letter", 1) in c]
+    if len(drops) != 1: fail(f"letter_gate: {len(drops)} drop blocks (Letter 1 back to 0 when the chapter passes), want 1")
+    for c, a in drops:
+        if not any(x.startswith("RealSetGlobalTimer(\"ED#E2TalkTimer\"") for x in a): fail("letter_gate: the drop block does not restart ED#E2TalkTimer")
+    wr = [(c, a) for c, a in bl if 'SetGlobal("ED#E2LetterWorry","GLOBAL",1)' in a]
+    if len(wr) != 1: fail(f"letter_gate: {len(wr)} worry raise blocks, want 1")
+    for c, a in wr:
+        guards("the worry raise", c)
+        for n in [TIMER_EXP, G("ED#E2Letter", 2), G("ED#E2LetterWorry", 0)] + OTHER_READY:
+            if n not in c: fail(f"letter_gate: the worry raise lacks {n}")
+    ws = [(c, a) for c, a in bl if any(x in ("StartDialogNoSet(Player1)", "StartDialogueNoSet(Player1)") for x in a) and G("ED#E2LetterWorry", 1) in c]
+    if len(ws) != 1: fail(f"letter_gate: {len(ws)} worry start blocks, want 1")
+    for c, a in ws: guards("the worry start", c)
+    # Order: below the vigil raises, above the friendship ones.
+    def first(pred):
+        return [i for i, (c, a) in enumerate(bl) if pred(c, a)]
+    vig = first(lambda c, a: 'SetGlobal("ED#E2Vigil","GLOBAL",1)' in a and TIMER_EXP in c)
+    fr = first(lambda c, a: 'IncrementGlobal("ED#E2Friend","GLOBAL",1)' in a)
+    rs = first(lambda c, a: 'SetGlobal("ED#E2Letter","GLOBAL",1)' in a or 'SetGlobal("ED#E2LetterWorry","GLOBAL",1)' in a)
+    pl = first(lambda c, a: 'IncrementGlobal("ED#E2RomEve","GLOBAL",1)' in a)
+    if not (vig and fr and rs and pl and max(vig) < min(rs) and max(pl) < min(rs) and max(rs) < min(fr)):
+        fail(f"letter_gate: block order: want vigil {vig} and plot {pl} < letter {rs} < friendship {fr}")
+    # Every other raise block waits for a ready letter or worry.
+    for i, (c, a) in enumerate(bl):
+        if TIMER_EXP in c and any(x.startswith(("IncrementGlobal(", "SetGlobal(\"ED#E2Vigil\"")) or x == 'SetGlobal("ED#E2RomFear","GLOBAL",3)' for x in a) and i not in rs:
+            for n in (NG("ED#E2Letter", 1), NG("ED#E2LetterWorry", 1)):
+                if n not in c: fail(f"letter_gate: a raise block (#{i}, {[x for x in a if x.startswith(('Increment', 'SetGlobal'))]}) does not wait for {n[1:]}")
+    # The dialogue.
+    J = dstates("ED#E2J")
+    if J is None:
+        fail("letter_gate: ED#E2J.d was not decompiled"); return
+    op = [k for k, s in J.items() if G("ED#E2Letter", 1) in s["trig"]]
+    if len(op) != 1: fail(f"letter_gate: {len(op)} ED#E2J states open on ED#E2Letter 1, want 1"); return
+    tones = []
+    reps = J[op[0]]["trans"]
+    if len(reps) < 5: fail("letter_gate: the opening state has fewer than five replies")
+    for x in reps:
+        if x["do"].count('SetGlobal("ED#E2Letter","GLOBAL",2)') != 1: fail(f"letter_gate: a reply does not set ED#E2Letter 2 once ({x['do']})")
+        m = re.findall(r'SetGlobal\("ED#E2LetterTone","GLOBAL",([123])\)', x["do"])
+        if len(m) != 1 or x["do"].count("ED#E2LetterTone") != 1: fail(f"letter_gate: a reply does not set exactly one tone ({x['do']})")
+        tones += m
+        if 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL"' not in x["do"]: fail("letter_gate: a reply does not restart ED#E2TalkTimer")
+    if not {"1", "2", "3"} <= set(tones): fail(f"letter_gate: the replies offer tones {sorted(set(tones))}, want 1, 2 and 3")
+    wo = [k for k, s in J.items() if G("ED#E2LetterWorry", 1) in s["trig"]]
+    if len(wo) != 1: fail(f"letter_gate: {len(wo)} ED#E2J states open on ED#E2LetterWorry 1, want 1"); return
+    if not G("ED#E2Letter", 2) in J[wo[0]]["trig"]: fail("letter_gate: the worry state does not need ED#E2Letter 2")
+    if not J[wo[0]]["trans"]: fail("letter_gate: the worry state has no reply")
+    for x in J[wo[0]]["trans"]:
+        if x["do"].count('SetGlobal("ED#E2Letter","GLOBAL",3)') != 1 or 'SetGlobal("ED#E2LetterWorry","GLOBAL",2)' not in x["do"] or 'RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL"' not in x["do"]:
+            fail(f"letter_gate: a worry reply does not set Letter 3, Worry 2 and the timer ({x['do']})")
+    # Nothing but the letter's blocks sets the letter globals in the dialogue.
+    for k, s in J.items():
+        for x in s["trans"]:
+            if k not in op and k not in wo and "ED#E2Letter" in x["do"] :
+                fail(f"letter_gate: ED#E2J state {k} sets a letter global outside the opening and worry states")
+
 if sys.argv[1] == "targets":
     # The vanilla dialogues the interjections hang on, one per line (the shell
     # checks decompile these from the installed game).
     print("\n".join(sorted({r[1] for r in REACTIONS_SOA})))
     sys.exit(0)
 for c in which:
-    {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate, "banters": banters}[c]()
+    {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate, "banters": banters, "letter_gate": letter_gate}[c]()
 for b in bad:
     print("check:", b)
 sys.exit(1 if bad else 0)
