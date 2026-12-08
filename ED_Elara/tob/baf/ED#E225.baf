@@ -1332,7 +1332,8 @@ END
 
 // The aftermath of "Ser Elara's First Command": she stayed (ED#E2Lance 2) or
 // the player refused (3). The talk timer (armed above for 2, run out for 3) and
-// the lance's own (ED#E2LanceBye, until the lance has left) must have run out,
+// the lance's own (ED#E2LanceBye, until the lance has left) must not be running
+// (it is never set on the refusal path, where RealGlobalTimerExpired would stay false),
 // and the party must not be in the plaza.
 IF
   InParty(Myself)
@@ -1341,7 +1342,7 @@ IF
     Global("ED#E2Lance","GLOBAL",2)
     Global("ED#E2Lance","GLOBAL",3)
   RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
-  RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")
+  !RealGlobalTimerNotExpired("ED#E2LanceBye","GLOBAL")
   !AreaCheck("AR5000")
   Global("ED#MaturePending","GLOBAL",0)
   OR(2)

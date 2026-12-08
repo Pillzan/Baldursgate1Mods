@@ -1109,12 +1109,18 @@ def tob_order():
         if talks and min(talks) < at[-1]: fail("tob_order: the new raises are below an older romance or friendship raise")
         for i in lead + choice:
             if i > min(at): fail("tob_order: a lance start block is below a new raise (Story B goes first)")
+    # A timer that a path never sets is never "expired": no start block of the new
+    # talks may use RealGlobalTimerExpired on ED#E2LanceBye (the refusal path, Lance 3,
+    # does not set it); the aftermath must stay reachable there.
+    for i, (c, a) in enumerate(bl):
+        if any(is_start(x) for x in a) and 'RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")' in c:
+            fail(f"tob_order: start block #{i} uses RealGlobalTimerExpired on ED#E2LanceBye, never set on the refusal path (use !RealGlobalTimerNotExpired)")
     # --- the aftermath arms a timer and starts; the new talks start
     arm = one("arming the aftermath timer", idx(lambda c, a: G("ED#E2Lance", 2) in c and G("ED#E2LanceAfter", 1) in c and any(x.startswith('RealSetGlobalTimer("ED#E2TobTimer"') for x in a)))
     st_af = one("starting the aftermath", idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2LanceAfter", 1) in c))
     if st_af is not None:
         c, a = bl[st_af]
-        needs("the aftermath start block", c, SAFETY + [G("ED#E2LanceAfter", 1), TOB_TIMER, 'RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")', '!AreaCheck("AR5000")'] + TOB_OTHER_READY
+        needs("the aftermath start block", c, SAFETY + [G("ED#E2LanceAfter", 1), TOB_TIMER, '!RealGlobalTimerNotExpired("ED#E2LanceBye","GLOBAL")', '!AreaCheck("AR5000")'] + TOB_OTHER_READY
               + [n for n in TOB_NEW_READY if n != NG("ED#E2LanceAfter", 1)])
         if {G("ED#E2Lance", 2), G("ED#E2Lance", 3)} not in or_sets(c): fail("tob_order: the aftermath start block has no OR of Lance 2 and 3")
     st_new = one("starting the new talks", idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2TobT1", 1) in sum([list(s) for s in or_sets(c)], [])))
