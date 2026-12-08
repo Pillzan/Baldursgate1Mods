@@ -3,8 +3,8 @@
 // Stage 3: @6300-@6349, stage 4: @6350-@6409, stage 5: @6410-@6469.
 // Canon used: Squire Melvin, Page Tomas and the old knight who found her sword
 // arm adequate (bg2_friendship.tra @1530-@1537, bg2_quest.tra @1301-@1310);
-// Keldorn's family and the Government District (bg2_banters.tra @2520-@2527);
-// the hearing (ED#E2Quest 2 won, 3 lost). Edric and Ser Harlan are new names.
+// Keldorn's forty years in the order (bg2_banters.tra @2502); no family, no hearing;
+// the hearing (ED#E2Quest 2 won, 3 lost). Edric, Ser Harlan and Brannoch are new names.
 
 // --- Stage 3, player (ED#Arc 20): who she trusts in the hall, and who she misses ---
 @6300 = ~I have been keeping a list, <CHARNAME>, of the people in the hall I would trust with my back. It is shorter than I expected. Squire Melvin is on it, which surprises me, since I would not trust him with a pie. He took a blow meant for me in the yard last spring and made a joke of it all the way to the infirmary. Tomas is on it too, the page who hides in the armory when the knights are shouting. He has never once told the Prelate I was late to prayers. And Ser Harlan, who would be appalled to find himself there: the old knight who told me my sword arm was adequate and my opinions were not required. He says it again every morning. I have decided that means he is fond of me.~
@@ -18,17 +18,19 @@
 @6308 = ~Tomas, if I am honest. There was a warm roll on my boots every morning, and I never found out who put it there, until one day I came down early and saw a boy with a face like a stolen apple. (She is quiet.) He is twelve. I do not know whether anyone in the hall will leave him one.~
 @6309 = ~(Quietly, to no one in particular.) I do not know whether I am still on any of their lists. I would like to be. I have not yet found the courage to knock and find out.~
 
-// --- Stage 3, Keldorn (ED#Arc above 19): duty and home (Keldorn opens) ---
-@6330 = ~Squire. A question, and you may refuse it. When did you last sleep under a roof that was your own?~
-@6331 = ~(She considers it honestly.) Not since Elturel, ser. The temple, the hall, inns, tents, other people's barns. I have slept under a great many roofs, and I do not think any of them was mine. Is that a failing?~
-@6332 = ~It is a condition, and a common one in our calling. I will tell you what I learned late. At my table in the Government District there is a chair that is mine. For years it stood empty more nights than it was filled, and every night my family set the place anyway. I used to take that for a reproach. I have come to think it was a promise: that there was somewhere I was expected.~
-@6333 = ~A chair that waits.~
-@6334 = ~Duty will fill every hour you give it, squire, and thank you, and ask for more. It is an excellent master and a poor home. A knight must have somewhere to be missed. Otherwise she becomes the work, and when the work is finished there is nothing left to be.~
-@6335 = ~My father has not mentioned my room in any letter. I suspect it is a place to hang wet coats by now. (She laughs, and it does not quite work.) I had not thought it mattered, ser. I thought roofs were a thing one gave up, with the rest.~
-@6336 = ~One gives up a great deal. Do not give up the part that keeps you whole. Keep a chair somewhere, even if it is only a table at an inn that you always take. The habit of returning is half of what a home is. And when we are next in the Government District, you will take supper at mine. That is not an invitation. It is an order, and the only one I shall give you that you are permitted to enjoy.~
-@6337 = ~Then I shall obey it with great diligence, ser. I will even bring bread.~
-@6338 = ~Bought bread, squire.~
-@6339 = ~(A pause.) Bought. Of course.~
+// --- Stage 3, Keldorn (ED#Arc above 19): what he wishes he had been told about friends in the order (Keldorn opens) ---
+// No family and no hearing; he calls her "child" (as Keldorn 3 does for a fallen Elara),
+// and her lines use "ser" and past tense, so the chain reads the same for a squire and a fallen paladin.
+@6330 = ~Child, you keep a little apart from the fire in the evenings. Do not mistake me, I am not scolding. I did the same at your age. For my first ten years in the order I stood at the edge of every circle, certain that my sword would speak for me and my company need not.~
+@6331 = ~Is that so wrong, ser? I thought it was modest.~
+@6332 = ~It was vanity wearing modesty's cloak. I kept a ledger in those years of who stood above me and who below, and it left no room for friends. Brannoch was the exception. We were squires together, and he taught me to sleep in my armor and to laugh at my own temper. He is buried a long way from here, and I have never regretted the years I spent with him. Only the ones I spent keeping him at arm's length first.~
+@6333 = ~They used to say in the hall that a knight who needs no one is a knight to be trusted. I never quite believed it, and I never quite had the courage to say so.~
+@6334 = ~They said it to me as well, and they were wrong then as now. A knight who needs no one lasts ten years. A knight with three friends lasts forty. I know which of those I wish I had been told to be.~
+@6335 = ~How does one choose them, ser? Where everyone is measured against everyone, I never knew whom it was safe to need.~
+@6336 = ~Choose the one who tells you when you are wrong, and be the first to tell them. That is all of it. Do not choose the one who flatters you, and do not choose the one who is merely pleasant. Choose the one who would say it to your face and pour you wine after.~
+@6337 = ~The old knights who told me my opinions were not required... (She smiles slowly.) Then I may have had more friends in that hall than I knew.~
+@6338 = ~(A rare laugh.) Quite possibly. The ones who take the trouble to scold are the ones who are paying attention. Remember it the next time you feel scolded.~
+@6339 = ~I will try to feel grateful, ser. Thank you.~
 
 // --- Stage 4, player (ED#Arc 30): doubt in the order after the hearing ---
 @6350 = ~I never told you about Edric, did I? He had the cot beside Melvin's, my second month in the hall. He laughed too loudly at supper and argued with the old knights about the Tenets, and one morning his cot was stripped. Nobody said why. Nobody said where he had gone. The bell rang, the tabards were folded, and by supper no one spoke his name.~

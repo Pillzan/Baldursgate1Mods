@@ -132,7 +132,8 @@ IF ~~ THEN BEGIN ed_arc5_1_f SAY @6420 IF ~~ THEN EXIT END
 
 END
 
-// --- Stage 3, Keldorn: duty and home (Keldorn opens) ---------------------------
+// --- Stage 3, Keldorn: friends in the order (Keldorn opens; no family, no hearing; he
+// calls her "child", so it reads the same for a squire and a fallen paladin) ----------
 CHAIN IF ~IsValidForPartyDialogue("%ed_dv%")
 See("%ed_dv%")
 GlobalGT("ED#Arc","GLOBAL",19)
