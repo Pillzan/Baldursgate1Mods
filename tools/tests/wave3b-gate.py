@@ -1198,7 +1198,7 @@ def tob_order():
         for c, a in starts:
             for n in RIV_GUARDS + [G("ED#E2TobLetter", 1), "CombatCounter(0)", "!See([ENEMY])", G("ED#MaturePending", 0)]:
                 if n not in c: fail(f"tob_order: the courier's start block lacks {n}")
-            if {G("IS#MaturePending", 0), f'!InParty("{ISOLDE_SCRIPT}")'} not in or_sets(c):
+            if {G("IS#MaturePending", 0), f'!InParty("{"IS#ISOL" if off else "IS#I2"}")'} not in or_sets(c):
                 fail("tob_order: the courier's start block has no OR(2) of IS#MaturePending 0 / Isolde not in the party")
         if not any(("EscapeArea()" in a or "DestroySelf()" in a) for c, a in E): fail("tob_order: the courier never leaves (ED#ELTM.baf)")
 
