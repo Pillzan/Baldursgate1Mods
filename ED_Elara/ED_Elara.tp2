@@ -90,6 +90,20 @@
 // end the romance. Text: tra/english/bg2_romance2.tra (@7000-@7499) and
 // tob_talks.tra (@4291-@4298).
 //
+// Version v0.13.0 (wave 3, part 2) brought her volume level with Isolde's:
+// 21 SoA reactions (bg2/dlg/reactions2.d), six SoA banters (Jan, Nalia,
+// Valygar, Haer'Dalis, Cernd, Korgan; bg2/dlg/banters2.d), "Letters from
+// Elturel" (SoA: she writes to her father, bg2/dlg/letters.d; ToB: a courier,
+// ED#ELTM, brings his reply and she writes back, tob/dlg/letters.d), ten ToB
+// reactions and three ToB banters (Imoen, Keldorn, Viconia; tob/dlg/reactions.d,
+// banters2.d), "Ser Elara's First Command", a ToB quest in Saradush for a
+// knighted Elara (tob/dlg/lance.d, lib/tob_lance.tpa; the captain ED#LANC, a
+// refugee ED#REFU, the lance ED#LANF and the soldiers ED#LANM), and four new
+// ToB talks plus an aftermath (tob/dlg/talks2.d). Text: bg2_reactions2.tra
+// (@7500-@7699), bg2_banters2.tra (@7700-@7849), bg2_letters.tra (@7850-@7999),
+// tob_reactions.tra (@8000-@8199), tob_talks2.tra (@8200-@8399), tob_letters.tra
+// (@8400-@8499) and tob_lance.tra (@8500-@8799).
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -140,7 +154,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.12.0~
+VERSION ~v0.13.0~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~ED_Elara/tra/%s~
