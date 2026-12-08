@@ -125,7 +125,8 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.10.0~
+VERSION ~v0.11.0~
+ASK_EVERY_COMPONENT
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
@@ -136,7 +137,6 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg2_friendship.tra~
   ~ED_Elara/tra/english/bg2_quest.tra~
   ~ED_Elara/tra/english/bg2_romance.tra~
-  ~ED_Elara/tra/english/bg2_romance_mature.tra~
   ~ED_Elara/tra/english/bg2_banters.tra~
   ~ED_Elara/tra/english/bg2_interjections.tra~
   ~ED_Elara/tra/english/bg2_caravan.tra~
@@ -235,12 +235,8 @@ INCLUDE ~ED_Elara/lib/sod.tpa~
 INCLUDE ~ED_Elara/lib/eet.tpa~
 
 // -----------------------------------------------------------------------------
-// Component 4, optional: mature romance scenes (18+). Two scenes in her
-// romance, suggestion only, fading out before anything explicit (SoA, life arc
-// stage 5; ToB, stage 6). Needs component 1 (SoA) or component 3 (EET); the ToB
-// scene is added only if component 2 (or EET) is installed, so install that
-// first. It patches only her own scripts and dialogues (lib/mature.tpa), so
-// uninstalling it restores them exactly.
+// Component 4, optional: mature romance scenes (18+). Install after the
+// corresponding SoA / ToB or EET component. It patches Elara's own files.
 // -----------------------------------------------------------------------------
 BEGIN @37
 DESIGNATED 4

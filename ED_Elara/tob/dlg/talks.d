@@ -413,7 +413,8 @@ IF ~Global("ED#E2TobRom","GLOBAL",9)
 Global("ED#E2RomActive","GLOBAL",1)~ THEN BEGIN ed_trn
   SAY @4190 = @4191
   IF ~~ THEN REPLY @4192 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
-RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trn_a
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+SetGlobal("ED#E2Stay","GLOBAL",1)~ GOTO ed_trn_a
   IF ~~ THEN REPLY @4193 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_trn_b
   IF ~~ THEN REPLY @4194 DO ~IncrementGlobal("ED#E2TobRom","GLOBAL",1)

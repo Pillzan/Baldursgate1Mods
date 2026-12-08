@@ -136,7 +136,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.10.0-windows.zip` or `ED_Elara-v0.10.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.11.0-windows.zip` or `ED_Elara-v0.11.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
@@ -148,7 +148,9 @@ The same download works for every supported game. Unzip it into the game you wan
 4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Elara Dawnshield in the Enhanced Edition Trilogy (EET)". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Elara, and install `EET_end` again.
 5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District. On EET, start a new game.
 
-There is one optional component, "Mature romance scenes (18+)", for Shadows of Amn and EET. **It is for adult players only.** It is off unless you choose it in the installer, and nothing in the rest of the mod depends on it. It adds two intimate scenes to her romance: one late in Shadows of Amn and one in Throne of Bhaal. She asks plainly first, and you can answer yes, not tonight, or no, which changes nothing else. The scenes only suggest and are sensual in tone; they fade out before anything explicit. Install the Throne of Bhaal component before it if you want the second scene.
+Choose **Mature romance scenes (18+)** in WeiDU if you want the explicit romance dialogue. The optional component is available for BG2:EE and EET and requires Elara's active romance. Five solo scenes take place in Shadows of Amn, with one more in Throne of Bhaal after accepting her last invitation to stay. The shared scene requires Isolde Ashveil, both companions in the party, and both romances active. Rest at a supported inn, such as the Copper Coronet, Five Flagons or Mithrest, for the later Shadows of Amn scenes.
+
+On BG2:EE, install Shadows of Amn and Throne of Bhaal before the optional component if you want all the scenes. On EET, install Elara and the optional component before EET_end. Install Elara before Isolde to keep the companions' existing crossmod banters and rivalry.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 

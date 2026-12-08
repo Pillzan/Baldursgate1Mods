@@ -83,3 +83,9 @@ Isolde's mod also changes `ED#E225.BCS` (installed after Elara's component):
 - It rewrites the script in place (decompile and compile again) so that her three `ED#E2TobRom` raise blocks also require `IS#RivFreeze` 0. The install stops if it does not find exactly three.
 
 It also appends dialogue to `ED#E2B.DLG`, `ED#E25B.DLG` and `ED#E25J.DLG` and puts a block on top of `AR6200.BCS`. Elara's mod does not need to do anything for this. If you change those resources, or the three raise blocks, tell Isolde's author. See Isolde's `CROSSMOD.md` for the globals (`IS#Riv*`).
+
+## Optional mature romance dialogue
+
+Component 4 adds scenes to Elara's joined dialogues ED#E2J and ED#E25J and override scripts ED#E2 and ED#E225. The shared scene reads Isolde's romance state and invitation 3, and checks both companions' party presence. It leaves Isolde's resources and the rivalry's globals alone. Install Elara before Isolde to keep the separate rivalry integration. Component 4 can recognise Isolde at runtime even when it was installed before her.
+
+The base Throne of Bhaal romance sets ED#E2Stay to 1 only when the player accepts the night-before-the-Throne invitation. Component 4 uses it to offer the follow-up. Other mods should leave this marker and the ED#Mature globals alone.

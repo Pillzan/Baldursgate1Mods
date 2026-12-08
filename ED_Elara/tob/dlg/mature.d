@@ -1,86 +1,65 @@
-// Mature romance scenes (18+), optional component 4: scene 2, Throne of Bhaal
-// (life arc stage 6), appended to ED#E25J. Text: tra/english/bg2_romance_mature.tra
-// @6860-@6877. Suggestion only: the scene fades out before anything explicit.
-// The text never names her standing (paladin, fallen, restored), so it serves
-// every verdict.
-//
-//   ED#Mature2      0 not offered, 1 pending (a rest set it, tob/baf/mature.baf),
-//                   2 played, 3 declined (the romance goes on unaffected)
-//   ED#Mature2Morn  0, 1 the morning after is ready, 2 said
-//
-// Same shape as scene 1 (bg2/dlg/mature.d). The rivalry gate: no scene while
-// Isolde's rivalry is open (IS#RivFreeze 1, or IS#RivFreeze 0 only because she is
-// out of the party while her romance is active and the choice not made), and none once the choice went
-// against Elara (Isolde's mod then sets ED#E2RomActive to 2).
-
+// Optional component 4. Player-facing strings live in bg2_romance_mature.tra.
+// The rest script queues one scene. Only the opening state needs a trigger.
 APPEND ~ED#E25J~
 
-IF ~Global("ED#Mature2","GLOBAL",1)
-GlobalGT("ED#Arc","GLOBAL",51)
+// One More Morning
+IF ~Global("ED#MaturePending","GLOBAL",2)
 Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)
+Global("Chapter","GLOBAL",%ed_ch_10%)
+!AreaCheck("AR6200")
+Global("ED#E2Stay","GLOBAL",1)
 OR(2)
 !Global("IS#I2RomActive","GLOBAL",1)
-!Global("IS#RivChoice","GLOBAL",0)~ THEN BEGIN ed_mat2
-  SAY @6860
-  IF ~~ THEN REPLY @6861 GOTO ed_mat2_yes
-  IF ~~ THEN REPLY @6862 DO ~SetGlobal("ED#Mature2","GLOBAL",0)~ GOTO ed_mat2_later
-  IF ~~ THEN REPLY @6863 DO ~SetGlobal("ED#Mature2","GLOBAL",3)~ GOTO ed_mat2_no
+!Global("IS#RivChoice","GLOBAL",0)~ THEN BEGIN ed_mature_2_open_0
+  SAY @6928
+  IF ~~ THEN GOTO ed_mature_2_open_1
 END
 
-IF ~~ THEN BEGIN ed_mat2_later
-  SAY @6864
+IF ~~ THEN BEGIN ed_mature_2_open_1
+  SAY @6929
+  IF ~~ THEN REPLY @6930 DO ~SetGlobal("ED#Mature2","GLOBAL",2) SetGlobal("ED#MaturePending","GLOBAL",0)~ GOTO ed_mature_2_body_0
+  IF ~~ THEN REPLY @6931 DO ~SetGlobal("ED#Mature2","GLOBAL",3) SetGlobal("ED#MaturePending","GLOBAL",0)~ GOTO ed_mature_2_decline
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_0
+  SAY @6932
+  IF ~~ THEN GOTO ed_mature_2_body_1
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_1
+  SAY @6933
+  IF ~~ THEN GOTO ed_mature_2_body_2
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_2
+  SAY @6934
+  IF ~~ THEN GOTO ed_mature_2_body_3
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_3
+  SAY @6935
+  IF ~~ THEN REPLY @6936 GOTO ed_mature_2_body_4
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_4
+  SAY @6937
+  IF ~~ THEN GOTO ed_mature_2_body_5
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_5
+  SAY @6938
+  IF ~~ THEN GOTO ed_mature_2_body_6
+END
+
+IF ~~ THEN BEGIN ed_mature_2_body_6
+  SAY @6939
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN ed_mat2_no
-  SAY @6865
+IF ~~ THEN BEGIN ed_mature_2_decline
+  SAY @6940
   IF ~~ THEN EXIT
 END
 
-IF ~~ THEN BEGIN ed_mat2_yes
-  SAY @6866
-  IF ~~ THEN GOTO ed_mat2_kiss
 END
-
-IF ~~ THEN BEGIN ed_mat2_kiss
-  SAY @6867
-  IF ~~ THEN GOTO ed_mat2_night
-END
-
-// A fade to black and back; the morning after starts once it is done.
-IF ~~ THEN BEGIN ed_mat2_night
-  SAY @6868
-  IF ~~ THEN DO ~SetGlobal("ED#Mature2","GLOBAL",2)
-SetInterrupt(FALSE)
-FadeToColor([20.0],0)
-Wait(3)
-FadeFromColor([20.0],0)
-SetGlobal("ED#Mature2Morn","GLOBAL",1)
-SetInterrupt(TRUE)~ EXIT
-END
-
-IF ~Global("ED#Mature2","GLOBAL",2)
-Global("ED#Mature2Morn","GLOBAL",1)~ THEN BEGIN ed_mat2_morn
-  SAY @6870
-  IF ~~ THEN REPLY @6871 DO ~SetGlobal("ED#Mature2Morn","GLOBAL",2)~ GOTO ed_mat2_morn_a
-  IF ~~ THEN REPLY @6872 DO ~SetGlobal("ED#Mature2Morn","GLOBAL",2)~ GOTO ed_mat2_morn_b
-  IF ~~ THEN REPLY @6873 DO ~SetGlobal("ED#Mature2Morn","GLOBAL",2)~ GOTO ed_mat2_morn_c
-END
-
-IF ~~ THEN BEGIN ed_mat2_morn_a
-  SAY @6874 = @6877
-  IF ~~ THEN EXIT
-END
-
-IF ~~ THEN BEGIN ed_mat2_morn_b
-  SAY @6875 = @6877
-  IF ~~ THEN EXIT
-END
-
-IF ~~ THEN BEGIN ed_mat2_morn_c
-  SAY @6876 = @6877
-  IF ~~ THEN EXIT
-END
-
-END // APPEND ED#E25J

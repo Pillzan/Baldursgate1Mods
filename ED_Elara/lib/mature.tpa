@@ -1,16 +1,36 @@
-// Elara Dawnshield - optional component 4: mature romance scenes (18+).
-// Two scenes in her romance, suggestion only, fading out before anything
-// explicit: Shadows of Amn (life arc stage 5) and Throne of Bhaal (stage 6).
-// Runs after lib/platform.tpa. Patches in place and restores on uninstall:
-//   ED#E2J.DLG   + bg2/dlg/mature.d      ED#E2.BCS    + bg2/baf/mature.baf
-//   ED#E25J.DLG  + tob/dlg/mature.d      ED#E225.BCS  + tob/baf/mature.baf
-// The two ToB files exist only if the ToB component (or EET) is installed;
-// without them only scene 1 is added. Text: tra/english/bg2_romance_mature.tra.
+// Optional component 4: the English scene text is loaded only on opt-in.
+LOAD_TRA ~ED_Elara/tra/%LANGUAGE%/bg2_romance_mature.tra~
 
-COMPILE ~ED_Elara/bg2/dlg/mature.d~
+OUTER_SET ed_mature_soa_min = ed_ch_1 - 1
+OUTER_SPRINT ed_mature_isolde ~IS#I2~
+ACTION_IF ed_eet BEGIN
+  OUTER_SPRINT ed_mature_isolde ~IS#ISOL~
+END
+
+// BG2:EE has no inn value in AREATYPE.IDS. These are the floors where
+// the innkeepers sell rooms. EET retains these Shadows of Amn area names.
+// Crooked Crane, Copper Coronet, Five Flagons, Delosar's, Mithrest,
+// Den of the Seven Vales and the Imnesvale inn.
+OUTER_SPRINT ed_mature_inn ~OR(7)
+AreaCheck("AR0021")
+AreaCheck("AR0406")
+AreaCheck("AR0509")
+AreaCheck("AR0513")
+AreaCheck("AR0704")
+AreaCheck("AR0709")
+AreaCheck("AR1105")~
+OUTER_SPRINT ed_mature_outside_inn ~!AreaCheck("AR0021")
+!AreaCheck("AR0406")
+!AreaCheck("AR0509")
+!AreaCheck("AR0513")
+!AreaCheck("AR0704")
+!AreaCheck("AR0709")
+!AreaCheck("AR1105")~
+
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/mature.d~
 EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/bg2/baf/mature.baf~ EVALUATE_BUFFER
 
 ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25J.DLG~ AND FILE_EXISTS_IN_GAME ~ED#E225.BCS~) BEGIN
-  COMPILE ~ED_Elara/tob/dlg/mature.d~
+  COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/mature.d~
   EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/mature.baf~ EVALUATE_BUFFER
 END

@@ -1,37 +1,29 @@
-// Mature romance scenes (18+), optional component 4: scene 2, Throne of Bhaal.
-// Added on top of ED#E225.BCS (EXTEND_TOP, compiled with EVALUATE_BUFFER for
-// the chapter). Dialogue: tob/dlg/mature.d. Same pattern as scene 1
-// (bg2/baf/mature.baf): a completed rest marks ED#Mature2 as pending, the next
-// pass starts the dialogue, the morning after follows the fade.
-//
-// Gates: both ToB arc banters have played (ED#Arc above 51), the romance is
-// active, Isolde's rivalry is not open (IS#RivFreeze 1 while both romances run
-// and both women are in the party; 0 when her mod is absent). IS#RivFreeze
-// resets to 0 when Isolde leaves the party, so the scene also needs the
-// rivalry not to be pending: Isolde's romance is not active
-// (IS#I2RomActive not 1) or the choice is made (IS#RivChoice not 0). Both
-// globals are 0 when her mod is absent, so the scene plays. And the game is
-// in ToB (Chapter 8 or later; on EET this script is only used in ToB, the
-// chapter keeps it out of SoA all the same). Isolde's mod sets
-// ED#E2RomActive to 2 once the choice went against Elara, so no scene then.
-
-// A pending scene 1 (SoA) that was not yet answered is reset to 0 on arrival in
-// ToB: scene 1 is SoA only (bg2/baf/mature.baf), so it would wait forever for a
-// script that no longer runs it. It is not offered again in ToB; a played (2)
-// or declined (3) scene 1 is left as it is.
+// Optional component 4. The invitation is a follow-up to the player's
+// accepted night-before-the-Throne reply (ED#E2Stay). A pending SoA
+// scene expires when her override script switches to Throne of Bhaal.
 IF
-  Global("ED#Mature1","GLOBAL",1)
-  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
+  GlobalGT("ED#MaturePending","GLOBAL",0)
+  OR(4)
+  !Global("ED#MaturePending","GLOBAL",2)
+  !Global("ED#E2RomActive","GLOBAL",1)
+  !InParty(Myself)
+  AreaCheck("AR6200")
 THEN
   RESPONSE #100
-    SetGlobal("ED#Mature1","GLOBAL",0)
+    SetGlobal("ED#MaturePending","GLOBAL",0)
     Continue()
 END
 
-// The morning after: started once the fade of the scene has finished.
 IF
-  Global("ED#Mature2","GLOBAL",2)
-  Global("ED#Mature2Morn","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",2)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  Global("Chapter","GLOBAL",%ed_ch_10%)
+  !AreaCheck("AR6200")
+  Global("ED#E2Stay","GLOBAL",1)
+  OR(2)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !Global("IS#RivChoice","GLOBAL",0)
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
@@ -42,39 +34,23 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
-// The scene: pending after a rest, she asks.
 IF
-  Global("ED#Mature2","GLOBAL",1)
-  InParty(Myself)
-  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
-  GlobalGT("ED#Arc","GLOBAL",51)
+  Global("ED#MaturePending","GLOBAL",0)
+  GlobalLT("ED#Mature2","GLOBAL",2)
   Global("ED#E2RomActive","GLOBAL",1)
   Global("IS#RivFreeze","GLOBAL",0)
+  Global("Chapter","GLOBAL",%ed_ch_10%)
+  !AreaCheck("AR6200")
+  Global("ED#E2Stay","GLOBAL",1)
   OR(2)
-    !Global("IS#I2RomActive","GLOBAL",1)
-    !Global("IS#RivChoice","GLOBAL",0)
+  !Global("IS#I2RomActive","GLOBAL",1)
+  !Global("IS#RivChoice","GLOBAL",0)
+  InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
 THEN
   RESPONSE #100
-    StartDialogueNoSet(Player1)
-END
-
-// The offer: a completed rest.
-IF
-  PartyRested()
-  InParty(Myself)
-  Global("ED#Mature2","GLOBAL",0)
-  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
-  GlobalGT("ED#Arc","GLOBAL",51)
-  Global("ED#E2RomActive","GLOBAL",1)
-  Global("IS#RivFreeze","GLOBAL",0)
-  OR(2)
-    !Global("IS#I2RomActive","GLOBAL",1)
-    !Global("IS#RivChoice","GLOBAL",0)
-THEN
-  RESPONSE #100
-    SetGlobal("ED#Mature2","GLOBAL",1)
+    SetGlobal("ED#MaturePending","GLOBAL",2)
 END
