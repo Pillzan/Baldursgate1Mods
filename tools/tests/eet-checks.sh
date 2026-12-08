@@ -325,10 +325,13 @@ done
 arc_min_gate "$O/ED#E25B.d" 50 || FAILED=1
 arc_player_states "$O/ED#E25B.d" 50 2 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 arc_open_free "$O/ED#E25B.d" || FAILED=1
+arc_exclusive_fallbacks "$O/ED#E25B.d" || FAILED=1
+arc_exclusive_fallbacks "$O/ED#E2B.d" 'ED#E2Quest","GLOBAL",3' || FAILED=1
 arc_state_body_has "$O/ED#E25B.d" 50 'RealSetGlobalTimer("ED#ArcTobT"' || FAILED=1
 arc_player_states "$O/ED#E25B.d" 51 1 'RealGlobalTimerExpired("ED#ArcTobT","GLOBAL")' || FAILED=1
 has "$O/ED#E25B.d" 'Global("IS#RivFreeze","GLOBAL",0)' "ED#E25B: the romance closing line of arc banter 2 does not check IS#RivFreeze 0"
 has "$O/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
+arc_played_once "$O" || FAILED=1
 for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:51; do
   f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
   /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '

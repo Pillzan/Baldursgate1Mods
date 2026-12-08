@@ -35,15 +35,15 @@ END
 
 IF ~~ THEN BEGIN ed_arc3_1_a SAY @6306
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc3_1_f
-  IF ~~ THEN EXIT
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN EXIT
 END
 IF ~~ THEN BEGIN ed_arc3_1_b SAY @6307
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc3_1_f
-  IF ~~ THEN EXIT
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN EXIT
 END
 IF ~~ THEN BEGIN ed_arc3_1_c SAY @6308
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc3_1_f
-  IF ~~ THEN EXIT
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN EXIT
 END
 // She has been cast out of the order: the same list, and a smaller hope.
 IF ~~ THEN BEGIN ed_arc3_1_f SAY @6309 IF ~~ THEN EXIT END
@@ -127,15 +127,15 @@ END
 
 IF ~~ THEN BEGIN ed_arc5_1_a SAY @6416
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
 END
 IF ~~ THEN BEGIN ed_arc5_1_b SAY @6417
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
 END
 IF ~~ THEN BEGIN ed_arc5_1_c SAY @6418
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
 END
 IF ~~ THEN BEGIN ed_arc5_1_w SAY @6419 IF ~~ THEN EXIT END
 IF ~~ THEN BEGIN ed_arc5_1_f SAY @6420 IF ~~ THEN EXIT END

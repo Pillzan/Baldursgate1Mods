@@ -70,17 +70,17 @@ END
 IF ~~ THEN BEGIN ed_arc6_2_a SAY @6626
   IF ~Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
-  IF ~~ THEN GOTO ed_arc6_2_oth
+  IF ~OR(2) !Global("ED#E2RomActive","GLOBAL",1) !Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_b SAY @6627
   IF ~Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
-  IF ~~ THEN GOTO ed_arc6_2_oth
+  IF ~OR(2) !Global("ED#E2RomActive","GLOBAL",1) !Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_c SAY @6628
   IF ~Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_rom
-  IF ~~ THEN GOTO ed_arc6_2_oth
+  IF ~OR(2) !Global("ED#E2RomActive","GLOBAL",1) !Global("IS#RivFreeze","GLOBAL",0)~ THEN GOTO ed_arc6_2_oth
 END
 IF ~~ THEN BEGIN ed_arc6_2_rom SAY @6629 IF ~~ THEN EXIT END
 IF ~~ THEN BEGIN ed_arc6_2_oth SAY @6630 IF ~~ THEN EXIT END
