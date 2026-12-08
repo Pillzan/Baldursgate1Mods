@@ -23,6 +23,15 @@
 // ED#E2TobTimer. Branches on the hearing use mutually exclusive triggers:
 //   fallen  = ED#E2Quest 3 and not ED#E2Redeemed 1
 //   absentia = ED#E2Absentia 1 (never fallen)
+//   knight  = ED#E2Knight 1 and ED#E2Quest 2: the won hearing after the SoA
+//             knighting vigil (bg2/dlg/romance2.d). She is already Ser Elara,
+//             so her lines never call her a squire and the verdict letter
+//             closes the charge and gives her a lance of knights to lead
+//             instead of the knighthood. Old saves (ED#E2Knight 0) keep the
+//             original text; every knight variant is a state of its own with
+//             the exact complement of the old trigger, and the checks in
+//             tools/tests/wave3-gate.py (tob_knight_variants) walk both.
+//   Strings of the knight variants: @4291-@4298.
 
 APPEND ~ED#E25J~
 
@@ -47,7 +56,20 @@ IF ~~ THEN BEGIN ed_verdict_read
 !Global("ED#E2Redeemed","GLOBAL",1)~ THEN GOTO ed_verdict_fallen
   IF ~OR(2)
 !Global("ED#E2Quest","GLOBAL",3)
-Global("ED#E2Redeemed","GLOBAL",1)~ THEN GOTO ed_verdict_paladin
+Global("ED#E2Redeemed","GLOBAL",1)
+OR(2)
+!Global("ED#E2Knight","GLOBAL",1)
+!Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_verdict_paladin
+  IF ~Global("ED#E2Knight","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_verdict_knight
+END
+
+// The vigil is behind her (ED#E2Knight 1): the letter closes the charge for
+// good and offers a command instead of the accolade.
+IF ~~ THEN BEGIN ed_verdict_knight
+  SAY @4291 = @4292
+  IF ~~ THEN REPLY @4293 GOTO ed_verdict_sword_k
+  IF ~~ THEN REPLY @4106 GOTO ed_verdict_sword_k
 END
 
 IF ~~ THEN BEGIN ed_verdict_paladin
@@ -70,6 +92,14 @@ END
 
 IF ~~ THEN BEGIN ed_verdict_sword
   SAY @4112 = @4113
+  IF ~~ THEN DO ~TakePartyItem("ED#DAWN2")
+DestroyItem("ED#DAWN2")
+GiveItemCreate("ED#DAWN3",Myself,0,0,0)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ EXIT
+END
+
+IF ~~ THEN BEGIN ed_verdict_sword_k
+  SAY @4112 = @4294
   IF ~~ THEN DO ~TakePartyItem("ED#DAWN2")
 DestroyItem("ED#DAWN2")
 GiveItemCreate("ED#DAWN3",Myself,0,0,0)
@@ -114,7 +144,13 @@ IF ~~ THEN BEGIN ed_t1_order
   IF ~!Global("ED#E2Absentia","GLOBAL",1)
 OR(2)
 !Global("ED#E2Quest","GLOBAL",3)
-Global("ED#E2Redeemed","GLOBAL",1)~ THEN GOTO ed_t1_paladin
+Global("ED#E2Redeemed","GLOBAL",1)
+OR(2)
+!Global("ED#E2Knight","GLOBAL",1)
+!Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_t1_paladin
+  IF ~!Global("ED#E2Absentia","GLOBAL",1)
+Global("ED#E2Knight","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)~ THEN GOTO ed_t1_knight
 END
 
 IF ~~ THEN BEGIN ed_t1_absentia
@@ -129,6 +165,11 @@ END
 
 IF ~~ THEN BEGIN ed_t1_paladin
   SAY @4210
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN ed_t1_knight
+  SAY @4295
   IF ~~ THEN EXIT
 END
 
@@ -211,7 +252,10 @@ IF ~~ THEN BEGIN ed_ts_c
 END
 
 // --- Talk 5: after the verdict, Elturel ---------------------------------------
-IF ~Global("ED#E2Tob","GLOBAL",9)~ THEN BEGIN ed_t3
+IF ~Global("ED#E2Tob","GLOBAL",9)
+OR(2)
+!Global("ED#E2Knight","GLOBAL",1)
+!Global("ED#E2Quest","GLOBAL",2)~ THEN BEGIN ed_t3
   SAY @4230 = @4231
   IF ~~ THEN REPLY @4232 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_t3_a
@@ -229,13 +273,36 @@ IF ~~ THEN BEGIN ed_t3_b
   IF ~~ THEN EXIT
 END
 
+// The same talk after the vigil: the order has promised her a lance to lead.
+IF ~Global("ED#E2Tob","GLOBAL",9)
+Global("ED#E2Knight","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)~ THEN BEGIN ed_t3_lance
+  SAY @4297 = @4231
+  IF ~~ THEN REPLY @4232 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_t3_lance_a
+  IF ~~ THEN REPLY @4233 DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_t3_b
+END
+
+IF ~~ THEN BEGIN ed_t3_lance_a
+  SAY @4298
+  IF ~~ THEN EXIT
+END
+
 // --- Talk 6: after the verdict, faith (redeemed, or a new knight) -----------
 IF ~Global("ED#E2Tob","GLOBAL",11)~ THEN BEGIN ed_tp
   SAY @4160
   IF ~Global("ED#E2Redeemed","GLOBAL",1)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tp_redeemed
-  IF ~!Global("ED#E2Redeemed","GLOBAL",1)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+  IF ~!Global("ED#E2Redeemed","GLOBAL",1)
+OR(2)
+!Global("ED#E2Knight","GLOBAL",1)
+!Global("ED#E2Quest","GLOBAL",2)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
 RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tp_knight
+  IF ~!Global("ED#E2Redeemed","GLOBAL",1)
+Global("ED#E2Knight","GLOBAL",1)
+Global("ED#E2Quest","GLOBAL",2)~ THEN DO ~IncrementGlobal("ED#E2Tob","GLOBAL",1)
+RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)~ GOTO ed_tp_lance
 END
 
 IF ~~ THEN BEGIN ed_tp_redeemed
@@ -256,6 +323,14 @@ END
 
 IF ~~ THEN BEGIN ed_tp_knight
   SAY @4162
+  IF ~~ THEN REPLY @4167 GOTO ed_tp_k1
+  IF ~~ THEN REPLY @4169 GOTO ed_tp_k2
+END
+
+// After the vigil she has been Ser Elara for some time, and the letter's lance
+// is the new weight.
+IF ~~ THEN BEGIN ed_tp_lance
+  SAY @4296
   IF ~~ THEN REPLY @4167 GOTO ed_tp_k1
   IF ~~ THEN REPLY @4169 GOTO ed_tp_k2
 END

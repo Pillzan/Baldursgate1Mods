@@ -132,3 +132,37 @@
 // --- Fix round 2: the return when the player collects her in the hall ---
 @7304 = ~(Elara is on her feet before the statue of Torm the moment she sees you. She crosses the hall in long strides, plate ringing on the stone, and kisses you, hard and laughing, under the eyes of the Guardian and two very startled knights.) Ser Elara! (She pulls back just far enough to look at you.) Say it. I want to hear you say it first.~
 @7305 = ~(Elara rises from her place before the statue of Torm as you come in, and the smile she has kept in all through the vigil gets away from her.) <CHARNAME>! There you are. (She straightens, as formal as she can manage, which is not very.) Ser Elara Dawnshield, knight of the Order of the Radiant Heart, reporting back. (Then she laughs, and a knight by the door frowns at her.) Gods, I have wanted to say that to someone.~
+
+// =============================================================================
+// Task 4 (@7450-@7499): after the knighting vigil (ED#E2Knight 1) she is
+// Ser Elara. Variants of the lines that called her a squire and can play after
+// the vigil: friendship talk 2 (bg2/dlg/friendship.d), and the Keldorn,
+// Minsc, Anomen and Viconia banters (bg2/dlg/banters.d). The ToB variants are
+// @4291-@4298 in tob_talks.tra.
+// =============================================================================
+// Friendship talk 2 (replaces @1532 and @1538)
+@7450 = ~You are a knight now. Why did you serve as a squire at all?~
+@7451 = ~The order knelt me down and stood me up a knight, and I am still not used to it. I am a knight who happens to be out of the hall, learning on the road again, with Melvin's snoring still in my ears. I think that is what the order intended.~
+
+// Keldorn 1 (replaces @2500 and @2504)
+@7452 = ~Ser Dawnshield. I heard the hall made you a knight, and I confess I did not expect to find one of its newest on the road, and in such company. Does the Prelate know where you are?~
+@7453 = ~(He is silent for a time.) Every knight worth the name has. The Tenet does not ask you to stop thinking, Ser Elara. It asks you to be very sure before you stop obeying. Those are not the same thing.~
+
+// Keldorn 2 (replaces @2525)
+@7454 = ~Send the next one, Ser Elara. Take it from an old man: those who love us would rather have a poor letter than a perfect silence.~
+
+// Keldorn 3, won hearing after the vigil (replaces @2540 and @2543)
+@7455 = ~Ser Elara. Walk with me a moment. I have been thinking on your hearing.~
+@7456 = ~Good. Hatred is a poor shield for a knight. You held to your conscience and to the law both, before the Prelate. That is rarer than you know.~
+
+// Minsc (replaces @2581)
+@7457 = ~It is a helmet! Boo has decided to become a squire, like you used to be. He is very serious about it. Look at his whiskers. Very serious whiskers.~
+
+// Anomen (replaces @2640, @2641, @2644 and @2646)
+@7458 = ~Ser Dawnshield. So the order has already found you a place among its knights, while I wait on my test. I trust you have been keeping up your forms? When I sit before the Prelate, I would not have it said that the Order's knights went soft in my absence.~
+@7459 = ~I have, Anomen. Though I seem to recall it is you who still has a test to sit.~
+@7460 = ~I... That is none of your concern, Dawnshield. A knight serves justice, not his family's opinion.~
+@7461 = ~Hmph. You speak boldly for a knight so newly spurred. (A pause.) But perhaps not foolishly.~
+
+// Viconia (replaces @2665 when the romance is active)
+@7462 = ~And you, of course, walk where <CHARNAME> walks for... other reasons. Do your knights know how their shiny new knight looks at <PRO_HIMHER>?~

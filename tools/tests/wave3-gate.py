@@ -16,6 +16,10 @@
 #  - vigil_guards, vigil_old_save, vigil_lost_branch, vigil_leave,
 #    vigil_return, vigil_full_party, vigil_chapter4_exit: the knighting vigil
 #    (talk 19, 19f, the farewell, the return; values from lib/config.tpa).
+#  - tob_knight_variants, knight_squire_audit: after the vigil (ED#E2Knight 1,
+#    ED#E2Quest 2) no ToB or SoA line calls her a squire, the ToB verdict
+#    letter gives her a lance of knights, old saves keep every line and the
+#    variants are exclusive (needs ED#E25J.d, the banter files and ED#E2B.d too).
 import os, re, subprocess, sys
 
 d = sys.argv[1]
@@ -540,6 +544,175 @@ for S, roots in ((JS, [k for k, x in JS.items() if "ED#E2Vigil" in x["trig"]]), 
 rj = [k for k, s in PS.items() if has(s["trig"], G("ED#E2KickedOut", 1)) and any("JoinParty()" in t["do"] for t in s["trans"])]
 if len(rj) != 1:
     fail(f"vigil_full_party: ED#E2P has {len(rj)} rejoin states for ED#E2KickedOut 1, want 1")
+
+
+# =============================================================================
+# Task 4: after the vigil she is Ser Elara. A line that calls her a squire, or
+# that treats the knighthood as still to come, must not be reachable for
+# ED#E2Knight 1 with ED#E2Quest 2; the old saves (ED#E2Knight 0) keep every
+# line. The dialogue graph is walked over the decompiled files in DIR: GOTO
+# and EXTERN edges, a transition or an opening state is taken when its
+# trigger cannot be false for the given values of the four globals below
+# (every other condition counts as possibly true).
+#   tob_knight_variants: ToB (ED#E25J, or ED#E2J on EET after EET_end).
+#   knight_squire_audit: the SoA lines of the audit (task-4-report.md).
+# =============================================================================
+VARS = ("ED#E2Quest", "ED#E2Knight", "ED#E2Redeemed", "ED#E2Absentia")
+def realistic():
+    for q in range(4):
+        for k in (0, 1):
+            for r in (0, 1):
+                for a in (0, 1):
+                    if k and q != 2: continue
+                    if r and q != 3: continue
+                    if a and q >= 2: continue
+                    yield {"ED#E2Quest": q, "ED#E2Knight": k, "ED#E2Redeemed": r, "ED#E2Absentia": a}
+def atom_ev(atom, A):
+    m = re.fullmatch(r'(!?)(Global|GlobalGT|GlobalLT)\("([^"]+)","GLOBAL",(-?\d+)\)', atom)
+    if not m or m.group(3) not in A: return True
+    neg, fn, name, v = m.group(1), m.group(2), m.group(3), int(m.group(4))
+    cur = A[name]
+    r = cur == v if fn == "Global" else cur > v if fn == "GlobalGT" else cur < v
+    return (not r) if neg else r
+def ev(trig, A):
+    lines = [l.strip() for l in trig.splitlines() if l.strip()]
+    i = 0
+    while i < len(lines):
+        m = re.fullmatch(r"OR\((\d+)\)", lines[i])
+        if m:
+            n = int(m.group(1))
+            if not any(atom_ev(x, A) for x in lines[i + 1:i + 1 + n]): return False
+            i += 1 + n
+        else:
+            if not atom_ev(lines[i], A): return False
+            i += 1
+    return True
+def rest_atoms(trig):
+    """The atoms of TRIG that are not about the four globals, as a sorted tuple."""
+    out = []
+    for l in trig.splitlines():
+        l = l.strip()
+        if l and not re.fullmatch(r"OR\(\d+\)", l) and not any(f'"{v}"' in l for v in VARS):
+            out.append(l)
+    return tuple(sorted(out))
+def mentions_knight(trig): return "ED#E2Knight" in trig
+def rd(name):
+    p = os.path.join(d, name)
+    return open(p, encoding="latin-1").read() if os.path.exists(p) else None
+def dgraph(names):
+    G = {}
+    for nm in names:
+        t = rd(nm + ".d")
+        if t is None: continue
+        t = re.sub(r'(WEIGHT #-?\d+) /\*.*?\*/\s*', r'\1 ', t, flags=re.S)
+        for m in re.finditer(r'(?ms)^IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN (\d+)\b(.*?)^END\b', t):
+            body = m.group(3)
+            say = " ".join(x for x in re.findall(r'(?s)(?:SAY|=) #\d+ /\* ~(.*?)~ \*/', body.split("  IF ~")[0]))
+            trans = []
+            for tm in re.finditer(r'(?s)^\s*IF ~([^~]*)~ THEN (REPLY #\d+ /\*.*?\*/ )?(?:DO ~[^~]*~ )?(GOTO (\d+)|EXIT|EXTERN ~([^~]*)~ (\d+))', body, re.M):
+                if tm.group(4): dest = (nm, int(tm.group(4)))
+                elif tm.group(5): dest = (tm.group(5), int(tm.group(6)))
+                else: dest = None
+                trans.append({"trig": tm.group(1), "reply": bool(tm.group(2)), "dest": dest, "rtext": (re.search(r"~(.*?)~", tm.group(2), re.S).group(1) if tm.group(2) else "")})
+            G[(nm, int(m.group(2)))] = {"trig": m.group(1), "say": say, "trans": trans}
+    return G
+def reach_all(G, A):
+    seen, todo = set(), [k for k, s in G.items() if s["trig"].strip() and ev(s["trig"], A)]
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in G: continue
+        seen.add(k)
+        for t in G[k]["trans"]:
+            if t["dest"] and ev(t["trig"], A): todo.append(t["dest"])
+    return seen
+def tra_text(n):
+    for f in os.listdir(os.path.join(repo, "ED_Elara", "tra", "english")):
+        if not f.endswith(".tra"): continue
+        m = re.search(r'(?m)^@' + str(n) + r'\s*=\s*~(.*?)~', open(os.path.join(repo, "ED_Elara", "tra", "english", f), encoding="latin-1").read(), re.S)
+        if m: return m.group(1)
+    return None
+def flagged(G, nums, A, what, want_reach):
+    seen = reach_all(G, A)
+    for n in nums:
+        tx = tra_text(n)
+        if tx is None: fail(f"{what}: @{n} is not in any tra"); continue
+        key = tx.strip()
+        hit = [k for k, s in G.items() if key in s["say"]]
+        # a player reply: the line is on a transition, shown when its state is reached
+        for k, s in G.items():
+            for t in s["trans"]:
+                if t["reply"] and key in t["rtext"]:
+                    hit.append(k)
+                    if k in seen and ev(t["trig"], A): seen.add(("reply", n))
+        if not hit: fail(f"{what}: no state says @{n}"); continue
+        r = [k for k in hit if k in seen] if not any(isinstance(h, str) for h in hit) else []
+        if ("reply", n) in seen: r = [("reply", n)]
+        elif any(key in t["rtext"] for s in G.values() for t in s["trans"] if t["reply"]): r = []
+        if want_reach and not r: fail(f"{what}: old saves lose @{n}")
+        if not want_reach and r: fail(f"{what}: @{n} is reachable ({r[0]})")
+def exclusive_groups(G, what):
+    for k, s in G.items():
+        # CHAIN lines (the companion banter files) are ordered by WeiDU, not
+        # by sibling triggers; they are covered by the walk and the openers.
+        if k[0] not in ("ED#E2J", "ED#E25J"): continue
+        groups = {}
+        for t in s["trans"]:
+            # an unconditional line is a CHAIN's default, not a sibling choice
+            if not t["trig"].strip(): continue
+            groups.setdefault((rest_atoms(t["trig"]), t["dest"] if t["reply"] else None, t["reply"]), []).append(t)
+        for key, ts in groups.items():
+            if len(ts) < 2 or not any(mentions_knight(t["trig"]) for t in ts): continue
+            for A in realistic():
+                if sum(ev(t["trig"], A) for t in ts) > 1:
+                    fail(f"{what}: state {k} has transitions that are not exclusive at {A}"); break
+    opens = {}
+    for k, s in G.items():
+        if s["trig"].strip():
+            opens.setdefault((k[0], rest_atoms(s["trig"])), []).append(k)
+    for key, ks in opens.items():
+        if len(ks) < 2 or not any(mentions_knight(G[k]["trig"]) for k in ks): continue
+        for A in realistic():
+            if sum(ev(G[k]["trig"], A) for k in ks) > 1:
+                fail(f"{what}: opening states {ks} are not exclusive at {A}"); break
+
+KFILES = ["ED#E2J", "ED#E25J", "ED#E2B", "BKELDOR", "BANOMEN", "BMINSC", "BVICONI"]
+KG = dgraph(KFILES)
+A_KNIGHT = {"ED#E2Quest": 2, "ED#E2Knight": 1, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
+A_OLD = {"ED#E2Quest": 2, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
+A_FALL = {"ED#E2Quest": 3, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
+A_BACK = {"ED#E2Quest": 3, "ED#E2Knight": 0, "ED#E2Redeemed": 1, "ED#E2Absentia": 0}
+A_ABS = {"ED#E2Quest": 1, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 1}
+
+# tob_knight_variants. On EET after EET_end the ToB states are in ED#E2J.
+TOB = {k: v for k, v in KG.items() if k[0] in ("ED#E25J", "ED#E2J") and ("ED#E2Verdict" in v["trig"] or "ED#E2Tob" in v["trig"] or v["trig"].strip() == "")}
+if not any("ED#E2Verdict" in s["trig"] for s in KG.values()):
+    fail("tob_knight_variants: no ToB talk file (ED#E25J.d) among the decompiled files")
+else:
+    # Texts that name her a squire, or the knighthood still to come, in ToB.
+    flagged(KG, (4103, 4104, 4113, 4162, 4210), A_KNIGHT, "tob_knight_variants", False)
+    flagged(KG, (4103, 4104, 4113, 4162, 4210), A_OLD, "tob_knight_variants (old saves, ED#E2Knight 0)", True)
+    # The lance: one reachable state for the won hearing after the vigil.
+    seen = reach_all(KG, A_KNIGHT)
+    if not any(re.search(r"(?i)\blance of knights\b", KG[k]["say"]) for k in seen):
+        fail("tob_knight_variants: the verdict letter for ED#E2Knight 1 gives no command (a lance of knights)")
+    if any(re.search(r"(?i)\blance of knights\b", KG[k]["say"]) for k in reach_all(KG, A_OLD)):
+        fail("tob_knight_variants: the lance is offered to old saves (ED#E2Knight 0)")
+    # The fallen branch and the redeemed one keep their letter.
+    flagged(KG, (4107, 4108, 4111), A_FALL, "tob_knight_variants (fallen)", True)
+    # No state of the ToB file reachable after the vigil names her a squire.
+    for k in reach_all(KG, A_KNIGHT):
+        if k[0] == "ED#E25J" and re.search(r"(?i)\bsquires?\b", KG[k]["say"]):
+            fail(f"tob_knight_variants: state {k} says squire after the vigil")
+exclusive_groups(KG, "tob_knight_variants")
+
+# knight_squire_audit (SoA): the lines that call her a squire and can play
+# after the vigil. Everything else with the word is either before the vigil
+# (see task-4-report.md) or names someone else (Squire Melvin, Boo).
+SOA_FLAGGED = (1532, 1538, 2500, 2504, 2525, 2540, 2543, 2581, 2640, 2641, 2644, 2646, 2665)
+if off == 0 or rd("ED#E2B.d") is not None:
+    flagged(KG, SOA_FLAGGED, A_KNIGHT, "knight_squire_audit", False)
+    flagged(KG, SOA_FLAGGED, A_OLD, "knight_squire_audit (old saves, ED#E2Knight 0)", True)
+exclusive_groups(KG, "knight_squire_audit")
 
 for b in bad:
     print("check:", b)
