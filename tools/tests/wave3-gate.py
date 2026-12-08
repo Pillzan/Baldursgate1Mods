@@ -35,33 +35,46 @@ for m in re.finditer(r'(?ms)^IF\s*$(.*?)^END\s*$', baf):
     t = re.sub(r'[ \t]*//[^\n]*', '', m.group(1))
     blocks.append([l.strip() for l in t.splitlines() if l.strip()])
 
-def find(what, need, act):
-    """The one block that has every line of ACT (its actions) and NEED."""
+def find(what, need, act, groups=()):
+    """The one block that has every line of ACT (its actions) and NEED; each
+    of GROUPS is the exact content of one OR(n) of the block."""
     hits = [b for b in blocks if all(a in b for a in act)]
     if len(hits) != 1:
         fail(f"{what}: found {len(hits)} blocks with {act}, want 1"); return
     for n in need:
         if n not in hits[0]:
             fail(f"{what}: the block lacks {n}")
+    ors = []
+    for i, l in enumerate(hits[0]):
+        m = re.fullmatch(r"OR\((\d+)\)", l)
+        if m: ors.append(set(hits[0][i + 1:i + 1 + int(m.group(1))]))
+    for g in groups:
+        if set(g) not in ors:
+            fail(f"{what}: no OR({len(g)}) of exactly {sorted(g)}")
 
+PLOT_READY = [G("ED#E2RomSoul", 1), G("ED#E2RomSoul", 3), G("ED#E2RomFear", 1), G("ED#E2RomFear", 3), G("ED#E2RomEve", 1)]
 COMMON = [G("ED#E2Rom", 36), G("ED#E2RomActive", 1), 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")', "InParty(Myself)"]
 # plot_gates
 find("talk 20 raise", COMMON + [CHGT(4), G("ED#E2RomSoul", 0)], ['IncrementGlobal("ED#E2RomSoul","GLOBAL",1)', G("ED#E2RomSoul", 0)])
 # talk 22 also increments Soul, but from 2: tell them apart by the Soul 0/2 line
 find("talk 22 raise", COMMON + [G("ED#E2RomSoul", 2)], ['IncrementGlobal("ED#E2RomSoul","GLOBAL",1)', G("ED#E2RomSoul", 2)])
 find("talk 21 raise", COMMON + [CH(5), G("ED#E2RomFear", 0)], ['IncrementGlobal("ED#E2RomFear","GLOBAL",1)'])
-find("talk 23 raise", COMMON + [CHGT(5), G("ED#E2RomFear", 2), G("ED#E2RomFear", 9)], ['SetGlobal("ED#E2RomFear","GLOBAL",3)', G("ED#E2RomFear", 2)])
-find("talk 24 raise", COMMON + [G("ED#E2RomSoul", 4), G("ED#E2RomFear", 4), G("ED#E2RomFear", 9), CH(6), CH(7), G("ED#E2RomEve", 0)], ['IncrementGlobal("ED#E2RomEve","GLOBAL",1)'])
+find("talk 23 raise", COMMON + [CHGT(5), G("ED#E2RomFear", 2), G("ED#E2RomFear", 9)], ['SetGlobal("ED#E2RomFear","GLOBAL",3)', G("ED#E2RomFear", 2)],
+     groups=[[G("ED#E2RomFear", 2), G("ED#E2RomFear", 9)]])
+find("talk 24 raise", COMMON + [G("ED#E2RomSoul", 4), G("ED#E2RomFear", 4), G("ED#E2RomFear", 9), CH(6), CH(7), G("ED#E2RomEve", 0)], ['IncrementGlobal("ED#E2RomEve","GLOBAL",1)'],
+     groups=[[G("ED#E2RomFear", 4), G("ED#E2RomFear", 9)], [CH(6), CH(7)]])
+find("talk 21 drop", COMMON[3:] + [CHGT(5), G("ED#E2RomFear", 1), 'SetGlobal("ED#E2FearSkip","GLOBAL",1)'], ['SetGlobal("ED#E2RomFear","GLOBAL",9)', G("ED#E2RomFear", 1)])
+if not any(G("ED#E2RomFear", 1) in b and any(a.startswith('RealSetGlobalTimer("ED#E2TalkTimer"') for a in b) for b in blocks):
+    fail("talk 21 drop: the block does not restart ED#E2TalkTimer")
 find("talk 21 skip", [CHGT(5), G("ED#E2RomFear", 0), 'SetGlobal("ED#E2FearSkip","GLOBAL",1)'], ['SetGlobal("ED#E2RomFear","GLOBAL",9)', G("ED#E2RomFear", 0)])
 # Every raise block waits while another talk is ready; no old raise block
 # raises while a plot talk is ready.
-PLOT_READY = [G("ED#E2RomSoul", 1), G("ED#E2RomSoul", 3), G("ED#E2RomFear", 1), G("ED#E2RomFear", 3), G("ED#E2RomEve", 1)]
 for i, b in enumerate(blocks):
-    if 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")' in b and any(a.startswith("IncrementGlobal(") for a in b):
+    if 'RealGlobalTimerExpired("ED#E2TalkTimer","GLOBAL")' in b and any(a.startswith("IncrementGlobal(") or a == 'SetGlobal("ED#E2RomFear","GLOBAL",3)' for a in b):
         for r in PLOT_READY:
             if NG(*re.findall(r'"([^"]+)","GLOBAL",(\d+)', r)[0]) not in b:
                 fail(f"a raise block (#{i}, {[a for a in b if a.startswith('Increment')]}) does not wait for {r}")
-find("plot start", [G("ED#E2RomActive", 1)] + PLOT_READY + ["IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"], ["StartDialogNoSet(Player1)", G("ED#E2RomEve", 1)])
+find("plot start", [G("ED#E2RomActive", 1)] + PLOT_READY + ["IsValidForPartyDialogue(Myself)", "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])"], ["StartDialogNoSet(Player1)", G("ED#E2RomEve", 1)], groups=[PLOT_READY])
 
 # plot_done_on_reply
 def has(text, t):
