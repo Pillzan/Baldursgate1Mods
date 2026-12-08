@@ -426,7 +426,9 @@ END
 // the collector's lead), so her lead is the only state her dialogue can pick.
 //   ED#E2Lance          0 not started, 1 lead accepted, 2 she stayed (won,
 //                       command declined), 3 refused, 4 too late
-//   ED#E2LanceSpawned   1 once tob/baf/lance.baf has created the lance
+//   ED#E2LanceSpawned   1 once tob/baf/lance.baf has created the lance (before
+//                       the lead; the soldiers are held neutral until it is
+//                       accepted)
 //   ED#E2LanceFight     0 not yet, 1 fighting, 2 the soldiers are dead
 //   ED#E2LanceAfter     1 once she declined the command: the lance stays hers
 //   ED#E2LanceCry       LOCALS: 1 once she has shouted her battle cry
@@ -461,6 +463,26 @@ THEN
     Continue()
 END
 
+// Too late before she was asked: the tableau was created (ED#E2LanceSpawned 1)
+// but the lead never played. The track ends at 4 with no journal entry; the
+// creatures go as above.
+IF
+  Global("ED#E2Lance","GLOBAL",0)
+  Global("ED#E2LanceSpawned","GLOBAL",1)
+  OR(3)
+    Global("PlayTextScreen","AR5203",1)
+    Global("SaradushSacked","GLOBAL",1)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Lance","GLOBAL",4)
+    ActionOverride("ED#REFU",DestroySelf())
+    ActionOverride("ED#LANC",DestroySelf())
+    ActionOverride("ED#LANK",DestroySelf())
+    ActionOverride("ED#LANS",DestroySelf())
+    Continue()
+END
+
 // Her battle cry, once, when the soldiers come into sight.
 IF
   InParty(Myself)
@@ -476,14 +498,15 @@ THEN
     Continue()
 END
 
-// The lead. Saradush stands (none of the three signals), Melissan has given
+// The lead, once the tableau is on the map (lance.baf) and she sees the
+// captain. Saradush stands (none of the three signals), Melissan has given
 // her job (after her talk in SARMEL01 39, whose line about the people on the
 // wall never knows of the lance), Chapter 8 exactly, she is a knight, not
 // fallen, and the party is in the plaza.
 IF
   InParty(Myself)
   Global("ED#E2Lance","GLOBAL",0)
-  Global("ED#E2LanceSpawned","GLOBAL",0)
+  Global("ED#E2LanceSpawned","GLOBAL",1)
   Global("ED#E2Knight","GLOBAL",1)
   !Global("ED#E2Quest","GLOBAL",3)
   Global("Chapter","GLOBAL",%ed_ch_8%)
@@ -492,6 +515,7 @@ IF
   !Global("SaradushSacked","GLOBAL",1)
   !GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
   AreaCheck("AR5000")
+  See("ED#LANC")
   GlobalTimerExpired("ED#E2LanceT","LOCALS")
   Global("ED#MaturePending","GLOBAL",0)
   OR(2)

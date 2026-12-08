@@ -52,6 +52,7 @@ COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#LANC.CRE~
   LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
   LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 probability1 = 100 END
   LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 13 probability1 = 100 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 238 probability1 = 100 END
   BUT_ONLY
 
 // Two knights of his lance (ED#LANK, created twice): HEARTG2.
@@ -94,7 +95,7 @@ COPY_EXISTING ~DPFEMALE.CRE~ ~override/ED#REFU.CRE~
 // below the level 16 of the vanilla set pieces so that six of them are a fight
 // and not a wall. THAC0 9 and saves from SAVEWAR.2DA at level 12 (7/9/8/8/10).
 // All six share the script name and death variable ED#LANS, which
-// tob/baf/lance.baf counts (NumDeadGT("ED#LANS",5)). EA enemy; they cannot be
+// tob/baf/lance.baf counts (NumDeadGT("ED#LANS",5)). EA neutral, hostile once the lead is accepted; they cannot be
 // imprisoned or petrified (the collector's macro: a creature removed without
 // dying would leave the fight unwinnable). Their override script is ED#LANM.BCS
 // (tob/baf/lancem.baf), the vanilla ToB fighter or archer script the default.
@@ -119,7 +120,7 @@ COPY_EXISTING ~YARMY01.CRE~ ~override/ED#LANE.CRE~
   WRITE_ASCII 0x258 ~~ #8           // race script
   WRITE_ASCII 0x260 ~~ #8           // general script
   WRITE_ASCII 0x268 ~CFIGH20B~ #8   // default script: vanilla ToB fighter
-  WRITE_BYTE  0x270 255             // EA: ENEMY
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL until accepted (lancem.baf)
   WRITE_ASCII 0x280 ~ED#LANS~ #32   // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
   LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
@@ -145,7 +146,7 @@ COPY_EXISTING ~YARMY02.CRE~ ~override/ED#LANA.CRE~
   WRITE_ASCII 0x258 ~~ #8           // race script
   WRITE_ASCII 0x260 ~~ #8           // general script
   WRITE_ASCII 0x268 ~CARCH20B~ #8   // default script: vanilla ToB archer
-  WRITE_BYTE  0x270 255             // EA: ENEMY
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL until accepted (lancem.baf)
   WRITE_ASCII 0x280 ~ED#LANS~ #32   // script name / shared death variable
   WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
   LAUNCH_PATCH_MACRO ~ed_coll_no_removal~

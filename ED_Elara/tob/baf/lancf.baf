@@ -5,13 +5,17 @@
 //
 // ED#E2Lance: 1 they hold the plaza; 2 she stayed and declined the command, the
 // talk is over (ED#E2LanceBye, started by the reply and restarted at its end,
-// has run out) and they walk out; 3 or 4 the quest was closed without a win
-// (refused, or Saradush fell first): they are gone at once.
+// has run out) and they walk out; 3 refused: they walk out; 4 Saradush fell first: gone at once.
 
 IF
-  OR(2)
-    Global("ED#E2Lance","GLOBAL",3)
-    Global("ED#E2Lance","GLOBAL",4)
+  Global("ED#E2Lance","GLOBAL",3)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(10)
+END
+
+IF
+  Global("ED#E2Lance","GLOBAL",4)
 THEN
   RESPONSE #100
     DestroySelf()

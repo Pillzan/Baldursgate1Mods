@@ -8,9 +8,11 @@
 //              3 the player refused, 4 too late (Saradush fell first,
 //              tob/baf/ED#E225.baf)
 // ED#E2LanceSpawned  1 once the lance, refugees and soldiers are created
+//                    (tob/baf/lance.baf, when Saradush stands and she can lead:
+//                    the soldiers are held neutral until the lead is accepted)
 // ED#E2LanceFight    0 not yet, 1 fighting, 2 the soldiers are dead
 // ED#E2LanceAfter    1 once she declined the command: the lance stays hers
-//                    after the war (read by the epilogue, not here)
+//                    after the war (read by the aftermath talk of a later task)
 //
 // The lead is started by ED#E225 (one start block, Lance 0) in the plaza of
 // Saradush (AR5000). The choice talk is the captain's: ED#E225 has him start
@@ -28,10 +30,19 @@
 // --- The captain (ED#LANC) --------------------------------------------------
 BEGIN ~ED#LANC~
 
-// The offer, after the fight, when Elara can talk (started by ED#E225).
+// The offer, after the fight, when Elara can talk (started by ED#E225). Two
+// variants with mutually exclusive triggers, which cover every case: romance
+// (ED#E2RomActive 1) and friendship or neutral (no active romance). The state
+// carries the start block's rivalry and mature guards, so a click on the
+// captain cannot open it during a rivalry freeze.
 CHAIN IF ~Global("ED#E2Lance","GLOBAL",1)
 Global("ED#E2LanceFight","GLOBAL",2)
-IsValidForPartyDialogue("%ed_dv%")~ THEN ~ED#LANC~ ed_lc_offer
+IsValidForPartyDialogue("%ed_dv%")
+Global("ED#MaturePending","GLOBAL",0)
+Global("IS#RivFreeze","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
+!Global("IS#RivTalk","GLOBAL",2)
+!Global("ED#E2RomActive","GLOBAL",1)~ THEN ~ED#LANC~ ed_lc_offer
   @8532
   == ~ED#E25J~ @8550 = @8551
 END
@@ -47,6 +58,30 @@ AddexperienceParty(20000)~ SOLVED_JOURNAL @8501 EXTERN ~ED#E25J~ ed_lance_fin_st
 SetGlobal("ED#E2LanceAfter","GLOBAL",1)
 RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",600)
 AddexperienceParty(20000)~ SOLVED_JOURNAL @8501 EXTERN ~ED#E25J~ ed_lance_fin_free
+
+CHAIN IF ~Global("ED#E2Lance","GLOBAL",1)
+Global("ED#E2LanceFight","GLOBAL",2)
+IsValidForPartyDialogue("%ed_dv%")
+Global("ED#MaturePending","GLOBAL",0)
+Global("IS#RivFreeze","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
+!Global("IS#RivTalk","GLOBAL",2)
+Global("ED#E2RomActive","GLOBAL",1)~ THEN ~ED#LANC~ ed_lc_offer_rom
+  @8532
+  == ~ED#E25J~ @8600 = @8601
+END
+  IF ~~ THEN REPLY @8552 DO ~SetGlobal("ED#E2Lance","GLOBAL",2)
+SetGlobal("ED#E2LanceAfter","GLOBAL",1)
+RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",600)
+AddexperienceParty(20000)~ SOLVED_JOURNAL @8501 EXTERN ~ED#E25J~ ed_lance_fin_rurge
+  IF ~~ THEN REPLY @8553 DO ~SetGlobal("ED#E2Lance","GLOBAL",2)
+SetGlobal("ED#E2LanceAfter","GLOBAL",1)
+RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",600)
+AddexperienceParty(20000)~ SOLVED_JOURNAL @8501 EXTERN ~ED#E25J~ ed_lance_fin_rstay
+  IF ~~ THEN REPLY @8554 DO ~SetGlobal("ED#E2Lance","GLOBAL",2)
+SetGlobal("ED#E2LanceAfter","GLOBAL",1)
+RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",600)
+AddexperienceParty(20000)~ SOLVED_JOURNAL @8501 EXTERN ~ED#E25J~ ed_lance_fin_rfree
   IF ~Global("ED#E2RomActive","GLOBAL",1)
 Global("IS#RivFreeze","GLOBAL",0)~ THEN REPLY @8556 DO ~SetGlobal("ED#E2Lance","GLOBAL",2)
 SetGlobal("ED#E2LanceAfter","GLOBAL",1)
@@ -99,17 +134,47 @@ CHAIN ~ED#E25J~ ed_lance_fin_rom
 END
   IF ~~ THEN DO ~RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",3)~ EXIT
 
+CHAIN ~ED#E25J~ ed_lance_fin_rurge
+  @8604 = @8533
+  == ~ED#LANC~ @8534 = @8535
+END
+  IF ~~ THEN DO ~RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",3)~ EXIT
+
+CHAIN ~ED#E25J~ ed_lance_fin_rstay
+  @8605 = @8533
+  == ~ED#LANC~ @8534 = @8535
+END
+  IF ~~ THEN DO ~RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",3)~ EXIT
+
+CHAIN ~ED#E25J~ ed_lance_fin_rfree
+  @8606 = @8533
+  == ~ED#LANC~ @8534 = @8535
+END
+  IF ~~ THEN DO ~RealSetGlobalTimer("ED#E2LanceBye","GLOBAL",3)~ EXIT
+
 // --- Her lead (Lance 0, the plaza of Saradush, Chapter 8) ---------------------
 APPEND ~ED#E25J~
 
 IF ~Global("ED#E2Lance","GLOBAL",0)
-Global("ED#E2LanceSpawned","GLOBAL",0)
+Global("ED#E2LanceSpawned","GLOBAL",1)
 Global("ED#E2Knight","GLOBAL",1)
+!Global("ED#E2Quest","GLOBAL",3)
 Global("Chapter","GLOBAL",%ed_ch_8%)
-AreaCheck("AR5000")~ THEN BEGIN ed_lance_lead
+Global("MelissanYagaKillJob","GLOBAL",1)
+!Global("PlayTextScreen","AR5203",1)
+!Global("SaradushSacked","GLOBAL",1)
+!GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+AreaCheck("AR5000")
+See("ED#LANC")
+Global("ED#MaturePending","GLOBAL",0)
+Global("IS#RivFreeze","GLOBAL",0)
+!Global("IS#RivTalk","GLOBAL",1)
+!Global("IS#RivTalk","GLOBAL",2)~ THEN BEGIN ed_lance_lead
   SAY @8510
-  IF ~~ THEN REPLY @8511 DO ~SetGlobal("ED#E2Lance","GLOBAL",1)~ UNSOLVED_JOURNAL @8500 GOTO ed_lance_go
-  IF ~~ THEN REPLY @8512 DO ~SetGlobal("ED#E2Lance","GLOBAL",1)~ UNSOLVED_JOURNAL @8500 GOTO ed_lance_go
+  IF ~~ THEN REPLY @8511 DO ~SetGlobal("ED#E2Lance","GLOBAL",1)
+SetGlobal("ED#E2LanceFight","GLOBAL",1)~ UNSOLVED_JOURNAL @8500 GOTO ed_lance_go
+  IF ~~ THEN REPLY @8512 DO ~SetGlobal("ED#E2Lance","GLOBAL",1)
+SetGlobal("ED#E2LanceFight","GLOBAL",1)~ UNSOLVED_JOURNAL @8500 GOTO ed_lance_go
   IF ~~ THEN REPLY @8513 DO ~SetGlobal("ED#E2Lance","GLOBAL",3)~ SOLVED_JOURNAL @8502 GOTO ed_lance_no
 END
 

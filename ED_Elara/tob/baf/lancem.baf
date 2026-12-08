@@ -1,17 +1,41 @@
 // Yaga-Shura's soldiers in Saradush (ED#LANE, ED#LANA), compiled to ED#LANM.BCS
-// as their override script. All six are created hostile (EA enemy) with the
-// shared death variable ED#LANS (tob/baf/lance.baf counts it) and the vanilla
-// combat script CFIGH20B or CARCH20B in the default slot, which runs when no
-// block here is true.
+// as their override script. All six share the death variable ED#LANS
+// (tob/baf/lance.baf counts it) and carry the vanilla combat script CFIGH20B or
+// CARCH20B in the default slot, which runs when no block here is true.
 //
-// If the quest is closed while they stand (refused as 3, or Saradush fell
-// first, 4) they are gone at once. A win never needs this: they are dead.
+// They are created neutral and held (NoAction) while the lead is open
+// (ED#E2Lance 0): no fight starts, and nothing is hostile, until the player has
+// accepted (1). Attacked first, they turn hostile at once. The quest closed
+// while they stand (3 refused: they march out; 4 Saradush fell first: gone
+// at once).
 
 IF
-  OR(2)
-    Global("ED#E2Lance","GLOBAL",3)
-    Global("ED#E2Lance","GLOBAL",4)
+  Global("ED#E2Lance","GLOBAL",3)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(10)
+END
+
+IF
+  Global("ED#E2Lance","GLOBAL",4)
 THEN
   RESPONSE #100
     DestroySelf()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  OR(2)
+    Global("ED#E2Lance","GLOBAL",1)
+    AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
 END

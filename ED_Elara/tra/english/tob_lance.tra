@@ -22,12 +22,12 @@ Elara asked us to help a lance of the Order of the Radiant Heart in the plaza of
 Saradush fell while the lance of the Radiant Heart still held the plaza. Whatever became of the captain and his knights, Elara has not asked, and I have not offered.~
 
 // --- The lead (tob/dlg/lance.d, Elara's state ed_lance_lead) ---
-@8510 = ~(Elara has stopped at the mouth of the plaza. Her hand is on the pommel of her sword, her eyes on the far wall.) <CHARNAME>, look at the wall. Those are knights of the Order of the Radiant Heart, a captain and two of his lance, and half the street has gone to ground behind them. Il-Khan soldiers are closing the ring. I wear spurs now. I cannot walk past this.~
+@8510 = ~(Elara has stopped at the mouth of the plaza. Her hand is on the pommel of her sword, her eyes on the far wall.) <CHARNAME>, look at the wall. Those are knights of the Order of the Radiant Heart, a captain and two of his lance, and half the street has gone to ground behind them. Yaga-Shura's soldiers are closing the ring. I wear spurs now. I cannot walk past this.~
 @8511 = ~Then we help them. Lead the way, Ser Elara.~
 @8512 = ~They are your people. Whatever you decide, I will follow.~
 @8513 = ~We have no time for this. The road to Yaga-Shura does not wait.~
 @8514 = ~(She draws her sword.) Thank you. Stay close. The captain will not take orders from a stranger, but he will take them from a spur.~
-@8515 = ~(Elara looks at the wall a moment longer, then turns away without a word.) The road to Yaga-Shura does not wait. You are right. I shall not speak of it again.~
+@8515 = ~(Elara looks at the wall a moment longer, then turns away.) The road to Yaga-Shura does not wait. I shall not speak of it again.~
 
 // --- Battle cry (a line over her head, ED#E225) and the map note ---
 @8520 = ~For the Radiant Heart! Hold the wall, I am with you!~
@@ -37,19 +37,19 @@ Saradush fell while the lance of the Radiant Heart still held the plaza. Whateve
 @8530 = ~Whoever you are, bless you. They have been at us since dawn. Stay behind my knights and watch the archers!~
 @8531 = ~The ring is broken. My offer is for Ser Elara. Speak to her.~
 // His offer, after the fight.
-@8532 = ~Ser Elara, I saw your spurs from the wall. I am Captain Aldous Merrow, and this was a lance of nine when we came to Saradush. Four are left, the three you see and a boy with a broken leg. The city will not stand another day. I am too old to carry the lance out of it and too proud to leave it with nobody. Take command of it. Here is the seal.~
+@8532 = ~Ser Elara, I saw your spurs from the wall. I am Captain Aldous Merrow, and this was a lance of nine when we came to Saradush. Four are left of us, and a boy with a broken leg. The city will not stand another day. I am too old to lead it out of here and too proud to leave it with nobody. Take command of it. Here is the seal.~
 @8533 = ~Captain, you honour me beyond anything I have earned. But I cannot take it. I am sworn to <CHARNAME>'s road, and it does not end in Saradush.~
 @8534 = ~Then you will keep it for later. A lance is not a command to be carried like a banner, Ser Elara. It is a home. It will be yours when this war is done, if you want it. I will see to it.~
 @8535 = ~Walk well, ser. And whatever you are called after this, the Radiant Heart was glad of you today.~
 
 // --- The choice talk (the captain's ED#LANC, with Elara's lines chained in) ---
 @8550 = ~(Elara wipes her blade. She looks at the seal he holds out, and for a long moment says nothing.)~
-@8551 = ~(Then, quickly, at you.) <CHARNAME>. A lance of the Radiant Heart. My own. I did not think it would come so soon, or in this place. What do you think I should do?~
+@8551 = ~(Then, quickly, at you.) <CHARNAME>. A lance of the Radiant Heart. My own. I did not think it would come so soon, or in this place. We have stood at each other's backs through worse than this, you and I. What do you think I should do?~
 @8552 = ~You should take it. It is what you trained for.~
 @8553 = ~Stay with me. I need you more than they do.~
 @8554 = ~It is your decision, Ser Elara. I will not make it for you.~
 @8556 = ~(Kiss her.) Whatever you choose, I will be beside you.~
-// Her answer to each.
+// Her answer to each (friendship and neutral play).
 @8560 = ~You mean it kindly. But I trained to stand where I am needed, <CHARNAME>, and I am needed beside you. I shall not take command. Not this year.~
 @8561 = ~(A breath, and a small nod.) Then I stay. Not because I have been asked, but because I would rather. I shall tell him no.~
 @8562 = ~Then I will decide as I have always decided, with my feet. I stay.~
@@ -63,8 +63,15 @@ Saradush fell while the lance of the Radiant Heart still held the plaza. Whateve
 @8580 = ~Captain Aldous Merrow~
 @8581 = ~Knight of the Radiant Heart~
 @8582 = ~Refugee of Saradush~
-@8583 = ~Il-Khan Veteran~
-@8584 = ~Il-Khan Archer~
+@8583 = ~Yaga-Shura's Veteran~
+@8584 = ~Yaga-Shura's Archer~
 
 // --- The too-late line, said over her head (ED#E225) ---
-@8590 = ~(Elara looks toward the smoke and says nothing for a long moment.) They were still on the wall...~
+@8590 = ~They were still on the wall...~
+
+// --- The choice talk, romance variant (ED#E2RomActive 1, no rivalry freeze) ---
+@8600 = ~(Elara does not look at the seal. She looks at you, and her voice drops so the captain cannot hear.) <CHARNAME>. Do not ask me to choose between you and this. I would rather hear what you want than what is wise.~
+@8601 = ~A lance of the Radiant Heart is everything I was trained to want. And I find that I want to walk out of this city beside you more. Say what you wish. I will not be hurt by it.~
+@8604 = ~You are kind to say it, and I know you mean it. But it was never a question of whether I could lead them. I stay, <CHARNAME>. Not this year.~
+@8605 = ~(Her smile is small and quick.) You did not even have to think about it. Good. Neither did I. I stay.~
+@8606 = ~You leave it to me, and so it was always mine to decide, and I decided before he finished speaking. I stay.~

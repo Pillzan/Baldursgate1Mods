@@ -494,6 +494,7 @@ def status_variants():
                 if len(on) != 1:
                     fail(f"status_variants ({what}): {on or 'no variant'} at {A}, want exactly one")
                     break
+    lance_variants()
 
 # =============================================================================
 # romance_gate
@@ -723,6 +724,17 @@ def lance_tob_j():
         if any("ED#E2Lance" in st["trig"] for st in S.values()): return n, S
     fail("lance_gate: no state of her ToB join file is guarded by ED#E2Lance"); return None, None
 
+def lance_variants():
+    """The captain's two offers (romance, friendship or neutral) are mutually
+    exclusive and cover every ED#E2RomActive value, and each has its own
+    answers for the three plain replies."""
+    L = dstates("ED#LANC")
+    if L is None: return
+    ch = [k for k, st in L.items() if G("ED#E2Lance", 1) in tl(st["trig"]) and G("ED#E2LanceFight", 2) in tl(st["trig"])]
+    for v in (0, 1):
+        on = [k for k in ch if ev(L[k]["trig"], {"ED#E2RomActive": v})]
+        if len(on) != 1: fail(f"status_variants: the captain's offers at ED#E2RomActive {v}: {on or 'none'}, want exactly one")
+
 def lance_kiss():
     jn, J = lance_tob_j()
     if J is None: return
@@ -748,8 +760,8 @@ def lance_gate():
     if len(choice) != 1: fail(f"lance_gate: {len(choice)} start blocks for ED#E2Lance 1, want 1 (the choice talk)")
     for i, c, a in lead:
         lance_guards("the lead", c)
-        for n in (G("ED#E2Knight", 1), NG("ED#E2Quest", 3), G("Chapter", 8 + off), G("ED#E2Lance", 0), G("ED#E2LanceSpawned", 0),
-                  G("MelissanYagaKillJob", 1), G("ED#E2KickedOut", 0)):
+        for n in (G("ED#E2Knight", 1), NG("ED#E2Quest", 3), G("Chapter", 8 + off), G("ED#E2Lance", 0), G("ED#E2LanceSpawned", 1),
+                  G("MelissanYagaKillJob", 1), G("ED#E2KickedOut", 0), 'See("ED#LANC")'):
             if n not in c: fail(f"lance_gate: the lead lacks {n}")
         for f in fall_atoms():
             if "!" + f not in c: fail(f"lance_gate: the lead lacks !{f} (Saradush must stand)")
@@ -769,8 +781,13 @@ def lance_gate():
     if len(op) != 1: fail(f"lance_gate: {len(op)} states of {jn} open on ED#E2Lance 0, want 1")
     else:
         st = J[op[0]]
-        for n in (G("ED#E2Knight", 1), G("Chapter", 8 + off), 'AreaCheck("AR5000")', G("ED#E2LanceSpawned", 0)):
-            if n not in tl(st["trig"]): fail(f"lance_gate: the lead state lacks {n}")
+        # The state carries the gate of its start block (a click on her opens
+        # the first state whose trigger is true).
+        need = [G("ED#E2Knight", 1), NG("ED#E2Quest", 3), G("Chapter", 8 + off), 'AreaCheck("AR5000")', G("ED#E2LanceSpawned", 1),
+                G("MelissanYagaKillJob", 1), 'See("ED#LANC")', G("ED#MaturePending", 0), G("IS#RivFreeze", 0),
+                NG("IS#RivTalk", 1), NG("IS#RivTalk", 2)] + ["!" + f for f in fall_atoms()]
+        for n in need:
+            if n not in tl(st["trig"]): fail(f"lance_gate: the lead state lacks {n} (a click on her would offer it)")
         sets = [re.findall(r'SetGlobal\("ED#E2Lance","GLOBAL",(\d)\)', x["do"]) for x in st["trans"]]
         if sorted(sum(sets, [])).count("1") < 2 or sorted(sum(sets, [])).count("3") < 1:
             fail(f"lance_gate: the lead's replies set Lance {sorted(sum(sets, []))}, want two ways to 1 (help, let her decide) and one refusal (3)")
@@ -778,12 +795,12 @@ def lance_gate():
             if len(re.findall(r'SetGlobal\("ED#E2Lance"', x["do"])) > 1: fail("lance_gate: a lead reply sets ED#E2Lance twice")
     L = dstates("ED#LANC")
     ch = [k for k, st in (L or {}).items() if G("ED#E2Lance", 1) in tl(st["trig"]) and G("ED#E2LanceFight", 2) in tl(st["trig"])]
-    if len(ch) != 1: fail(f"lance_gate: {len(ch)} states of ED#LANC open on Lance 1 with Fight 2, want 1 (the captain's offer)")
-    else:
-        st = L[ch[0]]
-        who = "ED#ELARA" if off else "ED#E2"
-        if f'IsValidForPartyDialogue("{who}")' not in tl(st["trig"]):
-            fail("lance_gate: the captain's offer does not need her able to talk")
+    if len(ch) != 2: fail(f"lance_gate: {len(ch)} states of ED#LANC open on Lance 1 with Fight 2, want 2 (romance and friendship offers)")
+    who = "ED#ELARA" if off else "ED#E2"
+    for k in ch:
+        for n in (f'IsValidForPartyDialogue("{who}")', G("ED#MaturePending", 0), G("IS#RivFreeze", 0), NG("IS#RivTalk", 1), NG("IS#RivTalk", 2)):
+            if n not in tl(L[k]["trig"]): fail(f"lance_gate: the captain's offer (state {k}) lacks {n}")
+    lance_variants()
     for n in ("ED#LANC", "ED#REFU"):
         if dstates(n) is None: fail(f"lance_gate: {n}.d was not decompiled")
 
@@ -792,15 +809,18 @@ def lance_close_paths():
     if not bl: return
     # Too late: Lance 1 plus any of the three fall signals sets 4 and closes.
     falls = [(c, a) for c, a in bl if 'SetGlobal("ED#E2Lance","GLOBAL",4)' in a]
-    if len(falls) != 1: fail(f"lance_close_paths: {len(falls)} blocks of ED#E225 set ED#E2Lance 4, want 1")
+    if len(falls) != 2: fail(f"lance_close_paths: {len(falls)} blocks of ED#E225 set ED#E2Lance 4, want 2 (lead accepted, tableau only)")
     for c, a in falls:
-        if G("ED#E2Lance", 1) not in c: fail("lance_close_paths: the too-late block does not need ED#E2Lance 1")
-        if set(fall_atoms()) not in or_sets(c): fail(f"lance_close_paths: the too-late block has no OR(3) of the three fall signals {fall_atoms()}")
-        if not any(x.startswith("EraseJournalEntry(") for x in a) or not any(x.startswith("AddJournalEntry(") and "QUEST_DONE" in x for x in a):
-            fail("lance_close_paths: the too-late block does not erase the open entry and add a closing one")
+        if set(fall_atoms()) not in or_sets(c): fail(f"lance_close_paths: a too-late block has no OR(3) of the three fall signals {fall_atoms()}")
         gone = " ".join(a)
         for who in ("ED#REFU", "ED#LANC", "ED#LANK", "ED#LANS"):
-            if f'ActionOverride("{who}",DestroySelf())' not in gone: fail(f"lance_close_paths: the too-late block does not destroy {who}")
+            if f'ActionOverride("{who}",DestroySelf())' not in gone: fail(f"lance_close_paths: a too-late block does not destroy {who}")
+        if G("ED#E2Lance", 1) in c:
+            if not any(x.startswith("EraseJournalEntry(") for x in a) or not any(x.startswith("AddJournalEntry(") and "QUEST_DONE" in x for x in a):
+                fail("lance_close_paths: the too-late block (lead accepted) does not erase the open entry and add a closing one")
+        elif G("ED#E2Lance", 0) not in c or G("ED#E2LanceSpawned", 1) not in c:
+            fail("lance_close_paths: the other too-late block needs ED#E2Lance 0 and ED#E2LanceSpawned 1")
+    if not any(G("ED#E2Lance", 1) in c for c, a in falls): fail("lance_close_paths: no too-late block for ED#E2Lance 1")
     # Won / refused, in her dialogue.
     jn, J = lance_tob_j()
     L = dstates("ED#LANC")
@@ -835,10 +855,18 @@ def lance_close_paths():
     sp = [(c, a) for c, a in A if 'SetGlobal("ED#E2LanceSpawned","GLOBAL",1)' in a]
     if len(sp) != 1: fail(f"lance_close_paths: {len(sp)} spawn blocks in AR5000, want 1")
     for c, a in sp:
-        for n in (G("ED#E2Lance", 1), G("ED#E2LanceSpawned", 0)):
+        for n in [G("ED#E2Lance", 0), G("ED#E2LanceSpawned", 0), G("Chapter", 8 + off), G("MelissanYagaKillJob", 1), G("ED#E2Knight", 1), NG("ED#E2Quest", 3)] + ["!" + f for f in fall_atoms()]:
             if n not in c: fail(f"lance_close_paths: the spawn block lacks {n}")
         cc = [x for x in a if x.startswith("CreateCreature(")]
         if len(cc) < 13: fail(f"lance_close_paths: the spawn block creates {len(cc)} creatures, want 13 (captain, 2 knights, 4 refugees, 4 soldiers, 2 archers)")
+    # The soldiers are held until the lead is accepted.
+    M = baf_blocks("ED#LANM.baf")
+    hold = [(c, a) for c, a in M if "NoAction()" in a and "Allegiance(Myself,NEUTRAL)" in c]
+    turn = [(c, a) for c, a in M if "Enemy()" in a]
+    if len(hold) != 1: fail("lance_close_paths: ED#LANM has no block that holds the neutral soldiers (NoAction)")
+    for c, a in turn:
+        if "Allegiance(Myself,NEUTRAL)" not in c or not any(G("ED#E2Lance", 1) in s_ for s_ in or_sets(c)): fail("lance_close_paths: the block that turns the soldiers hostile does not wait for ED#E2Lance 1 (or an attack)")
+    if not turn: fail("lance_close_paths: ED#LANM never turns the soldiers hostile")
     # The creatures' scripts leave on 3 and 4 (never on 2: the lance walks out).
     for name in ("ED#LANF.baf", "ED#LANM.baf"):
         t = baf_blocks(name)
@@ -854,6 +882,9 @@ def lance_old_save():
     # needs Lance 1.
     for name in ("ED#E225.baf", "AR5000.baf"):
         for c, a in baf_blocks(name):
+            # A block that needs the tableau (ED#E2LanceSpawned 1) cannot be
+            # reached by a save that never had it: it exists only from Chapter 8.
+            if G("ED#E2LanceSpawned", 1) in c and G("ED#E2Lance", 0) in c: continue
             if G("ED#E2Lance", 0) in c and any(is_start(x) or x.startswith("CreateCreature(") or x.startswith("SetGlobal(\"ED#E2Lance\"") for x in a):
                 if G("Chapter", 8 + off) not in c: fail(f"lance_old_save: a block of {name} that opens the lance lacks {G('Chapter', 8 + off)}")
             if any(x.startswith("GlobalGT(\"Chapter\"") for x in c) and any("ED#E2Lance" in x for x in a) and G("ED#E2Lance", 1) not in c:
@@ -861,8 +892,8 @@ def lance_old_save():
     if rd("ED#E225.baf") is not None:
         A = baf_blocks("AR5000.baf")
         for c, a in A:
-            if any(x.startswith("CreateCreature(") and "ED#" in x for x in a) and G("ED#E2Lance", 1) not in c:
-                fail("lance_old_save: AR5000 creates lance creatures without ED#E2Lance 1")
+            if any(x.startswith("CreateCreature(") and "ED#" in x for x in a) and (G("Chapter", 8 + off) not in c or G("ED#E2Lance", 0) not in c):
+                fail("lance_old_save: AR5000 creates lance creatures without Chapter 8 exactly and ED#E2Lance 0")
 
 if sys.argv[1] == "targets":
     # The vanilla dialogues the interjections hang on, one per line (the shell
