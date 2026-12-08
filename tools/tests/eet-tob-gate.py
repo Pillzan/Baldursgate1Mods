@@ -239,7 +239,10 @@ if t is not None and t225 is not None:
     if len(terms) < 30:
         fail(f"ED#E2J.DLG: only {len(terms)} SoA talk triggers found (want the friendship, romance, after-hearing and note states)")
     bl = blocks(t225)
-    first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])] or [len(bl)])
+    # Component 4's ToB scene start sits on top (EXTEND_TOP) but needs
+    # ED#E2Stay, which only a ToB talk sets, so the SoA states are closed first.
+    first_talk = min([i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])
+                      and not any("ed#maturepending" in x for x in low(b[0]))] or [len(bl)])
     for name, term in sorted(terms):
         ok = [b for b in bl[:first_talk] if term.lower() in low(b[0])
               and any(a.lower().startswith((f'incrementglobal("{name.lower()}"', f'setglobal("{name.lower()}"')) for a in b[1])]

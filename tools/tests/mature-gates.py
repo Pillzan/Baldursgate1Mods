@@ -9,6 +9,8 @@ tob, eet, merged = map(int, sys.argv[2:])
 soa_ids = (1, 3, 4, 5, 6, 7)
 elara_gate = 'Global("ED#E2RomActive","GLOBAL",1)'
 rivalry_gate = 'Global("IS#RivFreeze","GLOBAL",0)'
+# The scenes are written for a male protagonist.
+gender_gate = 'Gender(Player1,MALE)'
 isolde_name = "IS#ISOL" if eet else "IS#I2"
 isolde_gates = (
     'Global("IS#I2RomActive","GLOBAL",1)',
@@ -67,6 +69,14 @@ def choice_reached(dialogue, job):
     return start["trigger"], state["body"]
 
 
+def verify_starts(script, label):
+    starts = [block for block in offers(script)
+              if 'StartDialogNoSet(Player1)' in block and 'ED#MaturePending' in block]
+    assert starts, f"{label}: no scene start"
+    for block in starts:
+        expect(block, [gender_gate], f"{label} scene start")
+
+
 def verify_scene(number, script, dialogue, phase):
     job = f'Global("ED#MaturePending","GLOBAL",{number})'
     mark = f'SetGlobal("ED#MaturePending","GLOBAL",{number})'
@@ -74,7 +84,7 @@ def verify_scene(number, script, dialogue, phase):
     if number == 7:
         common.extend(isolde_gates)
     queue = one(offers(script), mark)
-    expect(queue, [*common, 'Global("ED#MaturePending","GLOBAL",0)',
+    expect(queue, [*common, gender_gate, 'Global("ED#MaturePending","GLOBAL",0)',
                    f'GlobalLT("ED#Mature{number}","GLOBAL",2)'], f"scene {number} queue")
     if number != 2:
         expect(queue, ['PartyRested()'], f"scene {number} rest")
@@ -96,11 +106,13 @@ group_start = one(
     'Global("ED#MaturePending","GLOBAL",7)',
 )
 expect(group_start, [elara_gate, *isolde_gates], "shared scene launch")
+verify_starts(soa_script, "SoA")
 assert len(re.findall(r'(?<![!A-Za-z])Global\("ED#MaturePending","GLOBAL",[1-7]\)', soa_dialogue)) == (7 if merged else 6)
 if tob:
     tob_script = read("ED#E225.baf")
     tob_dialogue = soa_dialogue if merged else read("ED#E25J.d")
     verify_scene(2, tob_script, tob_dialogue, tob_gates)
+    verify_starts(tob_script, "ToB")
     assert tob_dialogue.count('SetGlobal("ED#E2Stay","GLOBAL",1)') == 1
 else:
     assert 'SetGlobal("ED#Mature2","GLOBAL",2)' not in soa_dialogue

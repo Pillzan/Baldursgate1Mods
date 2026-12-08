@@ -237,6 +237,7 @@ INCLUDE ~ED_Elara/lib/eet.tpa~
 // -----------------------------------------------------------------------------
 // Component 4, optional: mature romance scenes (18+). Install after the
 // corresponding SoA / ToB or EET component. It patches Elara's own files.
+// Its scenes are offered only to a male protagonist (Gender(Player1,MALE)).
 // -----------------------------------------------------------------------------
 BEGIN @37
 DESIGNATED 4

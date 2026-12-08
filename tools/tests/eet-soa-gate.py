@@ -191,7 +191,10 @@ def self_fixup(fname, bl, flag, dlg, extra):
     if not acts or acts[-1].lower() != f'SetGlobal("{flag}","GLOBAL",2)'.lower():
         fail(f"{fname}: the fix-up block's last action is not SetGlobal(\"{flag}\",\"GLOBAL\",2)")
     if "continue()" in low(acts): fail(f"{fname}: the fix-up block continues")
-    talk = [i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])]
+    # Component 4's scene starts sit on top (EXTEND_TOP) but need a scene queued
+    # after a rest in SoA, which comes after the fix-up.
+    talk = [i for i, b in enumerate(bl) if any(a.lower().startswith("startdialog") for a in b[1])
+            and not any("ed#maturepending" in x for x in low(b[0]))]
     if talk and talk[0] < hit[0]: fail(f"{fname}: a StartDialog block comes before the fix-up block")
 
 # --- ED#E2.BCS: XP floor in her own script ---------------------------------

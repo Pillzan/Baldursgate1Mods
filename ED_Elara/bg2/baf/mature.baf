@@ -2,12 +2,15 @@
 // ED#MaturePending stores the scene number. Per-scene values 2 (seen) and
 // 3 (declined) also carry forward from the earlier optional component.
 // Cancel a pending offer if its romance, campaign or companion is lost.
+// The scenes are written for a male protagonist: every offer also checks
+// Gender(Player1,MALE), and a pending offer is cancelled for anyone else.
 IF
   GlobalGT("ED#MaturePending","GLOBAL",0)
-  OR(3)
+  OR(4)
   !Global("ED#E2RomActive","GLOBAL",1)
   !InParty(Myself)
   GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
+  !Gender(Player1,MALE)
 THEN
   RESPONSE #100
     SetGlobal("ED#MaturePending","GLOBAL",0)
@@ -47,6 +50,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
 THEN
@@ -71,6 +75,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
 THEN
@@ -90,6 +95,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",27)
@@ -110,6 +116,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",31)
@@ -130,6 +137,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",33)
@@ -151,6 +159,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",35)
@@ -172,6 +181,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",35)
@@ -193,6 +203,7 @@ IF
   InParty(Myself)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
+  Gender(Player1,MALE)
   CombatCounter(0)
   !See([ENEMY])
   GlobalGT("ED#E2Rom","GLOBAL",27)
