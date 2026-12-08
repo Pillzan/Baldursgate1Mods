@@ -39,7 +39,7 @@ done
 # Banters and interjections (Task 7): Elara's banter file, the companions'
 # banter files and the interjection targets as installed (out/), and the
 # vanilla targets straight from the game's BIFFs (van/), to compare state counts.
-BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY BSAREV25 BJAHEI25"
+BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY BSAREV25 BJAHEI25 BJAN BNALIA BVALYGA BHAERDA BCERND BKORGAN"
 IJ_FILES="BODHI GAELAN ARAN PPIRENI2 HENDAK MARIA HPRELATE PPSAEM2"
 mkdir "$WORK/van"
 for f in ED#E2B $BANTER_FILES $IJ_FILES; do
@@ -228,8 +228,12 @@ states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
 #   the arc chains in arc.d add 5 to BKELDOR and 6 to BANOMEN; the knight
 #   variants of the Keldorn 1/3, Anomen, Minsc, Keldorn 2 and Viconia banters add
 #   9 to BKELDOR, 4 to BANOMEN and 1 each to BMINSC and BVICONI);
+#   the six banters of banters2.d (v0.13.0) add their companion's lines: 4 to
+#   BJAN, BNALIA, BVALYGA and BCERND, 7 to BHAERDA and BKORGAN (their status
+#   variants are 3 of those lines each);
 #   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
 for pair in BKELDOR:28 BJAHEIR:4 BMINSC:5 BIMOEN2:5 BAERIE:4 BANOMEN:14 BVICONI:6 BEDWIN:4 BMAZZY:4 \
+            BJAN:4 BNALIA:4 BVALYGA:4 BHAERDA:7 BCERND:4 BKORGAN:7 \
             BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
   f=${pair%%:*}; added=${pair#*:}
   van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
@@ -239,14 +243,17 @@ done
 # ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
 # the SoA arc banters (arc.d): 46 states, and the 8 states of the knight variants
 # (Keldorn 1 and 3, Anomen) and the knight ending of arc stage 5: 90 in all (a multi-line SAY decompiles to one state
-# per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
+# per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy);
+# banters2.d adds 23 states (her lines of the six new banters: Jan 3, Nalia 5,
+# Valygar 3, Haer'Dalis 4, Cernd 4, Korgan 4) and 2 openers (Nalia, Cernd).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 90 ] || { echo "check: ED#E2B has $(states "$B") states (want 90)"; FAILED=1; }
+[ "$(states "$B")" = 113 ] || { echo "check: ED#E2B has $(states "$B") states (want 113)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
-[ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
+[ "$OPEN" = 9 ] || { echo "check: ED#E2B has $OPEN opening states (want 9)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.
 for pair in BKELDOR:Keldorn1 ED#E2B:Keldorn2 BKELDOR:Keldorn3 BJAHEIR:Jaheira ED#E2B:Minsc \
-            BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin; do
+            BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin \
+            BJAN:Jan ED#E2B:Nalia BVALYGA:Valygar BHAERDA:HaerDalis ED#E2B:Cernd BKORGAN:Korgan; do
   f=${pair%%:*}; g=${pair#*:}
   has "$WORK/out/$f.d" "SetGlobal(\"ED#E2B$g\",\"GLOBAL\",1)" "$f: banter ED#E2B$g is not opened here"
 done

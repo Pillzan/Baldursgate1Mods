@@ -21,13 +21,21 @@
 #  - status_variants: each group of lines (knight, fallen, plain) is entered by
 #    transitions whose triggers are mutually exclusive and cover every
 #    realistic combination of ED#E2Quest, ED#E2Knight and ED#E2Redeemed.
+#  - banters: the six SoA companion banters (bg2/dlg/banters2.d, text @7700-@7849
+#    of bg2_banters2.tra). Each opens in one state of the file that BANTERS
+#    names (the companion's B file, or ED#E2B when she opens), guarded by its
+#    played-once flag at 0 and by IsValidForPartyDialogue for both speakers (the
+#    companion's script name and hers: ED#E2, ED#ELARA on EET, where CHAPTER_OFFSET is 12), sets the flag to 1 (once, in that file,
+#    and nowhere else in DIR), and every line of the banter is said by a state of
+#    the file of its speaker. DIR also holds ED#E2B.d and the six companion B
+#    files. On EET the same names apply (the SoA banters are not renamed).
 #  - romance_gate: every line in ROMANCE_REFS is reached only with
 #    ED#E2RomActive 1 (empty until a later task adds its romance lines).
 import os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 repo = os.path.dirname(os.path.dirname(here))
-CHECKS = ("reactions", "status_variants", "romance_gate")
+CHECKS = ("reactions", "status_variants", "romance_gate", "banters")
 if sys.argv[1:2] == ["targets"]:
     pass
 elif len(sys.argv) < 3 or sys.argv[1] not in CHECKS + ("all",):
@@ -157,6 +165,21 @@ STATUS_GROUPS = [
     ("SoA reaction 11", (7582, 7583, 7581), True),
     ("SoA reaction 12", (7590, 7591, 7589), True),
     ("SoA reaction 15", (7614, 7615, 7613), True),
+    # The banter lines that name her status: (knight, fallen, plain), in the
+    # file of the speaker.
+    ("Haer'Dalis banter", (7737, 7738, 7736), True, "BHAERDA"),
+    ("Korgan banter",     (7762, 7763, 7761), True, "BKORGAN"),
+]
+# The six SoA banters: (flag suffix, script name, opener file, first line @,
+# [(file, @) of every line of the banter]). Variant lines (STATUS_GROUPS) are
+# listed in the groups, not here.
+BANTERS = [
+    ("Jan",       "Jan",       "BJAN",    7700, [("BJAN", 7700), ("ED#E2B", 7701), ("BJAN", 7702), ("ED#E2B", 7703), ("BJAN", 7704), ("ED#E2B", 7705), ("BJAN", 7706)]),
+    ("Nalia",     "Nalia",     "ED#E2B",  7710, [("ED#E2B", 7710), ("BNALIA", 7711), ("ED#E2B", 7712), ("BNALIA", 7713), ("ED#E2B", 7714), ("BNALIA", 7715), ("ED#E2B", 7716), ("BNALIA", 7717), ("ED#E2B", 7718)]),
+    ("Valygar",   "Valygar",   "BVALYGA", 7720, [("BVALYGA", 7720), ("ED#E2B", 7721), ("BVALYGA", 7722), ("ED#E2B", 7723), ("BVALYGA", 7724), ("ED#E2B", 7725), ("BVALYGA", 7726)]),
+    ("HaerDalis", "HaerDalis", "BHAERDA", 7730, [("BHAERDA", 7730), ("ED#E2B", 7731), ("BHAERDA", 7732), ("ED#E2B", 7733), ("BHAERDA", 7734), ("ED#E2B", 7735), ("ED#E2B", 7739), ("BHAERDA", 7740)]),
+    ("Cernd",     "Cernd",     "ED#E2B",  7745, [("ED#E2B", 7745), ("BCERND", 7746), ("ED#E2B", 7747), ("BCERND", 7748), ("ED#E2B", 7749), ("BCERND", 7750), ("ED#E2B", 7751), ("BCERND", 7752)]),
+    ("Korgan",    "Korgan",    "BKORGAN", 7755, [("BKORGAN", 7755), ("ED#E2B", 7756), ("BKORGAN", 7757), ("ED#E2B", 7758), ("BKORGAN", 7759), ("ED#E2B", 7760), ("ED#E2B", 7764), ("BKORGAN", 7765)]),
 ]
 # Strings of lines that need ED#E2RomActive 1.
 ROMANCE_REFS = []
@@ -313,20 +336,40 @@ def entries(S, k):
         out += [t["trig"] for t in st["trans"] if t["goto"] == k]
     return out
 
+def entries_in(f, k):
+    """Like entries, for state K of F.d, reading every .d file of DIR for the
+    transitions that enter it (a CHAIN's conditional lines are entered from the
+    previous speaker's state, often in another file)."""
+    S = dstates(f)
+    out = [S[k]["trig"]] if S[k]["trig"].strip() else []
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".d"): continue
+        T = dstates(fn[:-2])
+        for st in (T or {}).values():
+            for t in st["trans"]:
+                if (fn[:-2] == f and t["goto"] == k) or t["ext"] == (f, k):
+                    out.append(t["trig"])
+    return out
+
 def status_variants():
     J = dstates("ED#E2J")
     if J is None:
         fail("status_variants: ED#E2J.d was not decompiled"); return
-    for what, refs, redeemed in STATUS_GROUPS:
+    for grp in STATUS_GROUPS:
+        what, refs, redeemed = grp[:3]
+        fname = grp[3] if len(grp) > 3 else None
+        S = J if fname is None else dstates(fname)
+        if S is None:
+            fail(f"status_variants ({what}): {fname}.d was not decompiled"); continue
         ks = []
         for r in refs:
-            h = states_with(J, r, f"status_variants ({what})")
+            h = states_with(S, r, f"status_variants ({what})")
             if len(h) != 1:
                 if h: fail(f"status_variants ({what}): @{r} is said by {len(h)} states, want 1")
                 break
             ks.append(h[0])
         else:
-            ent = [entries(J, k) for k in ks]
+            ent = [entries(J, k) if fname is None else entries_in(fname, k) for k in ks]
             for k, e, label in zip(ks, ent, ("knight", "fallen", "plain")):
                 if not e:
                     fail(f"status_variants ({what}): the {label} state {k} is never entered")
@@ -352,13 +395,63 @@ def romance_gate():
             if not e or any(ROM not in t for t in e):
                 fail(f"romance_gate: @{r} (state {k}) can be entered without ED#E2RomActive 1")
 
+def banters():
+    E2B = dstates("ED#E2B")
+    if E2B is None:
+        fail("banters: ED#E2B.d was not decompiled"); return
+    if len(BANTERS) != 6: fail("banters: BANTERS is not six banters")
+    files = {}
+    def F(name):
+        if name not in files: files[name] = dstates(name)
+        return files[name]
+    for suffix, script, opener, first, lines in BANTERS:
+        what = f"banter {suffix}"
+        flag = f"ED#E2B{suffix}"
+        if not 7700 <= first <= 7849: fail(f"{what}: first line @{first} is outside @7700-@7849")
+        S = F(opener)
+        if S is None:
+            fail(f"{what}: {opener}.d was not decompiled"); continue
+        g0 = f'Global("{flag}","GLOBAL",0)'
+        g1 = f'SetGlobal("{flag}","GLOBAL",1)'
+        opening = [k for k, st in S.items() if g0 in st["trig"]]
+        if len(opening) != 1:
+            fail(f"{what}: {len(opening)} states of {opener}.d are guarded by {g0}, want 1"); continue
+        st = S[opening[0]]
+        for who in (script, "ED#ELARA" if off else "ED#E2"):
+            if f'IsValidForPartyDialogue("{who}")' not in st["trig"]:
+                fail(f"{what}: the opening state does not check IsValidForPartyDialogue(\"{who}\")")
+        tx = tra_text(first)
+        if tx is None or tx not in st["say"]:
+            fail(f"{what}: the opening state of {opener}.d does not say @{first}")
+        if not any(g1 in t["do"] for t in st["trans"]):
+            fail(f"{what}: the opening state does not set {flag} to 1")
+        sets = sum(1 for fn in os.listdir(d) if fn.endswith(".d")
+                   for m in [open(os.path.join(d, fn), encoding="latin-1").read()]
+                   for _ in re.findall(re.escape(g1), m))
+        if sets != 1: fail(f"{what}: {flag} is set to 1 {sets} times in DIR, want once")
+        for fn, ref in lines:
+            T = F(fn)
+            if T is None:
+                fail(f"{what}: {fn}.d was not decompiled"); continue
+            t2 = tra_text(ref)
+            if t2 is None: fail(f"{what}: @{ref} is not in any tra"); continue
+            if not any(t2 in s2["say"] for s2 in T.values()):
+                fail(f"{what}: no state of {fn}.d says @{ref}")
+    # No banter global is read or set by a transition outside its own banter.
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".d"): continue
+        t = open(os.path.join(d, fn), encoding="latin-1").read()
+        for suffix, script, opener, first, lines in BANTERS:
+            if f'SetGlobal("ED#E2B{suffix}"' in t and fn[:-2] != opener:
+                fail(f"banter {suffix}: {fn} sets ED#E2B{suffix}, want only {opener}.d")
+
 if sys.argv[1] == "targets":
     # The vanilla dialogues the interjections hang on, one per line (the shell
     # checks decompile these from the installed game).
     print("\n".join(sorted({r[1] for r in REACTIONS_SOA})))
     sys.exit(0)
 for c in which:
-    {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate}[c]()
+    {"reactions": reactions, "status_variants": status_variants, "romance_gate": romance_gate, "banters": banters}[c]()
 for b in bad:
     print("check:", b)
 sys.exit(1 if bad else 0)
