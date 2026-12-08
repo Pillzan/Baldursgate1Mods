@@ -19,14 +19,14 @@
 @4113 = ~(The steel holds the light and does not let it go.) My father forged this blade for a squire. It seems it was waiting for a knight. Come. We have a road to finish.~
 
 // Friendship talk 3: her father's forge
-@4140 = ~I wrote to my father last night. I have no idea how a letter finds its way out of... wherever we are now. But it helped to write it.~
-@4141 = ~He is a blacksmith in Elturel. He never wanted me to be a knight. A sword is only a tool, he used to say, and a tool does not care whose hand it is in. I used to think he was wrong.~
+@4140 = ~I keep thinking of my father's forge, <CHARNAME>. The whole house shook when he struck the anvil, and by the time I was six I had stopped hearing it. I would give a good deal to be kept awake by that noise again.~
+@4141 = ~He never wanted me to be a knight. A sword is only a tool, he used to say, and a tool does not care whose hand it is in. I used to think he was wrong.~
 @4142 = ~And now?~
 @4143 = ~I never knew my father. Not the real one, anyway. Gorion raised me.~
-@4144 = ~What did you tell him?~
+@4144 = ~What would you say to him?~
 @4145 = ~Now I think he was right, and that is exactly why the hand matters so much. Yours. Mine.~
 @4146 = ~Then Gorion was your father, and Bhaal was only the ore. What a smith makes of the ore is what matters. My father would have liked Gorion, I think. They would have argued about everything and agreed on all of it.~
-@4147 = ~That I am well. That I am far from home. That I am with someone worth following. (She smiles.) He will read that last part three times and then go and sharpen something.~
+@4147 = ~That I am still his daughter, whatever else I have become. And that I am with someone worth following. (She smiles.) He would not say a word to that. He would only stand at the anvil a good while longer than the iron needed.~
 
 // Friendship talk 4: Bhaal's other children
 @4150 = ~Every one we fight now is your kin, <CHARNAME>. Your brothers and sisters. Bhaal's other children.~

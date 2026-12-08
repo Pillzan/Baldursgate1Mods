@@ -1,0 +1,71 @@
+// Elara's ToB interjections (tob/dlg/reactions.d) and banters (tob/dlg/banters2.d).
+// Range @8000-@8199 is reserved for this file. Reactions: @8000-@8149, reaction N
+// starts at @8000 + 8*(N-1); the first line (opener) is always said, a hook with
+// her status in play has three more lines: +1 plain, +2 knighted, +3 fallen.
+// Banters: @8150-@8199. Text only.
+
+// --- 1. Melissan welcomes you to Saradush (SARMEL01 7) ---
+@8000 = ~(Elara keeps her hand clear of her sword and her eyes on the woman's hands.) She calls herself a friend and says she is sorry that our welcome was bloody. Welcomes are rarely bloody by accident.~
+@8001 = ~I cast Detect Evil as we came through the gate, <CHARNAME>. In a town this full of Bhaal's blood it tells me nothing about who means well. I shall be civil. I shall keep count.~
+@8002 = ~I cast Detect Evil as we came through the gate, <CHARNAME>, and in a town this full of Bhaal's blood it tells me nothing. A knight can be civil and keep count at once. I shall do both.~
+@8003 = ~Torm no longer lends me the spell that would tell me what she is, <CHARNAME>, so I am watching her hands instead. In a town this full of Bhaal's blood, that is all anyone has. I shall be civil. I shall keep count.~
+
+// --- 2. Gromnir's madness (GROMNIR 1) ---
+@8008 = ~(Elara speaks low and careful, as one might to a wounded horse.) He is not wrong that everyone wants something from him, <CHARNAME>. I have seen fear like that: it makes every kindness look like a knife. I will not strike him if we can help it. I do not think he will leave us the choice.~
+
+// --- 3. Saradush: the city can still be saved (SARMEL01 39) ---
+@8016 = ~(Elara looks past the speaker, to the families sitting on the steps with everything they own.) Refugees, <CHARNAME>. Children asleep in doorways, and an army outside that does not care whose blood is whose.~
+@8017 = ~I took an oath to stand between the helpless and the sword. I mean to stand there until every one of them is out of this.~
+@8018 = ~A knight's first duty is to the people on the wall, not to the order that gave her spurs. If anyone should ask, Ser Elara stayed.~
+@8019 = ~I have no oath left to keep for them, only the memory of one. I will stand with these people anyway, and if Torm is watching, He will see an oath-breaker's hands on the same wall as theirs. Let Him decide what that is worth.~
+
+// --- 4. Yaga-Shura, wounded, calls his men (YAGA01 5, I_C_T2) ---
+@8024 = ~(Elara plants her feet and raises her shield.) He bleeds, <CHARNAME>, and he has just said "cannot be defeated" in the voice of a man who has learned otherwise. Let him run for his reinforcements. We shall be standing here when he comes back.~
+
+// --- 5. Balthazar's first meeting (BALTH 7) ---
+@8032 = ~(Elara watches the monks on the wall rather than the man.) Saradush is ash a few days behind us, and he guards a locked door and calls it hospitality. I do not like what a man keeps behind a door while the whole country burns, <CHARNAME>. Take his maps. Keep your eyes open, and do not turn your back on that gate.~
+
+// --- 6. Amelyssan: "you have served me" (FINMEL01 5, I_C_T2) ---
+@8040 = ~(Elara's sword comes up.) Served her. Every road, every friend we buried, she wrote down as a debt on your account. Not one more mile of it, <CHARNAME>. Not one more.~
+
+// --- 7. The Solar puts the choice (FINSOL01 5) ---
+@8048 = ~(Elara draws a slow breath and speaks softly, for you.) Whatever you decide, I will hear you out, and I will not pretend it is easy. You have spent your whole life being told what you must become. This one is yours. Torm keep your hand steady.~
+
+// --- 8. Elminster on the havoc of the Bhaalspawn (AMELM01 5) ---
+@8056 = ~(Elara bows her head to the old mage.) With respect, my lord, the havoc is real, and so is the effort to end it. I would be glad if the Harpers said so as loudly as they warn.~
+
+// --- 9. Saemon on Spellhold (AMSAEMON 14) ---
+@8064 = ~(Elara's mouth thins.) Imoen was in that asylum while you were counting what the voyage cost you, Master Havarian. I am glad to see you alive. I am less glad to hear you sulk about the ship. <CHARNAME>, I will hear his proposition. I will also hear what he leaves out of it.~
+
+// --- 10. Eler Had and the bounty hunters (TOBPAR01 0) ---
+@8072 = ~(Elara's hand rests on her hilt.) Hunters of children of Bhaal, paid by the head, who tell themselves it is justice. I once stood in a hall that agreed with them. Let them speak, <CHARNAME>. I would rather they hear what we think before steel does.~
+
+// --- Banter: Imoen, the promise (Imoen opens; BIMOEN25) ---
+@8150 = ~Elara? Can I ask you to promise me somethin'? And not do the paladin thing where you promise somethin' slightly different?~
+@8151 = ~I will do my best to promise the thing you ask. Ask.~
+@8152 = ~If I go... y'know. Sarevok-ish. Melissan-ish. If the blood wins. Don't talk me down, don't be nice about it. Stop me.~
+@8153 = ~I will not promise to stop you for what you might become. That is the order's promise, Imoen, and I have seen what it is worth. I will promise to stop you for what you do, if it ever comes to that, and to be next to you every hour before, so that it never does.~
+@8154 = ~That's a loophole. That's a big ol' paladin-shaped loophole.~
+@8155 = ~It is the only kind of promise I have ever managed to keep. (A beat.) And I will apologise to the door afterward.~
+@8156 = ~(Laughing, a little wet-eyed.) Okay. Okay, sis. Loophole accepted.~
+
+// --- Banter: Keldorn, one knight to another (Keldorn opens; BKELDO25) ---
+@8160 = ~Elara. Walk with me a moment. In my day nobody asked what a paladin wanted after the war, because the war was the whole of it. I find I should like to ask you.~
+@8161 = ~After the Throne, ser? I have only just begun to let myself picture it. I think I am afraid that if I look, it will go away.~
+// His answer: @8162 knighted, @8163 fallen (not redeemed), @8164 redeemed, @8165 neither.
+@8162 = ~Then picture it as a knight. The order will give you a lance, a seal and a place at table, and every year it will ask a little more. I mistook a command for a home for thirty years, Ser Elara. Do not do as I did. Keep a door of your own.~
+@8163 = ~The order has not taken you back, and I will not pretend that a seal can be waved over that. But I judged fallen paladins once, in my youth, and I was wrong about more than one. A fall tells you where you stand. It does not tell you who you are. Do not let anyone confuse the two. Least of all yourself.~
+@8164 = ~You fell, and you rose again, with the light in your sword to show for it. Do not hide that behind the Tenets, child. There will be others who stumble on the road, and the only people the fallen will listen to are those who have stood where they stand.~
+@8165 = ~Squire in all but the name, after all this. That is no small thing. The spurs will come or they will not. Torm counts deeds, not titles, and I have never met a squire who did so much with so little ceremony.~
+@8166 = ~Thank you, ser. It helps, hearing it from someone who has already paid the bill.~
+@8167 = ~We all pay it in the end. Go home when this is done, Elara. Whatever home turns out to be. (A rare smile.) And if there is a father in Elturel waiting on a word from you, do not make him wait on a soldier's schedule.~
+@8168 = ~I will not, ser. It is a shorter road than the one to the Throne, and I think a harder one.~
+
+// --- Banter: Viconia, the god who does not answer (Viconia opens; BVICON25) ---
+@8180 = ~Paladin. I have been counting. Eleven times you have knelt in the dirt to pray this month, and the sky has not once opened. Does it never shame you, to beg at a door that stays shut?~
+@8181 = ~It is not a door I knock on, Viconia. It is a hand I hold. Some nights it does not feel held back, and I hold it anyway.~
+@8182 = ~(A dry laugh.) Shar never held my hand. She held a knife to my throat and called it love. I find your habits instructive. I would not wish them on myself.~
+@8183 = ~Have you ever asked yourself what you would pray to, if you could choose?~
+@8184 = ~I have asked. The answer was not a goddess. It was a bed with no lock on the door, and a morning I did not have to survive. (A pause.) Do not look at me like that, little paladin. Pity is a blade the surface has forgotten how to sharpen.~
+@8185 = ~It is not pity. It is company. Whatever the Throne turns out to be, I will be beside you when we reach it, and you may lock the door in my face the day after.~
+@8186 = ~(Almost softly.) Hmph. I will hold you to the company. Not to the door.~

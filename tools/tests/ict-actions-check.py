@@ -38,7 +38,7 @@ TRANS = re.compile(
 HOOK = re.compile(r"^(I_C_T2?|INTERJECT_COPY_TRANS2?)\s+~([^~]+)~\s+(\d+)\s+(\S+)", re.M)
 HOSTILE = ("Enemy(", "Attack(", "EscapeArea", "DestroySelf", "LeaveParty", '"LOCALS"')
 # Join files of the sibling NPC mods: their transitions are not original ones.
-HELPERS = {"ED#ELARJ", "ED#E2J", "IS#ISOLJ", "IS#I2J", "EM#EVELJ"}
+HELPERS = {"ED#ELARJ", "ED#E2J", "ED#E25J", "IS#ISOLJ", "IS#I2J", "EM#EVELJ"}
 
 
 def squash(text):

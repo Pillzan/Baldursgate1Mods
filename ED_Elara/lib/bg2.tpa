@@ -36,12 +36,22 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance2.d~
 // Banters: creates ED#E2B and appends CHAIN states to the companions' banter
 // files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters.d~
+// Banters, second batch (v0.13.0): Jan, Nalia, Valygar, Haer'Dalis, Cernd and
+// Korgan (banters2.d, @7700-@7849); CHAINs into BJAN, BNALIA, BVALYGA, BHAERDA,
+// BCERND, BKORGAN and ED#E2B.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters2.d~
 // Life-arc banters (stages 3-5): three with the player appended to ED#E2B, and
 // CHAINs with Keldorn (BKELDOR), Anomen (BANOMEN) and Mazzy (ED#E2B, BMAZZY).
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/arc.d~
 // Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
 // target state gains one transition into them.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~
+// Reactions, second batch (v0.13.0): 21 I_C_T on side and main plot states
+// (reactions2.d, @7500-@7699); she speaks through ED#E2J again.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/reactions2.d~
+// Letters from Elturel, SoA half (v0.13.0): Elara writes to her father
+// (letters.d, @7850-@7999); appends states to ED#E2J.
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/letters.d~
 COPY ~ED_Elara/bg2/baf/msgr.baf~ ~override/ED#MSGR.BCS~
   EVALUATE_BUFFER
   COMPILE_BAF_TO_BCS

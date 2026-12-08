@@ -39,6 +39,10 @@
 //   ED#E2TobCarShield 1 = the party had ED#BULWK when the lead played
 //   ED#E2CarLeadHeard 1 = SoA was closed here from ED#E2Caravan 4: the player
 //                     heard the SoA lead, so act 3's lead does not retell it
+//   ED#E2Lance        "Ser Elara's First Command" (ToB Chapter 8, Saradush, see
+//                     SER ELARA'S FIRST COMMAND below): 0 none, 1 lead
+//                     accepted, 2 she stayed, 3 refused, 4 too late; with
+//                     ED#E2LanceSpawned, ED#E2LanceFight and ED#E2LanceAfter
 //
 // As in SoA, a counter is only raised while nothing else is ready, romance
 // before friendship, and the talk's replies make it even again and restart
@@ -119,6 +123,24 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E2TobTimerOn","GLOBAL",1)
     RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+END
+
+// =============================================================================
+// LETTERS FROM ELTUREL, OLD SAVES (tob/dlg/letters.d)
+// =============================================================================
+// The SoA letter (bg2/baf/ED#E2.baf) is raised only in SoA. A save that
+// reaches ToB with it never raised (0) or still waiting (1) never sent it: the
+// reply that arrives in ToB is the first word in years, and the SoA talk,
+// which no SoA script can play any more, is dropped.
+IF
+  InParty(Myself)
+  OR(2)
+    Global("ED#E2Letter","GLOBAL",0)
+    Global("ED#E2Letter","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Letter","GLOBAL",9)
+    Continue()
 END
 
 // =============================================================================
@@ -281,6 +303,12 @@ IF
   !Global("ED#E2TobRom","GLOBAL",9)
   !Global("ED#E2Verdict","GLOBAL",1)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("ED#E2Caravan","GLOBAL",7)
@@ -409,6 +437,285 @@ END
 // TALK SCHEDULING
 // =============================================================================
 
+// -----------------------------------------------------------------------------
+// LETTERS FROM ELTUREL: THE COURIER (tob/dlg/letters.d, tob/baf/eltm.baf)
+// -----------------------------------------------------------------------------
+// Her father's reply arrives first of all the new threads: in Chapter 8, or in
+// Chapter 9 for a save that was past Chapter 8 (the "first word in years"
+// opening, ED#E2Letter 9 above). A courier (ED#ELTM) is created off screen near
+// the party, outdoors, away from the pocket plane, the opening dream area, the
+// Throne and Saradush's plaza (AR5000, where the lance waits). Like Ser
+// Aldric, the courier is made only when nothing else is on: no talk ready (the
+// list at the collector's lead), no collector act running, no Aldric scene, no
+// lance fight. The spawn restarts the talk timer, so it never shares a rest
+// window with a collector beat. ED#E2TobLetter: 0 not yet, 1 the courier is
+// spawned, 2 the letter is read, 3 the closing talk is ready, 4 closed.
+//   ED#E2TobLetterT  timer: three minutes for the courier to be met
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobLetter","GLOBAL",0)
+  !GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
+  AreaType(OUTDOOR)
+  !AreaCheck("AR4500")
+  !AreaCheck("AR4000")
+  !AreaCheck("AR6200")
+  !AreaCheck("AR5000")
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+  !Global("ED#E2Lance","GLOBAL",1)
+  !Global("ED#E2TobCar","GLOBAL",2)
+  !Global("ED#E2Aldric","GLOBAL",1)
+  !Global("ED#E2Aldric","GLOBAL",4)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobLetter","GLOBAL",1)
+    RealSetGlobalTimer("ED#E2TobLetterT","GLOBAL",180)
+    RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+    CreateCreatureObjectOffScreen("ED#ELTM",Player1,0,0,0)
+END
+
+// The courier was left behind before the scene (creatures in areas without the
+// party do not run their scripts), or is gone: start over; the stale copy
+// leaves on its own (eltm.baf).
+IF
+  Global("ED#E2TobLetter","GLOBAL",1)
+  !InMyArea("ED#ELTM")
+  RealGlobalTimerExpired("ED#E2TobLetterT","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobLetter","GLOBAL",0)
+END
+
+// Chapter 10 begins with no courier met: no letter can arrive any more (the
+// courier needs Chapter 8 or 9), and the thread is skipped, not waited for.
+IF
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
+  Global("ED#E2TobLetter","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobLetter","GLOBAL",0)
+END
+
+// -----------------------------------------------------------------------------
+// SER ELARA'S FIRST COMMAND (tob/dlg/lance.d, lib/tob_lance.tpa)
+// -----------------------------------------------------------------------------
+// Story B: a knighted Elara sees a lance of the Order of the Radiant Heart
+// pinned in the plaza of Saradush (AR5000) while the siege still stands. These
+// blocks sit above the collector's lead, the first raise of act 3, which they
+// never meet (Chapter 8 against Chapter 9). Every start waits for the same
+// things: no rivalry freeze or open rivalry choice, no pending mature talk, no
+// combat or enemy in sight, both speakers able to talk (the engine runs no
+// creature script during a cutscene) and no other ToB talk ready (the list at
+// the collector's lead), so her lead is the only state her dialogue can pick.
+//   ED#E2Lance          0 not started, 1 lead accepted, 2 she stayed (won,
+//                       command declined), 3 refused, 4 too late
+//   ED#E2LanceSpawned   1 once tob/baf/lance.baf has created the lance (before
+//                       the lead; the soldiers are held neutral until it is
+//                       accepted)
+//   ED#E2LanceFight     0 not yet, 1 fighting, 2 the soldiers are dead
+//   ED#E2LanceAfter     1 once she declined the command: the lance stays hers
+//   ED#E2LanceCry       LOCALS: 1 once she has shouted her battle cry
+//   ED#E2LanceT         LOCALS timer: six seconds between tries
+// Saradush has fallen when AR5203 has played its text screen (the first entry
+// after Yaga-Shura's lair, set by AR5203.BCS), SARMEL01 83 has set
+// SaradushSacked, or Chapter 9 has begun (AR5500, Amkethran, sets it on the
+// first entry): the earliest of the three that is reliable is the one that
+// closes the quest. An old save past Chapter 8 with ED#E2Lance 0 opens
+// nothing: the lead needs Chapter 8 exactly.
+
+// Too late: Saradush fell with the lance still on the wall. The open entry is
+// replaced by a closing one; every lance creature is destroyed (by script name
+// here, which only reaches the creatures in the loaded area, and by their own
+// scripts, which leave on ED#E2Lance 4); she has one line.
+IF
+  Global("ED#E2Lance","GLOBAL",1)
+  OR(3)
+    Global("PlayTextScreen","AR5203",1)
+    Global("SaradushSacked","GLOBAL",1)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Lance","GLOBAL",4)
+    EraseJournalEntry(@8500)
+    AddJournalEntry(@8503,QUEST_DONE)
+    ActionOverride("ED#REFU",DestroySelf())
+    ActionOverride("ED#LANC",DestroySelf())
+    ActionOverride("ED#LANK",DestroySelf())
+    ActionOverride("ED#LANS",DestroySelf())
+    DisplayStringHead(Myself,@8590)
+    Continue()
+END
+
+// Too late before she was asked: the tableau was created (ED#E2LanceSpawned 1)
+// but the lead never played. The track ends at 4 with no journal entry; the
+// creatures go as above.
+IF
+  Global("ED#E2Lance","GLOBAL",0)
+  Global("ED#E2LanceSpawned","GLOBAL",1)
+  OR(3)
+    Global("PlayTextScreen","AR5203",1)
+    Global("SaradushSacked","GLOBAL",1)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Lance","GLOBAL",4)
+    ActionOverride("ED#REFU",DestroySelf())
+    ActionOverride("ED#LANC",DestroySelf())
+    ActionOverride("ED#LANK",DestroySelf())
+    ActionOverride("ED#LANS",DestroySelf())
+    Continue()
+END
+
+// Her battle cry, once, when the soldiers come into sight.
+IF
+  InParty(Myself)
+  Global("ED#E2Lance","GLOBAL",1)
+  Global("ED#E2LanceFight","GLOBAL",1)
+  Global("ED#E2LanceCry","LOCALS",0)
+  AreaCheck("AR5000")
+  See([ENEMY])
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2LanceCry","LOCALS",1)
+    DisplayStringHead(Myself,@8520)
+    Continue()
+END
+
+// The lead, once the tableau is on the map (lance.baf) and she sees the
+// captain. Saradush stands (none of the three signals), Melissan has given
+// her job (after her talk in SARMEL01 39, whose line about the people on the
+// wall never knows of the lance), Chapter 8 exactly, she is a knight, not
+// fallen, and the party is in the plaza.
+IF
+  InParty(Myself)
+  Global("ED#E2Lance","GLOBAL",0)
+  Global("ED#E2LanceSpawned","GLOBAL",1)
+  Global("ED#E2Knight","GLOBAL",1)
+  !Global("ED#E2Quest","GLOBAL",3)
+  Global("Chapter","GLOBAL",%ed_ch_8%)
+  Global("MelissanYagaKillJob","GLOBAL",1)
+  !Global("PlayTextScreen","AR5203",1)
+  !Global("SaradushSacked","GLOBAL",1)
+  !GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+  AreaCheck("AR5000")
+  See("ED#LANC")
+  !GlobalTimerNotExpired("ED#E2LanceT","LOCALS")
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("ED#E2LanceT","LOCALS",6)
+    StartDialogueNoSet(Player1)
+END
+
+// The choice talk: the soldiers are dead, the captain walks up and makes his
+// offer (his dialogue ED#LANC, with her lines chained in). Started by him; she
+// waits for it here, with the same guards as the lead.
+IF
+  InParty(Myself)
+  Global("ED#E2Lance","GLOBAL",1)
+  Global("ED#E2LanceFight","GLOBAL",2)
+  AreaCheck("AR5000")
+  Exists("ED#LANC")
+  !GlobalTimerNotExpired("ED#E2LanceT","LOCALS")
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("ED#E2LanceT","LOCALS",6)
+    ActionOverride("ED#LANC",StartDialogueNoSet(Player1))
+END
+
 // The collector's lead (act 3, tob/dlg/collector_lead.d): Chapter 9 only,
 // while Abazigal's Lair (AR6000) can still be reached. Chapter 10 starts when
 // the Solar sends the party to the Throne of Bhaal (vanilla CUT248A, from
@@ -441,9 +748,347 @@ IF
   !Global("ED#E2Caravan","GLOBAL",4)
   !Global("ED#E2Caravan","GLOBAL",6)
   !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobLetter","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("ED#E2TobCar","GLOBAL",1)
+END
+
+// =============================================================================
+// THE NEW TALKS (tob/dlg/talks2.d, tob/dlg/letters.d), v0.13.0
+// =============================================================================
+// A queue, each step waiting for the one before it to be done or impossible:
+//   the courier (ED#E2TobLetter 1, above) > Story B (ED#E2Lance, below the
+//   lance blocks above and, here, LANCE CLEAR) > the aftermath (ED#E2LanceAfter)
+//   > T1 soul > T2 knight/fall > T3 after the war > the letter's close
+//   (ED#E2TobLetter 3, 4) > T4 quiet (Chapter 10, last).
+// They sit above the older talks (romance and friendship) and below the
+// collector's lead raise, which the lance blocks outrank. Every raise waits
+// for the same things as the lance blocks: the talk timer, no rivalry freeze or
+// open rivalry choice, no pending mature talk, no combat or enemy in sight,
+// both speakers able to talk, and no other ToB talk ready (the list at the
+// collector's lead, and the new ones). Each reply of a talk sets its global to
+// 2 and restarts ED#E2TobTimer.
+//
+// LANCE CLEAR means the lance lead can never fire: Story B finished (ED#E2Lance
+// 2, 3 or 4), Chapter 8 over, or she is not a knight (the lead needs
+// ED#E2Knight 1). Until then no new talk becomes ready, so the lead is the
+// only state her dialogue can pick (the start blocks above).
+
+// Aftermath, the player refused (ED#E2Lance 3): the talk is raised here (after
+// "she stayed", ED#E2Lance 2, the choice talk sets ED#E2LanceAfter 1 itself).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2Lance","GLOBAL",3)
+  Global("ED#E2LanceAfter","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2LanceAfter","GLOBAL",1)
+END
+
+// Aftermath, she stayed (ED#E2Lance 2): ED#E2LanceAfter is already 1 when the
+// choice talk ends. Once, one talk period is armed so the talk does not follow
+// the choice at once (ED#E2LanceAftOn, LOCALS).
+IF
+  InParty(Myself)
+  Global("ED#E2Lance","GLOBAL",2)
+  Global("ED#E2LanceAfter","GLOBAL",1)
+  Global("ED#E2LanceAftOn","LOCALS",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2LanceAftOn","LOCALS",1)
+    RealSetGlobalTimer("ED#E2TobTimer","GLOBAL",%ed_tob_talk_delay%)
+    Continue()
+END
+
+// T1, the soul talk: after the courier (read, or never to come), Story B and
+// its aftermath.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobT1","GLOBAL",0)
+  OR(2)
+    GlobalGT("ED#E2TobLetter","GLOBAL",1)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
+  OR(5)
+    Global("ED#E2Lance","GLOBAL",2)
+    Global("ED#E2Lance","GLOBAL",3)
+    Global("ED#E2Lance","GLOBAL",4)
+    GlobalGT("Chapter","GLOBAL",%ed_ch_8%)
+    !Global("ED#E2Knight","GLOBAL",1)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  OR(2)
+    !Global("ED#E2Lance","GLOBAL",3)
+    Global("ED#E2LanceAfter","GLOBAL",2)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobT1","GLOBAL",1)
+END
+
+// T2, the knight/fall talk.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobT1","GLOBAL",2)
+  Global("ED#E2TobT2","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobT2","GLOBAL",1)
+END
+
+// T3, the after-the-war talk (the lance only if ED#E2Lance 2).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobT2","GLOBAL",2)
+  Global("ED#E2TobT3","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobT3","GLOBAL",1)
+END
+
+// The letter's closing talk: she has read the reply (2) and T3 is heard.
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobLetter","GLOBAL",2)
+  Global("ED#E2TobT3","GLOBAL",2)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobLetter","GLOBAL",3)
+END
+
+// T4, the quiet talk before the Throne: Chapter 10 only, last. The letter is
+// closed (4) or never came (0: the courier needs Chapter 8 or 9).
+IF
+  InParty(Myself)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  Global("ED#E2TobT3","GLOBAL",2)
+  Global("ED#E2TobT4","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_9%)
+  OR(2)
+    Global("ED#E2TobLetter","GLOBAL",4)
+    Global("ED#E2TobLetter","GLOBAL",0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2TobT4","GLOBAL",1)
 END
 
 // Romance talks 1-3: any time.
@@ -465,6 +1110,12 @@ IF
   !Global("ED#E2Verdict","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -486,6 +1137,12 @@ IF
   !Global("ED#E2Tob","GLOBAL",13)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -508,6 +1165,12 @@ IF
   !Global("ED#E2Tob","GLOBAL",13)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2TobRom","GLOBAL",1)
@@ -530,6 +1193,12 @@ IF
   !Global("ED#E2Verdict","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -550,6 +1219,12 @@ IF
   !Global("ED#E2TobRom","GLOBAL",9)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -569,6 +1244,12 @@ IF
   !Global("ED#E2Verdict","GLOBAL",1)
   !Global("ED#E2Caravan","GLOBAL",7)
   !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2LanceAfter","GLOBAL",1)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#E2Tob","GLOBAL",1)
@@ -600,6 +1281,103 @@ IF
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)
   !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The new talks (tob/dlg/talks2.d, tob/dlg/letters.d): the letter's close and T1
+// to T4, with the same guards as their raises (the states carry them too).
+IF
+  InParty(Myself)
+  OR(5)
+    Global("ED#E2TobLetter","GLOBAL",3)
+    Global("ED#E2TobT1","GLOBAL",1)
+    Global("ED#E2TobT2","GLOBAL",1)
+    Global("ED#E2TobT3","GLOBAL",1)
+    Global("ED#E2TobT4","GLOBAL",1)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The aftermath of "Ser Elara's First Command": she stayed (ED#E2Lance 2) or
+// the player refused (3). The talk timer (armed above for 2, run out for 3) and
+// the lance's own (ED#E2LanceBye, until the lance has left) must not be running
+// (it is never set on the refusal path, where RealGlobalTimerExpired would stay false),
+// and the party must not be in the plaza.
+IF
+  InParty(Myself)
+  Global("ED#E2LanceAfter","GLOBAL",1)
+  OR(2)
+    Global("ED#E2Lance","GLOBAL",2)
+    Global("ED#E2Lance","GLOBAL",3)
+  RealGlobalTimerExpired("ED#E2TobTimer","GLOBAL")
+  !RealGlobalTimerNotExpired("ED#E2LanceBye","GLOBAL")
+  !AreaCheck("AR5000")
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+  CombatCounter(0)
+  !See([ENEMY])
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Global("ED#E2Tob","GLOBAL",1)
+  !Global("ED#E2Tob","GLOBAL",3)
+  !Global("ED#E2Tob","GLOBAL",5)
+  !Global("ED#E2Tob","GLOBAL",7)
+  !Global("ED#E2Tob","GLOBAL",9)
+  !Global("ED#E2Tob","GLOBAL",11)
+  !Global("ED#E2Tob","GLOBAL",13)
+  !Global("ED#E2TobRom","GLOBAL",1)
+  !Global("ED#E2TobRom","GLOBAL",3)
+  !Global("ED#E2TobRom","GLOBAL",5)
+  !Global("ED#E2TobRom","GLOBAL",7)
+  !Global("ED#E2TobRom","GLOBAL",9)
+  !Global("ED#E2Verdict","GLOBAL",1)
+  !Global("ED#E2Caravan","GLOBAL",4)
+  !Global("ED#E2Caravan","GLOBAL",6)
+  !Global("ED#E2Caravan","GLOBAL",7)
+  !Global("ED#E2TobCar","GLOBAL",1)
+  !Global("ED#E2TobLetter","GLOBAL",3)
+  !Global("ED#E2TobT1","GLOBAL",1)
+  !Global("ED#E2TobT2","GLOBAL",1)
+  !Global("ED#E2TobT3","GLOBAL",1)
+  !Global("ED#E2TobT4","GLOBAL",1)
 THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)

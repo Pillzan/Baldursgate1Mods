@@ -1,0 +1,76 @@
+// Elara's second batch of SoA companion banters (bg2/dlg/banters2.d), v0.13.0.
+// Range @7700-@7849 is reserved for this file. One banter each, one global each
+// (ED#E2B<Name>). Text only.
+//   @7700-@7706  Jan        turnips against oaths          (Jan opens)
+//   @7710-@7718  Nalia      noble duty against charity     (Elara opens)
+//   @7720-@7726  Valygar    duty to blood                  (Valygar opens)
+//   @7730-@7740  Haer'Dalis chaos against order            (Haer'Dalis opens;
+//                           @7736 plain, @7737 knighted, @7738 fallen)
+//   @7745-@7752  Cernd      balance against oath           (Elara opens)
+//   @7755-@7763  Korgan     open contempt                  (Korgan opens;
+//                           @7761 plain, @7762 knighted, @7763 fallen)
+
+// --- Jan: turnips against oaths ---
+@7700 = ~Elara, my girl, a question has been troubling me. You swear by oaths and Tenets and the Loyal Fury himself, and I swear by the turnip. Which of us do you suppose has been let down less often?~
+@7701 = ~(She considers it with great seriousness.) A turnip cannot be let down, Jan. It asks nothing of anyone.~
+@7702 = ~Precisely! My cousin Tuber Jansen swore a sacred oath before three witnesses and a magistrate, and he was in a debtors' pit by Tuesday. His brother swore upon a turnip and lived to be a hundred and four. Admittedly he was then eaten by a very old turnip, but still!~
+@7703 = ~I think the lesson there is to choose better witnesses, Jan, not better vegetables.~
+@7704 = ~Pah! A witness forgets you by Sunday. A turnip sits in the cellar, asks for nothing, and comes up in spring exactly as you left it. That is Jan Jansen's first rule of fidelity!~
+@7705 = ~(Gently.) An oath is not meant to sit in a cellar, Jan. It is meant to be carried, and to be heavy, and to be carried anyway. If it were easy to keep it would not need swearing.~
+@7706 = ~Hmm. That is almost as good as my turnip speech. Very well: you keep the oath, I keep the turnip, and between us we make one very sturdy pair of fools. Do not tell Aunt Petunia I said so.~
+
+// --- Nalia: noble duty against charity ---
+@7710 = ~Nalia, may I ask you something that is perhaps not mine to ask? Yesterday you pressed three gold pieces on that beggar at the gate, and then you walked away before he could thank you.~
+@7711 = ~Oh. You saw. I did not do it to be thanked, Elara. It is only... what we owe. My father always said that a House holds its lands for the people on them, and not the other way round.~
+@7712 = ~Owe. I would have called it charity.~
+@7713 = ~Charity is what people call it when they would rather not admit the debt. A noble who gives alms and goes home feeling kind has missed the point. Duty is not a feeling. It is what you do on the days you feel nothing at all.~
+@7714 = ~(She is quiet a moment.) That is closer to the Tenets than I expected from a lady of the court, and I mean it as the highest compliment I know.~
+@7715 = ~Thank you. I think? You must tell me when you are being gracious and when you are being a paladin, Elara. It is very hard to tell.~
+@7716 = ~On my best days they are the same thing. My father used to say that a coin from a full purse is a tax, and a coin from an empty one is a gift. I have given from both, and I am not certain which of us was the richer for it.~
+@7717 = ~Then perhaps we are each half of the answer. I pay what is owed from a full purse, and you give from an empty one, and between us someone is fed. ...Please do not repeat that to my family. They would call it sedition.~
+@7718 = ~My lips are sealed. Though the door by the stables may hear of it, and it has heard worse.~
+
+// --- Valygar: duty to blood ---
+@7720 = ~You speak of duty as if it were a warm thing, Elara. A cloak. Where I come from it was a chain, and the chain was my name.~
+@7721 = ~I did not mean to make light of it. I was thinking of my father's forge. He gave me the hammer before he gave me the sword, and I always thought of it as something handed down, never something laid on.~
+@7722 = ~Then yours was handed down with love. Mine was handed down with a ledger. Every Corvin owed the line something, and none of us was ever asked whether we wished to pay.~
+@7723 = ~Yet you did not run. You are here, on the road, fighting beside strangers for people who will never know your name.~
+@7724 = ~I stayed because I chose to. That is the only part of it that is mine. The blood does not get a vote in that.~
+@7725 = ~Then perhaps that is all duty is, once you strip the ledger away. Not what blood asks of you. What you choose to carry, knowing you could put it down.~
+@7726 = ~...You would have made a poor Corvin. You think too well of people. (A short, rare breath that might be a laugh.) It is not the worst fault.~
+
+// --- Haer'Dalis: chaos against order, and he teases her ---
+@7730 = ~Ah, my iron-bound lark! I have been composing your ballad, and I must have your blessing upon the title: "The Maiden Who Apologised to a Door."~
+@7731 = ~That was one door, Haer'Dalis, and it was dark, and it opened inward without any warning at all.~
+@7732 = ~And you said sorry! To the door! Do you know what that is to a poet? A gift from the Lady of Pain herself: a paladin who apologises to the furniture.~
+@7733 = ~I would call it manners. A little order. You may not care for it, but I think you would miss it if it were gone.~
+@7734 = ~Order! Ah, lark, I have walked the cities of law, where every street runs to a ledger and every bird sings the same twelve notes by decree. I have seen what a cage looks like when it is polished. Yours is the loveliest I have met, and you walk so willingly through its bars.~
+@7735 = ~A cage keeps the wolf out as well, Haer'Dalis. I have seen what the open road does to people with no one to guard it. Chaos is a lovely storm, until it takes the roof off a house with a child inside.~
+@7736 = ~And a squire still! A feather in waiting, a ribbon upon a stick. The order dangles its promise before you and you chase it with such joy. I cannot decide whether to applaud or to weep.~
+@7737 = ~And now a knight! Ser Lark, with spurs. The cage has handed you a golden key to its own door, and you wear it about your neck. Tell me, does it hang more lightly than the squire's cord, or only more brightly?~
+@7738 = ~And fallen, sweet lark, fallen from a nest that had no further use for you, and still you walk as though the cage never closed. You are a far better song this way than ever you were in the order's good graces. I would not say so in front of the Prelate.~
+@7739 = ~(She lifts her chin, but there is humour in it.) I would sooner be a bad song and a true one, Haer'Dalis. You may put that in the ballad.~
+@7740 = ~Hah! Oh, I shall! "She stood upon the threshold and bowed to the door, and the door, astonished, forgave her." Verse one, lark. Verse one.~
+
+// --- Cernd: balance against oath ---
+@7745 = ~Cernd, may I walk beside you a while? I have been wondering about something that the druids and my order both claim to keep, and I think we mean different things by it.~
+@7746 = ~You are welcome, Elara. What is this thing?~
+@7747 = ~Balance. You say the world needs it, and I believe you. But a paladin does not weigh. She chooses a side and keeps to it. I cannot see how one person holds both.~
+@7748 = ~A river has a bank on each hand and is not unfaithful to either. The oak swears no oath to stand against the wind, yet it stands, and in a great gale it bends, and in the spring it stands again. You swear to stand always. I wonder what you do when the gale is greater than the oath.~
+@7749 = ~I stand, and if it must be so, I break. That is what the oath is for. A tree that bends with every wind is shelter for nothing.~
+@7750 = ~A fair answer, and a hard one, as a good answer should be. I would call you an oak by choice, where most are oaks by habit. But a forest cannot be all oaks, Elara. There must be willows too.~
+@7751 = ~Then I shall keep my oath, and be glad that you are here to be the willow.~
+@7752 = ~(He laughs, warm and low.) And I shall be glad of your oak to lean upon, though I would sooner say it to the trees than to you. Balance is not either of us. It is that we both walk this road.~
+
+// --- Korgan: open contempt ---
+@7755 = ~Oi, plate-polisher! I've been watchin' ye pray at dawn like a good wee lamb, an' I've a question: what's it pay?~
+@7756 = ~Good morning, Korgan. It pays nothing, and I would do it for nothing, and I would do it at dawn all the same.~
+@7757 = ~Nothin'! Har! Ye lot are all the same, bowin' an' scrapin' fer a god who's never put a copper in yer palm. Faith's a leash, girl, an' ye chew yer own like a pup.~
+@7758 = ~I have heard worse from better men. My father grumbled about the priests of Torm for twenty years and mended their gate hinges for free all twenty. I think you would have liked him.~
+@7759 = ~Smith's lass, is it? Then ye'll know a good axe from a bad prayer. Ye'll nae last, mind. Yer sort never does. A fine bright thing in a fine bright suit, an' then the first real rot sets in.~
+@7760 = ~Perhaps. But I will have been bright while it lasted, and useful, and that is more than most rot can say for itself.~
+@7761 = ~I'll be watchin' fer yer fall, squire. They all fall, ye ken. 'Tis only a matter o' when, an' who's holdin' the dagger.~
+@7762 = ~I'll be watchin' fer yer fall, Ser Shiny. A taller tree makes a louder crash.~
+@7763 = ~Hah! Fallen already, are ye? I'd have wagered another year. Well, lass, ye're one of us now. Nae need to be proud about it.~
+@7764 = ~(She does not flinch, and she does not look away.) Then watch closely, Korgan. I have been wrong in front of better company than you, and I got up every time.~
+@7765 = ~Bah! Stubborn as a mule's backside. Keep yer shield up, then, an' I'll nae bother ye 'til the fall comes. Har!~

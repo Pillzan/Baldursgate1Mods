@@ -39,7 +39,7 @@ done
 # Banters and interjections (Task 7): Elara's banter file, the companions'
 # banter files and the interjection targets as installed (out/), and the
 # vanilla targets straight from the game's BIFFs (van/), to compare state counts.
-BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY BSAREV25 BJAHEI25"
+BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY BSAREV25 BJAHEI25 BJAN BNALIA BVALYGA BHAERDA BCERND BKORGAN"
 IJ_FILES="BODHI GAELAN ARAN PPIRENI2 HENDAK MARIA HPRELATE PPSAEM2"
 mkdir "$WORK/van"
 for f in ED#E2B $BANTER_FILES $IJ_FILES; do
@@ -228,8 +228,12 @@ states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
 #   the arc chains in arc.d add 5 to BKELDOR and 6 to BANOMEN; the knight
 #   variants of the Keldorn 1/3, Anomen, Minsc, Keldorn 2 and Viconia banters add
 #   9 to BKELDOR, 4 to BANOMEN and 1 each to BMINSC and BVICONI);
+#   the six banters of banters2.d (v0.13.0) add their companion's lines: 4 to
+#   BJAN, BNALIA, BVALYGA and BCERND, 7 to BHAERDA and BKORGAN (their status
+#   variants are 3 of those lines each);
 #   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
 for pair in BKELDOR:28 BJAHEIR:4 BMINSC:5 BIMOEN2:5 BAERIE:4 BANOMEN:14 BVICONI:6 BEDWIN:4 BMAZZY:4 \
+            BJAN:4 BNALIA:4 BVALYGA:4 BHAERDA:7 BCERND:4 BKORGAN:7 \
             BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
   f=${pair%%:*}; added=${pair#*:}
   van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
@@ -239,14 +243,17 @@ done
 # ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
 # the SoA arc banters (arc.d): 46 states, and the 8 states of the knight variants
 # (Keldorn 1 and 3, Anomen) and the knight ending of arc stage 5: 90 in all (a multi-line SAY decompiles to one state
-# per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
+# per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy);
+# banters2.d adds 23 states (her lines of the six new banters: Jan 3, Nalia 5,
+# Valygar 3, Haer'Dalis 4, Cernd 4, Korgan 4) and 2 openers (Nalia, Cernd).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 90 ] || { echo "check: ED#E2B has $(states "$B") states (want 90)"; FAILED=1; }
+[ "$(states "$B")" = 113 ] || { echo "check: ED#E2B has $(states "$B") states (want 113)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
-[ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
+[ "$OPEN" = 9 ] || { echo "check: ED#E2B has $OPEN opening states (want 9)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.
 for pair in BKELDOR:Keldorn1 ED#E2B:Keldorn2 BKELDOR:Keldorn3 BJAHEIR:Jaheira ED#E2B:Minsc \
-            BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin; do
+            BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin \
+            BJAN:Jan ED#E2B:Nalia BVALYGA:Valygar BHAERDA:HaerDalis ED#E2B:Cernd BKORGAN:Korgan; do
   f=${pair%%:*}; g=${pair#*:}
   has "$WORK/out/$f.d" "SetGlobal(\"ED#E2B$g\",\"GLOBAL\",1)" "$f: banter ED#E2B$g is not opened here"
 done
@@ -456,7 +463,7 @@ python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_sc
 # ---------------------------------------------------------------------------
 # Throne of Bhaal (component 2)
 # ---------------------------------------------------------------------------
-TOB_FILES="ED#E225.BCS ED#ACCT.BCS ED#E2.BCS AR4500.BCS AR6200.BCS FATESP.DLG ED#E25J.DLG ED#E25P.DLG ED#E25B.DLG ED#ACCT.DLG"
+TOB_FILES="ED#E225.BCS ED#ACCT.BCS ED#E2.BCS AR4500.BCS AR6200.BCS FATESP.DLG ED#E25J.DLG ED#E25P.DLG ED#E25B.DLG ED#ACCT.DLG AR5000.BCS ED#LANF.BCS ED#LANM.BCS ED#ELTM.BCS"
 mkdir "$WORK/tob"
 for f in $TOB_FILES; do
   cp "$GAME_DIR/override/$f" "$WORK/tob/" || { echo "check: override/$f missing"; exit 1; }
@@ -464,7 +471,7 @@ done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
   $(for f in $TOB_FILES; do printf 'tob/%s ' "$f"; done) --out tob >/dev/null 2>&1 </dev/null)
 T="$WORK/tob"
-for f in ED#E225.baf ED#ACCT.baf ED#E2.baf AR4500.baf AR6200.baf FATESP.d ED#E25J.d ED#E25P.d ED#E25B.d ED#ACCT.d; do
+for f in ED#E225.baf ED#ACCT.baf ED#E2.baf AR4500.baf AR6200.baf FATESP.d ED#E25J.d ED#E25P.d ED#E25B.d ED#ACCT.d AR5000.baf ED#LANF.baf ED#LANM.baf ED#ELTM.baf; do
   [ -s "$T/$f" ] || { echo "check: could not decompile ToB $f"; FAILED=1; }
 done
 # Registration: her rows carry the ToB columns.
@@ -1209,8 +1216,29 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start 
 # and the knighting vigil (ED#E2P, BALDUR and the ToB cleanup in ED#E225).
 cp "$T/ED#E225.baf" "$WORK/out/" 2>/dev/null || { echo "check: ED#E225.baf was not decompiled"; FAILED=1; }
 cp "$T/ED#E25J.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25J.d was not decompiled"; FAILED=1; }
-[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$ED_CHECK_KEEP/" 2>/dev/null
+cp "$T/ED#E25B.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25B.d was not decompiled"; FAILED=1; }
+# Ser Elara's First Command (wave3b-gate.py lance_*): the area script, the two creature scripts.
+for f in AR5000.baf ED#LANF.baf ED#LANM.baf ED#ELTM.baf; do
+  cp "$T/$f" "$WORK/out/" 2>/dev/null || { echo "check: $f was not decompiled"; FAILED=1; }
+done
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$T/ED#E25B.d" "$T/ED#E225.baf" "$T/AR5000.baf" "$T/ED#LANF.baf" "$T/ED#LANM.baf" "$T/ED#ELTM.baf" "$ED_CHECK_KEEP/" 2>/dev/null
 python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
+
+# Wave 3 part 2 (v0.13.0): the 21 SoA reactions (bg2/dlg/reactions2.d), the
+# 10 ToB reactions (tob/dlg/reactions.d) and the three ToB banters (tob/dlg/
+# banters2.d). The installed targets are decompiled next to ED#E2J.d,
+# ED#E25J.d and ED#E25B.d; wave3b-gate.py lists them.
+RX_FILES=$(python3 -I "$REPO_DIR/tools/tests/wave3b-gate.py" targets)
+for f in $RX_FILES; do
+  cp "$GAME_DIR/override/$f.DLG" "$WORK/out/" || { echo "check: override/$f.DLG missing (SoA reactions)"; FAILED=1; }
+done
+(cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
+  $(for f in $RX_FILES; do printf 'out/%s.DLG ' "$f"; done) --out out >/dev/null 2>&1 </dev/null)
+[ -z "${ED_CHECK_KEEP:-}" ] || for f in $RX_FILES; do cp "$WORK/out/$f.d" "$ED_CHECK_KEEP/" 2>/dev/null; done
+python3 -I "$REPO_DIR/tools/tests/wave3b-gate.py" all "$WORK/out" 0 || FAILED=1
+# Her reactions never run the speaker's actions (I_C_T2 on C6BODHI 5).
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$WORK/out" "$REPO_DIR/ED_Elara/bg2/dlg/reactions2.d" ED#E2J || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$WORK/out" "$REPO_DIR/ED_Elara/tob/dlg/reactions.d" ED#E25J,ED#E2J || FAILED=1
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

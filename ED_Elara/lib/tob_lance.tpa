@@ -1,0 +1,176 @@
+// Elara Dawnshield - "Ser Elara's First Command" (ToB, Story B). Included at
+// the end of lib/tob.tpa (components 2 and 3), after ED#E25J has been created
+// and lib/tob_collector.tpa has defined ed_coll_no_removal. Text:
+// tra/english/tob_lance.tra (@8500-@8799).
+//
+// A knighted Elara (ED#E2Knight 1) sees a lance of the Order of the Radiant
+// Heart pinned in the plaza of Saradush (AR5000) by Yaga-Shura's soldiers while
+// the siege still stands (ToB Chapter 8, after Melissan's job, before the city
+// falls). The player may help, leave it to her or refuse; the lead is one start
+// block in tob/baf/ED#E225.baf, above the collector's lead. On a yes the lance,
+// refugees and soldiers are created in the plaza (tob/baf/lance.baf, on top of
+// AR5000's own script); the soldiers are the fight. Once they are dead the
+// captain offers her the command of the lance; whatever the player answers she
+// declines it for now and the lance stays hers (ED#E2LanceAfter 1).
+//
+// ED#E2Lance 0 not started, 1 lead accepted, 2 she stayed (won), 3 refused,
+// 4 too late (Saradush fell first). Saradush fell is any of: AR5203's text
+// screen on the first entry after Yaga-Shura's lair (PlayTextScreen AR5203 1),
+// SARMEL01 83's SaradushSacked 1, the Chapter 9 increment at AR5500.
+// ED#E2LanceSpawned 0/1, ED#E2LanceFight 0 not yet, 1 fighting, 2 the soldiers
+// are dead, ED#E2LanceAfter 0/1.
+
+// The dialogues: her lead (ED#E25J), the captain (ED#LANC) and the refugees
+// (ED#REFU).
+COMPILE EVALUATE_BUFFER ~ED_Elara/tob/dlg/lance.d~
+
+// -----------------------------------------------------------------------------
+// The lance of the Radiant Heart: copies of the vanilla knights of the Order
+// (HEARTG1 and HEARTG2, level 12 paladins in plate). All allies (EA 4), no XP
+// when killed, their own script name, name and scripts: the override script
+// ED#LANF.BCS (tob/baf/lancf.baf) leaves when the quest is closed, the vanilla
+// ToB fighter script CFIGH20B is their combat AI.
+// -----------------------------------------------------------------------------
+// The captain (ED#LANC): HEARTG1 with his own name and dialogue. He must not
+// die, or the offer would have no speaker: minimum HP 1 (opcode 208), immunity
+// to instant death (opcode 101 against 13) and, from the collector's macro, to
+// imprisonment and petrification.
+COPY_EXISTING ~HEARTG1.CRE~ ~override/ED#LANC.CRE~
+  SAY NAME1 @8580
+  SAY NAME2 @8580
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_SHORT 0x24 140              // current HP
+  WRITE_SHORT 0x26 140              // maximum HP
+  WRITE_ASCII 0x248 ~ED#LANF~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CFIGH20B~ #8   // default script: vanilla ToB fighter
+  WRITE_BYTE  0x270 4               // EA: ALLY
+  WRITE_ASCII 0x280 ~ED#LANC~ #32   // script name
+  WRITE_ASCII 0x2cc ~ED#LANC~ #8    // dialogue
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 probability1 = 100 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 13 probability1 = 100 END
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = 238 probability1 = 100 END
+  BUT_ONLY
+
+// Two knights of his lance (ED#LANK, created twice): HEARTG2.
+COPY_EXISTING ~HEARTG2.CRE~ ~override/ED#LANK.CRE~
+  SAY NAME1 @8581
+  SAY NAME2 @8581
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_SHORT 0x24 100              // current HP
+  WRITE_SHORT 0x26 100              // maximum HP
+  WRITE_ASCII 0x248 ~ED#LANF~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CFIGH20B~ #8   // default script: vanilla ToB fighter
+  WRITE_BYTE  0x270 4               // EA: ALLY
+  WRITE_ASCII 0x280 ~ED#LANK~ #32   // script name
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  BUT_ONLY
+
+// The refugees (ED#REFU, created four times): DPFEMALE, the vanilla Saradush
+// commoner. Neutral, no combat script: the soldiers are hostile to the party
+// and its allies only.
+COPY_EXISTING ~DPFEMALE.CRE~ ~override/ED#REFU.CRE~
+  SAY NAME1 @8582
+  SAY NAME2 @8582
+  WRITE_LONG  0x14 0                // XP value when killed
+  WRITE_ASCII 0x248 ~ED#LANF~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~~ #8           // default script: none
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL
+  WRITE_ASCII 0x280 ~ED#REFU~ #32   // script name
+  WRITE_ASCII 0x2cc ~ED#REFU~ #8    // dialogue
+  BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Yaga-Shura's soldiers: four veterans (ED#LANE, YARMY01: Spear +3, Plate Mail
+// +1) and two archers (ED#LANA, YARMY02: Shortbow +1), level 12 fighters,
+// below the level 16 of the vanilla set pieces so that six of them are a fight
+// and not a wall. THAC0 9 and saves from SAVEWAR.2DA at level 12 (7/9/8/8/10).
+// All six share the script name and death variable ED#LANS, which
+// tob/baf/lance.baf counts (NumDeadGT("ED#LANS",5)). EA neutral, hostile once the lead is accepted; they cannot be
+// imprisoned or petrified (the collector's macro: a creature removed without
+// dying would leave the fight unwinnable). Their override script is ED#LANM.BCS
+// (tob/baf/lancem.baf), the vanilla ToB fighter or archer script the default.
+// -----------------------------------------------------------------------------
+COPY_EXISTING ~YARMY01.CRE~ ~override/ED#LANE.CRE~
+  SAY NAME1 @8583
+  SAY NAME2 @8583
+  WRITE_LONG  0x14 3000             // XP value when killed
+  WRITE_SHORT 0x24 90               // current HP
+  WRITE_SHORT 0x26 90               // maximum HP
+  WRITE_BYTE  0x52 9                // THAC0
+  WRITE_BYTE  0x54 7                // save vs. death
+  WRITE_BYTE  0x55 9                // save vs. wands
+  WRITE_BYTE  0x56 8                // save vs. polymorph
+  WRITE_BYTE  0x57 8                // save vs. breath
+  WRITE_BYTE  0x58 10               // save vs. spells
+  WRITE_BYTE  0x234 12              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: fights to the end
+  WRITE_ASCII 0x248 ~ED#LANM~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CFIGH20B~ #8   // default script: vanilla ToB fighter
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL until accepted (lancem.baf)
+  WRITE_ASCII 0x280 ~ED#LANS~ #32   // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
+  BUT_ONLY
+
+COPY_EXISTING ~YARMY02.CRE~ ~override/ED#LANA.CRE~
+  SAY NAME1 @8584
+  SAY NAME2 @8584
+  WRITE_LONG  0x14 3000             // XP value when killed
+  WRITE_SHORT 0x24 70               // current HP
+  WRITE_SHORT 0x26 70               // maximum HP
+  WRITE_BYTE  0x52 9                // THAC0
+  WRITE_BYTE  0x54 7                // save vs. death
+  WRITE_BYTE  0x55 9                // save vs. wands
+  WRITE_BYTE  0x56 8                // save vs. polymorph
+  WRITE_BYTE  0x57 8                // save vs. breath
+  WRITE_BYTE  0x58 10               // save vs. spells
+  WRITE_BYTE  0x234 12              // level
+  WRITE_BYTE  0x23f 15              // morale
+  WRITE_BYTE  0x240 0               // morale break: fights to the end
+  WRITE_ASCII 0x248 ~ED#LANM~ #8    // override script
+  WRITE_ASCII 0x250 ~~ #8           // class script
+  WRITE_ASCII 0x258 ~~ #8           // race script
+  WRITE_ASCII 0x260 ~~ #8           // general script
+  WRITE_ASCII 0x268 ~CARCH20B~ #8   // default script: vanilla ToB archer
+  WRITE_BYTE  0x270 128             // EA: NEUTRAL until accepted (lancem.baf)
+  WRITE_ASCII 0x280 ~ED#LANS~ #32   // script name / shared death variable
+  WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
+  LAUNCH_PATCH_MACRO ~ed_coll_no_removal~
+  BUT_ONLY
+
+// The override scripts.
+COPY ~ED_Elara/tob/baf/lancf.baf~  ~override/ED#LANF.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/tob/baf/lancem.baf~ ~override/ED#LANM.BCS~
+  COMPILE_BAF_TO_BCS
+
+// Saradush (AR5000): the spawn, the map note and the win detection, on top of
+// the area's own script as named in the ARE header (vanilla: AR5000.BCS, which
+// exists; created from the blocks if missing).
+COPY_EXISTING ~AR5000.ARE~ ~override~
+  READ_ASCII 0x94 ed_sara_script (8) NULL
+  BUT_ONLY
+ACTION_IF (~%ed_sara_script%~ STRING_EQUAL ~~) BEGIN
+  FAIL ~AR5000.ARE has no area script name.~
+END
+ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_sara_script%.BCS~) BEGIN
+  EXTEND_TOP ~%ed_sara_script%.BCS~ ~ED_Elara/tob/baf/lance.baf~ EVALUATE_BUFFER
+END ELSE BEGIN
+  COPY ~ED_Elara/tob/baf/lance.baf~ ~override/%ed_sara_script%.BCS~
+    EVALUATE_BUFFER
+    COMPILE_BAF_TO_BCS
+END

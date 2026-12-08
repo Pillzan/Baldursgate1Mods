@@ -1,0 +1,30 @@
+// The lance of the Radiant Heart and the refugees (ED#LANC, ED#LANK, ED#REFU),
+// compiled to ED#LANF.BCS as their override script. Their vanilla combat script
+// (CFIGH20B for the knights) sits in the default slot and runs when no block
+// here is true; the refugees have none.
+//
+// ED#E2Lance: 1 they hold the plaza; 2 she stayed and declined the command, the
+// talk is over (ED#E2LanceBye, started by the reply and restarted at its end,
+// has run out) and they walk out; 3 refused: they walk out; 4 Saradush fell first: gone at once.
+
+IF
+  Global("ED#E2Lance","GLOBAL",3)
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(10)
+END
+
+IF
+  Global("ED#E2Lance","GLOBAL",4)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END
+
+IF
+  Global("ED#E2Lance","GLOBAL",2)
+  RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")
+THEN
+  RESPONSE #100
+    EscapeAreaDestroy(10)
+END

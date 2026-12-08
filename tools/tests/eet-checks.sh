@@ -348,6 +348,12 @@ arc_floor "$O/BD3000.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 
 # Wave 3 plot talks 20-24 (chapters +12).
 python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$O" 12 || FAILED=1
+# Wave 3 part 2 (v0.13.0): the 21 SoA and 10 ToB reactions and the three ToB
+# banters (their targets are listed as patched files in eet-files.txt, so they
+# are decompiled into $O).
+python3 -I "$REPO_DIR/tools/tests/wave3b-gate.py" all "$O" 12 || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/ED_Elara/bg2/dlg/reactions2.d" ED#E2J || FAILED=1
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/ED_Elara/tob/dlg/reactions.d" ED#E25J,ED#E2J || FAILED=1
 # BG1 interjections never make her run the speaker's actions (Enemy(), LOCALS...),
 # and I_C_T2 sits only on states whose transitions share their actions.
 python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/ED_Elara/bg1/dlg/interjections.d" ED#ELARJ,ED#E2J || FAILED=1
