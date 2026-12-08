@@ -18,3 +18,19 @@ THEN
     EraseJournalEntry(@5446)
     Continue()
 END
+
+// The widow is dead (step 6, the man from Athkatla): the quest ends at
+// ED#E1Athkatla 3, without the shield. Its journal entries are erased once
+// (ED#E1WidErased). Needs no Elara, and no SoD gate (like the block above).
+IF
+  Global("ED#E1Athkatla","GLOBAL",3)
+  Dead("ED#E1WID")
+  Global("ED#E1WidErased","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1WidErased","GLOBAL",1)
+    EraseJournalEntry(@5470)
+    EraseJournalEntry(@5471)
+    EraseJournalEntry(@5472)
+    Continue()
+END

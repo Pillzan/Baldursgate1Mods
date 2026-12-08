@@ -35,8 +35,9 @@ import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$A" 2>/dev/null
 }
 S2304=$(area_script AR2304); S2400=$(area_script AR2400); S2700=$(area_script AR2700); S3200=$(area_script AR3200)
-[ -n "$S2304" ] && [ -n "$S2400" ] && [ -n "$S2700" ] && [ -n "$S3200" ] || fail "could not read the area scripts of AR2304 / AR2400 / AR2700 / AR3200"
-for f in ED#ELARA.BCS ED#ELARB.DLG ED#ELARJ.DLG ED#HASK.BCS ED#HASKM.BCS BIMOEN.DLG BKHALI.DLG BJAHEI.DLG BAJANT.DLG BMINSC.DLG BVICON.DLG BEDWIN.DLG TARNES.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG NEB.DLG TRANZI.DLG TAZOK.DLG DAVAEO.DLG BELT.DLG KOVERA.DLG RIELTA.DLG SAREVO.DLG SCAR.DLG SLYTHE.DLG TAMOKO.DLG TETHTO.DLG "$S2304.BCS" "$S2400.BCS" "$S2700.BCS" "$S3200.BCS" BALDUR.BCS ED#E1FOE.BCS AR1900.BCS; do
+S0118=$(area_script AR0118); S0100=$(area_script AR0100)
+[ -n "$S2304" ] && [ -n "$S2400" ] && [ -n "$S2700" ] && [ -n "$S3200" ] && [ -n "$S0118" ] && [ -n "$S0100" ] || fail "could not read the area scripts of AR2304 / AR2400 / AR2700 / AR3200 / AR0118 / AR0100"
+for f in ED#ELARA.BCS ED#ELARB.DLG ED#ELARJ.DLG ED#HASK.BCS ED#HASKM.BCS BIMOEN.DLG BKHALI.DLG BJAHEI.DLG BAJANT.DLG BMINSC.DLG BVICON.DLG BEDWIN.DLG TARNES.DLG BASSIL.DLG BRAGE.DLG MULAHE.DLG NEB.DLG TRANZI.DLG TAZOK.DLG DAVAEO.DLG BELT.DLG KOVERA.DLG RIELTA.DLG SAREVO.DLG SCAR.DLG SLYTHE.DLG TAMOKO.DLG TETHTO.DLG "$S2304.BCS" "$S2400.BCS" "$S2700.BCS" "$S3200.BCS" "$S0118.BCS" "$S0100.BCS" BALDUR.BCS ED#E1FOE.BCS ED#E1L1.DLG ED#E1L2.DLG ED#E1L3.DLG ED#E1MLD.DLG ED#E1WID.DLG ED#E1MLD.BCS ED#E1MER.BCS ED#E1WID.BCS AR1900.BCS; do
   [ -f "$OV/$f" ] && cp "$OV/$f" "$WORK/out/$f" || fail "override/$f missing"
 done
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
@@ -55,6 +56,7 @@ gate_hask "$O/ED#HASK.baf"
 gate_ravine "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/AR1900.baf" "$O/$S2400.baf"
 gate_ravine_fights "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2700.baf" "$O/$S3200.baf" "$O/BALDUR.baf" "$OV"
 gate_peldvale "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2400.baf" "$O/ED#HASKM.baf" "$OV"
+gate_athkatla "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S0118.baf" "$O/$S0100.baf" "$O/BALDUR.baf" "$O" "$OV"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC.d" "$O/BVICON.d" "$O/BEDWIN.d"
 
 # A never-recruited BG1 Elara leaves once BG1 is over (chapter 8 on): her first

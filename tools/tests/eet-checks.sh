@@ -175,6 +175,18 @@ import sys; d = open(sys.argv[1], "rb").read()
 print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG3200.ARE" 2>/dev/null)
 [ -n "$MEET_SCRIPT" ] || fail "could not read the area script name of override/BG3200.ARE"
 [ -n "$MEET_SCRIPT" ] && { [ -f "$OV/$MEET_SCRIPT.BCS" ] && copy_up "$OV/$MEET_SCRIPT.BCS" || fail "override/$MEET_SCRIPT.BCS missing"; }
+# BG0118 (the mercenaries' back room) and BG0100 (the widow's plaza): the scripts that
+# spawn the epilogue's hideout and widow, named in their ARE headers.
+HIDE6_SCRIPT=$(python3 -I -c '
+import sys; d = open(sys.argv[1], "rb").read()
+print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG0118.ARE" 2>/dev/null)
+[ -n "$HIDE6_SCRIPT" ] || fail "could not read the area script name of override/BG0118.ARE"
+[ -n "$HIDE6_SCRIPT" ] && { [ -f "$OV/$HIDE6_SCRIPT.BCS" ] && copy_up "$OV/$HIDE6_SCRIPT.BCS" || fail "override/$HIDE6_SCRIPT.BCS missing"; }
+CITY_SCRIPT=$(python3 -I -c '
+import sys; d = open(sys.argv[1], "rb").read()
+print(d[0x94:0x9c].split(b"\0", 1)[0].decode("latin-1").upper())' "$OV/BG0100.ARE" 2>/dev/null)
+[ -n "$CITY_SCRIPT" ] || fail "could not read the area script name of override/BG0100.ARE"
+[ -n "$CITY_SCRIPT" ] && { [ -f "$OV/$CITY_SCRIPT.BCS" ] && copy_up "$OV/$CITY_SCRIPT.BCS" || fail "override/$CITY_SCRIPT.BCS missing"; }
 (cd "$WORK" && ls out | sed 's|^|out/|' | tr '\n' '\0' |
   xargs -0 "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom --out out >"$WORK/decompile.log" 2>&1)
 for f in "$WORK"/out/*.BCS "$WORK"/out/*.DLG; do
@@ -233,6 +245,7 @@ gate_hask "$O/ED#HASK.baf"
 gate_ravine "$O/$J1.d" "$O/ED#ELARA.baf" "$O/BG1900.baf" "$O/$HASK_SCRIPT.baf"
 gate_ravine_fights "$O/$J1.d" "$O/ED#ELARA.baf" "$O/$CACHE_SCRIPT.baf" "$O/$MEET_SCRIPT.baf" "$O/BALDUR.baf" "$OV"
 gate_peldvale "$O/$J1.d" "$O/ED#ELARA.baf" "$O/$HASK_SCRIPT.baf" "$O/ED#HASKM.baf" "$OV"
+gate_athkatla "$O/$J1.d" "$O/ED#ELARA.baf" "$O/$HIDE6_SCRIPT.baf" "$O/$CITY_SCRIPT.baf" "$O/BALDUR.baf" "$O" "$OV"
 gate_banters "$O/ED#ELARB.d" "$O/BIMOEN.d" "$O/BKHALI.d" "$O/BJAHEI.d" "$O/BAJANT.d" "$O/BMINSC_.d" "$O/BVICON.d" "$O/BEDWIN_.d"
 
 # --- SoD rejoin and dismissal (lib/sod.tpa) -----------------------------------

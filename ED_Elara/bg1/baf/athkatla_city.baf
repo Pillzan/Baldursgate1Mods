@@ -1,0 +1,21 @@
+// The first district of Baldur's Gate (AR0100; BG0100 on EET): prepended to the
+// area's own script by lib/bg1_quest.tpa. Step 6 of the Ravine Road, the man
+// from Athkatla: when the mercenaries are dead (ED#E1Athkatla 3) Oren
+// Talvesk's widow stands on the plaza at [1896.1194] (AR0100SR.BMP: open
+// ground, 12 cells clear around it, 620 px from the nearest actor). She is
+// created once (ED#E1WidSpawned); her script (ED#E1WID.BCS) starts her talk
+// when Elara and the party are there. It needs nothing of Elara, so the
+// quest cannot be left without a widow, but the talk waits for Elara.
+// Chapter 7 (the Duke's captivity) is the city's own: the gates are the same
+// as everywhere in BG1.
+
+IF
+  Global("ED#E1Athkatla","GLOBAL",3)
+  Global("ED#E1WidSpawned","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1WidSpawned","GLOBAL",1)
+    CreateCreature("ED#E1WID",[1896.1194],S)
+END

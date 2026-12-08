@@ -1,5 +1,5 @@
 // The Ravine Road, expanded (BG:EE, v0.8.0). @5400-@5599 (the first free range;
-// @5400-@5459 is in use here, @5460-@5599 is reserved for the later steps).
+// @5400-@5459 and @5460-@5581 are in use here, @5582-@5599 is free).
 // The camp, Peldvale and the close are still in bg1_quest.tra (@500-@699).
 // Step 1: @5400-@5419, step 2: @5420-@5439, step 3: @5440-@5459.
 
@@ -59,3 +59,109 @@ At High Hedge we met the sergeant who gave the orders and the scouts he led. A s
 // The sergeant and his scouts at High Hedge (creature names)
 @5450 = ~Bandit Sergeant~
 @5451 = ~Bandit Scout~
+
+// --- Step 6: the man from Athkatla, an epilogue (@5460-@5599) ---
+// Start (Elara, after the close of the quest, Chapter 5 on): @5460-@5469,
+// journal @5470-@5474, names @5490-@5495, the leads @5500-@5529, the captain
+// @5530-@5539, her note scene @5540-@5549, the widow @5550-@5579, the shield @5580-@5581.
+
+@5460 = ~<CHARNAME>, may I ask one more thing of you? (She waits until the others are out of earshot.) Hask is dealt with, and I should be at peace. I am not. A man paid for that ravine, from a warm room, and coin like that does not walk north on its own. Someone carried it, and men who carry coin carry it by ship, through the harbour of Baldur's Gate. (She counts them off on her fingers.) The harbour master keeps ledgers. Sailors talk in the dockside tavern. And the Low Lantern is where a man who pays for things quietly goes to be quiet about it. I would like to ask in all three.~
+@5461 = ~Then we ask. Lead the way, Elara.~
+@5462 = ~He is in Amn, Elara. Do we follow him that far?~
+@5463 = ~Thank you. (She lets out a long breath.) It may come to nothing, and I will not pretend I know what we will find. But I would sooner ask the question than wonder about it for the rest of my life.~
+@5464 = ~If it takes us that far, then it does. (A small, tired smile.) But a man in Amn who pays for work in the north must pay through someone here, and that someone is in Baldur's Gate. One city at a time, <CHARNAME>.~
+
+// Journal
+@5470 = ~The Ravine Road
+
+The men who ambushed Elara's caravan were paid by someone far from the road, and she thinks the coin came north by ship. Someone in Baldur's Gate must know who carried it. We mean to ask in three places: the harbour master's office, the tavern on the docks, and the Low Lantern.~
+@5471 = ~The Ravine Road
+
+Every autumn a heavy chest came off an Amnian ship in the harbour of Baldur's Gate and was carried away by four hired swords, to an inn at the far south-east end of the first district. A back room behind that inn is where they meet. We should go there and ask them who pays them.~
+@5472 = ~The Ravine Road
+
+The mercenaries in the back room are dead. On their captain was a note from the man who paid them: a merchant of Athkatla, who has never held a sword himself and who does not want his house traced. Elara wants to find Oren Talvesk's widow, Isbel, who now lives near the plaza of the first district of Baldur's Gate, and give her the truth.~
+@5473 = ~The Ravine Road
+
+Isbel Talvesk now knows how her husband died. Elara gave her Oren's signet ring, and in return she gave us the Ward, the shield Oren's father carried, and a purse. The man who paid for the ravine is a merchant in Athkatla, and Elara means to find him one day.~
+@5474 = ~The Ravine Road
+
+Isbel Talvesk now knows how her husband died. We kept Oren's signet ring, as proof against the man who paid, and Elara promised to bring it home when he is named. In return the widow gave us the Ward, the shield Oren's father carried. The man who paid for the ravine is a merchant in Athkatla, and Elara means to find him one day.~
+
+// Names
+@5490 = ~Harbour Clerk~
+@5491 = ~Dockhand~
+@5492 = ~Doorman~
+@5493 = ~Mercenary~
+@5494 = ~Mercenary Captain~
+@5495 = ~Isbel Talvesk~
+
+// --- The harbour clerk, in the harbour master's office (right lead, @5500-@5509) ---
+@5500 = ~(A clerk looks up from a stack of ledgers, ink on his cuffs.) The harbour master is busy with the iron shipments. If it is a customs matter I can take your name. If it is anything else, I am busy as well.~
+@5501 = ~We are looking for hired swords who carried money north for a merchant of Amn. A year or two back, perhaps longer.~
+@5502 = ~Never mind. Sorry to trouble you.~
+@5503 = ~(His pen stops.) Hired swords and Amn money. (He glances at the door, lowers his voice and turns back through the ledger.) Here. Every autumn, a crate off an Amnian ship, no consignee on the manifest, signed for by a man who would not give his name. Four hard-looking men carried it away each time. The porter followed them once, out of curiosity, and says they went up to the first district, to the inn at the far south-east end. It has rooms at the back that nobody rents by the night.~
+@5504 = ~(Elara takes it in without a word, and her hand tightens on her sword belt.) The first district, the far south-east end. Thank you.~
+@5505 = ~Thank you. That helps.~
+@5506 = ~No names, mind. I never said any of this.~
+@5507 = ~I have told you what the ledger says. I would rather not read it a second time.~
+@5508 = ~Good day to you.~
+
+// --- The dockhand, in the dockside tavern (right lead, @5510-@5519) ---
+@5510 = ~(A sailor nurses a mug and does not look up.) Coin first, or a good reason. I do not talk to strangers for nothing.~
+@5511 = ~Four hard men, a heavy chest off an Amnian ship, every autumn. Do you remember them?~
+@5512 = ~Never mind.~
+@5513 = ~(He looks at you then, and at Elara.) Heavy chest, Amnian ship. Aye. Autumn after autumn, a chest that took six of us to lift, and four men with sword calluses to sign for it. They paid me a silver to forget their faces. A silver! (He snorts.) I followed them as far as the first district, to the inn at the far south-east end. They went in at the front and they did not come out at the front.~
+@5514 = ~(Elara's voice is level.) The inn at the south-east end of the first district. We know where to look now.~
+@5515 = ~Thank you. We will look into it.~
+@5516 = ~Mind you do not say who told you. A silver is a silver.~
+@5517 = ~I told you what I know. (He drinks.) Let a man drink in peace.~
+@5518 = ~Aye. Mind the stairs.~
+
+// --- The doorman of the Low Lantern (the dead end, @5520-@5529) ---
+@5520 = ~(A well-dressed man at the door sizes you up and decides you are not the kind he keeps out.) The Low Lantern welcomes patrons, not questions. Lobar keeps a discreet house.~
+@5521 = ~We are looking for hired swords who work for a merchant in Amn.~
+@5522 = ~Never mind.~
+@5523 = ~Swords? Here? (He almost laughs.) Men like that drink where the ale is cheap and nobody keeps count of their faces, friend. They do not come to the Low Lantern, where the lamps are bright and the guests remember everything. Try the harbour. Ask who signs for what comes off the ships.~
+@5524 = ~(Elara inclines her head.) I should have thought of that. The harbour, then.~
+@5525 = ~Thank you.~
+@5526 = ~I told you all I can. Nothing has changed since you asked, I am afraid.~
+@5527 = ~Good evening to you.~
+
+// --- The captain of the mercenaries, in the back room (@5530-@5539) ---
+@5530 = ~(A broad man in a good coat sits on an upturned crate, a map held flat under three daggers. Five others lean in the corners. He does not stand.) You are the ones who have been asking questions at the docks. Every sailor in Baldur's Gate talks to somebody, and somebody talked to us. (His eyes move to Elara.) And you are the woman from the ravine. I was told you would be dead by now.~
+@5531 = ~Who pays you? We want the man behind the ravine.~
+@5532 = ~We are leaving. One way or the other.~
+@5533 = ~(He smiles without any warmth.) Questions cost, and you have asked too many. (He rises, and the five behind him do the same.) Nothing personal. The money is good, and the people who pay it do not like loose ends.~
+@5534 = ~(He shakes his head slowly.) Leaving was never one of the choices. (He rises, and the five behind him do the same.) You know this room now, and that is all it takes.~
+
+// --- Elara reads the captain's note (@5540-@5549) ---
+@5540 = ~(She goes through the dead man's coat with care, the way she once went through the fallen of her caravan, and under the lining finds a folded note in a clear, educated hand.) Listen. "The woman from the caravan has been asking after the road. See that she stops. I do not care how, only that the coin is never traced to a house in Athkatla. You will be paid as you always are, by a merchant who has never had to hold a sword himself." (She lowers it.) No name. There is no need of one.~
+@5541 = ~A merchant of Athkatla, <CHARNAME>, with soft hands. (A long breath.) I have felt it for months, that someone in a warm house paid for the ravine and has slept well ever since. Now I have it in his own words, nearly. Every dead man since that day, Hask, these, the seven, was to keep one name out of a ledger.~
+@5542 = ~Then we know where the road goes next.~
+@5543 = ~Athkatla is a long way off. What do we do now?~
+@5544 = ~(She folds the note away and straightens.) Athkatla will wait, and so will he. There is one thing I can do now. Oren Talvesk had a wife, Isbel, who stayed in Elturel when he rode south. After the ravine she sold the stall and came here, to Baldur's Gate. I never found the courage to look for her. I think I do now, and I would like you beside me. She lives near the plaza of the first district.~
+
+// --- Isbel Talvesk, the widow, on the plaza (@5550-@5579) ---
+@5550 = ~(A woman in a grey shawl stands at the edge of the plaza with a basket on her arm. She looks at Elara, and the basket slips from her hand.) Elara? Elara Dawnshield, the guard from the road? They told me no one who rode with the caravan came back.~
+@5551 = ~One of us did, Isbel. (Elara's voice is not steady.) I came back, and I should have come to you long before this.~
+@5552 = ~(She does not move.) Oren. Daven. Pell. Say it to me, please. Everyone in Elturel said they were lost, and I have waited two years for someone to say how.~
+@5553 = ~They died in the ravine, all three, in the first minutes, and they did not suffer long. I was ten paces away, and I could not reach them. I have said their names every night since. (She takes a heavy signet ring from her pack and holds it out, then does not open her hand.) This is Oren's. I found it in the plunder of the men who did it. Those men are dead now, and <CHARNAME> stood beside me.~
+@5554 = ~(Isbel is quiet for a long while, then wipes her eyes with the back of her wrist.) Thank you for the truth. It is a hard thing, but it is a clean one. (She looks at the ring in Elara's hand.) Oren wore that every day. He used to say a merchant is only as good as his word and his seal.~
+@5555 = ~Give her the ring, Elara. It belongs with her.~
+@5556 = ~Elara, the ring is proof against the man who paid. Keep it a while longer.~
+@5557 = ~(Elara opens her hand, and Isbel's fingers close around the ring, hard, and open again.) Thank you. (A shaky breath.) Wait. There is something of Oren's I want you to have. His father's shield, the Ward. It hung above our stall every morning of his life, and he used to say it had turned more arrows than he had eaten hot dinners. I cannot hang it on a wall and look at it any longer. And there is a purse. Oren would have called it a fair fee for honest work.~
+@5558 = ~(Isbel nods slowly, as though she had half expected it.) Then keep it, and use it to hang the man who paid. I will not stand in the way of that. (She draws a breath.) Take this as well, then, from Oren: his father's shield, the Ward. It hung above our stall every morning of his life, and he used to say it had turned more arrows than he had eaten hot dinners. The purse is lighter than it would have been. The ring was to be the rest.~
+@5559 = ~(Elara's face is wet.) Thank you, Isbel. I will come to you again when it is finished, and I will bring you the name of the man who did this.~
+@5560 = ~(Elara bows her head to the widow.) I will carry it until the man who paid is named, and then it comes home to you. That is a promise, Isbel, and I keep those.~
+@5561 = ~Thank you again. The Ward is where it should be. Go well, and take care of her.~
+@5562 = ~(She studies you with tired eyes.) I am waiting for someone, friend. A woman who rode with my husband's caravan, Elara Dawnshield. If you meet her, tell her Isbel Talvesk would like to see her.~
+
+// --- Talvesk's Ward (@5580-@5581) ---
+@5580 = ~Talvesk's Ward~
+@5581 = ~A round steel shield on an oak backing, scarred and dented, cleaned and oiled by hands that loved it. For two generations it hung above a spice merchant's stall in Elturel, and the merchant used to say it had turned more arrows than he had eaten hot dinners. On the inner rim, scratched in by a later hand, are seven names: Oren Talvesk. Daven Talvesk. Pell Talvesk. Maera Dunholt. Garrow Fenn. Tamsin Reed. Brother Hollis of Torm.
+
+STATISTICS:
+
+Equipped abilities:
+ - Armor class bonus: 1 against missile weapons~

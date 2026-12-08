@@ -47,6 +47,8 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E1Quest` | BG1 | Her quest, act 1: 0 none, 1 lead given, 2 done |
 | `ED#E1Hask` | BG1 | Outcome: 0 none yet, 1 killed, 2 handed to the Flaming Fist, 3 spared |
 | `ED#E1Step` | BG1 | Progress of the expanded quest, before the camp: 0 none, 1 hook heard (journal open, Chapter 3), 2-3 the earlier steps. The camp and Peldvale never require it |
+| `ED#E1Athkatla` | BG1 | The epilogue after the caravan quest, the man from Athkatla (Chapter 5 on): 0 none, 1 started (three leads in Baldur's Gate), 2 the mercenaries' hideout is known, 3 the mercenaries are dead, 4 the widow is done |
+| `ED#E1Ring` | BG1 | What the party did with Oren Talvesk's signet ring at the end of the epilogue: 1 returned to his widow, 0 kept. Only meaningful once `ED#E1Athkatla` is 4 |
 | `ED#SoDMet` | SoD | 1 after the reunion in SoD, or if she was in the party when SoD began |
 | `ED#SoDMoved` | SoD | 0 not placed, 1 Ducal Palace, 2-4 the camp where she was sent or waits |
 | `ED#EETParting` | EET | How she left the BG1/SoD party: 1 parted after BG1, 2 left behind in SoD, 3 with the party when SoD ended |

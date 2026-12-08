@@ -32,6 +32,8 @@
 //                                                    script name on EET)
 //   ed_itm_SHLD03     SHLD03                         SHLD03A (the BG1 Medium
 //                                                    Shield; SHLD03 is BG2's)
+//   ed_itm_SHLD04     SHLD04                         SHLD04A (the BG1 Medium
+//                                                    Shield +1; SHLD04 is BG2's)
 //   ed_bg1_pdialog    PDIALOG                        BGDIALOG (BG1's table)
 //   ed_bg1_interdia   INTERDIA                       BGBANTER (BG1's table)
 //   ed_sod_join       ED#ELARJ                       ED#E2J (her SoD join file,
@@ -96,6 +98,7 @@ ACTION_IF ed_eet BEGIN
   OUTER_SPRINT ed_ar           ~BG~
   OUTER_SPRINT ed_imoen        ~IMOEN2~
   OUTER_SPRINT ed_itm_SHLD03   ~SHLD03A~
+  OUTER_SPRINT ed_itm_SHLD04   ~SHLD04A~
   OUTER_SPRINT ed_bg1_pdialog  ~BGDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~BGBANTER~
   OUTER_SPRINT ed_sod_join     ~ED#E2J~
@@ -115,6 +118,7 @@ END ELSE BEGIN
   OUTER_SPRINT ed_ar           ~AR~
   OUTER_SPRINT ed_imoen        ~Imoen~
   OUTER_SPRINT ed_itm_SHLD03   ~SHLD03~
+  OUTER_SPRINT ed_itm_SHLD04   ~SHLD04~
   OUTER_SPRINT ed_bg1_pdialog  ~PDIALOG~
   OUTER_SPRINT ed_bg1_interdia ~INTERDIA~
   OUTER_SPRINT ed_sod_join     ~ED#ELARJ~

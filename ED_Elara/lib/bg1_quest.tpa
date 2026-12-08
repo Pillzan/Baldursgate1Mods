@@ -299,3 +299,171 @@ COPY_EXISTING ~AMUL01.ITM~ ~override/ED#SEVEN.ITM~
     probability1 = 100
   END
   BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Step 6 of the Ravine Road, the man from Athkatla (bg1/dlg/athkatla.d, an
+// epilogue after the close; ED#E1Athkatla 0-4, see bg1/baf/ED#ELARA.baf).
+// -----------------------------------------------------------------------------
+
+// The three leads and the widow: copies of vanilla townsfolk (a clerk, a
+// sailor, a nobleman, a woman) with their own name and dialogue and no scripts
+// (they stand where they are). Neutral. The leads are created by
+// bg1/baf/ED#ELARA.baf (the Low Lantern's area has no script of its own); the
+// widow by bg1/baf/athkatla_city.baf. Her script starts her talk.
+//   ED#E1L1  harbour clerk (MTOB2)   in the harbour master's office (AR0702)
+//   ED#E1L2  dockhand (SAILAL)       in the dockside tavern (AR1215)
+//   ED#E1L3  doorman (NOBL11)        at the Low Lantern (AR0133), the dead end
+//   ED#E1WID Isbel Talvesk (FTOWBAX) on the plaza of the first district
+ACTION_FOR_EACH ed_npc IN ~ED#E1L1~ ~ED#E1L2~ ~ED#E1L3~ ~ED#E1WID~ BEGIN
+  ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L1~) BEGIN
+    OUTER_SPRINT ed_npc_base ~MTOB2~
+  END ELSE ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L2~) BEGIN
+    OUTER_SPRINT ed_npc_base ~SAILAL~
+  END ELSE ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L3~) BEGIN
+    OUTER_SPRINT ed_npc_base ~NOBL11~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_npc_base ~FTOWBAX~
+  END
+  COPY_EXISTING ~%ed_npc_base%.CRE~ ~override/%ed_npc%.CRE~
+    PATCH_MATCH ~%ed_npc%~ WITH
+      ~ED#E1L1~ BEGIN SAY NAME1 @5490 SAY NAME2 @5490 END
+      ~ED#E1L2~ BEGIN SAY NAME1 @5491 SAY NAME2 @5491 END
+      ~ED#E1L3~ BEGIN SAY NAME1 @5492 SAY NAME2 @5492 END
+      DEFAULT SAY NAME1 @5495 SAY NAME2 @5495
+    END
+    WRITE_SHORT 0x24 30              // current HP
+    WRITE_SHORT 0x26 30              // maximum HP
+    WRITE_ASCII 0x248 ~~ #8          // override script
+    PATCH_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1WID~) BEGIN
+      WRITE_ASCII 0x248 ~ED#E1WID~ #8 // the widow's own script (athkatla_widow.baf)
+    END
+    WRITE_ASCII 0x250 ~~ #8          // class script
+    WRITE_ASCII 0x258 ~~ #8          // race script
+    WRITE_ASCII 0x260 ~~ #8          // general script
+    WRITE_ASCII 0x268 ~~ #8          // default script
+    WRITE_BYTE  0x270 128            // EA: NEUTRAL
+    WRITE_EVALUATED_ASCII 0x280 ~%ed_npc%~ #32 // script name / death variable
+    WRITE_EVALUATED_ASCII 0x2cc ~%ed_npc%~ #8  // dialogue
+    BUT_ONLY
+END
+COPY ~ED_Elara/bg1/baf/athkatla_widow.baf~ ~override/ED#E1WID.BCS~
+  COMPILE_BAF_TO_BCS
+
+// The mercenaries: copies of the vanilla bandit like Hask's men (the vanilla
+// bandit scripts are cleared), neutral until their captain speaks
+// (bg1/baf/athkatla_leader.baf, athkatla_men.baf); the default script is the
+// vanilla bandits' WDARSGT. Saves from SAVEWAR.2DA, levels 7-8 (10/12/11/12/13).
+//   ED#E1MER  swordsman, level 7, 55 HP, THAC0 14, XP 420  (3)  death variable ED#E1MRC
+//   ED#E1MEA  archer,    level 7, 55 HP, THAC0 14, XP 420  (2)  death variable ED#E1MRC
+//   ED#E1MLD  captain,   level 8, 75 HP, THAC0 13, XP 975  (1)  death variable ED#E1MLD
+ACTION_FOR_EACH ed_merc IN ~ED#E1MER~ ~ED#E1MEA~ ~ED#E1MLD~ BEGIN
+  COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_merc%.CRE~
+    PATCH_MATCH ~%ed_merc%~ WITH
+      ~ED#E1MLD~ BEGIN
+        SAY NAME1 @5494 SAY NAME2 @5494
+        SET ed_lvl = 8 SET ed_hp = 75 SET ed_thac0 = 13 SET ed_xp = 975 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1MLD~ #32   // script name / death variable
+        WRITE_ASCII 0x248 ~ED#E1MLD~ #8    // override script
+        WRITE_ASCII 0x2cc ~ED#E1MLD~ #8    // dialogue
+      END
+      ~ED#E1MEA~ BEGIN
+        SAY NAME1 @5493 SAY NAME2 @5493
+        SET ed_lvl = 7 SET ed_hp = 55 SET ed_thac0 = 14 SET ed_xp = 420 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1MRC~ #32
+        WRITE_ASCII 0x248 ~ED#E1MER~ #8
+        WRITE_ASCII 0x2cc ~~ #8
+      END
+      DEFAULT // ED#E1MER
+        SAY NAME1 @5493 SAY NAME2 @5493
+        SET ed_lvl = 7 SET ed_hp = 55 SET ed_thac0 = 14 SET ed_xp = 420 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1MRC~ #32
+        WRITE_ASCII 0x248 ~ED#E1MER~ #8
+        WRITE_ASCII 0x2cc ~~ #8
+    END
+    WRITE_LONG  0x14 ed_xp             // XP value when killed
+    WRITE_SHORT 0x24 ed_hp             // current HP
+    WRITE_SHORT 0x26 ed_hp             // maximum HP
+    WRITE_BYTE  0x52 ed_thac0          // THAC0
+    WRITE_BYTE  0x54 10                // save vs. death
+    WRITE_BYTE  0x55 12                // save vs. wands
+    WRITE_BYTE  0x56 11                // save vs. polymorph
+    WRITE_BYTE  0x57 12                // save vs. breath
+    WRITE_BYTE  0x58 13                // save vs. spells
+    WRITE_BYTE  0x234 ed_lvl           // level
+    WRITE_BYTE  0x23f 15               // morale
+    WRITE_BYTE  0x240 0                // morale break: they fight to the end
+    WRITE_ASCII 0x250 ~~ #8            // class script
+    WRITE_ASCII 0x258 ~~ #8            // race script
+    WRITE_ASCII 0x260 ~~ #8            // general script
+    WRITE_ASCII 0x268 ~WDARSGT~ #8     // default script: vanilla bandit combat
+    WRITE_BYTE  0x270 128              // EA: NEUTRAL
+    PATCH_IF (ed_bow = 0) BEGIN
+      REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+      READ_LONG 0x2b8 ed_slots
+      WRITE_SHORT (ed_slots + 0x4c) 0  // selected weapon: the sword (was the bow)
+    END
+    BUT_ONLY
+END
+COPY ~ED_Elara/bg1/baf/athkatla_men.baf~ ~override/ED#E1MER.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/bg1/baf/athkatla_leader.baf~ ~override/ED#E1MLD.BCS~
+  COMPILE_BAF_TO_BCS
+
+// Talvesk's Ward (the widow's gift, bg1/dlg/athkatla.d): a copy of the vanilla
+// Medium Shield +1 (SHLD04, SHLD04A on EET; AC +2 against everything) with one
+// more point of AC against missiles (opcode 0, parameter 1 = 1, parameter 2 = 2,
+// as SHLD05's own missile bonus), usable by anyone. The seven names are in the
+// description.
+COPY_EXISTING ~%ed_itm_SHLD04%.ITM~ ~override/ED#WARD.ITM~
+  SAY NAME1 @5580
+  SAY NAME2 @5580
+  SAY UNIDENTIFIED_DESC @5581
+  SAY IDENTIFIED_DESC @5581
+  // Flags: keep the shield's, clear critical (bit 0), two-handed (1) and
+  // cursed (4); make sure movable (2), displayable (3) and magical (6) are set.
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x13)) BOR 0x4c)
+  WRITE_LONG 0x1e 0                // usable by every class and alignment
+  WRITE_BYTE 0x29 0                // usable by every kit
+  WRITE_BYTE 0x2b 0
+  WRITE_BYTE 0x2d 0
+  WRITE_BYTE 0x2f 0
+  WRITE_LONG 0x34 2500             // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 0                     // AC bonus
+    target = 1
+    timing = 2
+    parameter1 = 1
+    parameter2 = 2                 // against missile weapons
+    probability1 = 100
+  END
+  BUT_ONLY
+
+// The area scripts of the back room behind the inn (AR0118) and of the first
+// district (AR0100) create the hideout and the widow, as named in the ARE
+// headers (as for Peldvale above). AR0118 has no script file on BG:EE (its ARE
+// names "ar0118"): it is created.
+ACTION_FOR_EACH ed_at_area IN ~0118~ ~0100~ BEGIN
+  ACTION_IF (~%ed_at_area%~ STRING_EQUAL ~0118~) BEGIN
+    OUTER_SPRINT ed_at_baf ~athkatla_hide~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_at_baf ~athkatla_city~
+  END
+  COPY_EXISTING ~%ed_ar%%ed_at_area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_at_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_at_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%ed_ar%%ed_at_area%.ARE has no area script name.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_at_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_at_script%.BCS~ ~ED_Elara/bg1/baf/%ed_at_baf%.baf~
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/%ed_at_baf%.baf~ ~override/%ed_at_script%.BCS~
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+// The dialogues: the leads, the captain, the widow and Elara's own lines
+// (appended to ED#ELARJ, compiled first).
+COMPILE ~ED_Elara/bg1/dlg/athkatla.d~
