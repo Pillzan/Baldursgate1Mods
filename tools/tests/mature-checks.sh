@@ -148,6 +148,14 @@ check_installed() {
     'SetGlobal("ED#Mature1","GLOBAL",1)' 'GlobalLT("Chapter","GLOBAL",'
 }
 
+# --- source guard ------------------------------------------------------------
+# Component 4 refuses to install after EET_end, as component 3 does (EET_end
+# merges ED#E25J into ED#E2J, so scene 2 would go into a file nothing reads).
+check_source() {
+  /usr/bin/awk '/^BEGIN @37/ { s = 1 } s && /REQUIRE_PREDICATE/ && /EET_END/ && /@36/ { f = 1 } END { exit !f }' \
+    "$REPO_DIR/ED_Elara/ED_Elara.tp2" || fail "ED_Elara.tp2: component 4 has no EET_end guard (REQUIRE_PREDICATE ... EET_END ... @36)"
+}
+
 # --- install cycle -----------------------------------------------------------
 cycle() {
   INSTALL="$REPO_DIR/tools/dev-install.sh"
@@ -169,6 +177,7 @@ cycle() {
   echo "cycle: component 4 installed and removed; $(echo "$BEFORE" | wc -l | tr -d ' ') scripts and dialogues identical to the base install"
 }
 
+check_source
 if comp4_logged; then
   check_installed
 else

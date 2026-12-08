@@ -239,6 +239,9 @@ BEGIN @37
 DESIGNATED 4
 LABEL ~ED_Elara_Mature~
 REQUIRE_PREDICATE (MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~1~ OR MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~3~) @38
+// Like component 3: not after EET_end, which merges ED#E25J into ED#E2J, so
+// scene 2 would be appended to a file nothing reads.
+REQUIRE_PREDICATE !(GAME_IS ~eet~ AND MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~) @36
 
 ACTION_IF GAME_IS ~eet~ BEGIN
   OUTER_SPRINT ed_dv ~ED#ELARA~
