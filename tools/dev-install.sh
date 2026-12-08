@@ -102,12 +102,20 @@ INSTALL_EXTRA=""
 # terminal, so they keep the default (no component 4) without a prompt.
 if [ -z "${ED_MATURE:-}" ] && [ "$DO_INSTALL" = 1 ] && [ "$COMPONENT" != 0 ] \
    && [ -t 0 ] && [ -t 1 ]; then
-  printf 'Install the mature romance scenes (18+, component 4)? [y/N] '
-  read -r ed_mature_answer || ed_mature_answer=""
-  case "$ed_mature_answer" in
-    [yYjJ]*) ED_MATURE=1 ;;
-    *) ED_MATURE=0 ;;
-  esac
+  # Y or N is required; anything else asks again. End of input counts as N.
+  while [ -z "${ED_MATURE:-}" ]; do
+    printf 'Install the mature romance scenes (18+, component 4)? [Y/N] '
+    if ! read -r ed_mature_answer; then
+      ED_MATURE=0
+      echo
+      break
+    fi
+    case "$ed_mature_answer" in
+      [yY]) ED_MATURE=1 ;;
+      [nN]) ED_MATURE=0 ;;
+      *) echo "Please answer Y or N." ;;
+    esac
+  done
 fi
 if [ "${ED_MATURE:-}" = 1 ]; then
   if [ "$COMPONENT" = 0 ]; then
