@@ -15,6 +15,8 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 
 cp -R "$REPO_DIR/ED_Elara" "$STAGE/ED_Elara"
+# The mature scenes' text is local only (see .gitignore): never ship it.
+rm -f "$STAGE"/ED_Elara/tra/*/bg2_romance_mature.tra
 cp "$REPO_DIR/README.md" "$STAGE/ED_Elara/README.md"
 cp "$REPO_DIR/WALKTHROUGH.md" "$STAGE/ED_Elara/WALKTHROUGH.md"
 cp "$REPO_DIR/CROSSMOD.md" "$STAGE/ED_Elara/CROSSMOD.md"

@@ -148,9 +148,7 @@ The same download works for every supported game. Unzip it into the game you wan
 4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Elara Dawnshield in the Enhanced Edition Trilogy (EET)". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Elara, and install `EET_end` again.
 5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District. On EET, start a new game.
 
-Choose **Mature romance scenes (18+)** in WeiDU if you want the explicit romance dialogue. The optional component is available for BG2:EE and EET and requires Elara's active romance. The scenes are written for a male protagonist and play only with one; the rest of her romance stays open to any protagonist. Five solo scenes take place in Shadows of Amn, with one more in Throne of Bhaal after accepting her last invitation to stay. The shared scene requires Isolde Ashveil, both companions in the party, and both romances active. Rest at a supported inn, such as the Copper Coronet, Five Flagons or Mithrest, for the later Shadows of Amn scenes.
-
-On BG2:EE, install Shadows of Amn and Throne of Bhaal before the optional component if you want all the scenes. On EET, install Elara and the optional component before EET_end. Install Elara before Isolde to keep the companions' existing crossmod banters and rivalry.
+The installer also lists an optional component, "Mature romance scenes (18+)". Its text is not part of this download, so the installer cannot install it. Skip it; nothing else in the mod depends on it.
 
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 

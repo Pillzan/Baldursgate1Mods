@@ -238,11 +238,15 @@ INCLUDE ~ED_Elara/lib/eet.tpa~
 // Component 4, optional: mature romance scenes (18+). Install after the
 // corresponding SoA / ToB or EET component. It patches Elara's own files.
 // Its scenes are offered only to a male protagonist (Gender(Player1,MALE)).
+// Its text (tra/english/bg2_romance_mature.tra) is kept out of the repository
+// and the release zips (.gitignore, tools/package.sh); without it the component
+// is not installable.
 // -----------------------------------------------------------------------------
 BEGIN @37
 DESIGNATED 4
 LABEL ~ED_Elara_Mature~
 REQUIRE_PREDICATE (MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~1~ OR MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~3~) @38
+REQUIRE_PREDICATE FILE_EXISTS ~ED_Elara/tra/english/bg2_romance_mature.tra~ @39
 // Like component 3: not after EET_end, which merges ED#E25J into ED#E2J, so
 // scene 2 would be appended to a file nothing reads.
 REQUIRE_PREDICATE !(GAME_IS ~eet~ AND MOD_IS_INSTALLED ~EET_END/EET_END.TP2~ ~0~) @36
