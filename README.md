@@ -31,7 +31,7 @@ You find Elara in the small temple on the grounds of the Friendly Arm Inn, kneel
 - Talk to her and she will offer to travel with you.
 - If you turn her down, she will wait a while in case you change your mind.
 - If you part ways later, you can tell her to wait where she is or send her back to the temple at the Friendly Arm Inn, and recruit her again whenever you like.
-- **Her quest.** Once you have heard about the caravan she failed to protect and have left the bandit camp behind you, she shows you something she has found: a clue to the man who led the ambush. The trail leads to Peldvale, a long way from the camp. What you do when you find him is your choice, and it matters to her and to what you are left with. The reward is The Seven Names, an amulet engraved with the seven names she says every night. It gives +1 to all saving throws and immunity to fear, and anyone can wear it.
+- **Her quest, "The Ravine Road".** It has six steps. At the end of her fourth talk she asks you to help her find where the bandits took the goods they stole. A hidden cache in Lion's Way and a meeting place at High Hedge each hide a band of bandits (two fights before the camp), and each gives you a paper that leads on. After the bandit camp she shows you Oren Talvesk's signet ring and the name of the man who led the ambush, and the trail leads to Peldvale, where he waits with his men, two archers on the rocks and reinforcements from the north. What you do when you find him is your choice, and it matters to her. Later, in Baldur's Gate, she follows the money to a mercenary hideout behind an inn (a detective task: three leads, one of them a dead end), and ends at the door of the widow of the man who died in the ravine. The rewards are 2500 XP, The Seven Names (an amulet engraved with the seven names she says every night: +1 to all saving throws and immunity to fear, anyone can wear it) and Talvesk's Ward, a shield from the widow.
 
 ## Elara in Shadows of Amn
 
@@ -133,7 +133,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.7.0-windows.zip` or `ED_Elara-v0.7.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.8.0-windows.zip` or `ED_Elara-v0.8.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
