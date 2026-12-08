@@ -149,3 +149,36 @@ arc_hearing_variants() {
     exit $bad' < "$1" ||
     { echo "check: $(basename "$1"): stage 4 does not branch on whether a hearing was held"; return 1; }
 }
+
+# arc_exclusive_fallbacks FILE.d [REGEX]: in the decompiled dialogue FILE no state
+# that branches on the romance, the rivalry or the hearing (a non-reply
+# transition whose trigger reads ED#E2RomActive, IS#RivFreeze or ED#E2Quest)
+# has an unconditional non-reply transition beside it (states with an EXTERN transition, which
+# CHAINs generate, are left out). A conditional GOTO plus
+# an unconditional fallback leaves both true at once; the fallback must carry
+# the negation instead (for example OR(2) !Global("ED#E2RomActive","GLOBAL",1)
+# !Global("IS#RivFreeze","GLOBAL",0)). REGEX (perl) replaces the default
+# ED#E2RomActive|IS#RivFreeze|ED#E2Quest to narrow the check to one branch.
+arc_exclusive_fallbacks() {
+  [ -f "$1" ] || { echo "check: exclusive fallbacks: $1 was not decompiled"; return 1; }
+  AEF_RE=${2:-} /usr/bin/perl -0777 -e '
+    my $re = length($ENV{AEF_RE}) ? $ENV{AEF_RE} : q{ED#E2RomActive|IS#RivFreeze|ED#E2Quest};
+    local $/; my $t = <STDIN>; my $bad = 0;
+    while ($t =~ /^IF (?:WEIGHT #-?\d+ )?~[^~]*~ THEN BEGIN\s+(\S+)\b(.*?)^END\b/mgs) {
+      my ($name, $body) = ($1, $2); next if $body =~ /EXTERN/; my ($branch, $plain) = (0, 0);
+      while ($body =~ /^\s*IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN (?!REPLY)([^\n]*)/mg) {
+        my ($x, $rest) = ($1, $2);
+        if ($x !~ /\S/) { $plain = 1 } elsif ($x =~ /$re/) { $branch = 1 } }
+      if ($branch && $plain) { print "check: state $name branches on the romance, rivalry or hearing and also has an unconditional transition\n"; $bad = 1 } }
+    exit $bad' < "$1" ||
+    { echo "check: $(basename "$1"): a state has a conditional GOTO plus an unconditional fallback (both can be true)"; return 1; }
+}
+
+# arc_played_once DIR...: every ED#ArcB* played-once global that a decompiled
+# dialogue (DIR/*.d, all given folders together) sets is set in exactly one place across all of them.
+arc_played_once() {
+  for apo_d in "$@"; do /usr/bin/grep -ho 'SetGlobal("ED#ArcB[A-Za-z0-9]*","GLOBAL",[0-9]*)' "$apo_d"/*.d 2>/dev/null; done |
+    /usr/bin/sort | /usr/bin/uniq -c |
+    /usr/bin/awk '$1 != 1 { print "check: " $2 " is set " $1 " times across the dialogues, want exactly once"; bad = 1 } END { exit bad }' ||
+    { echo "check: an ED#ArcB* played-once global is not set in exactly one place"; return 1; }
+}

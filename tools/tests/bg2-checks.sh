@@ -525,12 +525,15 @@ for spec in BSAREV25:Sarevok1:49 BJAHEI25:Jaheira1:51; do
   hasnot "$WORK/out/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
 done
 arc_open_free "$T/ED#E25B.d" || FAILED=1
+arc_exclusive_fallbacks "$T/ED#E25B.d" || FAILED=1
+arc_exclusive_fallbacks "$WORK/out/ED#E2B.d" 'ED#E2Quest","GLOBAL",3' || FAILED=1
 # ToB banter 2 is spaced from banter 1 by a real-time timer; its romance closing line
 # also needs no open rivalry (IS#RivFreeze 0); Jaheira's chain needs both banters played
 arc_state_body_has "$T/ED#E25B.d" 50 'RealSetGlobalTimer("ED#ArcTobT"' || FAILED=1
 arc_player_states "$T/ED#E25B.d" 51 1 'RealGlobalTimerExpired("ED#ArcTobT","GLOBAL")' || FAILED=1
 has "$T/ED#E25B.d" 'Global("IS#RivFreeze","GLOBAL",0)' "ED#E25B: the romance closing line of arc banter 2 does not check IS#RivFreeze 0"
 has "$T/ED#E25B.d" 'Global("ED#E2RomActive","GLOBAL",1)' "ED#E25B: arc banter 2 has no line for an active romance"
+arc_played_once "$WORK/out" "$T" || FAILED=1
 
 # Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and
 # four more for a finished act 3 (ED#E2TobCar 3) placed before them.

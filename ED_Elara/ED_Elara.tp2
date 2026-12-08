@@ -125,7 +125,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.11.0~
+VERSION ~v0.11.1~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~ED_Elara/tra/%s~
