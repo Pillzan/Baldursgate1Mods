@@ -146,6 +146,8 @@ The same download works for every supported game. Unzip it into the game you wan
 4. Choose English and install. On Baldur's Gate: Enhanced Edition, the installer offers the Baldur's Gate component (with the Siege of Dragonspear part if it is merged). On Baldur's Gate II: Enhanced Edition, it offers the Shadows of Amn component and then the Throne of Bhaal component. On EET it offers one component, "Elara Dawnshield in the Enhanced Edition Trilogy (EET)". Install it before `EET_end`: if you install other NPC mods too, run `EET_end` last. If `EET_end` is already installed, uninstall it, install Elara, and install `EET_end` again.
 5. In Baldur's Gate, start a new game, or load a save from before your first visit to the Friendly Arm Inn temple. In Shadows of Amn, start a new game, or load a save from before your first visit to the Order of the Radiant Heart in the Temple District. On EET, start a new game.
 
+There is one optional component, "Mature romance scenes (18+)", for Shadows of Amn and EET. It is off by default and adds two intimate scenes to her romance: one late in Shadows of Amn and one in Throne of Bhaal. She asks plainly first, and you can answer yes, not tonight, or no, which changes nothing else. The scenes only suggest; they fade out before anything explicit. Install the Throne of Bhaal component before it if you want the second scene.
+
 To uninstall, run the installer again and choose Uninstall. Don't load saves that contain Elara after you uninstall.
 
 ## For other mod authors

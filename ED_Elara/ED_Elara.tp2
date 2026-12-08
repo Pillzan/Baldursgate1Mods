@@ -129,6 +129,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg2_friendship.tra~
   ~ED_Elara/tra/english/bg2_quest.tra~
   ~ED_Elara/tra/english/bg2_romance.tra~
+  ~ED_Elara/tra/english/bg2_romance_mature.tra~
   ~ED_Elara/tra/english/bg2_banters.tra~
   ~ED_Elara/tra/english/bg2_interjections.tra~
   ~ED_Elara/tra/english/bg2_caravan.tra~
@@ -225,3 +226,25 @@ INCLUDE ~ED_Elara/lib/tob.tpa~
 INCLUDE ~ED_Elara/lib/sod.tpa~
 
 INCLUDE ~ED_Elara/lib/eet.tpa~
+
+// -----------------------------------------------------------------------------
+// Component 4, optional: mature romance scenes (18+). Two scenes in her
+// romance, suggestion only, fading out before anything explicit (SoA, life arc
+// stage 5; ToB, stage 6). Needs component 1 (SoA) or component 3 (EET); the ToB
+// scene is added only if component 2 (or EET) is installed, so install that
+// first. It patches only her own scripts and dialogues (lib/mature.tpa), so
+// uninstalling it restores them exactly.
+// -----------------------------------------------------------------------------
+BEGIN @37
+DESIGNATED 4
+LABEL ~ED_Elara_Mature~
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~1~ OR MOD_IS_INSTALLED ~ED_Elara/ED_Elara.tp2~ ~3~) @38
+
+ACTION_IF GAME_IS ~eet~ BEGIN
+  OUTER_SPRINT ed_dv ~ED#ELARA~
+END ELSE BEGIN
+  OUTER_SPRINT ed_dv ~ED#E2~
+END
+INCLUDE ~ED_Elara/lib/platform.tpa~   // also includes lib/config.tpa
+
+INCLUDE ~ED_Elara/lib/mature.tpa~

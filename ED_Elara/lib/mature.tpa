@@ -1,0 +1,16 @@
+// Elara Dawnshield - optional component 4: mature romance scenes (18+).
+// Two scenes in her romance, suggestion only, fading out before anything
+// explicit: Shadows of Amn (life arc stage 5) and Throne of Bhaal (stage 6).
+// Runs after lib/platform.tpa. Patches in place and restores on uninstall:
+//   ED#E2J.DLG   + bg2/dlg/mature.d      ED#E2.BCS    + bg2/baf/mature.baf
+//   ED#E25J.DLG  + tob/dlg/mature.d      ED#E225.BCS  + tob/baf/mature.baf
+// The two ToB files exist only if the ToB component (or EET) is installed;
+// without them only scene 1 is added. Text: tra/english/bg2_romance_mature.tra.
+
+COMPILE ~ED_Elara/bg2/dlg/mature.d~
+EXTEND_TOP ~ED#E2.BCS~ ~ED_Elara/bg2/baf/mature.baf~ EVALUATE_BUFFER
+
+ACTION_IF (FILE_EXISTS_IN_GAME ~ED#E25J.DLG~ AND FILE_EXISTS_IN_GAME ~ED#E225.BCS~) BEGIN
+  COMPILE ~ED_Elara/tob/dlg/mature.d~
+  EXTEND_TOP ~ED#E225.BCS~ ~ED_Elara/tob/baf/mature.baf~ EVALUATE_BUFFER
+END

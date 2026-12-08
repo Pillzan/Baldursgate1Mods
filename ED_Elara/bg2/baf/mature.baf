@@ -1,0 +1,66 @@
+// Mature romance scenes (18+), optional component 4: scene 1, Shadows of Amn.
+// Added on top of ED#E2.BCS (EXTEND_TOP, compiled with EVALUATE_BUFFER for the
+// chapter). Dialogue: bg2/dlg/mature.d.
+//
+// The offer follows the pattern of romance talk 14 (bg2/baf/ED#E2.baf): a
+// completed rest (PartyRested(), an event) is the trigger. The first block
+// only marks ED#Mature1 as pending; the next pass starts the dialogue, so the
+// pass in which the rest ended is not used for both. It does not touch talk
+// 14's own block: that one needs ED#E2Rom 27 (talk 14 waiting for its rest),
+// this one needs it above 27 (talk 14 answered yes), so they never share a
+// rest. "Not tonight" in talk 14 sets 26, which this block also excludes.
+// ED#E2RomNight is 0 again once talk 14 is over; the block also needs it.
+//
+// The stage-5 arc banter (ED#Arc above 40), the active romance, no open
+// rivalry (IS#RivFreeze is 0 when Isolde's mod is absent) and Shadows of Amn
+// (this script also runs in ToB on EET) gate the offer and the start. Another
+// talk that is ready comes first: its dialogue state sits earlier in ED#E2J, so
+// the scene waits for the next pass and plays after it.
+
+// The morning after: started once the fade of the scene has finished.
+IF
+  Global("ED#Mature1","GLOBAL",2)
+  Global("ED#Mature1Morn","GLOBAL",1)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The scene: pending after a rest, she asks.
+IF
+  Global("ED#Mature1","GLOBAL",1)
+  InParty(Myself)
+  GlobalGT("ED#Arc","GLOBAL",40)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("ED#E2Rom","GLOBAL",27)
+  GlobalLT("Chapter","GLOBAL",%ed_ch_8%)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The offer: a completed rest.
+IF
+  PartyRested()
+  InParty(Myself)
+  Global("ED#Mature1","GLOBAL",0)
+  GlobalGT("ED#Arc","GLOBAL",40)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  GlobalGT("ED#E2Rom","GLOBAL",27)
+  Global("ED#E2RomNight","GLOBAL",0)
+  GlobalLT("Chapter","GLOBAL",%ed_ch_8%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#Mature1","GLOBAL",1)
+END

@@ -107,7 +107,7 @@ blocks_with_need() { # FILE DESCRIPTION A B REQUIRED
 # string, and at least one transition contains MATCH.
 trans_check() { # FILE DESCRIPTION SAY-SUBSTRING MATCH REQUIRED...
   tc_file=$1; tc_desc=$2; tc_say=$3; tc_match=$4; shift 4
-  /usr/bin/awk -v say="$tc_say" -v m="$tc_match" -v req="$(printf '%s\t' "$@")" '
+  /usr/bin/awk -v say="$tc_say" -v m="$tc_match" -v ex="${TC_EXCLUDE:-}" -v req="$(printf '%s\t' "$@")" '
     BEGIN { nr = split(req, r, "\t"); if (r[nr] == "") nr-- }
     /^IF / || /^IF ~/ { instate = (say == ""); intr = 0 }
     /^  SAY / { instate = (say == "" || index($0, say) > 0) }
@@ -115,7 +115,7 @@ trans_check() { # FILE DESCRIPTION SAY-SUBSTRING MATCH REQUIRED...
     intr { t = t $0 "\n"
       if ($0 ~ /(GOTO [0-9]+|EXTERN ~[^~]*~ [0-9]+|EXIT)[ \t]*$/) {
         intr = 0
-        if (instate && index(t, m)) {
+        if (instate && index(t, m) && (ex == "" || !index(t, ex))) {
           seen = 1
           for (i = 1; i <= nr; i++) if (!index(t, r[i])) bad = 1
         }
@@ -186,8 +186,10 @@ block_has "$E2" 'Global("ED#E2Friend","GLOBAL",20)' 'SetGlobal("ED#E2RomWait","G
 # ED#E2RomNight that every way out of the talk clears.
 # The ToB component (2) puts one block above it: a switch to ED#E225 guarded
 # by Chapter > 7, which is never true in SoA, so it cannot use up the event.
-# Skip that block when counting.
-/usr/bin/awk '/^IF/ { n++; skip = 0 } /GlobalGT\("Chapter","GLOBAL",7\)/ { skip = 1 }
+# Skip that block when counting. The optional mature scenes (component 4) put
+# blocks above it too, none of which reads PartyRested() while ED#E2Rom is 27
+# (their offer needs it above 27); skip those as well.
+/usr/bin/awk '/^IF/ { n++; skip = 0 } /GlobalGT\("Chapter","GLOBAL",7\)/ { skip = 1 } /ED#Mature/ { skip = 1 }
   /^END/ { if (skip) n-- } n == 1 && index($0, "PartyRested()") { f = 1 } END { exit !f }' "$E2" ||
   { echo "check: ED#E2.BCS: the first block does not start talk 14 on PartyRested()"; FAILED=1; }
 block_has_all "$E2" "ED#E2.BCS: no PartyRested() block starts talk 14" \
@@ -201,7 +203,8 @@ trans_check "$J" "ED#E2J: a talk-14 reply leaves ED#E2RomNight set" \
   "" 'SetGlobal("ED#E2Rom","GLOBAL",26)' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
 trans_check "$J" "ED#E2J: \"stay as we are\" leaves ED#E2RomNight set" \
   "Stay with me" 'SetGlobal("ED#E2RomActive","GLOBAL",2)' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
-trans_check "$J" "ED#E2J: the bedroll fade leaves ED#E2RomNight set" \
+# (the mature scenes of component 4 fade too; they are not talk 14)
+TC_EXCLUDE='ED#Mature' trans_check "$J" "ED#E2J: the bedroll fade leaves ED#E2RomNight set" \
   "" 'FadeToColor(' 'SetGlobal("ED#E2RomNight","GLOBAL",0)'
 has "$J" 'FadeToColor('                    "ED#E2J: no fade to black for the bedroll"
 has "$J" 'FadeFromColor('                  "ED#E2J: no fade back from black"

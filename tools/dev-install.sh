@@ -2,7 +2,7 @@
 # Copy the mod into a BG:EE, BG2:EE or EET installation and (re)install it with WeiDU.
 #
 # Usage:
-#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall]
+#   tools/dev-install.sh "/path/to/game folder" [install|uninstall|reinstall|uninstall-mature]
 #
 # The game path can also be given through the BGEE_DIR or BG2EE_DIR environment
 # variable. The folder must contain chitin.key.
@@ -13,6 +13,11 @@
 #   2 (ToB).
 # - A BG:EE folder installs component 0 and, if it has Siege of Dragonspear as
 #   dlc/sod-dlc.zip, must be merged first with DLC Merger (see README.md).
+#
+# The optional mature romance scenes (component 4) are not installed by
+# default. ED_MATURE=1 adds them to install and reinstall (BG2:EE and EET
+# only). An uninstall or reinstall always removes component 4 first when it is
+# in WeiDU.log. The action uninstall-mature removes component 4 alone.
 #
 # Exit status: non-zero if any WeiDU step fails (checked against WeiDU.log,
 # since WeiDU can exit 0 after an error) or, on EET, if EET_end is not in
@@ -34,8 +39,8 @@ if [ -z "$GAME_DIR" ] || [ ! -f "$GAME_DIR/chitin.key" ]; then
   exit 1
 fi
 case "$ACTION" in
-  install|uninstall|reinstall) ;;
-  *) echo "Unknown action: $ACTION (install, uninstall or reinstall)" >&2; exit 1 ;;
+  install|uninstall|reinstall|uninstall-mature) ;;
+  *) echo "Unknown action: $ACTION (install, uninstall, reinstall or uninstall-mature)" >&2; exit 1 ;;
 esac
 
 case "$(uname -s)-$(uname -m)" in
@@ -82,8 +87,21 @@ DO_INSTALL=0
 if [ "$ACTION" != install ] && [ -f setup-ED_Elara ] && elara_logged; then
   DO_UNINSTALL=1
 fi
-if [ "$ACTION" != uninstall ]; then
+if [ "$ACTION" = uninstall-mature ] && ! elara_component_logged 4; then
+  DO_UNINSTALL=0
+fi
+if [ "$ACTION" != uninstall ] && [ "$ACTION" != uninstall-mature ]; then
   DO_INSTALL=1
+fi
+# Component 4 (mature scenes) goes in only on request, and always comes out
+# with the others, ahead of them.
+INSTALL_EXTRA=""
+if [ "${ED_MATURE:-}" = 1 ]; then
+  if [ "$COMPONENT" = 0 ]; then
+    echo "ED_MATURE=1 needs BG2:EE or EET: the scenes are in Shadows of Amn and Throne of Bhaal." >&2
+    exit 1
+  fi
+  INSTALL_EXTRA=" 4"
 fi
 
 # EET: take EET_end off before any change to the mod, and put it back on exit
@@ -128,8 +146,19 @@ if [ "$EET" = 1 ] && { [ "$DO_UNINSTALL" = 1 ] || [ "$DO_INSTALL" = 1 ]; }; then
 fi
 
 if [ "$DO_UNINSTALL" = 1 ]; then
-  ./setup-ED_Elara $WEIDU_ARGS --force-uninstall-list $(echo $COMPONENT | awk '{for(i=NF;i>0;i--) printf "%s ", $i}') </dev/null
-  if elara_logged; then
+  if [ "$ACTION" = uninstall-mature ]; then
+    UNINSTALL_LIST=4
+  else
+    UNINSTALL_LIST=$COMPONENT
+    elara_component_logged 4 && UNINSTALL_LIST="$COMPONENT 4"
+  fi
+  ./setup-ED_Elara $WEIDU_ARGS --force-uninstall-list $(echo $UNINSTALL_LIST | awk '{for(i=NF;i>0;i--) printf "%s ", $i}') </dev/null
+  if [ "$ACTION" = uninstall-mature ]; then
+    if elara_component_logged 4; then
+      echo "dev-install: uninstall failed; WeiDU.log still lists component 4 (see setup-ED_Elara.debug)" >&2
+      exit 1
+    fi
+  elif elara_logged; then
     echo "dev-install: uninstall failed; WeiDU.log still lists ED_Elara (see setup-ED_Elara.debug)" >&2
     exit 1
   fi
@@ -139,7 +168,7 @@ if [ "$DO_INSTALL" = 1 ]; then
   rm -rf ED_Elara
   cp -R "$REPO_DIR/ED_Elara" ED_Elara
   cp "$WEIDU" setup-ED_Elara
-  INSTALL_COMPONENT=${ED_TEST_BAD_COMPONENT:-$COMPONENT}
+  INSTALL_COMPONENT=${ED_TEST_BAD_COMPONENT:-$COMPONENT$INSTALL_EXTRA}
   ./setup-ED_Elara $WEIDU_ARGS --force-install-list $INSTALL_COMPONENT </dev/null
   for c in $INSTALL_COMPONENT; do
     if ! elara_component_logged "$c"; then

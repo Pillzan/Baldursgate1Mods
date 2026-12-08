@@ -1,0 +1,68 @@
+// Mature romance scenes (18+), optional component 4: scene 2, Throne of Bhaal.
+// Added on top of ED#E225.BCS (EXTEND_TOP, compiled with EVALUATE_BUFFER for
+// the chapter). Dialogue: tob/dlg/mature.d. Same pattern as scene 1
+// (bg2/baf/mature.baf): a completed rest marks ED#Mature2 as pending, the next
+// pass starts the dialogue, the morning after follows the fade.
+//
+// Gates: both ToB arc banters have played (ED#Arc above 51), the romance is
+// active, Isolde's rivalry is not open (IS#RivFreeze 1 while both romances run
+// and both women are in the party; 0 when her mod is absent) and the game is
+// in ToB (Chapter 8 or later; on EET this script is only used in ToB, the
+// chapter keeps it out of SoA all the same). Isolde's mod sets
+// ED#E2RomActive to 2 once the choice went against Elara, so no scene then.
+
+// A pending scene 1 (SoA) is cleared on arrival in ToB, so it is offered again
+// there instead of waiting forever for a script that no longer runs it.
+IF
+  Global("ED#Mature1","GLOBAL",1)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#Mature1","GLOBAL",0)
+    Continue()
+END
+
+// The morning after: started once the fade of the scene has finished.
+IF
+  Global("ED#Mature2","GLOBAL",2)
+  Global("ED#Mature2Morn","GLOBAL",1)
+  InParty(Myself)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The scene: pending after a rest, she asks.
+IF
+  Global("ED#Mature2","GLOBAL",1)
+  InParty(Myself)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
+  GlobalGT("ED#Arc","GLOBAL",51)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The offer: a completed rest.
+IF
+  PartyRested()
+  InParty(Myself)
+  Global("ED#Mature2","GLOBAL",0)
+  GlobalGT("Chapter","GLOBAL",%ed_ch_7%)
+  GlobalGT("ED#Arc","GLOBAL",51)
+  Global("ED#E2RomActive","GLOBAL",1)
+  Global("IS#RivFreeze","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#Mature2","GLOBAL",1)
+END
