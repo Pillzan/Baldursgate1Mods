@@ -1,7 +1,10 @@
 // Hask's men (ED#HASKM.CRE, melee; ED#HASKA.CRE, archers), compiled to
 // ED#HASKM.BCS as their override script. Their default script is the vanilla
-// bandits' WDARSGT (bow at range, melee up close). All four share the death
-// variable ED#HASKM, which hask.baf counts with NumDeadGT.
+// bandits' WDARSGT (bow at range, melee up close). The first four share the
+// death variable ED#HASKM, which hask.baf counts with NumDeadGT. Two more
+// archers (ED#HASKB, on the high ground) and the three reinforcements
+// (ED#HASKR, created hostile when the fight starts, see hideout.baf) run the
+// same script and share the death variable ED#HASKR.
 //
 // They are created neutral so that Hask can talk first, and turn hostile in
 // every branch of his dialogue (ED#E1Hask > 0), when Hask turns hostile or
@@ -27,4 +30,15 @@ IF
 THEN
   RESPONSE #100
     NoAction()
+END
+
+// Hostile and no enemy in sight (the reinforcements arrive from the north edge,
+// the archers stand on the rim): go for the nearest enemy, then the default
+// script takes over.
+IF
+  Allegiance(Myself,ENEMY)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(NearestEnemyOf(Myself))
 END

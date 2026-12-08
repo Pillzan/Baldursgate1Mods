@@ -170,10 +170,29 @@ END
 // when
 //   - the Flaming Fist (2) or spared (3): his four men (shared death variable
 //     ED#HASKM) are dead;
-//   - kill (1): he and his four men are dead.
+//   - kill (1): he and his four men are dead;
+// and in all three ED#E1Reinf is 3 (Peldvale's own script, bg1/baf/hideout.baf,
+// sets it when the two archers on the high ground and the three reinforcements,
+// death variable ED#HASKR, are dead or gone) or 2 (the old-save fallback below).
+// Only that script knows: !Exists("ED#HASKR") is true in every other area.
 // Leaving Peldvale does not close the quest: the close never describes a
 // fight that has not happened. If he is killed after outcome 2 or 3, the
 // Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
+
+// A save made before the bigger fight existed: his four men are already dead
+// and the reinforcements were never created (and never will be, the fight is
+// over). ED#E1Reinf 2 lets the close go ahead.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Reinf","GLOBAL",0)
+  NumDeadGT("ED#HASKM",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Reinf","GLOBAL",2)
+END
+
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
@@ -184,6 +203,9 @@ IF
   Global("ED#E1Close","GLOBAL",0)
   !Global("ED#ElaraTalk9","GLOBAL",1)
   NumDeadGT("ED#HASKM",3)
+  OR(2)
+    Global("ED#E1Reinf","GLOBAL",2)
+    Global("ED#E1Reinf","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)
@@ -210,6 +232,9 @@ IF
   !Global("ED#ElaraTalk9","GLOBAL",1)
   Dead("ED#HASK")
   NumDeadGT("ED#HASKM",3)
+  OR(2)
+    Global("ED#E1Reinf","GLOBAL",2)
+    Global("ED#E1Reinf","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)
@@ -218,6 +243,196 @@ IF
   !Global("ED#ElaraTalk","GLOBAL",11)
   !Global("ED#ElaraTalk","GLOBAL",13)
   !Global("ED#ElaraTalk","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The Ravine Road, steps 2 and 3 (lib/bg1_quest.tpa, bg1/baf/ravine_cache.baf
+// and ravine_meet.baf): when the fight at the cache in Lion's Way (AR2700) is
+// won, her quiet scene at the graves of the seven (bg1/dlg/quest.d, raised by
+// ED#E1Say1); when the fight at High Hedge (AR3200) is won, her words about the
+// second note (ED#E1Say2). Each is said in its own area, once it is safe to
+// talk; the party leaving first leaves it for the next visit.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Say1","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
+  AreaCheck("%ed_ar%2700")
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Say2","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
+  AreaCheck("%ed_ar%3200")
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The man from Athkatla (step 6, bg1/dlg/athkatla.d): an epilogue after the
+// close of the caravan quest (ED#E1Close 1), from Chapter 5 on. Her words start
+// the thread (it needs nothing else: not the outcome, not the earlier steps).
+//   ED#E1Athkatla  0 none, 1 started (three leads in the city), 2 the hideout
+//                  is known, 3 the mercenaries are dead, 4 the widow is done
+// If she is dead or not in the party the epilogue never starts.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  GlobalGT("CHAPTER","GLOBAL",4)
+  Global("ED#E1Close","GLOBAL",1)
+  Global("ED#E1Athkatla","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",3)
+  !Global("ED#ElaraTalk","GLOBAL",5)
+  !Global("ED#ElaraTalk","GLOBAL",7)
+  !Global("ED#ElaraTalk","GLOBAL",9)
+  !Global("ED#ElaraTalk","GLOBAL",11)
+  !Global("ED#ElaraTalk","GLOBAL",13)
+  !Global("ED#ElaraTalk","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// A wrong guess never blocks: if both right leads are dead, or three days have
+// passed since she began (ED#E1Tm7, set in her start talk, bg1/dlg/athkatla.d)
+// and the hideout is still unknown, she remembers the inn herself (ED#E1Recall,
+// her state e6_recall sets ED#E1Athkatla 2).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",0)
+  Dead("ED#E1L1")
+  Dead("ED#E1L2")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Recall","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",0)
+  GlobalTimerExpired("ED#E1Tm7","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Recall","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Recall","GLOBAL",1)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",1)
+  !Global("ED#ElaraTalk","GLOBAL",3)
+  !Global("ED#ElaraTalk","GLOBAL",5)
+  !Global("ED#ElaraTalk","GLOBAL",7)
+  !Global("ED#ElaraTalk","GLOBAL",9)
+  !Global("ED#ElaraTalk","GLOBAL",11)
+  !Global("ED#ElaraTalk","GLOBAL",13)
+  !Global("ED#ElaraTalk","GLOBAL",15)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
+// The three leads (ED#E1L1 the harbour clerk in the harbour master's office,
+// ED#E1L2 the dockhand in the dockside tavern, ED#E1L3 the doorman of the Low
+// Lantern; the last is the dead end) are created once, the first time the
+// party enters each place while the epilogue has begun and the hideout is not
+// yet known. They are here and not in area scripts because the Low Lantern's
+// area (AR0133) names no script of its own. The points were checked on the
+// search maps (AR0702SR, AR1215SR, AR0133SR): walkable, connected to the
+// entrance, clear of the actors and the door.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Spawned7","GLOBAL",0)
+  AreaCheck("%ed_ar%0702")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned7","GLOBAL",1)
+    CreateCreature("ED#E1L1",[504.282],S)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Spawned8","GLOBAL",0)
+  AreaCheck("%ed_ar%1215")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned8","GLOBAL",1)
+    CreateCreature("ED#E1L2",[472.474],S)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",1)
+  Global("ED#E1Spawned9","GLOBAL",0)
+  AreaCheck("%ed_ar%0133")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned9","GLOBAL",1)
+    CreateCreature("ED#E1L3",[424.474],S)
+END
+
+// The mercenaries in the back room behind the inn (AR0118) are dead
+// (bg1/baf/athkatla_hide.baf): her scene, the captain's note.
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#E1Athkatla","GLOBAL",3)
+  Global("ED#E1Say3","GLOBAL",1)
+  AreaCheck("%ed_ar%0118")
+  !Global("ED#ElaraTalk9","GLOBAL",1)
   IsValidForPartyDialogue(Myself)
   IsValidForPartyDialogue(Player1)
   CombatCounter(0)

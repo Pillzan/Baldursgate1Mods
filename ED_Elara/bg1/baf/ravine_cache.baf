@@ -1,0 +1,56 @@
+// Lion's Way (AR2700; BG2700 on EET): prepended to the area's own script by
+// lib/bg1_quest.tpa. Step 2 of the Ravine Road (ED#E1Step 1): Hask's crew
+// cached the plunder of Elara's caravan here, and scavengers and a leftover
+// bandit are picking it over, beside seven shallow graves.
+//
+// The party enters with Elara, the hook heard (ED#E1Step 1), the lead not yet
+// given (ED#E1Quest 0) and the bandit camp not yet cleared (CHAPTER below 4;
+// once the camp is behind the party the order they carry would be stale): the
+// six are created once (ED#E1Spawned1) around the cache at [3000.2500]. All
+// points were checked on AR2700SR.BMP: walkable, 1250-1400 px from the exit
+// pixels, 740 px or more from the random spawn points, and away from Chase,
+// Binkos, Kolssed, the container and the entrances. They are created neutral
+// (ED#E1FOE.BCS turns them hostile when they see the party). When all six are
+// dead the step is won: the order goes to the party leader and Elara's scene
+// at the graves is raised (ED#E1Say1, bg1/dlg/quest.d, started by
+// ED#ELARA.BCS).
+
+IF
+  Global("ED#E1Step","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
+  Global("ED#E1Spawned1","GLOBAL",0)
+  InParty("ED#ELARA")
+  GlobalLT("CHAPTER","GLOBAL",4)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned1","GLOBAL",1)
+    SetGlobalTimer("ED#E1Tm1","GLOBAL",ONE_ROUND)
+    CreateCreature("ED#E1LFT",[3110.2500],W)
+    CreateCreature("ED#E1SCA",[3055.2569],W)
+    CreateCreature("ED#E1SCM",[2945.2569],E)
+    CreateCreature("ED#E1SCM",[2890.2500],E)
+    CreateCreature("ED#E1SCM",[2945.2430],E)
+    CreateCreature("ED#E1SCA",[3055.2430],W)
+END
+
+// Won: all six are dead, or none is left (removed without dying). The
+// timer, set when they were created, keeps this from firing on the spawn tick.
+IF
+  Global("ED#E1Step","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
+  Global("ED#E1Spawned1","GLOBAL",1)
+  GlobalTimerExpired("ED#E1Tm1","GLOBAL")
+  OR(2)
+    NumDeadGT("ED#E1SCV",5)
+    !Exists("ED#E1SCV")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Step","GLOBAL",2)
+    SetGlobal("ED#E1Say1","GLOBAL",1)
+    GiveItemCreate("ED#E1ORD",Player1,1,0,0)
+    GivePartyGold(120)
+END

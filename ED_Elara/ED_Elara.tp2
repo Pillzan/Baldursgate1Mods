@@ -60,6 +60,14 @@
 // interjections (SCAR, SLYTHE, RIELTA, KOVERA, TETHTO, BELT, SAREVO, TAMOKO,
 // patched in place). Text: tra/english/bg1_flirt.tra.
 //
+// Version v0.8.0 expanded "The Ravine Road" to six steps (bg1/dlg/talks.d,
+// quest.d, athkatla.d; area scripts bg1/baf/ravine_*.baf, athkatla_*.baf):
+// the hook at the end of her fourth talk, a cache in Lion's Way, a meeting
+// place at High Hedge, the camp lead, a bigger fight in Peldvale, and the man
+// from Athkatla (three leads in Baldur's Gate, a mercenary hideout, Oren
+// Talvesk's widow). New items ED#E1ORD (a note) and ED#WARD (Talvesk's Ward).
+// Text: tra/english/bg1_ravine.tra.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -104,7 +112,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.7.0~
+VERSION ~v0.8.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
@@ -131,6 +139,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/sod.tra~
   ~ED_Elara/tra/english/bg2_eet.tra~
   ~ED_Elara/tra/english/bg1_flirt.tra~
+  ~ED_Elara/tra/english/bg1_ravine.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

@@ -1,0 +1,63 @@
+// Prepended to the BG1 world script (BALDUR.BCS, on BG:EE and on EET) by
+// lib/bg1_quest.tpa. It runs whether or not Elara is loaded or in the party.
+//
+// Chapter 7 reached with the Ravine Road's lead never given: Peldvale can no
+// longer be reached (the lead needs CHAPTER below 7), so the quest cannot go
+// on. Its journal entries (the hook and the two steps) are erased, once
+// (ED#E1Erased). No SoD gates: SoD starts in chapter 7 (SOD_fromimport 1).
+IF
+  GlobalGT("CHAPTER","GLOBAL",6)
+  Global("ED#E1Quest","GLOBAL",0)
+  GlobalGT("ED#E1Step","GLOBAL",0)
+  Global("ED#E1Erased","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Erased","GLOBAL",1)
+    SetGlobal("ED#E1Say1","GLOBAL",0)
+    SetGlobal("ED#E1Say2","GLOBAL",0)
+    EraseJournalEntry(@5402)
+    EraseJournalEntry(@5426)
+    EraseJournalEntry(@5446)
+    Continue()
+END
+
+// The widow is dead (step 6, the man from Athkatla): the quest ends at
+// ED#E1Athkatla 3, without the shield. Its journal entries are erased once
+// (ED#E1WidErased). Needs no Elara, and no SoD gate (like the block above).
+IF
+  Global("ED#E1Athkatla","GLOBAL",3)
+  Dead("ED#E1WID")
+  Global("ED#E1WidErased","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1WidErased","GLOBAL",1)
+    EraseJournalEntry(@5470)
+    EraseJournalEntry(@5471)
+    EraseJournalEntry(@5472)
+    EraseJournalEntry(@5475)
+    Continue()
+END
+
+// Chapter 8 or later: the caravan quest can no longer go on (the lead talk, the
+// close and the epilogue all need CHAPTER below 8). Journal entries of a quest
+// left half-way are erased, once (ED#E1Cleaned): the lead given but the quest
+// never closed (@520), or the Athkatla thread started but not finished (@5470
+// to @5472 and @5475). A finished thread (ED#E1Athkatla 4) keeps its entry.
+IF
+  GlobalGT("CHAPTER","GLOBAL",7)
+  Global("ED#E1Cleaned","GLOBAL",0)
+  OR(4)
+    Global("ED#E1Quest","GLOBAL",1)
+    Global("ED#E1Athkatla","GLOBAL",1)
+    Global("ED#E1Athkatla","GLOBAL",2)
+    Global("ED#E1Athkatla","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Cleaned","GLOBAL",1)
+    EraseJournalEntry(@520)
+    EraseJournalEntry(@5470)
+    EraseJournalEntry(@5471)
+    EraseJournalEntry(@5472)
+    EraseJournalEntry(@5475)
+    Continue()
+END

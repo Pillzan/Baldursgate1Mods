@@ -12,7 +12,7 @@ END
 
 // The lead talk and the close (appended to ED#ELARJ; needs ED#ELARA.d
 // compiled first).
-COMPILE ~ED_Elara/bg1/dlg/quest.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/quest.d~
 
 // -----------------------------------------------------------------------------
 // Corvin Hask and his men (bg1/dlg/hask.d, bg1/baf/hask.baf, haskm.baf),
@@ -61,9 +61,12 @@ COPY_EXISTING ~BANDIT.CRE~ ~override/ED#HASK.CRE~
 
 // His men: level 4 fighters, two with swords (ED#HASKM) and two archers
 // (ED#HASKA, the vanilla bow kept). Neutral until Hask's dialogue (see
-// haskm.baf); the shared death variable ED#HASKM counts all four.
+// haskm.baf); the shared death variable ED#HASKM counts all four. The bigger
+// fight (hideout.baf) adds two archers on the high ground (ED#HASKB, neutral
+// like the others) and three swordsmen who arrive hostile when it starts
+// (ED#HASKR); those five share the death variable ED#HASKR.
 // Saves: SAVEWAR.2DA at level 4 (13/15/14/16/16).
-ACTION_FOR_EACH ed_hask_man IN ~ED#HASKM~ ~ED#HASKA~ BEGIN
+ACTION_FOR_EACH ed_hask_man IN ~ED#HASKM~ ~ED#HASKA~ ~ED#HASKB~ ~ED#HASKR~ BEGIN
   COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_hask_man%.CRE~
     SAY NAME1 @541
     SAY NAME2 @541
@@ -86,8 +89,14 @@ ACTION_FOR_EACH ed_hask_man IN ~ED#HASKM~ ~ED#HASKA~ BEGIN
     WRITE_ASCII 0x268 ~WDARSGT~ #8    // default script: vanilla bandit combat
     WRITE_BYTE  0x270 128             // EA: NEUTRAL (see haskm.baf)
     WRITE_ASCII 0x280 ~ED#HASKM~ #32  // script name / death variable
+    PATCH_IF (~%ed_hask_man%~ STRING_EQUAL ~ED#HASKB~ || ~%ed_hask_man%~ STRING_EQUAL ~ED#HASKR~) BEGIN
+      WRITE_ASCII 0x280 ~ED#HASKR~ #32  // their own death variable
+    END
+    PATCH_IF (~%ed_hask_man%~ STRING_EQUAL ~ED#HASKR~) BEGIN
+      WRITE_BYTE  0x270 255           // EA: ENEMY, they arrive hostile
+    END
     WRITE_ASCII 0x2cc ~~ #8           // dialogue: none
-    PATCH_IF (~%ed_hask_man%~ STRING_EQUAL ~ED#HASKM~) BEGIN
+    PATCH_IF (~%ed_hask_man%~ STRING_EQUAL ~ED#HASKM~ || ~%ed_hask_man%~ STRING_EQUAL ~ED#HASKR~) BEGIN
       REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
       READ_LONG 0x2b8 ed_slots
       WRITE_SHORT (ed_slots + 0x4c) 0 // selected weapon: the sword (was the bow)
@@ -116,6 +125,128 @@ ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_hideout_script%.BCS~) BEGIN
 END ELSE BEGIN
   COPY ~ED_Elara/bg1/baf/hideout.baf~ ~override/%ed_hideout_script%.BCS~
     COMPILE_BAF_TO_BCS
+END
+
+// -----------------------------------------------------------------------------
+// The Ravine Road's first steps (bg1/baf/ravine_cache.baf, ravine_meet.baf,
+// ravine_foe.baf): the scavengers and bandits at the cache in Lion's Way
+// (AR2700) and the sergeant and scouts at High Hedge (AR3200), copies of the
+// vanilla bandit with their own name, level and scripts (the vanilla bandit
+// scripts are cleared, as for Hask's men). All are created NEUTRAL and run
+// ED#E1FOE.BCS, which turns them hostile; the default script is the vanilla
+// bandits' WDARSGT. Saves from SAVEWAR.2DA: levels 3-4 13/15/14/16/16, levels
+// 5-6 11/13/12/13/14. The creatures of a group share a death variable (the
+// script name field), which the area scripts count with NumDeadGT.
+//   ED#E1SCM  scavenger, sword, level 3, 22 HP, THAC0 18, XP 65   (cache, 3)
+//   ED#E1SCA  scavenger, bow,   level 3, 22 HP, THAC0 18, XP 65   (cache, 2)
+//   ED#E1LFT  bandit,   sword, level 5, 40 HP, THAC0 16, XP 175   (cache, 1)
+//   ED#E1SUB  sergeant, sword, level 5, 45 HP, THAC0 16, XP 650   (High Hedge)
+//   ED#E1TSM  scout,    sword, level 4, 30 HP, THAC0 17, XP 120   (High Hedge, 2)
+//   ED#E1TSA  scout,    bow,   level 4, 30 HP, THAC0 17, XP 120   (High Hedge, 2)
+// -----------------------------------------------------------------------------
+ACTION_FOR_EACH ed_foe IN ~ED#E1SCM~ ~ED#E1SCA~ ~ED#E1LFT~ ~ED#E1SUB~ ~ED#E1TSM~ ~ED#E1TSA~ BEGIN
+  COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_foe%.CRE~
+    // name, level, HP, THAC0, XP, saves (3: levels 3-4, 5: levels 5-6), bow kept (1), death variable
+    PATCH_MATCH ~%ed_foe%~ WITH
+      ~ED#E1SCM~ BEGIN
+        SAY NAME1 @5430 SAY NAME2 @5430
+        SET ed_lvl = 3 SET ed_hp = 22 SET ed_thac0 = 18 SET ed_xp = 65 SET ed_sv = 3 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1SCA~ BEGIN
+        SAY NAME1 @5430 SAY NAME2 @5430
+        SET ed_lvl = 3 SET ed_hp = 22 SET ed_thac0 = 18 SET ed_xp = 65 SET ed_sv = 3 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1LFT~ BEGIN
+        SAY NAME1 @5431 SAY NAME2 @5431
+        SET ed_lvl = 5 SET ed_hp = 40 SET ed_thac0 = 16 SET ed_xp = 175 SET ed_sv = 5 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCV~ #32   // script name / death variable
+      END
+      ~ED#E1SUB~ BEGIN
+        SAY NAME1 @5450 SAY NAME2 @5450
+        SET ed_lvl = 5 SET ed_hp = 45 SET ed_thac0 = 16 SET ed_xp = 650 SET ed_sv = 5 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SUB~ #32   // script name / death variable
+      END
+      ~ED#E1TSM~ BEGIN
+        SAY NAME1 @5451 SAY NAME2 @5451
+        SET ed_lvl = 4 SET ed_hp = 30 SET ed_thac0 = 17 SET ed_xp = 120 SET ed_sv = 3 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1SCT~ #32   // script name / death variable
+      END
+      DEFAULT // ED#E1TSA
+        SAY NAME1 @5451 SAY NAME2 @5451
+        SET ed_lvl = 4 SET ed_hp = 30 SET ed_thac0 = 17 SET ed_xp = 120 SET ed_sv = 3 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1SCT~ #32   // script name / death variable
+    END
+    WRITE_LONG  0x14 ed_xp             // XP value when killed
+    WRITE_SHORT 0x24 ed_hp             // current HP
+    WRITE_SHORT 0x26 ed_hp             // maximum HP
+    WRITE_BYTE  0x52 ed_thac0          // THAC0
+    PATCH_IF (ed_sv = 3) BEGIN         // saves: death, wands, polymorph, breath, spells
+      WRITE_BYTE 0x54 13 WRITE_BYTE 0x55 15 WRITE_BYTE 0x56 14 WRITE_BYTE 0x57 16 WRITE_BYTE 0x58 16
+    END ELSE BEGIN
+      WRITE_BYTE 0x54 11 WRITE_BYTE 0x55 13 WRITE_BYTE 0x56 12 WRITE_BYTE 0x57 13 WRITE_BYTE 0x58 14
+    END
+    WRITE_BYTE  0x234 ed_lvl           // level
+    WRITE_BYTE  0x23f 15               // morale
+    WRITE_BYTE  0x240 0                // morale break: they fight to the end
+    WRITE_ASCII 0x248 ~ED#E1FOE~ #8    // override script
+    WRITE_ASCII 0x250 ~~ #8            // class script
+    WRITE_ASCII 0x258 ~~ #8            // race script
+    WRITE_ASCII 0x260 ~~ #8            // general script
+    WRITE_ASCII 0x268 ~WDARSGT~ #8     // default script: vanilla bandit combat
+    WRITE_BYTE  0x270 128              // EA: NEUTRAL (see ravine_foe.baf)
+    WRITE_ASCII 0x2cc ~~ #8            // dialogue: none
+    PATCH_IF (ed_bow = 0) BEGIN
+      REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+      READ_LONG 0x2b8 ed_slots
+      WRITE_SHORT (ed_slots + 0x4c) 0  // selected weapon: the sword (was the bow)
+    END
+    BUT_ONLY
+END
+
+COPY ~ED_Elara/bg1/baf/ravine_foe.baf~ ~override/ED#E1FOE.BCS~
+  COMPILE_BAF_TO_BCS
+
+// The order found at the cache (given to the party leader by ravine_cache.baf,
+// read to the party by Elara in bg1/dlg/quest.d): a copy of the scroll
+// SCRL2Z (Davaeorn's note to Tazok: a plain misc scroll with no effects and
+// no abilities) with its own name and text. Not critical, so it can be put
+// away or dropped.
+COPY_EXISTING ~SCRL2Z.ITM~ ~override/ED#E1ORD.ITM~
+  SAY NAME1 @5432
+  SAY NAME2 @5432
+  SAY UNIDENTIFIED_DESC @5433
+  SAY IDENTIFIED_DESC @5433
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x1)) BOR 0x4)  // not critical, movable
+  WRITE_LONG 0x34 0                // price
+  BUT_ONLY
+
+// The BG1 world script (BALDUR.BCS on BG:EE and on EET) erases the quest's
+// journal entries once the quest can no longer go on (bg1/baf/ravine_world.baf).
+EXTEND_TOP ~BALDUR.BCS~ ~ED_Elara/bg1/baf/ravine_world.baf~
+
+// The area scripts of Lion's Way (AR2700) and High Hedge (AR3200) create the
+// fights, as named in the ARE headers (as for Peldvale above).
+ACTION_FOR_EACH ed_rv_area IN ~2700~ ~3200~ BEGIN
+  ACTION_IF (~%ed_rv_area%~ STRING_EQUAL ~2700~) BEGIN
+    OUTER_SPRINT ed_rv_baf ~ravine_cache~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_rv_baf ~ravine_meet~
+  END
+  COPY_EXISTING ~%ed_ar%%ed_rv_area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_rv_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_rv_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%ed_ar%%ed_rv_area%.ARE has no area script name.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_rv_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_rv_script%.BCS~ ~ED_Elara/bg1/baf/%ed_rv_baf%.baf~
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/%ed_rv_baf%.baf~ ~override/%ed_rv_script%.BCS~
+      COMPILE_BAF_TO_BCS
+  END
 END
 
 // -----------------------------------------------------------------------------
@@ -168,3 +299,171 @@ COPY_EXISTING ~AMUL01.ITM~ ~override/ED#SEVEN.ITM~
     probability1 = 100
   END
   BUT_ONLY
+
+// -----------------------------------------------------------------------------
+// Step 6 of the Ravine Road, the man from Athkatla (bg1/dlg/athkatla.d, an
+// epilogue after the close; ED#E1Athkatla 0-4, see bg1/baf/ED#ELARA.baf).
+// -----------------------------------------------------------------------------
+
+// The three leads and the widow: copies of vanilla townsfolk (a clerk, a
+// sailor, a nobleman, a woman) with their own name and dialogue and no scripts
+// (they stand where they are). Neutral. The leads are created by
+// bg1/baf/ED#ELARA.baf (the Low Lantern's area has no script of its own); the
+// widow by bg1/baf/athkatla_city.baf. Her script starts her talk.
+//   ED#E1L1  harbour clerk (MTOB2)   in the harbour master's office (AR0702)
+//   ED#E1L2  dockhand (SAILAL)       in the dockside tavern (AR1215)
+//   ED#E1L3  doorman (NOBL11)        at the Low Lantern (AR0133), the dead end
+//   ED#E1WID Isbel Talvesk (FTOWBAX) on the plaza of the first district
+ACTION_FOR_EACH ed_npc IN ~ED#E1L1~ ~ED#E1L2~ ~ED#E1L3~ ~ED#E1WID~ BEGIN
+  ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L1~) BEGIN
+    OUTER_SPRINT ed_npc_base ~MTOB2~
+  END ELSE ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L2~) BEGIN
+    OUTER_SPRINT ed_npc_base ~SAILAL~
+  END ELSE ACTION_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1L3~) BEGIN
+    OUTER_SPRINT ed_npc_base ~NOBL11~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_npc_base ~FTOWBAX~
+  END
+  COPY_EXISTING ~%ed_npc_base%.CRE~ ~override/%ed_npc%.CRE~
+    PATCH_MATCH ~%ed_npc%~ WITH
+      ~ED#E1L1~ BEGIN SAY NAME1 @5490 SAY NAME2 @5490 END
+      ~ED#E1L2~ BEGIN SAY NAME1 @5491 SAY NAME2 @5491 END
+      ~ED#E1L3~ BEGIN SAY NAME1 @5492 SAY NAME2 @5492 END
+      DEFAULT SAY NAME1 @5495 SAY NAME2 @5495
+    END
+    WRITE_SHORT 0x24 30              // current HP
+    WRITE_SHORT 0x26 30              // maximum HP
+    WRITE_ASCII 0x248 ~~ #8          // override script
+    PATCH_IF (~%ed_npc%~ STRING_EQUAL ~ED#E1WID~) BEGIN
+      WRITE_ASCII 0x248 ~ED#E1WID~ #8 // the widow's own script (athkatla_widow.baf)
+    END
+    WRITE_ASCII 0x250 ~~ #8          // class script
+    WRITE_ASCII 0x258 ~~ #8          // race script
+    WRITE_ASCII 0x260 ~~ #8          // general script
+    WRITE_ASCII 0x268 ~~ #8          // default script
+    WRITE_BYTE  0x270 128            // EA: NEUTRAL
+    WRITE_EVALUATED_ASCII 0x280 ~%ed_npc%~ #32 // script name / death variable
+    WRITE_EVALUATED_ASCII 0x2cc ~%ed_npc%~ #8  // dialogue
+    BUT_ONLY
+END
+COPY ~ED_Elara/bg1/baf/athkatla_widow.baf~ ~override/ED#E1WID.BCS~
+  COMPILE_BAF_TO_BCS
+
+// The mercenaries: copies of the vanilla bandit like Hask's men (the vanilla
+// bandit scripts are cleared), neutral until their captain speaks
+// (bg1/baf/athkatla_leader.baf, athkatla_men.baf); the default script is the
+// vanilla bandits' WDARSGT. Saves from SAVEWAR.2DA, levels 7-8 (10/12/11/12/13).
+//   ED#E1MER  swordsman, level 7, 55 HP, THAC0 14, XP 420  (3)  death variable ED#E1MRC
+//   ED#E1MEA  archer,    level 7, 55 HP, THAC0 14, XP 420  (2)  death variable ED#E1MRC
+//   ED#E1MLD  captain,   level 8, 75 HP, THAC0 13, XP 975  (1)  death variable ED#E1MLD
+ACTION_FOR_EACH ed_merc IN ~ED#E1MER~ ~ED#E1MEA~ ~ED#E1MLD~ BEGIN
+  COPY_EXISTING ~BANDIT.CRE~ ~override/%ed_merc%.CRE~
+    PATCH_MATCH ~%ed_merc%~ WITH
+      ~ED#E1MLD~ BEGIN
+        SAY NAME1 @5494 SAY NAME2 @5494
+        SET ed_lvl = 8 SET ed_hp = 75 SET ed_thac0 = 13 SET ed_xp = 975 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1MLD~ #32   // script name / death variable
+        WRITE_ASCII 0x248 ~ED#E1MLD~ #8    // override script
+        WRITE_ASCII 0x2cc ~ED#E1MLD~ #8    // dialogue
+      END
+      ~ED#E1MEA~ BEGIN
+        SAY NAME1 @5493 SAY NAME2 @5493
+        SET ed_lvl = 7 SET ed_hp = 55 SET ed_thac0 = 14 SET ed_xp = 420 SET ed_bow = 1
+        WRITE_ASCII 0x280 ~ED#E1MRC~ #32
+        WRITE_ASCII 0x248 ~ED#E1MER~ #8
+        WRITE_ASCII 0x2cc ~~ #8
+      END
+      DEFAULT // ED#E1MER
+        SAY NAME1 @5493 SAY NAME2 @5493
+        SET ed_lvl = 7 SET ed_hp = 55 SET ed_thac0 = 14 SET ed_xp = 420 SET ed_bow = 0
+        WRITE_ASCII 0x280 ~ED#E1MRC~ #32
+        WRITE_ASCII 0x248 ~ED#E1MER~ #8
+        WRITE_ASCII 0x2cc ~~ #8
+    END
+    WRITE_LONG  0x14 ed_xp             // XP value when killed
+    WRITE_SHORT 0x24 ed_hp             // current HP
+    WRITE_SHORT 0x26 ed_hp             // maximum HP
+    WRITE_BYTE  0x52 ed_thac0          // THAC0
+    WRITE_BYTE  0x54 10                // save vs. death
+    WRITE_BYTE  0x55 12                // save vs. wands
+    WRITE_BYTE  0x56 11                // save vs. polymorph
+    WRITE_BYTE  0x57 12                // save vs. breath
+    WRITE_BYTE  0x58 13                // save vs. spells
+    WRITE_BYTE  0x234 ed_lvl           // level
+    WRITE_BYTE  0x23f 15               // morale
+    WRITE_BYTE  0x240 0                // morale break: they fight to the end
+    WRITE_ASCII 0x250 ~~ #8            // class script
+    WRITE_ASCII 0x258 ~~ #8            // race script
+    WRITE_ASCII 0x260 ~~ #8            // general script
+    WRITE_ASCII 0x268 ~WDARSGT~ #8     // default script: vanilla bandit combat
+    WRITE_BYTE  0x270 128              // EA: NEUTRAL
+    PATCH_IF (ed_bow = 0) BEGIN
+      REMOVE_CRE_ITEM ~BOW05~ ~COMPB05~ ~AROW01~
+      READ_LONG 0x2b8 ed_slots
+      WRITE_SHORT (ed_slots + 0x4c) 0  // selected weapon: the sword (was the bow)
+    END
+    BUT_ONLY
+END
+COPY ~ED_Elara/bg1/baf/athkatla_men.baf~ ~override/ED#E1MER.BCS~
+  COMPILE_BAF_TO_BCS
+COPY ~ED_Elara/bg1/baf/athkatla_leader.baf~ ~override/ED#E1MLD.BCS~
+  COMPILE_BAF_TO_BCS
+
+// Talvesk's Ward (the widow's gift, bg1/dlg/athkatla.d): a copy of the vanilla
+// Medium Shield +1 (SHLD04, SHLD04A on EET; AC +2 against everything) with one
+// more point of AC against missiles (opcode 0, parameter 1 = 1, parameter 2 = 2,
+// as SHLD05's own missile bonus), usable by anyone. The seven names are in the
+// description.
+COPY_EXISTING ~%ed_itm_SHLD04%.ITM~ ~override/ED#WARD.ITM~
+  SAY NAME1 @5580
+  SAY NAME2 @5580
+  SAY UNIDENTIFIED_DESC @5581
+  SAY IDENTIFIED_DESC @5581
+  // Flags: keep the shield's, clear critical (bit 0), two-handed (1) and
+  // cursed (4); make sure movable (2), displayable (3) and magical (6) are set.
+  READ_LONG 0x18 ed_flags
+  WRITE_LONG 0x18 ((ed_flags BAND (BNOT 0x13)) BOR 0x4c)
+  WRITE_LONG 0x1e 0                // usable by every class and alignment
+  WRITE_BYTE 0x29 0                // usable by every kit
+  WRITE_BYTE 0x2b 0
+  WRITE_BYTE 0x2d 0
+  WRITE_BYTE 0x2f 0
+  WRITE_LONG 0x34 2500             // price
+  WRITE_SHORT 0x42 0               // lore to identify: none needed
+  LPF ADD_ITEM_EQEFFECT INT_VAR
+    opcode = 0                     // AC bonus
+    target = 1
+    timing = 2
+    parameter1 = 1
+    parameter2 = 2                 // against missile weapons
+    probability1 = 100
+  END
+  BUT_ONLY
+
+// The area scripts of the back room behind the inn (AR0118) and of the first
+// district (AR0100) create the hideout and the widow, as named in the ARE
+// headers (as for Peldvale above). AR0118 has no script file on BG:EE (its ARE
+// names "ar0118"): it is created.
+ACTION_FOR_EACH ed_at_area IN ~0118~ ~0100~ BEGIN
+  ACTION_IF (~%ed_at_area%~ STRING_EQUAL ~0118~) BEGIN
+    OUTER_SPRINT ed_at_baf ~athkatla_hide~
+  END ELSE BEGIN
+    OUTER_SPRINT ed_at_baf ~athkatla_city~
+  END
+  COPY_EXISTING ~%ed_ar%%ed_at_area%.ARE~ ~override~
+    READ_ASCII 0x94 ed_at_script (8) NULL
+    BUT_ONLY
+  ACTION_IF (~%ed_at_script%~ STRING_EQUAL ~~) BEGIN
+    FAIL ~%ed_ar%%ed_at_area%.ARE has no area script name.~
+  END
+  ACTION_IF (FILE_EXISTS_IN_GAME ~%ed_at_script%.BCS~) BEGIN
+    EXTEND_TOP ~%ed_at_script%.BCS~ ~ED_Elara/bg1/baf/%ed_at_baf%.baf~
+  END ELSE BEGIN
+    COPY ~ED_Elara/bg1/baf/%ed_at_baf%.baf~ ~override/%ed_at_script%.BCS~
+      COMPILE_BAF_TO_BCS
+  END
+END
+
+// The dialogues: the leads, the captain, the widow and Elara's own lines
+// (appended to ED#ELARJ, compiled first).
+COMPILE ~ED_Elara/bg1/dlg/athkatla.d~

@@ -1,0 +1,38 @@
+// The mercenaries' men (ED#E1MER.CRE swordsmen, ED#E1MEA.CRE archers),
+// compiled to ED#E1MER.BCS as their override script. Their default script is
+// the vanilla bandits' WDARSGT. They share the death variable ED#E1MRC, which
+// athkatla_hide.baf counts with NumDeadGT.
+//
+// They are created neutral and stand where they are until their captain turns
+// hostile (his dialogue, or an attack: shout 97), they are attacked, or he
+// dies.
+
+IF
+  Allegiance(Myself,NEUTRAL)
+  OR(4)
+    Heard([ANYONE],97)
+    AttackedBy([GOODCUTOFF],DEFAULT)
+    Allegiance("ED#E1MLD",ENEMY)
+    Dead("ED#E1MLD")
+THEN
+  RESPONSE #100
+    Shout(97)
+    Enemy()
+END
+
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+// Hostile and no enemy in sight: go for the nearest enemy, then the default
+// script takes over.
+IF
+  Allegiance(Myself,ENEMY)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(NearestEnemyOf(Myself))
+END

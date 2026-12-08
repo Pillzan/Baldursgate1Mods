@@ -1,0 +1,49 @@
+// The captain of the mercenaries (ED#E1MLD.CRE), compiled to ED#E1MLD.BCS.
+// Created in the back room behind the inn by athkatla_hide.baf. Neutral until
+// he has spoken (bg1/dlg/athkatla.d): the dialogue turns him hostile and calls
+// his men with shout 97, which ED#E1MER.BCS listens for. His default script is
+// the vanilla bandits' WDARSGT.
+
+// Attacked before the talk: he fights, and calls his men.
+IF
+  Allegiance(Myself,NEUTRAL)
+  AttackedBy([GOODCUTOFF],DEFAULT)
+THEN
+  RESPONSE #100
+    Shout(97)
+    Enemy()
+END
+
+// The party comes into sight: he speaks first, once. If the talk is cut short
+// the player can still click him.
+IF
+  Global("ED#MercTalk","LOCALS",0)
+  Allegiance(Myself,NEUTRAL)
+  Global("ED#E1Athkatla","GLOBAL",2)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  See([PC])
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#MercTalk","LOCALS",1)
+    StartDialogueNoSet(Player1)
+END
+
+// Until then he waits where he is.
+IF
+  Allegiance(Myself,NEUTRAL)
+THEN
+  RESPONSE #100
+    NoAction()
+END
+
+// Hostile and no enemy in sight: go for the nearest enemy.
+IF
+  Allegiance(Myself,ENEMY)
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToObject(NearestEnemyOf(Myself))
+END

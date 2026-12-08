@@ -1,0 +1,83 @@
+// The back room behind the inn (AR0118; BG0118 on EET): prepended to the
+// area's script by lib/bg1_quest.tpa. Step 6 of the Ravine Road, the man from
+// Athkatla (ED#E1Athkatla 2: one of the leads gave the hideout).
+//
+// The inn is at the far south-east end of the first district (AR0100, door
+// Door0116); the back room is reached by Door0118 from the inn. The party
+// enters, the six are created once (ED#E1Spawned6): the captain at
+// [450.300] and five men around him, three swordsmen (ED#E1MER) and two
+// archers (ED#E1MEA). The points were checked on AR0118SR.BMP: interior floor,
+// connected to the entrance [139.376], 200-400 px from it, at least 60 px from
+// the containers and from the exit box. They are created neutral: the captain
+// talks first (bg1/baf/athkatla_leader.baf), then his men follow his shout.
+// When he and all five are dead (or gone) the step is won: ED#E1Athkatla 3,
+// the captain's note is read by Elara (ED#E1Say3, bg1/dlg/athkatla.d, started
+// by ED#ELARA.BCS) and the widow can be found.
+
+IF
+  Global("ED#E1Athkatla","GLOBAL",2)
+  Global("ED#E1Spawned6","GLOBAL",0)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Spawned6","GLOBAL",1)
+    SetGlobalTimer("ED#E1Tm6","GLOBAL",ONE_ROUND)
+    CreateCreature("ED#E1MLD",[450.300],W)
+    CreateCreature("ED#E1MER",[350.270],E)
+    CreateCreature("ED#E1MER",[520.270],W)
+    CreateCreature("ED#E1MEA",[340.345],E)
+    CreateCreature("ED#E1MER",[400.235],S)
+    CreateCreature("ED#E1MEA",[520.320],W)
+END
+
+// Won: the captain is dead and none of the five is left. The timer, set when
+// they were created, keeps this from firing on the spawn tick. With Elara
+// alive in the party her scene follows (ED#E1Say3, the captain's note).
+IF
+  InParty("ED#ELARA")
+  !Dead("ED#ELARA")
+  Global("ED#E1Athkatla","GLOBAL",2)
+  Global("ED#E1Spawned6","GLOBAL",1)
+  GlobalTimerExpired("ED#E1Tm6","GLOBAL")
+  OR(2)
+    Dead("ED#E1MLD")
+    !Exists("ED#E1MLD")
+  OR(2)
+    NumDeadGT("ED#E1MRC",4)
+    !Exists("ED#E1MRC")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Athkatla","GLOBAL",3)
+    SetGlobal("ED#E1Say3","GLOBAL",1)
+    GivePartyGold(250)
+END
+
+// Won without Elara (dead or not in the party): her scene cannot happen, so
+// the journal points to the widow in neutral words (@5475 replaces @5470 and
+// @5471). The widow's talk (bg1/dlg/athkatla.d) works without Elara.
+IF
+  OR(2)
+    !InParty("ED#ELARA")
+    Dead("ED#ELARA")
+  Global("ED#E1Athkatla","GLOBAL",2)
+  Global("ED#E1Spawned6","GLOBAL",1)
+  GlobalTimerExpired("ED#E1Tm6","GLOBAL")
+  OR(2)
+    Dead("ED#E1MLD")
+    !Exists("ED#E1MLD")
+  OR(2)
+    NumDeadGT("ED#E1MRC",4)
+    !Exists("ED#E1MRC")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Athkatla","GLOBAL",3)
+    GivePartyGold(250)
+    EraseJournalEntry(@5470)
+    EraseJournalEntry(@5471)
+    AddJournalEntry(@5475,QUEST)
+END

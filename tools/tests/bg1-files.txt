@@ -1,12 +1,17 @@
 # Files ED_Elara component 0 (BG:EE) puts into override/. One name per line.
 # 'patched:' lines name vanilla resources that are modified in place: their SHA-1
 # (or absence) must be identical before install and after uninstall.
-# Generated from a v0.1.0 install: 39 files.
+# v0.1.0: 39 files; v0.8.0 adds the Ravine Road steps 2 and 3 (10 more) and step 6, the man from Athkatla (18 more).
 
+AR0100.BCS
+AR0118.BCS
 AR1900.BCS
 AR2304.BCS
 AR2400.BCS
+AR2700.BCS
+AR3200.BCS
 BAJANT.DLG
+BALDUR.BCS
 BASSIL.DLG
 BEDWIN.DLG
 BIMOEN.DLG
@@ -18,6 +23,29 @@ BVICON.DLG
 DAVAEO.DLG
 ED#DAWN.EFF
 ED#DAWN.ITM
+ED#E1FOE.BCS
+ED#E1L1.CRE
+ED#E1L1.DLG
+ED#E1L2.CRE
+ED#E1L2.DLG
+ED#E1L3.CRE
+ED#E1L3.DLG
+ED#E1LFT.CRE
+ED#E1MEA.CRE
+ED#E1MER.BCS
+ED#E1MER.CRE
+ED#E1MLD.BCS
+ED#E1MLD.CRE
+ED#E1MLD.DLG
+ED#E1ORD.ITM
+ED#E1SCA.CRE
+ED#E1SCM.CRE
+ED#E1SUB.CRE
+ED#E1TSA.CRE
+ED#E1TSM.CRE
+ED#E1WID.BCS
+ED#E1WID.CRE
+ED#E1WID.DLG
 ED#ELARA.BCS
 ED#ELARA.CRE
 ED#ELARA.DLG
@@ -32,12 +60,15 @@ ED#HASK.BCS
 ED#HASK.CRE
 ED#HASK.DLG
 ED#HASKA.CRE
+ED#HASKB.CRE
 ED#HASKL.BMP
 ED#HASKM.BCS
 ED#HASKM.BMP
 ED#HASKM.CRE
+ED#HASKR.CRE
 ED#HASKS.BMP
 ED#SEVEN.ITM
+ED#WARD.ITM
 INTERDIA.2DA
 MULAHE.DLG
 NEB.DLG
@@ -74,6 +105,9 @@ TETHTO.DLG
 # patched: DAVAEO.DLG
 # patched: AR1900.BCS
 # patched: AR2400.BCS
+# patched: AR2700.BCS
+# patched: BALDUR.BCS
+# patched: AR3200.BCS
 # patched: BELT.DLG
 # patched: KOVERA.DLG
 # patched: RIELTA.DLG
@@ -82,3 +116,4 @@ TETHTO.DLG
 # patched: SLYTHE.DLG
 # patched: TAMOKO.DLG
 # patched: TETHTO.DLG
+# patched: AR0100.BCS
