@@ -41,7 +41,10 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#ElaraKickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
 | `ED#ElaraTalk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
 | `ED#ElaraTalk9` | BG1 | Talk 9 (Chapter 7, the Bhaal reveal): 0 not ready, 1 ready, 2 done |
+| `ED#ElaraTalkB` | BG1 | Her eight talks of v0.14.0, beside `ED#ElaraTalk`: even = waiting, odd = a talk is ready, 16 = all eight done. Talk n is ready at 2n-1. The same talk timer as `ED#ElaraTalk` |
 | `ED#ElaraFlirt` | BG1 | Flirt replies the player picked in her talks: 0-4 |
+| `ED#ElaraFlirtTalk` | BG1 | Her four flirt conversations of v0.14.0: even = waiting, odd = one is ready (conversation n at 2n-1), 8 = all four done. It is not a count of flirt replies; `ED#ElaraFlirt` stays 0-4 and keeps its meaning |
+| `ED#ElaraFlirt2` | BG1 | Times the player kept the flirt going in those conversations (once per conversation, not in the fourth): 0-3. A second flirt counter, so `ED#ElaraFlirt` can stay 0-4. A seed for later games; nothing in BG1 reads it. Read it, do not write it |
 | `ED#ElaraFlirtEnd` | BG1 | The BG1 flirt track: 0 not reached, 1 confirmed (she took the player's hand), 2 kept as friendship. On EET it is still set in SoD, SoA and ToB |
 | `ED#SoDFlirt` | SoD | 1 once her SoD follow-up to the flirt track has played |
 | `ED#E1Quest` | BG1 | Her quest, act 1: 0 none, 1 lead given, 2 done |
@@ -84,6 +87,8 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2LanceFight` | ToB | 0 not yet, 1 the soldiers fight, 2 they are dead |
 | `ED#E2LanceAfter` | ToB | Her aftermath talk: 0, 1 ready, 2 heard |
 | `ED#E2TobT1` to `ED#E2TobT4` | ToB | The four new ToB talks (soul, knight or fall, after the war, the quiet before the Throne): 0 not yet, 1 ready, 2 heard |
+
+`ED#ElaraTalkB`, `ED#ElaraFlirtTalk` and `ED#ElaraFlirt2` (v0.14.0) are stable names with the ranges above. `ED#ElaraFlirt` stays 0-4 and `ED#ElaraFlirtEnd` stays 0-2: the new flirt conversations never write either of them, and never write `ED#ElaraTalk` or `ED#ElaraTalk9`. A mod that wants to start its own BG1 talk with her should wait while `ED#ElaraTalk` or `ED#ElaraTalkB` is odd, or `ED#ElaraFlirtTalk` is odd, as her own blocks do. Her internal helpers `ED#ElaraFTimer`, `ED#ElaraFTimerStarted` and `ED#ElaraF4Started` are not part of the contract. The two talks about Isolde and Evelyn (`ED#ElaraTalkB` 3 and 7) read `IS#Met` and `EM#Met` and are skipped, not delayed, when those are 0.
 
 One-time reactions and banters of v0.13.0 follow the same naming as before: `ED#E2RX1` to `ED#E2RX21` (SoA interjections), `ED#E25RX1` to `ED#E25RX10` (ToB), `ED#E2BJan`, `ED#E2BNalia`, `ED#E2BValygar`, `ED#E2BHaerDalis`, `ED#E2BCernd`, `ED#E2BKorgan` (SoA banters) and `ED#E25BImoen`, `ED#E25BKeldorn`, `ED#E25BViconia` (ToB banters). Each is 0 until played, then 1.
 

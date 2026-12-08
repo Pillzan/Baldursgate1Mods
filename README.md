@@ -17,6 +17,8 @@ She carries a scar on her cheek and a guilt she rarely speaks of. Years ago, ban
 - **Ready to fight.** She comes with chain mail, a shield, a spare mace and healing potions.
 - **Nine personal conversations.** As you travel, she tells you about her past, her faith and the caravan she failed to protect. These talks unfold across the whole game. In the last one she answers what you learn about your own blood.
 - **A little flirting.** In four of her talks you can answer with a flirt. She is shy about it, but she warms to it, and in Chapter 7 she says what it means to her. You can keep it as friendship. In Siege of Dragonspear she remembers, and in the Enhanced Edition Trilogy it carries into her romance in Shadows of Amn.
+- **Eight more talks with you.** Once the first nine are behind you, or in between, she opens up about the first night on watch, her forge-callused hands, the oath she has not taken yet, a letter she cannot write home, the party as a company of knights without a banner, and what she would forge if she still worked the anvil. Two of them are about the other companions: what she makes of Isolde, and what she makes of Evelyn. Those two need Isolde's or Evelyn's mod installed and the companion to have joined you at some point. If they have not, the talk is skipped and the next one plays. Each talk has three ways to answer, and none of them is a flirt.
+- **Four flirt conversations.** If you have flirted with her in the first talks, she answers it in her own time. She lingers after sparring, walks with you at dusk, asks whether you meant it, and takes your hand. In Chapter 7, a while after she takes your hand, there is a quiet fourth, and she says what she will remember. She never promises a romance in Baldur's Gate. They come only if you have flirted with her, and you can answer them warmly or keep it light.
 - **A personal quest** about that caravan, in three acts, in Baldur's Gate, Shadows of Amn and Throne of Bhaal. It has its own journal entries, a hard choice and a reward item each time. If you get stuck, there is a [full walkthrough](WALKTHROUGH.md). **It contains spoilers** for the whole quest.
 - **Banters with seven companions:** Imoen, Khalid, Jaheira, Ajantis, Minsc, Viconia and Edwin.
 - **Twenty-four interjections** in Baldur's Gate. She speaks up in key story moments, from Tarnesh at the Friendly Arm Inn and the Cloakwood mines to the Iron Throne in Candlekeep, Sarevok's coronation and the Undercity.
@@ -142,7 +144,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.13.0-windows.zip` or `ED_Elara-v0.13.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.14.0-windows.zip` or `ED_Elara-v0.14.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:

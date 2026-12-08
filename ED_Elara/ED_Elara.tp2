@@ -104,6 +104,13 @@
 // tob_reactions.tra (@8000-@8199), tob_talks2.tra (@8200-@8399), tob_letters.tra
 // (@8400-@8499) and tob_lance.tra (@8500-@8799).
 //
+// Version v0.14.0 added group dialogue to component 0 (BG1): eight more talks
+// with the player (counter ED#ElaraTalkB, bg1/dlg/talks_group.d; B2 about
+// Isolde and B4 about Evelyn are skipped if that companion's mod is absent or
+// she was never met) and four flirt conversations (counter ED#ElaraFlirtTalk,
+// bg1/dlg/flirt_group.d). Text: bg1_group.tra (@9000-@9199 talks,
+// @9200-@9399 flirt conversations). Delay: ed_flirt_delay in lib/config.tpa.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -154,7 +161,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.13.0~
+VERSION ~v0.14.0~
 ASK_EVERY_COMPONENT
 
 AUTO_TRA ~ED_Elara/tra/%s~
