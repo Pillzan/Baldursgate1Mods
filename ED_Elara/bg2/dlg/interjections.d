@@ -52,11 +52,13 @@ END
 
 // 7. HPRELATE state 4: the Prelate met outside her quest. He knights Anomen
 //    ("I dub thee Sir Anomen"). Her second line depends on the hearing:
-//    still a paladin (ED#E2Quest 0-2) or fallen (3). Every line checks that
+//    still a paladin (ED#E2Quest 0-2, ED#E2Knight 0), knighted by the vigil
+//    (ED#E2Knight 1) or fallen (3). Every line checks that
 //    she can talk, not only the first.
 I_C_T ~HPRELATE~ 4 ED#E2I7
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%")~ THEN @3060
-  == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Quest","GLOBAL",3)~ THEN @3061
+  == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Quest","GLOBAL",3) !Global("ED#E2Knight","GLOBAL",1)~ THEN @3061
+  == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") !Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Knight","GLOBAL",1)~ THEN @7464
   == ~ED#E2J~ IF ~IsValidForPartyDialogue("%ed_dv%") Global("ED#E2Quest","GLOBAL",3)~ THEN @3062
 END
 

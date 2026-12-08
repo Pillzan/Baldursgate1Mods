@@ -238,10 +238,10 @@ for pair in BKELDOR:28 BJAHEIR:4 BMINSC:5 BIMOEN2:5 BAERIE:4 BANOMEN:14 BVICONI:
 done
 # ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
 # the SoA arc banters (arc.d): 46 states, and the 8 states of the knight variants
-# (Keldorn 1 and 3, Anomen): 89 in all (a multi-line SAY decompiles to one state
+# (Keldorn 1 and 3, Anomen) and the knight ending of arc stage 5: 90 in all (a multi-line SAY decompiles to one state
 # per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 89 ] || { echo "check: ED#E2B has $(states "$B") states (want 89)"; FAILED=1; }
+[ "$(states "$B")" = 90 ] || { echo "check: ED#E2B has $(states "$B") states (want 90)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
 [ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.

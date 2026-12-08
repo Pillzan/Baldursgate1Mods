@@ -78,7 +78,7 @@
 //                                                    pending mature scene
 //                                                    only while she is in the
 //                                                    party; lib/mature.tpa
-//                                                    keeps its own copy)
+//                                                    reads it from here)
 //
 // The two empty values leave the BG2:EE dialogues byte-identical.
 //

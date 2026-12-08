@@ -625,8 +625,12 @@ def dgraph(names):
                 trans.append({"trig": tm.group(1), "reply": bool(tm.group(2)), "dest": dest, "rtext": (re.search(r"~(.*?)~", tm.group(2), re.S).group(1) if tm.group(2) else "")})
             G[(nm, int(m.group(2)))] = {"trig": m.group(1), "say": say, "trans": trans}
     return G
+# Entry points that are not a state with a trigger: the Prelate's knighting of
+# Anomen (state 4 of HPRELATE, where interjection I_C_T ED#E2I7 hangs).
+EXTRA_ROOTS = {("HPRELATE", 4)}
 def reach_all(G, A):
-    seen, todo = set(), [k for k, s in G.items() if s["trig"].strip() and ev(s["trig"], A)]
+    seen = set()
+    todo = [k for k, s in G.items() if (s["trig"].strip() and ev(s["trig"], A)) or k in EXTRA_ROOTS]
     while todo:
         k = todo.pop()
         if k in seen or k not in G: continue
@@ -684,7 +688,7 @@ def exclusive_groups(G, what):
             if sum(ev(G[k]["trig"], A) for k in ks) > 1:
                 fail(f"{what}: opening states {ks} are not exclusive at {A}"); break
 
-KFILES = ["ED#E2J", "ED#E25J", "ED#E2B", "BKELDOR", "BANOMEN", "BMINSC", "BVICONI"]
+KFILES = ["ED#E2J", "ED#E25J", "ED#E2B", "BKELDOR", "BANOMEN", "BMINSC", "BVICONI", "HPRELATE"]
 KG = dgraph(KFILES)
 A_KNIGHT = {"ED#E2Quest": 2, "ED#E2Knight": 1, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
 A_OLD = {"ED#E2Quest": 2, "ED#E2Knight": 0, "ED#E2Redeemed": 0, "ED#E2Absentia": 0}
@@ -716,7 +720,7 @@ exclusive_groups(KG, "tob_knight_variants")
 # knight_squire_audit (SoA): the lines that call her a squire and can play
 # after the vigil. Everything else with the word is either before the vigil
 # (see task-4-report.md) or names someone else (Squire Melvin, Boo).
-SOA_FLAGGED = (1532, 1538, 2500, 2504, 2525, 2540, 2543, 2581, 2640, 2641, 2644, 2646, 2665)
+SOA_FLAGGED = (1532, 1538, 3061, 6419, 2500, 2504, 2525, 2540, 2543, 2581, 2640, 2641, 2644, 2646, 2665)
 if off == 0 or rd("ED#E2B.d") is not None:
     flagged(KG, SOA_FLAGGED, A_KNIGHT, "knight_squire_audit", False)
     flagged(KG, SOA_FLAGGED, A_OLD, "knight_squire_audit (old saves, ED#E2Knight 0)", True)
