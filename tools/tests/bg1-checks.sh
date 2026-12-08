@@ -75,5 +75,9 @@ ac = [l.strip().lower() for l in m.group(2).splitlines() if l.strip() and not l.
 sys.exit(0 if tr == sorted(['!inpartyallowdead(myself)', 'global("ed#elaratalktimerstarted","global",0)', 'globalgt("chapter","global",7)']) and ac == ["destroyself()"] else 1)
 EOF2
 
+# BG1 interjections never make her run the speaker's actions (Enemy(), LOCALS...),
+# and I_C_T2 sits only on states whose transitions share their actions.
+python3 -I "$REPO_DIR/tools/tests/ict-actions-check.py" "$O" "$REPO_DIR/ED_Elara/bg1/dlg/interjections.d" ED#ELARJ || FAILED=1
+
 [ "$FAILED" = 0 ] && echo "bg1-checks: all checks passed"
 exit $FAILED
