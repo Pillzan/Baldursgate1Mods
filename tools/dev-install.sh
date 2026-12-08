@@ -16,7 +16,8 @@
 #
 # The optional mature romance scenes (component 4) are not installed by
 # default. ED_MATURE=1 adds them to install and reinstall (BG2:EE and EET
-# only). An uninstall or reinstall always removes component 4 first when it is
+# only), ED_MATURE=0 leaves them out. With ED_MATURE unset, a run in a terminal
+# asks; a run without a terminal (tests, scripts) leaves them out. An uninstall or reinstall always removes component 4 first when it is
 # in WeiDU.log. The action uninstall-mature removes component 4 alone.
 #
 # Exit status: non-zero if any WeiDU step fails (checked against WeiDU.log,
@@ -96,6 +97,18 @@ fi
 # Component 4 (mature scenes) goes in only on request, and always comes out
 # with the others, ahead of them.
 INSTALL_EXTRA=""
+# Asked only when ED_MATURE is unset, something is installed on BG2:EE or EET,
+# and the script runs in a terminal. Tests and other scripted runs have no
+# terminal, so they keep the default (no component 4) without a prompt.
+if [ -z "${ED_MATURE:-}" ] && [ "$DO_INSTALL" = 1 ] && [ "$COMPONENT" != 0 ] \
+   && [ -t 0 ] && [ -t 1 ]; then
+  printf 'Install the mature romance scenes (18+, component 4)? [y/N] '
+  read -r ed_mature_answer || ed_mature_answer=""
+  case "$ed_mature_answer" in
+    [yYjJ]*) ED_MATURE=1 ;;
+    *) ED_MATURE=0 ;;
+  esac
+fi
 if [ "${ED_MATURE:-}" = 1 ]; then
   if [ "$COMPONENT" = 0 ]; then
     echo "ED_MATURE=1 needs BG2:EE or EET: the scenes are in Shadows of Amn and Throne of Bhaal." >&2
