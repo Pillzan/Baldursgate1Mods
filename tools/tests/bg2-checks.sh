@@ -221,9 +221,10 @@ done
 # --- Banters and interjections (Task 7) ------------------------------------------
 states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
 # Every patched vanilla DLG keeps its vanilla states and gains exactly ADDED.
-#   banters: one state per companion line of its CHAINs (conditional lines too);
+#   banters: one state per companion line of its CHAINs (conditional lines too;
+#   the arc chains in arc.d add 5 to BKELDOR and 6 to BANOMEN);
 #   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
-for pair in BKELDOR:14 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:4 BVICONI:5 BEDWIN:4 BMAZZY:4 \
+for pair in BKELDOR:19 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:10 BVICONI:5 BEDWIN:4 BMAZZY:4 \
             BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
   f=${pair%%:*}; added=${pair#*:}
   van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
