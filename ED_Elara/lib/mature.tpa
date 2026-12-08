@@ -2,10 +2,6 @@
 LOAD_TRA ~ED_Elara/tra/%LANGUAGE%/bg2_romance_mature.tra~
 
 OUTER_SET ed_mature_soa_min = ed_ch_1 - 1
-OUTER_SPRINT ed_mature_isolde ~IS#I2~
-ACTION_IF ed_eet BEGIN
-  OUTER_SPRINT ed_mature_isolde ~IS#ISOL~
-END
 
 // BG2:EE has no inn value in AREATYPE.IDS. These are the floors where
 // the innkeepers sell rooms. EET retains these Shadows of Amn area names.

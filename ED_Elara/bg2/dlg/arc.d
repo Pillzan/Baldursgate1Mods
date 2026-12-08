@@ -127,17 +127,22 @@ END
 
 IF ~~ THEN BEGIN ed_arc5_1_a SAY @6416
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) !Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_k
 END
 IF ~~ THEN BEGIN ed_arc5_1_b SAY @6417
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) !Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_k
 END
 IF ~~ THEN BEGIN ed_arc5_1_c SAY @6418
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_f
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) !Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_w
+  IF ~!Global("ED#E2Quest","GLOBAL",3) Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_arc5_1_k
 END
 IF ~~ THEN BEGIN ed_arc5_1_w SAY @6419 IF ~~ THEN EXIT END
+// After the SoA vigil (ED#E2Knight 1) the knighthood is behind her.
+IF ~~ THEN BEGIN ed_arc5_1_k SAY @7463 IF ~~ THEN EXIT END
 IF ~~ THEN BEGIN ed_arc5_1_f SAY @6420 IF ~~ THEN EXIT END
 
 END

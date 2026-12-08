@@ -44,6 +44,30 @@
 // before friendship, and the talk's replies make it even again and restart
 // the timer.
 
+// The knighting vigil (SoA, bg2/baf/ED#E2.baf THE ORDER'S CALL) ends with
+// SoA: if she was still keeping it (ED#E2Vigil 2) or back but not yet spoken
+// to (3), the vigil is over and she is a knight (ED#E2Knight 1). A talk 19,
+// 19f or farewell still ready (1) is dropped; SoA's talk states of ED#E2J,
+// which EET_end makes her ToB join file, must not make her leave in ToB.
+IF
+  OR(2)
+    Global("ED#E2Vigil","GLOBAL",2)
+    Global("ED#E2Vigil","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",4)
+    SetGlobal("ED#E2Knight","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("ED#E2Vigil","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",0)
+    Continue()
+END
+
 // The summoned creature greets the player (ED#E25P).
 IF
   Global("ED#E2Summoned","GLOBAL",1)

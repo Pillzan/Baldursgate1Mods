@@ -227,7 +227,8 @@ if t is not None:
         fail("ED#E225.BCS: the fix-up block does not come before the summoned greeting")
 
 # --- SoA talks do not play in ToB (EET_end: ED#E2J is her ToB join file) ------
-SOA_COUNTERS = ("ED#E2Friend", "ED#E2Rom", "ED#E2After", "ED#E2RomBye", "ED#E2AccuDead", "ED#E2PrelateDead")
+SOA_COUNTERS = ("ED#E2Friend", "ED#E2Rom", "ED#E2After", "ED#E2RomBye", "ED#E2AccuDead", "ED#E2PrelateDead",
+                "ED#E2RomSoul", "ED#E2RomFear", "ED#E2RomEve")
 t, t225 = read("ED#E2J.d"), read("ED#E225.baf")
 if t is not None and t225 is not None:
     sts = re.findall(r"^IF (?:WEIGHT #-?\d+ [^~]*)?~([^~]*)~ THEN BEGIN \d+(.*?)^END", t, re.M | re.S)

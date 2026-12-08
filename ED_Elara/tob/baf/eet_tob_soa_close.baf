@@ -92,3 +92,33 @@ THEN
     SetGlobal("ED#E2PrelateDead","GLOBAL",2)
     Continue()
 END
+
+// The plot talks 20-24 (bg2/dlg/romance2.d): a ready one (odd, or Eve 1) goes
+// to its heard value, so none of them plays in ToB.
+IF
+  OR(2)
+    Global("ED#E2RomSoul","GLOBAL",1)
+    Global("ED#E2RomSoul","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomSoul","GLOBAL",1)
+    Continue()
+END
+
+IF
+  OR(2)
+    Global("ED#E2RomFear","GLOBAL",1)
+    Global("ED#E2RomFear","GLOBAL",3)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomFear","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("ED#E2RomEve","GLOBAL",1)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#E2RomEve","GLOBAL",1)
+    Continue()
+END

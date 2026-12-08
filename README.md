@@ -43,7 +43,8 @@ The BG2:EE component brings Elara into Baldur's Gate II: Enhanced Edition (Shado
 - **Friendship talks.** As you travel, she talks with you about her past, her faith and what the Sword Coast has made of her. These talks continue through the whole of Shadows of Amn.
 - **A quest.** The order calls her to account. A page brings the summons, and the hearing is held in the order's hall. How you answer matters, to her and to you.
 - **Her quest.** If the hearing is behind you, she can finally follow the trail from the ravine to the man in Athkatla who paid for it. It leads to a warehouse at the north end of the Docks, which she marks on your map, and what happens there is up to you. What she says along the way depends on what you tell her became of the man from Baldur's Gate, and the choices you make matter. You do not need to have played her quest in Baldur's Gate. The reward is The Bulwark of Elturel, a relic of her own temple. It is a Large Shield +2 with +1 to saving throws against death, and once per day it casts Remove Fear on the whole party. Only Elara can use it.
-- **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it. Her romance can run alongside any other romance: another companion's romance never ends hers.
+- **Her knighting.** If the hearing is won, the order calls her to a vigil. She leaves your party for two days of game time to keep it in the order's hall in Athkatla, and comes back as Ser Elara. In a romance she greets you with a kiss; otherwise with a warm hello. She rejoins you by herself, even if your party is full by then (she waits in the Temple District and you can ask her to come along). If the hearing is lost, there is no vigil: she has a talk about her shame and her doubts instead, and she stays with you. The knighting never fails. Later texts in Throne of Bhaal call her Ser Elara, and the order's letter gives her a lance of knights.
+- **A romance.** It is open to every player character. It grows out of the friendship talks, and it is entirely your choice whether to follow it. She will not push, and she never leaves the party because of it. The romance now runs longer: after the old talks, five more follow in Chapters 5 to 7 about what she is made of, what she fears, and the night before Suldanessellar. Adversities never end the romance: she is hurt, afraid, even angry, and she stays. Her romance can run alongside any other romance: another companion's romance never ends hers.
 - **Banters with nine companions:** Keldorn, Jaheira, Minsc, Imoen, Aerie, Anomen, Mazzy, Viconia and Edwin. Three new talks with you come with the story of her life, one each with Keldorn, Anomen and Mazzy listening in.
 - **Eight interjections.** She speaks up in key story moments, from Bodhi and Gaelan Bayle to Irenicus at Spellhold and Prelate Wessalen's knighting of Anomen.
 
@@ -109,7 +110,7 @@ She fights with sword and shield on the front line. She lays on hands, detects e
 | Skills | Long Sword ★★, Sword and Shield Style ★★, Mace ★ |
 | Equipment | Dawn's Promise +1, Plate Mail, Large Shield, Helmet, 3 × Potion of Extra Healing |
 
-She is still a squire of the order, but no longer a beginner. She has Lay on Hands, Detect Evil, Protection from Evil and the priest spell Bless.
+She is still a squire of the order when you meet her, but no longer a beginner. If the hearing goes well, the order knights her later (see below). She has Lay on Hands, Detect Evil, Protection from Evil and the priest spell Bless.
 
 ### Dawn's Promise +1
 
@@ -136,7 +137,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.11.2-windows.zip` or `ED_Elara-v0.11.2-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.12.0-windows.zip` or `ED_Elara-v0.12.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:

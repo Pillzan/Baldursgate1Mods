@@ -60,6 +60,14 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 36 = all done |
 | `ED#E2RomActive` | SoA | 0 not started, 1 active, 2 ended by the player (or, in ToB, by Isolde's rivalry choice, see below), 3 withdrawn (another romance became active) |
 | `ED#E2Quest` | SoA | The hearing: 0 none, 1 summoned, 2 won, 3 lost |
+| `ED#E2Vigil` | SoA, ToB | The knighting vigil after a won hearing: 0 not yet, 1 the talk (or the farewell, or talk 19f after a lost hearing) is ready, 2 away at the order's hall, 3 back, the return talk ready, 4 done, 9 talk 19f heard. While it is 2 she is not in the party (never lost: she returns, or waits at the hall until Chapter 6 or ToB) |
+| `ED#E2VigilTimer` | SoA | Game-time timer, two days from her leaving. Internal; do not set it |
+| `ED#E2Knight` | SoA, ToB | 1 once the vigil is over: she is Ser Elara (also set when ToB begins with her still away). Never 1 without `ED#E2Quest` 2 |
+| `ED#E2RomSoul` | SoA | Romance plot talks 20 and 22 (the soul): 0 none, 1 talk 20 ready, 2 heard, 3 talk 22 ready, 4 heard. `ED#E2Rom` stays at 36 |
+| `ED#E2RomFear` | SoA | Romance plot talks 21 and 23 (her fear): 0 none, 1 talk 21 ready, 2 heard, 3 talk 23 ready, 4 heard, 9 talk 21 skipped (Chapter 5 missed) |
+| `ED#E2FearSkip` | SoA | 1 if talk 21 was skipped |
+| `ED#E2RomEve` | SoA | Romance plot talk 24 (the eve of Suldanessellar): 0 none, 1 ready, 2 heard |
+| `ED#E2SoulStance` | SoA | The player's stance in talk 20: 0 unset, 1 supportive, 2 cold |
 | `ED#E2Caravan` | SoA | Her quest, act 2: 0 none, 8 done (see `DEVELOPMENT.md` for the steps in between) |
 | `ED#E2Varrel` | SoA | Outcome: 0 none yet, 1 killed, 2 handed to the Council's guard, 3 spared for the shield |
 | `ED#E2Summoned` | ToB | 0 never, 1 once the Fate Spirit has been asked to bring her, 2 met in ToB or in a ToB party (she can no longer be summoned) |

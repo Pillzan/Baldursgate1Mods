@@ -13,6 +13,8 @@
 //                   (on EET: set by the spawn when she has been in the party;
 //                   bg2/dlg/eet_reunion.d then greets by ED#EETParting)
 //   ED#E2KickedOut  0 = in party (or never joined), 1 = dismissed and waiting
+//   ED#E2Vigil      read only here: 2 = keeping the order's vigil (busy line
+//                   only), 3 = back, the return talk (bg2/dlg/romance2.d)
 //   ED#E2Quest      read only here: 3 = cast out by the order, so she waits
 //                   in the Temple District instead of the order's hall
 //   Chapter         vanilla: 4 (Brynnlaw, Spellhold) and 5 (Underdark) have no
@@ -113,7 +115,19 @@ END
 // ---------------------------------------------------------------------------
 BEGIN ~ED#E2P~
 
-IF ~Global("ED#E2KickedOut","GLOBAL",0)~ THEN BEGIN dismissed
+// While she keeps the order's vigil (ED#E2Vigil 2, she left the party for the
+// order's hall, and the two-day ED#E2VigilTimer still runs) only the busy line
+// opens. Once the two days are over, or once she is back beside the party
+// (3), the return talk opens instead (appended by bg2/dlg/romance2.d). Neither dismissal nor rejoining is offered then.
+IF ~Global("ED#E2Vigil","GLOBAL",2)
+!GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")~ THEN BEGIN ed_vigil_busy
+  SAY @7290
+  IF ~~ THEN EXIT
+END
+
+IF ~Global("ED#E2KickedOut","GLOBAL",0)
+!Global("ED#E2Vigil","GLOBAL",2)
+!Global("ED#E2Vigil","GLOBAL",3)~ THEN BEGIN dismissed
   SAY @1130
   IF ~~ THEN REPLY @1131 GOTO stay_in_party
   IF ~!Global("Chapter","GLOBAL",%ed_ch_4%)
@@ -144,7 +158,9 @@ IF ~~ THEN BEGIN go_to_district
 MoveGlobal("%ed_bg2_wait_area%",Myself,[%ed_bg2_wait_x%.%ed_bg2_wait_y%])~ EXIT
 END
 
-IF ~Global("ED#E2KickedOut","GLOBAL",1)~ THEN BEGIN rejoin_offer
+IF ~Global("ED#E2KickedOut","GLOBAL",1)
+!Global("ED#E2Vigil","GLOBAL",2)
+!Global("ED#E2Vigil","GLOBAL",3)~ THEN BEGIN rejoin_offer
   SAY @1140
   IF ~~ THEN REPLY @1141 DO ~SetGlobal("ED#E2KickedOut","GLOBAL",0)
 JoinParty()~ EXIT

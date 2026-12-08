@@ -17,6 +17,11 @@
 // not 3) or a fallen line (3). Talks 6-10 close with one line each for 1, 2
 // and 3. Every branch is chosen by mutually exclusive triggers.
 //
+// After the knighting vigil (ED#E2Knight 1, bg2/dlg/romance2.d) talk 2 has a
+// knight variant of its reply @1532 and its closing line (@7450, @7451); the
+// other squire lines of this file play before the hearing (talk 1) or name
+// Squire Melvin.
+//
 // Talk 1 also holds the romance-start reply (bg2/dlg/romance.d): open to
 // every player character, offered only while Elara's romance has not started.
 // Other romances, vanilla or modded, do not block it (since v0.3.1). It sets ED#E2RomActive 1 and, like the other replies, raises
@@ -81,25 +86,36 @@ END
 IF ~Global("ED#E2Friend","GLOBAL",3)~ THEN BEGIN ed_f2
   SAY @1530
   IF ~~ THEN REPLY @1531 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f2_a
-  IF ~~ THEN REPLY @1532 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f2_b
+  // After the knighting vigil (ED#E2Knight 1) she is no longer a squire.
+  IF ~!Global("ED#E2Knight","GLOBAL",1)~ THEN REPLY @1532 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f2_b
+  IF ~Global("ED#E2Knight","GLOBAL",1)~ THEN REPLY @7450 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f2_b
   IF ~~ THEN REPLY @1533 DO ~IncrementGlobal("ED#E2Friend","GLOBAL",1) RealSetGlobalTimer("ED#E2TalkTimer","GLOBAL",%ed_bg2_talk_delay%)~ GOTO ed_f2_c
 END
 
 IF ~~ THEN BEGIN ed_f2_a
   SAY @1534 = @1535
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+!Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_knight
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_fallen
 END
 
 IF ~~ THEN BEGIN ed_f2_b
   SAY @1536
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+!Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_knight
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_fallen
 END
 
 IF ~~ THEN BEGIN ed_f2_c
   SAY @1537
-  IF ~!Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+!Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_paladin
+  IF ~!Global("ED#E2Quest","GLOBAL",3)
+Global("ED#E2Knight","GLOBAL",1)~ THEN GOTO ed_f2_knight
   IF ~Global("ED#E2Quest","GLOBAL",3)~ THEN GOTO ed_f2_fallen
 END
 
@@ -110,6 +126,12 @@ END
 
 IF ~~ THEN BEGIN ed_f2_fallen
   SAY @1539
+  IF ~~ THEN EXIT
+END
+
+// After the vigil: the same closing thought, with the accolade behind her.
+IF ~~ THEN BEGIN ed_f2_knight
+  SAY @7451
   IF ~~ THEN EXIT
 END
 

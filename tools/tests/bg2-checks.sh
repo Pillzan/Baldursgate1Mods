@@ -22,11 +22,14 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 for x in chitin.key data lang; do ln -s "$GAME_DIR/$x" "$WORK/$x"; done
 mkdir "$WORK/out"
-for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG ED#ACCU.DLG; do
+# ED#E2P and BALDUR (the SoA world script, bg2/baf/vigil.baf on top) for the
+# vigil checks in wave3-gate.py.
+for f in ED#E2.BCS ED#MSGR.BCS ED#ACCU.BCS ED#E2J.DLG ED#ACCU.DLG ED#E2P.DLG BALDUR.BCS; do
   cp "$GAME_DIR/override/$f" "$WORK/out/" || { echo "check: override/$f missing"; exit 1; }
 done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
-  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG out/ED#ACCU.DLG --out out >/dev/null 2>&1)
+  out/ED#E2.BCS out/ED#MSGR.BCS out/ED#ACCU.BCS out/ED#E2J.DLG out/ED#ACCU.DLG \
+  out/ED#E2P.DLG out/BALDUR.BCS --out out >/dev/null 2>&1)
 E2="$WORK/out/ED#E2.baf"; MSGR="$WORK/out/ED#MSGR.baf"; J="$WORK/out/ED#E2J.d"
 ACCU="$WORK/out/ED#ACCU.d"
 for f in "$E2" "$MSGR" "$J" "$ACCU"; do
@@ -222,9 +225,11 @@ done
 states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
 # Every patched vanilla DLG keeps its vanilla states and gains exactly ADDED.
 #   banters: one state per companion line of its CHAINs (conditional lines too;
-#   the arc chains in arc.d add 5 to BKELDOR and 6 to BANOMEN);
+#   the arc chains in arc.d add 5 to BKELDOR and 6 to BANOMEN; the knight
+#   variants of the Keldorn 1/3, Anomen, Minsc, Keldorn 2 and Viconia banters add
+#   9 to BKELDOR, 4 to BANOMEN and 1 each to BMINSC and BVICONI);
 #   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
-for pair in BKELDOR:19 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:10 BVICONI:5 BEDWIN:4 BMAZZY:4 \
+for pair in BKELDOR:28 BJAHEIR:4 BMINSC:5 BIMOEN2:5 BAERIE:4 BANOMEN:14 BVICONI:6 BEDWIN:4 BMAZZY:4 \
             BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
   f=${pair%%:*}; added=${pair#*:}
   van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
@@ -232,10 +237,11 @@ for pair in BKELDOR:19 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:10 BVICONI:
     { echo "check: $f.DLG has $now states, want $van vanilla + $added added"; FAILED=1; }
 done
 # ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
-# the SoA arc banters (arc.d): 46 states (a multi-line SAY decompiles to one state
+# the SoA arc banters (arc.d): 46 states, and the 8 states of the knight variants
+# (Keldorn 1 and 3, Anomen) and the knight ending of arc stage 5: 90 in all (a multi-line SAY decompiles to one state
 # per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 81 ] || { echo "check: ED#E2B has $(states "$B") states (want 81)"; FAILED=1; }
+[ "$(states "$B")" = 90 ] || { echo "check: ED#E2B has $(states "$B") states (want 90)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
 [ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.
@@ -1198,6 +1204,13 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep is not bounded (three
   'SetGlobalTimer("ED#E2BulwkSweepT","LOCALS",' 'GlobalTimerExpired("ED#E2BulwkSweepT","LOCALS")'
 block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start over once no copy is left" \
   '!PartyHasItem("ED#BULWK")' 'GlobalGT("ED#E2BulwkSweep","LOCALS",1)' 'SetGlobal("ED#E2BulwkSweep","LOCALS",1)'
+
+# Wave 3 plot talks 20-24 (bg2/dlg/romance2.d, PLOT TALKS blocks of ED#E2.baf)
+# and the knighting vigil (ED#E2P, BALDUR and the ToB cleanup in ED#E225).
+cp "$T/ED#E225.baf" "$WORK/out/" 2>/dev/null || { echo "check: ED#E225.baf was not decompiled"; FAILED=1; }
+cp "$T/ED#E25J.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25J.d was not decompiled"; FAILED=1; }
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$ED_CHECK_KEEP/" 2>/dev/null
+python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
 
 [ "$FAILED" = 0 ] || exit 1
 echo "checks: OK"

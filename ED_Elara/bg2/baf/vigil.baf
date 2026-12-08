@@ -1,0 +1,85 @@
+// The knighting vigil's return, on top of the SoA world script
+// (%ed_soa_world%.BCS, lib/platform.tpa; EXTEND_TOP from lib/bg2.tpa,
+// EVALUATE_BUFFER). See bg2/baf/ED#E2.baf (THE ORDER'S CALL) for the globals.
+//
+// While she keeps her vigil (ED#E2Vigil 2) she stands in the order's hall
+// (%ed_vigil_hall_area%), an area the party is usually not in, so her own
+// script does not run. Once the two-day game timer ED#E2VigilTimer has run
+// out and the party stands in a safe area (ed_vigil_safe_areas) in Chapter 2,
+// 3 or 6, this block moves her next to Player1, sets ED#E2Vigil 3 and at once
+// makes her start the return talk (ED#E2P) through ActionOverride, so she does
+// not stand beside the party as a creature outside it, where a stray spell or
+// an ambush could kill her before the talk. If that start is lost (the party
+// was busy), her own script starts the talk as soon as no enemy is in sight
+// (bg2/baf/ED#E2.baf, the retry). The forced start skips the "no enemy in
+// sight" check on purpose: the world script has no eyes to test See([ENEMY])
+// with, and a talk that opens at once (pausing the game and ending with her in
+// the party) is safer for her than waiting outside the party. The retry in her
+// own script keeps !See([ENEMY]).
+// The same gates as her departure hold: no combat, no pending mature scene
+// (hers, or Isolde's while she is in the party), no rivalry freeze or open
+// rivalry choice. The caravan track needs no gate here: no step of it can
+// advance while she is out of the party (every caravan raise and the
+// warehouse need her in it). Away when Chapter 4 begins, she waits in the hall
+// until Chapter 6 opens Athkatla again; in ToB her own ToB script ends the
+// vigil (tob/baf/ED#E225.baf).
+//
+// Each move re-arms ED#E2VigilTimer for one game hour. If the return talk has
+// not started by then (the party left the area at once, or an enemy stayed in
+// sight), the second block moves her next to the party again, under the same
+// gates. She is never left behind.
+
+IF
+  Global("ED#E2Vigil","GLOBAL",2)
+  GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe_p1%
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2Vigil","GLOBAL",3)
+    SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
+    MoveGlobalObject("%ed_dv%",Player1)
+    ActionOverride("%ed_dv%",StartDialogueNoSet(Player1))
+END
+
+IF
+  Global("ED#E2Vigil","GLOBAL",3)
+  GlobalTimerExpired("ED#E2VigilTimer","GLOBAL")
+  OR(3)
+    Global("Chapter","GLOBAL",%ed_ch_2%)
+    Global("Chapter","GLOBAL",%ed_ch_3%)
+    Global("Chapter","GLOBAL",%ed_ch_6%)
+  %ed_vigil_safe_p1%
+  Global("ED#E2KickedOut","GLOBAL",0)
+  !Dead("%ed_dv%")
+  !InParty("%ed_dv%")
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  Global("ED#MaturePending","GLOBAL",0)
+  OR(2)
+    Global("IS#MaturePending","GLOBAL",0)
+    !InParty("%ed_isolde%")
+  Global("IS#RivFreeze","GLOBAL",0)
+  !Global("IS#RivTalk","GLOBAL",1)
+  !Global("IS#RivTalk","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("ED#E2VigilTimer","GLOBAL",ONE_HOUR)
+    MoveGlobalObject("%ed_dv%",Player1)
+    ActionOverride("%ed_dv%",StartDialogueNoSet(Player1))
+END

@@ -71,7 +71,8 @@ def choice_reached(dialogue, job):
 
 def verify_starts(script, label):
     starts = [block for block in offers(script)
-              if 'StartDialogNoSet(Player1)' in block and 'ED#MaturePending' in block]
+              if 'StartDialogNoSet(Player1)' in block
+              and re.search(r'(?<![!A-Za-z])Global\("ED#MaturePending","GLOBAL",[1-7]\)', block)]
     assert starts, f"{label}: no scene start"
     for block in starts:
         expect(block, [gender_gate], f"{label} scene start")

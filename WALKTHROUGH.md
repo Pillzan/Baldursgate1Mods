@@ -228,7 +228,7 @@ So with a good name (14+) one calm reply is enough, and with a poor one you need
 
 | Result | What happens |
 |---|---|
-| **Won** | The Prelate dismisses the charge: the blood of a companion is not a sin. Elara stays a paladin and a squire of the order. Ser Aldric walks out ("I will be watching, squire"). |
+| **Won** | The Prelate dismisses the charge: the blood of a companion is not a sin. Elara stays a paladin, and the vigil later makes her a knight of the order (she is a squire until then). Ser Aldric walks out ("I will be watching, squire"). |
 | **Lost** | The Prelate casts her out of the Order of the Radiant Heart. Torm's favour leaves her: she is a **fallen paladin**, and her paladin abilities are gone. She **stays in the party** and does not blame you. Ser Aldric walks out. Nobody turns hostile. |
 
 The journal entry is closed in both cases (one entry for each outcome).
