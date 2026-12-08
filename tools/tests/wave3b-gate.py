@@ -1112,9 +1112,14 @@ def tob_order():
     # A timer that a path never sets is never "expired": no start block of the new
     # talks may use RealGlobalTimerExpired on ED#E2LanceBye (the refusal path, Lance 3,
     # does not set it); the aftermath must stay reachable there.
+    # The lance lead's own timer (ED#E2LanceT) is set only inside the lead blocks, so the
+    # same rule holds for it: tested only as !GlobalTimerNotExpired.
     for i, (c, a) in enumerate(bl):
-        if any(is_start(x) for x in a) and 'RealGlobalTimerExpired("ED#E2LanceBye","GLOBAL")' in c:
-            fail(f"tob_order: start block #{i} uses RealGlobalTimerExpired on ED#E2LanceBye, never set on the refusal path (use !RealGlobalTimerNotExpired)")
+        if not any(is_start(x) for x in a): continue
+        for t in ("ED#E2LanceBye", "ED#E2LanceT"):
+            for f in ("RealGlobalTimerExpired", "GlobalTimerExpired"):
+                if any(x.startswith(f'{f}("{t}"') for x in c):
+                    fail(f"tob_order: start block #{i} uses {f} on {t}, which can be unset (use !{f.replace('Expired', 'NotExpired')})")
     # --- the aftermath arms a timer and starts; the new talks start
     arm = one("arming the aftermath timer", idx(lambda c, a: G("ED#E2Lance", 2) in c and G("ED#E2LanceAfter", 1) in c and any(x.startswith('RealSetGlobalTimer("ED#E2TobTimer"') for x in a)))
     st_af = one("starting the aftermath", idx(lambda c, a: any(is_start(x) for x in a) and G("ED#E2LanceAfter", 1) in c))
