@@ -53,6 +53,8 @@ gate_all "$O" "$O/$S2304.baf" "$O/$S2400.baf" "$O/NEB.d $O/TAZOK.d" "$O/ED#ELARJ
 gate_talk_states "$O/ED#ELARJ.d"
 gate_flirt "$O/ED#ELARJ.d"
 gate_talk9 "$O/ED#ELARJ.d"
+# Her eight new talks with the player (ED#ElaraTalkB, bg1/dlg/talks_group.d).
+python3 -I "$REPO_DIR/tools/tests/group-gate.py" "$O" ED#ELARJ || FAILED=1
 gate_hask "$O/ED#HASK.baf"
 gate_ravine "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/AR1900.baf" "$O/$S2400.baf"
 gate_ravine_fights "$O/ED#ELARJ.d" "$O/ED#ELARA.baf" "$O/$S2700.baf" "$O/$S3200.baf" "$O/BALDUR.baf" "$OV"

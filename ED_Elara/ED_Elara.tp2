@@ -194,6 +194,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg2_eet.tra~
   ~ED_Elara/tra/english/bg1_flirt.tra~
   ~ED_Elara/tra/english/bg1_ravine.tra~
+  ~ED_Elara/tra/english/bg1_group.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

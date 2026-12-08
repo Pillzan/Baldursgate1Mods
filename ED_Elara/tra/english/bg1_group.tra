@@ -1,0 +1,84 @@
+// Elara's eight newer talks with the player (ED#ELARJ, bg1/dlg/talks_group.d). Text only.
+// Range @9000-@9199: talk n starts at @9000 + 20 * (n - 1): the opening line,
+// three replies (+1 to +3), three answers (+4 to +6) and the closing line (+7).
+// The flirt conversations that come later are in @9200-@9399.
+
+// --- Talk B1: the first night on watch ---
+@9000 = ~I was thinking about the first night I ever kept watch, <CHARNAME>. The temple gave me the side door, in the hour before dawn, when nothing happens. I stood at attention until my knees locked. Then a cat walked in past me, and neither of us knew the rules. I still do not know whether I did my duty. Did you ever keep a watch, before the road?~
+@9001 = ~Not really. Candlekeep kept its own gates.~
+@9002 = ~You let the cat in. That sounds like the right decision.~
+@9003 = ~You keep watch now. Is it any different?~
+@9004 = ~No. Of course not. Forgive me, I forget how little of the world you were allowed to see. It is a strange duty, a watch. You guard sleeping people against a danger that, nine nights in ten, never comes, and you must be exactly as alert on the tenth.~
+@9005 = ~I let it in, and I gave it my supper. Brother Aldric found us both at dawn. He said a door-warden who feeds the thing she is guarding against has understood the rules better than most. I have never been sure that he was joking.~
+@9006 = ~Very. At the temple I watched a door. Here I watch the people on the other side of it, and I know their faces, which is much worse. A door cannot be hurt.~
+@9007 = ~Thank you for hearing it. I will keep faith with any watch you give me, <CHARNAME>: a door, a road, or a cat.~
+
+// --- Talk B2: Isolde ---
+@9020 = ~May I say something about Isolde, <CHARNAME>? I do not wish to be unkind. She dresses in black, she tends graves as another woman might tend a garden, and she speaks of death as if it were a neighbour she has known all her life. I was raised to stand in front of it. I find I cannot stop watching her do the opposite.~
+@9021 = ~She has made peace with something you are still fighting.~
+@9022 = ~The black is only a coat, Elara. She is kinder than she looks.~
+@9023 = ~You do not have to agree about everything.~
+@9024 = ~Fighting. Yes, that is the word. I hold the line so that death comes late, and she holds the door so that it comes gently, and I cannot tell which of us has the harder work. I would be ashamed to say that to her face.~
+@9025 = ~I know. That is what unsettles me. I braced myself for gloom and found someone who made a joke about gravediggers over supper. It is very hard to disapprove of a person who is good company.~
+@9026 = ~I do not. But I would like to understand where we differ, instead of merely standing on my side of it. Torm is the Loyal Fury, and I suspect her god asks for something quieter, and just as stubborn. Both of us keep faith with someone.~
+@9027 = ~I will ask her about her work one day, when I have found a way to ask that is not an interrogation. I am glad we met her. Thank you for letting me think aloud.~
+
+// --- Talk B3: hands and drills ---
+@9040 = ~Look at this, <CHARNAME>. (She holds out one hand, palm up.) The hard ridges along the fingers are from the sword. These, across the heel of the palm, are from the hammer. It has been years since I last worked an anvil, and they have not gone. I am not sure I want them to.~
+@9041 = ~A sword hand and a smith's hand. That is a rare thing.~
+@9042 = ~Do the drills help? I have seen you at your forms.~
+@9043 = ~Can you show me one of those drills?~
+@9044 = ~Rarer than I would like. The temple's weapon-master and the knights who came to spar there had soft hands and sharp tempers, and they were forever correcting my grip. My father's trade had already taught me how to hold a hammer: tightly, and then not at all, at the instant of the blow. It turns out that a sword is much the same.~
+@9045 = ~They do. Forty cuts left, forty right, and then the same again with my eyes shut. The weapon-master called it prayer for the arm. I do them on the days I least want to, because it is the only time I am certain of what I am doing.~
+@9046 = ~Gladly. Feet apart, so. Your weight on the back foot. The blow does not come from the arm, <CHARNAME>, it comes from the floor, up through the hip. My father said the same of a hammer, and I believed him then, and I believe the weapon-master now. They were saying one thing in two trades.~
+@9047 = ~Whatever else I become, I will not let these hands go soft. Thank you for asking. Most people only look at the sword.~
+
+// --- Talk B4: Evelyn ---
+@9060 = ~Evelyn makes me laugh, <CHARNAME>, and I cannot decide whether to be grateful or worried. She jokes about everything: the mud, the bandits, her own bow. And then she puts an arrow through something at a distance I could not walk in a minute, and she is not joking at all. Is that how it is when one is young, do you think? The laughter and the aim?~
+@9061 = ~I think the jokes are how she keeps the rest of it bearable.~
+@9062 = ~You could try laughing a little more yourself. It does no harm.~
+@9063 = ~That bow means a great deal to her. It was her father's, was it not?~
+@9064 = ~Perhaps. I had thought that jokes were what one did instead of facing a thing. But she faces everything, and jokes as she does it, and I begin to believe I had it the wrong way round. It is not an escape. It is a way of standing.~
+@9065 = ~I do laugh. In my own way. Mostly at myself, and only when no one can see. But I will try. I might ask her how it is done, though I suspect the answer is "do not think so hard", which would be no use to me whatever.~
+@9066 = ~It is a plain thing, with her family's name cut into the stave, and she handles it the way one handles a gift from someone one loves. I know that look. My first sword was forged at home, and I do not call it a toy either. We have more in common than I expected, she and I, underneath the noise.~
+@9067 = ~I am glad we met her. Please do not tell her I said so. I would never hear the end of it.~
+
+// --- Talk B5: the oath not yet taken ---
+@9080 = ~There is an oath I have not taken, <CHARNAME>. I made my vows before the altar, and Torm has had my word ever since. But a knight swears a second oath, in a hall, before a commander and a banner, and her name goes onto the roll. I never have. No one has asked me to, and I have not known whom I would ask. Does that sound like pride to you, or like fear?~
+@9081 = ~It sounds like you are waiting until you are sure.~
+@9082 = ~Why does it need a hall and a banner? Torm already has your word.~
+@9083 = ~If the day comes, I would be glad to stand witness.~
+@9084 = ~I think you may be right. I would rather swear late and mean every word than swear early and have to learn how. My father cooled a blade slowly for the same reason. A hurried blade is a blade with a crack in it that nobody has found yet.~
+@9085 = ~A fair question. The altar has my word. The hall asks for something else: that others hear it, and may hold me to it. I think that is the part I am afraid of. It is easy to keep faith when only the gods are watching.~
+@9086 = ~(She is silent for a moment.) That is a more generous offer than you know. A witness is the one thing the oath cannot do without, and I had not thought to find one on the road. I will remember it. I will not hold you to it unless the day comes.~
+@9087 = ~I do not know when, or where. But I would like it to be before someone I trust. Thank you, <CHARNAME>.~
+
+// --- Talk B6: a letter home ---
+@9100 = ~I have started a letter to my father four times, <CHARNAME>. A courier could carry it from any inn on the coast. Each time I write "Dear Father", and then I sit with the page until the candle is gone. The last one went into the fire. I do not know how to tell him what has become of his daughter.~
+@9101 = ~Tell him you are safe. Start there.~
+@9102 = ~What are you afraid he will read?~
+@9103 = ~Maybe you do not have to tell him everything. Not all of it belongs in a letter.~
+@9104 = ~Safe. (She almost smiles.) That is a word I could write without lying, today at least. He reads slowly, with a finger under each word. He would read that one twenty times. Thank you. I think I will begin there.~
+@9105 = ~That I was right to go, and that it cost something. He gave me his blessing, and I do not want to send him back a scar and a list of names. I am afraid he will think it was his blessing that wounded me. It was not. I have to find a way to say so.~
+@9106 = ~Perhaps not. But a silence is also a letter, and he will have been reading mine for a long time. I would rather send him something small and true than nothing at all. A line. Even a line.~
+@9107 = ~I will try again tomorrow. Do not mention it to the others, please. A paladin who cannot finish a letter is not a story I want told at the fire.~
+
+// --- Talk B7: a company without a banner ---
+@9120 = ~Look at us, <CHARNAME>, when we make camp. A paladin who cannot cook, a few sellswords, priests, a thief or two. By the measure of the orders I grew up around, we are not a company at all. And yet, if I close my eyes, I could be in a hall of knights. We keep the watches. We share the load. No one is left behind. We only have no banner.~
+@9121 = ~Then we should have one. What would be on it?~
+@9122 = ~We are not knights, Elara. Knights follow orders.~
+@9123 = ~You are the one who holds us together. Perhaps you are the banner.~
+@9124 = ~I have thought about it more than I should admit. Not a beast, nor a sun. A plain shield, I think, with something small on it: a door, or a hearth. Something that says "come in" to the people who were left out on the road. Torm would forgive me the lack of lions.~
+@9125 = ~No, they follow orders, and most of the ones I have heard of were given badly. This company has followed none of mine and has kept better faith than any hall I know. I only mean that the thing a banner stands for is already here. We have just not painted it.~
+@9126 = ~(She flushes.) A banner is held up by someone else, <CHARNAME>, and that is rather the point. But thank you. I do not think I hold us together. I think every one of us chooses to come back to the fire each night, and that is all it has ever taken.~
+@9127 = ~If the day comes that someone asks who we are, I would like to be able to answer without apologising. I think, for the first time, that I could.~
+
+// --- Talk B8: the anvil ---
+@9140 = ~Do you know what I miss, <CHARNAME>? Not the forge, exactly. The making. At the end of a day my father could pick a thing up and say: this did not exist this morning. A paladin undoes harm. She rarely makes anything. I have been wondering what I would forge first, if I still worked the anvil.~
+@9141 = ~Tell me. I would like to know.~
+@9142 = ~You make more than you think. Look at what this company has become.~
+@9143 = ~Would you make something for me?~
+@9144 = ~A ploughshare. (She smiles at your face.) The world has swords enough, and is quite good at making them without my help. But there are fields burned along this road that will want turning in the spring. A plain blade of honest iron, for the first farmer who has lost his own. That is what I would forge.~
+@9145 = ~That is kind, and I will keep it. But a company is made of people, and people keep changing, and some days I cannot see the shape of it. Iron holds still. You strike it, and what you meant is what you have. I think that is what I miss.~
+@9146 = ~A clasp, I think, for your cloak. Plain, with no ornament, and sound enough that it would never open by itself. I would make it slowly. (She stops, a little embarrassed.) It is not much. But I would know that something I had made was holding something of yours together. I would like that.~
+@9147 = ~Perhaps one day. The road gives no anvils, but it does give time, and a fire. And I have not forgotten how.~

@@ -241,6 +241,8 @@ gate_all "$O" "$O/$SPAWN_SCRIPT.baf" "$O/$HASK_SCRIPT.baf" "$O/NEB_.d $O/TAZOK_.
 gate_talk_states "$O/$J1.d"
 gate_flirt "$O/$J1.d"
 gate_talk9 "$O/$J1.d"
+# Her eight new talks with the player (ED#ElaraTalkB, bg1/dlg/talks_group.d).
+python3 -I "$REPO_DIR/tools/tests/group-gate.py" "$O" "$J1" || FAILED=1
 gate_hask "$O/ED#HASK.baf"
 gate_ravine "$O/$J1.d" "$O/ED#ELARA.baf" "$O/BG1900.baf" "$O/$HASK_SCRIPT.baf"
 gate_ravine_fights "$O/$J1.d" "$O/ED#ELARA.baf" "$O/$CACHE_SCRIPT.baf" "$O/$MEET_SCRIPT.baf" "$O/BALDUR.baf" "$OV"
