@@ -1,0 +1,56 @@
+// Saradush (AR5000), the plaza: prepended to the area's own script by
+// lib/tob_lance.tpa (vanilla AR5000.BCS, which is kept below). "Ser Elara's
+// First Command": once Elara has given the lead and the player accepted
+// (ED#E2Lance 1), the lance of the Radiant Heart, the refugees and Yaga-Shura's
+// soldiers are created once in the plaza (ED#E2LanceSpawned).
+//
+// Every point is on the walkable surface of AR5000SR.BMP (index 7) with 50 px
+// of clear ground around it, and at least 100 px from every vanilla actor,
+// entrance and container of the area (nearest: DPFEMALE 100, SARMAN03 140,
+// DPMALE 129, SARFEM04 125; the Il-Khan and Gromnir soldiers of the siege and
+// the fire giants on the wall are all more than 450 px away). Lance and
+// refugees in the west of the plaza, the six soldiers in the east, around
+// [1620.1640].
+//
+// ED#E2LanceFight: 0 not yet, 1 fighting (set with the spawn), 2 the soldiers
+// are dead. Win detection counts NumDeadGT on the shared death variable
+// ED#LANS (six soldiers) or !Exists (any other way they disappear, such as
+// their own script leaving once the quest is closed as 3 or 4).
+
+IF
+  Global("ED#E2Lance","GLOBAL",1)
+  Global("ED#E2LanceSpawned","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2LanceSpawned","GLOBAL",1)
+    SetGlobal("ED#E2LanceFight","GLOBAL",1)
+    AddMapNote([1620.1640],@8521)
+    CreateCreature("ED#LANC",[1620.1640],E)
+    CreateCreature("ED#LANK",[1580.1600],E)
+    CreateCreature("ED#LANK",[1660.1600],E)
+    CreateCreature("ED#REFU",[1540.1640],S)
+    CreateCreature("ED#REFU",[1580.1640],S)
+    CreateCreature("ED#REFU",[1580.1680],S)
+    CreateCreature("ED#REFU",[1620.1680],S)
+    CreateCreature("ED#LANE",[1700.1600],W)
+    CreateCreature("ED#LANE",[1700.1640],W)
+    CreateCreature("ED#LANE",[1700.1680],W)
+    CreateCreature("ED#LANE",[1660.1680],W)
+    CreateCreature("ED#LANA",[1740.1600],W)
+    CreateCreature("ED#LANA",[1740.1640],W)
+    Continue()
+END
+
+// The soldiers are all dead (or gone): the captain's offer is ready.
+IF
+  Global("ED#E2Lance","GLOBAL",1)
+  Global("ED#E2LanceSpawned","GLOBAL",1)
+  Global("ED#E2LanceFight","GLOBAL",1)
+  OR(2)
+    NumDeadGT("ED#LANS",5)
+    !Exists("ED#LANS")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E2LanceFight","GLOBAL",2)
+    Continue()
+END

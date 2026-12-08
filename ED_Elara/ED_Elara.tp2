@@ -116,7 +116,8 @@
 //           none), the Docks script (AR0300.BCS: a map note), eight companion banter files and eight vanilla dialogues
 //           (one interjection each).
 //   ToB:    PDIALOG.2DA and INTERDIA.2DA (her row), FATESP.DLG, AR4500.BCS,
-//           AR6200.BCS, AR6000.BCS (Abazigal's Lair), BKELDO25.DLG,
+//           AR6200.BCS, AR6000.BCS (Abazigal's Lair), AR5000.BCS (Saradush, the lance:
+//           lib/tob_lance.tpa), BKELDO25.DLG,
 //           BIMOEN25.DLG, BVICON25.DLG (v0.13.0), nine vanilla dialogues
 //           (one interjection each, v0.13.0: SARMEL01 twice, GROMNIR, YAGA01,
 //           BALTH, FINMEL01, FINSOL01, AMELM01, AMSAEMON, TOBPAR01) and
@@ -165,6 +166,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/tob_reactions.tra~
   ~ED_Elara/tra/english/tob_arc.tra~
   ~ED_Elara/tra/english/tob_collector.tra~
+  ~ED_Elara/tra/english/tob_lance.tra~
   ~ED_Elara/tra/english/bg1_elara.tra~
   ~ED_Elara/tra/english/bg1_talks.tra~
   ~ED_Elara/tra/english/bg1_banters.tra~

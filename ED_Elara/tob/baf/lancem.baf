@@ -1,0 +1,17 @@
+// Yaga-Shura's soldiers in Saradush (ED#LANE, ED#LANA), compiled to ED#LANM.BCS
+// as their override script. All six are created hostile (EA enemy) with the
+// shared death variable ED#LANS (tob/baf/lance.baf counts it) and the vanilla
+// combat script CFIGH20B or CARCH20B in the default slot, which runs when no
+// block here is true.
+//
+// If the quest is closed while they stand (refused as 3, or Saradush fell
+// first, 4) they are gone at once. A win never needs this: they are dead.
+
+IF
+  OR(2)
+    Global("ED#E2Lance","GLOBAL",3)
+    Global("ED#E2Lance","GLOBAL",4)
+THEN
+  RESPONSE #100
+    DestroySelf()
+END

@@ -463,7 +463,7 @@ python3 "$REPO_DIR/tools/tests/cre.py" "$GAME_DIR/override/ED#E2.CRE" default_sc
 # ---------------------------------------------------------------------------
 # Throne of Bhaal (component 2)
 # ---------------------------------------------------------------------------
-TOB_FILES="ED#E225.BCS ED#ACCT.BCS ED#E2.BCS AR4500.BCS AR6200.BCS FATESP.DLG ED#E25J.DLG ED#E25P.DLG ED#E25B.DLG ED#ACCT.DLG"
+TOB_FILES="ED#E225.BCS ED#ACCT.BCS ED#E2.BCS AR4500.BCS AR6200.BCS FATESP.DLG ED#E25J.DLG ED#E25P.DLG ED#E25B.DLG ED#ACCT.DLG AR5000.BCS ED#LANF.BCS ED#LANM.BCS"
 mkdir "$WORK/tob"
 for f in $TOB_FILES; do
   cp "$GAME_DIR/override/$f" "$WORK/tob/" || { echo "check: override/$f missing"; exit 1; }
@@ -471,7 +471,7 @@ done
 (cd "$WORK" && "$WEIDU" --game . --use-lang en_US --noautoupdate --nofrom \
   $(for f in $TOB_FILES; do printf 'tob/%s ' "$f"; done) --out tob >/dev/null 2>&1 </dev/null)
 T="$WORK/tob"
-for f in ED#E225.baf ED#ACCT.baf ED#E2.baf AR4500.baf AR6200.baf FATESP.d ED#E25J.d ED#E25P.d ED#E25B.d ED#ACCT.d; do
+for f in ED#E225.baf ED#ACCT.baf ED#E2.baf AR4500.baf AR6200.baf FATESP.d ED#E25J.d ED#E25P.d ED#E25B.d ED#ACCT.d AR5000.baf ED#LANF.baf ED#LANM.baf; do
   [ -s "$T/$f" ] || { echo "check: could not decompile ToB $f"; FAILED=1; }
 done
 # Registration: her rows carry the ToB columns.
@@ -1217,7 +1217,11 @@ block_has_all "$T/ED#E225.baf" "ED#E225: the Bulwark sweep count does not start 
 cp "$T/ED#E225.baf" "$WORK/out/" 2>/dev/null || { echo "check: ED#E225.baf was not decompiled"; FAILED=1; }
 cp "$T/ED#E25J.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25J.d was not decompiled"; FAILED=1; }
 cp "$T/ED#E25B.d" "$WORK/out/" 2>/dev/null || { echo "check: ED#E25B.d was not decompiled"; FAILED=1; }
-[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$T/ED#E25B.d" "$ED_CHECK_KEEP/" 2>/dev/null
+# Ser Elara's First Command (wave3b-gate.py lance_*): the area script, the two creature scripts.
+for f in AR5000.baf ED#LANF.baf ED#LANM.baf; do
+  cp "$T/$f" "$WORK/out/" 2>/dev/null || { echo "check: $f was not decompiled"; FAILED=1; }
+done
+[ -z "${ED_CHECK_KEEP:-}" ] || cp "$T/ED#E25J.d" "$T/ED#E25B.d" "$T/ED#E225.baf" "$T/AR5000.baf" "$T/ED#LANF.baf" "$T/ED#LANM.baf" "$ED_CHECK_KEEP/" 2>/dev/null
 python3 -I "$REPO_DIR/tools/tests/wave3-gate.py" "$WORK/out" 0 || FAILED=1
 
 # Wave 3 part 2 (v0.13.0): the 21 SoA reactions (bg2/dlg/reactions2.d), the

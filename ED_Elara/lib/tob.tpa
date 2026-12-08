@@ -214,3 +214,9 @@ COPY ~ED_Elara/tob/epilogue.2da~ ~override/ED#EP4.2DA~
 // The caravan quest, act 3 ("The Collector"), and the SoA acts carried into ToB.
 // -----------------------------------------------------------------------------
 INCLUDE ~ED_Elara/lib/tob_collector.tpa~
+
+// -----------------------------------------------------------------------------
+// "Ser Elara's First Command" (Story B): the lance of the Radiant Heart in
+// Saradush. Needs ed_coll_no_removal from tob_collector.tpa.
+// -----------------------------------------------------------------------------
+INCLUDE ~ED_Elara/lib/tob_lance.tpa~
