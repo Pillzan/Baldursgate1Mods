@@ -68,6 +68,10 @@
 // Talvesk's widow). New items ED#E1ORD (a note) and ED#WARD (Talvesk's Ward).
 // Text: tra/english/bg1_ravine.tra.
 //
+// Version v0.9.0 added five SoD banters (Rasaad, Minsc, Dorn, Neera, Baeloth;
+// bg1/dlg/sod_banters.d, text in tra/english/sod.tra) and documents in
+// CROSSMOD.md what Isolde's mod (v0.6.0) changes for its rivalry with Elara.
+//
 // Both components share ED#ELARL/M/S.BMP (portraits) and ED#DAWN.EFF
 // (lib/shared.tpa).
 //
@@ -114,7 +118,7 @@
 
 BACKUP ~weidu_external/backup/ED_Elara~
 SUPPORT ~See README.md~
-VERSION ~v0.8.0~
+VERSION ~v0.9.0~
 
 AUTO_TRA ~ED_Elara/tra/%s~
 
