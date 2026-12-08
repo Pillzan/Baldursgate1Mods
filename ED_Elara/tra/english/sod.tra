@@ -118,10 +118,10 @@
 // BDLIIA 2 - Liia says the poison may be cured
 @6200 = ~(Elara steps forward, her hands open.) I can close a wound, Lady Jannath, but I cannot draw out a poison. Torm gave me that gift and not the other, and I have never resented it more than I do now. Tell me where to stand and what to carry.~
 // BDCAELAR 26 - the dead of Dragonspear
-@6201 = ~(Elara speaks low.) She hears them because she sent them, <CHARNAME>. I have never given an order that sent anyone to die, and I am beginning to fear the day I do. I only pray I never learn to stop hearing it.~
+@6201 = ~(Elara speaks low.) She hears them and will not turn away, <CHARNAME>. I understand that more than I would like. If I ever lead people into a fight, I will carry every one of them with me afterwards, and I fear I would hear them as she does. I hope I learn to carry it without being led by it.~
 // BDBENCE 55 - the crusade attacks the camp
 @6202 = ~(Elara draws her sword.) Send me whoever has no post, Corporal. I have never led anyone into battle, but I know what a post is: the place where you are needed more than you are afraid. We will hold whatever stretch of that fire you give us.~
 // BDCAELAR 50 - the vault, "all of them worthwhile"
 @6203 = ~Sacrifices. (Her grip tightens on her shield.) I used to think leading meant being the one who gives something up. This march has shown me it means deciding who else does, and I do not forgive that easily. Whatever you laid down, Caelar, other people paid for it first.~
 // BDHEPHER 19 - Aun Argent, the one soul she cared for
-@6204 = ~(Quietly.) One person, and a whole coast burned for it. I understand her better than I would like, <CHARNAME>. There are people in this camp who have started to look to me, and I would turn the world over for any one of them. That is exactly when a leader is most dangerous. I will watch myself for it.~
+@6204 = ~(Quietly.) One man who gave everything for her, and a whole coast burned in his name. I understand her better than I would like, <CHARNAME>. There are people who march with us now who have started to look to me, and I would go a very long way for any one of them. That is exactly when a leader is most dangerous. I will watch myself for it.~
