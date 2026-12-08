@@ -58,7 +58,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#E2KickedOut` | SoA | 1 while she is dismissed |
 | `ED#E2Friend` | SoA | Friendship counter: even = waiting, odd = talk ready, 10 = talks 1-5 done, 20 = all done |
 | `ED#E2Rom` | SoA | Romance counter: even = waiting, odd = talk ready, 36 = all done |
-| `ED#E2RomActive` | SoA | 0 not started, 1 active, 2 ended by the player, 3 withdrawn (another romance became active) |
+| `ED#E2RomActive` | SoA | 0 not started, 1 active, 2 ended by the player (or, in ToB, by Isolde's rivalry choice, see below), 3 withdrawn (another romance became active) |
 | `ED#E2Quest` | SoA | The hearing: 0 none, 1 summoned, 2 won, 3 lost |
 | `ED#E2Caravan` | SoA | Her quest, act 2: 0 none, 8 done (see `DEVELOPMENT.md` for the steps in between) |
 | `ED#E2Varrel` | SoA | Outcome: 0 none yet, 1 killed, 2 handed to the Council's guard, 3 spared for the shield |
@@ -72,3 +72,14 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 Global names of one-time banters and interjections follow `ED#ElaraB<Name>` / `ED#Elara<Name>` (BG1), `ED#E2B<Name>` / `ED#E2I1`-`ED#E2I8` (SoA) and `ED#SoDB<Name>` / `ED#SoDI1`-`ED#SoDI6` (SoD).
 
 For the full list and what each value means, read the source: the `.d` and `.baf` files under `ED_Elara/bg1`, `bg2` and `tob`.
+
+## Isolde's rivalry (Isolde Ashveil, IS_Isolde v0.6.0)
+
+Isolde's mod may set `ED#E2RomActive` to 2 (the ToB choice between Elara and Isolde, or no answer before the final battle). That only happens while both romances are active and both women are in the party. Elara's epilogue then shows the friendship variant, as for any other value above 1.
+
+Isolde's mod also changes `ED#E225.BCS` (installed after Elara's component):
+
+- It adds one block on top of the script (`EXTEND_TOP`) that holds `ED#E2TobRom` while `IS#RivFreeze` is 1, rolling a ready talk back by one, like Elara's own block that drops a ready romance talk when `ED#E2RomActive` is above 1.
+- It rewrites the script in place (decompile and compile again) so that her three `ED#E2TobRom` raise blocks also require `IS#RivFreeze` 0. The install stops if it does not find exactly three.
+
+It also appends dialogue to `ED#E2B.DLG`, `ED#E25B.DLG` and `ED#E25J.DLG` and puts a block on top of `AR6200.BCS`. Elara's mod does not need to do anything for this. If you change those resources, or the three raise blocks, tell Isolde's author. See Isolde's `CROSSMOD.md` for the globals (`IS#Riv*`).
