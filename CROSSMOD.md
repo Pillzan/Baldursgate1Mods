@@ -75,7 +75,7 @@ For the full list and what each value means, read the source: the `.d` and `.baf
 
 ## Isolde's rivalry (Isolde Ashveil, IS_Isolde v0.6.0)
 
-Isolde's mod may set `ED#E2RomActive` to 2 (the ToB choice between Elara and Isolde, or no answer before the final battle). That only happens while both romances are active and both women are in the party. Elara's epilogue then shows the friendship variant, as for any other value above 1.
+Isolde's mod may set `ED#E2RomActive` to 2 (the ToB choice between Elara and Isolde, or no answer before the final battle). That only happens while both romances are active and both women are in the party (at the Throne, for the no-answer case); the freeze on her ToB romance also holds only while both are in the party, and lifts when either leaves. Elara's epilogue then shows the friendship variant, as for any other value above 1.
 
 Isolde's mod also changes `ED#E225.BCS` (installed after Elara's component):
 
