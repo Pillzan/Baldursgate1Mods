@@ -37,10 +37,10 @@
 @9060 = ~Evelyn makes me laugh, <CHARNAME>, and I cannot decide whether to be grateful or worried. She jokes about everything: the mud, the bandits, her own bow. And then she puts an arrow through something at a distance I could not walk in a minute, and she is not joking at all. Is that how it is when one is young, do you think? The laughter and the aim?~
 @9061 = ~I think the jokes are how she keeps the rest of it bearable.~
 @9062 = ~You could try laughing a little more yourself. It does no harm.~
-@9063 = ~That bow means a great deal to her. It was her father's, was it not?~
+@9063 = ~That bow means a great deal to her. It has her family's name on it, does it not?~
 @9064 = ~Perhaps. I had thought that jokes were what one did instead of facing a thing. But she faces everything, and jokes as she does it, and I begin to believe I had it the wrong way round. It is not an escape. It is a way of standing.~
 @9065 = ~I do laugh. In my own way. Mostly at myself, and only when no one can see. But I will try. I might ask her how it is done, though I suspect the answer is "do not think so hard", which would be no use to me whatever.~
-@9066 = ~It is a plain thing, with her family's name cut into the stave, and she handles it the way one handles a gift from someone one loves. I know that look. My first sword was forged at home, and I do not call it a toy either. We have more in common than I expected, she and I, underneath the noise.~
+@9066 = ~It is a plain thing, with her family's name cut into the stave, and she handles it as if it were more than a weapon. I know that look. My first sword was forged at home. We have more in common than I expected, she and I, underneath the noise.~
 @9067 = ~I am glad we met her. Please do not tell her I said so. I would never hear the end of it.~
 
 // --- Talk B5: the oath not yet taken ---
@@ -64,7 +64,7 @@
 @9107 = ~I will try again tomorrow. Do not mention it to the others, please. A paladin who cannot finish a letter is not a story I want told at the fire.~
 
 // --- Talk B7: a company without a banner ---
-@9120 = ~Look at us, <CHARNAME>, when we make camp. A paladin who cannot cook, a few sellswords, priests, a thief or two. By the measure of the orders I grew up around, we are not a company at all. And yet, if I close my eyes, I could be in a hall of knights. We keep the watches. We share the load. No one is left behind. We only have no banner.~
+@9120 = ~Look at us, <CHARNAME>, when we make camp. Whoever is on watch, whoever cooks, whoever sits up with the wounded. By the measure of the orders I grew up around, we are not a company at all. And yet, if I close my eyes, I could be in a hall of knights. We keep the watches. We share the load. No one is left behind. We only have no banner.~
 @9121 = ~Then we should have one. What would be on it?~
 @9122 = ~We are not knights, Elara. Knights follow orders.~
 @9123 = ~You are the one who holds us together. Perhaps you are the banner.~
@@ -78,7 +78,7 @@
 @9141 = ~Tell me. I would like to know.~
 @9142 = ~You make more than you think. Look at what this company has become.~
 @9143 = ~Would you make something for me?~
-@9144 = ~A ploughshare. (She smiles at your face.) The world has swords enough, and is quite good at making them without my help. But there are fields burned along this road that will want turning in the spring. A plain blade of honest iron, for the first farmer who has lost his own. That is what I would forge.~
+@9144 = ~A ploughshare. (She smiles at the question.) The world has swords enough, and is quite good at making them without my help. But there are fields burned along this road that will want turning in the spring. A plain blade of honest iron, for the first farmer who has lost his own. That is what I would forge.~
 @9145 = ~That is kind, and I will keep it. But a company is made of people, and people keep changing, and some days I cannot see the shape of it. Iron holds still. You strike it, and what you meant is what you have. I think that is what I miss.~
 @9146 = ~A clasp, I think, for your cloak. Plain, with no ornament, and sound enough that it would never open by itself. I would make it slowly. (She stops, a little embarrassed.) It is not much. But I would know that something I had made was holding something of yours together. I would like that.~
 @9147 = ~Perhaps one day. The road gives no anvils, but it does give time, and a fire. And I have not forgotten how.~

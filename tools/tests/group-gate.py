@@ -20,7 +20,7 @@ and exits 1 on a failure.
                     (the values the old raise blocks cannot move on from), every
                     value of ED#ElaraTalkB has a block for each variant that can
                     happen, and all of them come after every old raise block
-  talkb_skip        B2 needs IS#Met 1 and B4 needs EM#Met 1 to be raised; when the
+  talkb_skip        B2 needs IS#Joined 1 and B4 needs EM#TalkTimerStarted 1 to be raised; when the
                     partner is unmet the turn is skipped (counter +2, no dialogue)
   talkb_text        the talk text is in bg1_group.tra at @9000 + 20*(n-1), and
                     inside @9000-@9199
@@ -113,7 +113,6 @@ for v, ns in sorted(starts.items()):
     for k in seen:
         if re.search(WRITE_OLD, states[k][1]):
             fail("talkb_states: %s (state %d) writes ED#ElaraTalk, ED#ElaraFlirt or ED#ElaraFlirtEnd" % (label, k))
-    # Every state after the opening one must not start a second talk.
 
 # --- script blocks -----------------------------------------------------------
 blocks = [(m.start(), m.group(0)) for m in re.finditer(r"^IF\n.*?^END", baf, re.M | re.S)]
@@ -187,7 +186,7 @@ for v in range(0, 16, 2):
             fail("talkb_interleave: B%d (ED#ElaraTalkB %d) has %s blocks for old counters %s, want %s" % (talk, v, k, sorted(got), sorted(want)))
 
 # --- the partners ------------------------------------------------------------
-for v, partner in ((2, "IS#Met"), (6, "EM#Met")):
+for v, partner in ((2, "IS#Joined"), (6, "EM#TalkTimerStarted")):
     talk = v // 2 + 1
     for i in raises:
         b = blocks[i][1]

@@ -6,8 +6,8 @@
 // before them, and starts the dialogue; every opening reply below makes the counter
 // even again and restarts ED#ElaraTalkTimer. The talks have no flirt reply and
 // write none of ED#ElaraTalk, ED#ElaraFlirt or ED#ElaraFlirtEnd. Talk 2 is about
-// Isolde and talk 4 about Evelyn: the script raises them only once IS#Met or
-// EM#Met says the player has met her, and skips them otherwise (so they are
+// Isolde and talk 4 about Evelyn: the script raises them only once IS#Joined or
+// EM#TalkTimerStarted says she has been in the party, and skips them otherwise (so they are
 // skipped for good when the other mod is not installed). Text: bg1_group.tra
 // @9000-@9199, 20 numbers per talk. Compiled with EVALUATE_BUFFER
 // (%ed_talk_delay% from lib/config.tpa).
