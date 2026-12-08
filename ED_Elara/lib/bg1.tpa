@@ -83,7 +83,7 @@ CREATE CRE ~ED#ELARA~
   WRITE_BYTE  0x2c 27           // colour: metal
   WRITE_BYTE  0x2d 107          // colour: minor
   WRITE_BYTE  0x2e 37           // colour: major
-  WRITE_BYTE  0x2f 1            // colour: skin
+  WRITE_BYTE  0x2f 12           // colour: skin (light)
   WRITE_BYTE  0x30 92           // colour: leather
   WRITE_BYTE  0x31 28           // colour: armor
   WRITE_BYTE  0x32 2            // colour: hair
