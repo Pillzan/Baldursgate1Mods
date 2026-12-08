@@ -51,5 +51,6 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E1Step","GLOBAL",3)
     SetGlobal("ED#E1Say2","GLOBAL",1)
+    SetGlobal("ED#E1Say1","GLOBAL",0)
     GivePartyGold(150)
 END

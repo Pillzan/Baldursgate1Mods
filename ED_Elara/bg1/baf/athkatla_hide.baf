@@ -32,8 +32,11 @@ THEN
 END
 
 // Won: the captain is dead and none of the five is left. The timer, set when
-// they were created, keeps this from firing on the spawn tick.
+// they were created, keeps this from firing on the spawn tick. With Elara
+// alive in the party her scene follows (ED#E1Say3, the captain's note).
 IF
+  InParty("ED#ELARA")
+  !Dead("ED#ELARA")
   Global("ED#E1Athkatla","GLOBAL",2)
   Global("ED#E1Spawned6","GLOBAL",1)
   GlobalTimerExpired("ED#E1Tm6","GLOBAL")
@@ -50,4 +53,31 @@ THEN
     SetGlobal("ED#E1Athkatla","GLOBAL",3)
     SetGlobal("ED#E1Say3","GLOBAL",1)
     GivePartyGold(250)
+END
+
+// Won without Elara (dead or not in the party): her scene cannot happen, so
+// the journal points to the widow in neutral words (@5475 replaces @5470 and
+// @5471). The widow's talk (bg1/dlg/athkatla.d) works without Elara.
+IF
+  OR(2)
+    !InParty("ED#ELARA")
+    Dead("ED#ELARA")
+  Global("ED#E1Athkatla","GLOBAL",2)
+  Global("ED#E1Spawned6","GLOBAL",1)
+  GlobalTimerExpired("ED#E1Tm6","GLOBAL")
+  OR(2)
+    Dead("ED#E1MLD")
+    !Exists("ED#E1MLD")
+  OR(2)
+    NumDeadGT("ED#E1MRC",4)
+    !Exists("ED#E1MRC")
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Athkatla","GLOBAL",3)
+    GivePartyGold(250)
+    EraseJournalEntry(@5470)
+    EraseJournalEntry(@5471)
+    AddJournalEntry(@5475,QUEST)
 END

@@ -31,6 +31,7 @@ END
 IF
   Global("ED#E1Spawned","GLOBAL",1)
   Global("ED#E1Reinf","GLOBAL",0)
+  NumDeadLT("ED#HASKM",4)
   OR(3)
     GlobalGT("ED#E1Hask","GLOBAL",0)
     Allegiance("ED#HASK",ENEMY)
@@ -42,6 +43,20 @@ THEN
     CreateCreature("ED#HASKR",[1800.170],S)
     CreateCreature("ED#HASKR",[1880.170],S)
     CreateCreature("ED#HASKR",[1840.230],S)
+END
+
+// The reinforcements and the archers are dead or gone: the close may go ahead
+// (ED#E1Reinf 3; 2 is the old-save fallback in ED#ELARA.baf). Only this script
+// can say so, since it runs in Peldvale alone: !Exists is true in every other
+// area, so the close itself looks at the global, not at the creatures.
+IF
+  Global("ED#E1Reinf","GLOBAL",1)
+  OR(2)
+    NumDeadGT("ED#HASKR",4)
+    !Exists("ED#HASKR")
+THEN
+  RESPONSE #100
+    SetGlobal("ED#E1Reinf","GLOBAL",3)
 END
 
 // Hask died before the choice (for example to an area spell): the quest

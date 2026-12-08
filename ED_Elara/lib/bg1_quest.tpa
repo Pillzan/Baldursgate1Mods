@@ -12,7 +12,7 @@ END
 
 // The lead talk and the close (appended to ED#ELARJ; needs ED#ELARA.d
 // compiled first).
-COMPILE ~ED_Elara/bg1/dlg/quest.d~
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/quest.d~
 
 // -----------------------------------------------------------------------------
 // Corvin Hask and his men (bg1/dlg/hask.d, bg1/baf/hask.baf, haskm.baf),

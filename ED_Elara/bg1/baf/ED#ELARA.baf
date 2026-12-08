@@ -171,10 +171,10 @@ END
 //   - the Flaming Fist (2) or spared (3): his four men (shared death variable
 //     ED#HASKM) are dead;
 //   - kill (1): he and his four men are dead;
-// and in all three the reinforcements were created (ED#E1Reinf above 0: 1 from
-// Peldvale's own block, 2 from the fallback below) and the two archers on the
-// high ground and the three reinforcements (death variable ED#HASKR) are dead
-// or gone (!Exists, so a missing man cannot block the close).
+// and in all three ED#E1Reinf is 3 (Peldvale's own script, bg1/baf/hideout.baf,
+// sets it when the two archers on the high ground and the three reinforcements,
+// death variable ED#HASKR, are dead or gone) or 2 (the old-save fallback below).
+// Only that script knows: !Exists("ED#HASKR") is true in every other area.
 // Leaving Peldvale does not close the quest: the close never describes a
 // fight that has not happened. If he is killed after outcome 2 or 3, the
 // Peldvale script (bg1/baf/hideout.baf) turns the outcome into 1.
@@ -203,10 +203,9 @@ IF
   Global("ED#E1Close","GLOBAL",0)
   !Global("ED#ElaraTalk9","GLOBAL",1)
   NumDeadGT("ED#HASKM",3)
-  GlobalGT("ED#E1Reinf","GLOBAL",0)
   OR(2)
-    NumDeadGT("ED#HASKR",4)
-    !Exists("ED#HASKR")
+    Global("ED#E1Reinf","GLOBAL",2)
+    Global("ED#E1Reinf","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)
@@ -233,10 +232,9 @@ IF
   !Global("ED#ElaraTalk9","GLOBAL",1)
   Dead("ED#HASK")
   NumDeadGT("ED#HASKM",3)
-  GlobalGT("ED#E1Reinf","GLOBAL",0)
   OR(2)
-    NumDeadGT("ED#HASKR",4)
-    !Exists("ED#HASKR")
+    Global("ED#E1Reinf","GLOBAL",2)
+    Global("ED#E1Reinf","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",1)
   !Global("ED#ElaraTalk","GLOBAL",3)
   !Global("ED#ElaraTalk","GLOBAL",5)
@@ -265,6 +263,7 @@ IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("ED#E1Say1","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
   AreaCheck("%ed_ar%2700")
   !Global("ED#ElaraTalk9","GLOBAL",1)
   IsValidForPartyDialogue(Myself)
@@ -281,6 +280,7 @@ IF
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   Global("ED#E1Say2","GLOBAL",1)
+  Global("ED#E1Quest","GLOBAL",0)
   AreaCheck("%ed_ar%3200")
   !Global("ED#ElaraTalk9","GLOBAL",1)
   IsValidForPartyDialogue(Myself)

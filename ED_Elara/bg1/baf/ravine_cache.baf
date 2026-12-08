@@ -51,6 +51,6 @@ THEN
   RESPONSE #100
     SetGlobal("ED#E1Step","GLOBAL",2)
     SetGlobal("ED#E1Say1","GLOBAL",1)
-    GiveItemCreate("ED#E1ORD","Player1",1,0,0)
+    GiveItemCreate("ED#E1ORD",Player1,1,0,0)
     GivePartyGold(120)
 END

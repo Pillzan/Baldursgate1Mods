@@ -206,10 +206,11 @@ SetGlobal("ED#E1Athkatla","GLOBAL",4)
 SetGlobal("ED#E1Say3","GLOBAL",0)
 ReputationInc(1)
 GivePartyGold(400)
-GiveItemCreate("ED#WARD","Player1",1,0,0)
+GiveItemCreate("ED#WARD",Player1,1,0,0)
 EraseJournalEntry(@5470)
 EraseJournalEntry(@5471)
-EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5473 EXIT
+EraseJournalEntry(@5472)
+EraseJournalEntry(@5475)~ SOLVED_JOURNAL @5473 EXIT
 END
 
 IF ~~ THEN BEGIN w_keep_dead
@@ -218,10 +219,11 @@ IF ~~ THEN BEGIN w_keep_dead
 SetGlobal("ED#E1Athkatla","GLOBAL",4)
 SetGlobal("ED#E1Say3","GLOBAL",0)
 GivePartyGold(100)
-GiveItemCreate("ED#WARD","Player1",1,0,0)
+GiveItemCreate("ED#WARD",Player1,1,0,0)
 EraseJournalEntry(@5470)
 EraseJournalEntry(@5471)
-EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5474 EXIT
+EraseJournalEntry(@5472)
+EraseJournalEntry(@5475)~ SOLVED_JOURNAL @5474 EXIT
 END
 
 CHAIN IF ~Global("ED#E1Athkatla","GLOBAL",3) IsValidForPartyDialogue("ED#ELARA")~ THEN ~ED#E1WID~ w_open
@@ -243,10 +245,11 @@ SetGlobal("ED#E1Athkatla","GLOBAL",4)
 SetGlobal("ED#E1Say3","GLOBAL",0)
 ReputationInc(1)
 GivePartyGold(400)
-GiveItemCreate("ED#WARD","Player1",1,0,0)
+GiveItemCreate("ED#WARD",Player1,1,0,0)
 EraseJournalEntry(@5470)
 EraseJournalEntry(@5471)
-EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5473 EXIT
+EraseJournalEntry(@5472)
+EraseJournalEntry(@5475)~ SOLVED_JOURNAL @5473 EXIT
 
 CHAIN ~ED#E1WID~ w_keep
   @5558
@@ -256,7 +259,8 @@ END
 SetGlobal("ED#E1Athkatla","GLOBAL",4)
 SetGlobal("ED#E1Say3","GLOBAL",0)
 GivePartyGold(100)
-GiveItemCreate("ED#WARD","Player1",1,0,0)
+GiveItemCreate("ED#WARD",Player1,1,0,0)
 EraseJournalEntry(@5470)
 EraseJournalEntry(@5471)
-EraseJournalEntry(@5472)~ SOLVED_JOURNAL @5474 EXIT
+EraseJournalEntry(@5472)
+EraseJournalEntry(@5475)~ SOLVED_JOURNAL @5474 EXIT

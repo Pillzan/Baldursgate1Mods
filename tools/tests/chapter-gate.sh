@@ -230,7 +230,7 @@ for s in lead:
 # --- the scripts of the old flow ---------------------------------------------
 def blocks(p):
     return re.findall(r"^IF\n.*?^END", open(p, encoding="latin-1").read(), re.M | re.S)
-lb = [b for b in blocks(elara) if "StartDialog" in b and 'Global("ED#E1Quest","GLOBAL",0)' in b]
+lb = [b for b in blocks(elara) if "StartDialog" in b and 'Global("ED#E1Quest","GLOBAL",0)' in b and "ED#E1Say" not in b]
 need(len(lb) == 1, "ED#ELARA.BCS has %d lead start blocks (ED#E1Quest 0 and StartDialog), want 1" % len(lb))
 for b in lb:
     need("ED#E1Step" not in b, "the lead start block requires ED#E1Step")
@@ -340,6 +340,7 @@ for say in ("ED#E1Say1", "ED#E1Say2"):
     # The decompiler splits "SAY @a = @b = @c" into one state per line, so the
     # replies are found in the whole file: those that clear the global.
     reps = re.findall(r'THEN REPLY #\d+ DO ~([^~]*SetGlobal\("%s","GLOBAL",0\)[^~]*)~ UNSOLVED_JOURNAL #(\d+)' % say, t)
+    reps = [(a, j) for a, j in reps if "ED#E1Quest" not in a]  # the lead talk clears the globals too
     need(len(reps) >= 2, "%s is cleared by %d replies that open a journal entry, want 2 or more" % (say, len(reps)))
     journals += [j for act, j in reps]
 journals = sorted(set(journals))
@@ -368,6 +369,32 @@ for b in cl:
     need('SetGlobal("ED#E1Erased","GLOBAL",1)' in b, "the clean-up block does not latch ED#E1Erased")
     for j in list(hook) + journals:
         need("EraseJournalEntry(%s)" % j in b, "the clean-up block does not erase journal entry %s" % j)
+
+# Stale scenes: the scene starts only with the quest not given (ED#E1Quest 0), the
+# lead talk, the chapter-7 clean-up and the next step clear the globals.
+for say in ("ED#E1Say1", "ED#E1Say2"):
+    for b in [b for b in eb if 'Global("%s","GLOBAL",1)' % say in b and "StartDialog" in b]:
+        need('Global("ED#E1Quest","GLOBAL",0)' in trig(b), "the %s start block lacks ED#E1Quest 0" % say)
+    for s_ in [s_ for s_ in states if re.match(r'IF (?:WEIGHT #-?\d+ )?~[^~]*Global\("%s","GLOBAL",1\)[^~]*~ THEN BEGIN ' % say, s_)]:
+        head = s_.split("THEN BEGIN", 1)[0]
+        need('Global("ED#E1Quest","GLOBAL",0)' in head, "the %s state lacks ED#E1Quest 0" % say)
+        need(re.search(r'AreaCheck\("(AR|BG)%s"\)' % ("2700" if say == "ED#E1Say1" else "3200"), head) is not None, "the %s state has no AreaCheck of its area" % say)
+    n = sum(1 for a in lead if 'SetGlobal("%s","GLOBAL",0)' % say in a)
+    need(n == 9, "the lead talk clears %s in %d replies, want 9" % (say, n))
+    need('SetGlobal("%s","GLOBAL",0)' % say in cl[0], "the chapter-7 clean-up block does not clear %s" % say)
+mb = [b for b in blocks(meet) if 'SetGlobal("ED#E1Step","GLOBAL",3)' in b]
+need(len(mb) == 1 and 'SetGlobal("ED#E1Say1","GLOBAL",0)' in mb[0], "the High Hedge win does not clear ED#E1Say1")
+# One latched clean-up for chapter 8 and later: the lead's entry (never closed) and the Athkatla thread.
+c8 = [b for b in blocks(world) if 'Global("ED#E1Cleaned","GLOBAL",0)' in b]
+need(len(c8) == 1, "the world script has %d chapter-8 clean-up blocks, want 1" % len(c8))
+for b in c8:
+    t = re.sub(r"\s+", " ", trig(b))
+    need('GlobalGT("CHAPTER","GLOBAL",7)' in t, "the chapter-8 clean-up lacks GlobalGT(CHAPTER,7)")
+    need('Global("ED#E1Quest","GLOBAL",1)' in t and all('Global("ED#E1Athkatla","GLOBAL",%d)' % i in t for i in (1, 2, 3)), "the chapter-8 clean-up does not cover ED#E1Quest 1 and ED#E1Athkatla 1-3")
+    need('Global("ED#E1Athkatla","GLOBAL",4)' not in t, "the chapter-8 clean-up erases the finished thread")
+    need('SetGlobal("ED#E1Cleaned","GLOBAL",1)' in b, "the chapter-8 clean-up does not latch ED#E1Cleaned")
+    need("InParty" not in b, "the chapter-8 clean-up needs Elara")
+    need(len(set(re.findall(r'EraseJournalEntry\([#@]?(\d+)\)', b))) == 5, "the chapter-8 clean-up erases %d entries, want 5 (@520, @5470-@5472, @5475)" % len(set(re.findall(r'EraseJournalEntry\([#@]?(\d+)\)', b))))
 
 # --- The creatures -----------------------------------------------------------------
 def cre(name):
@@ -429,6 +456,7 @@ RIM = {"[1592.1578]", "[1768.1650]", "[2184.1650]", "[2632.1386]"}
 ENTRY = {"[1800.170]", "[1880.170]", "[1840.230]", "[1920.230]"}
 DEAD = ['NumDeadGT("ED#HASKM",3)']
 NEW = r'OR\(2\) NumDeadGT\("ED#HASKR",4\) !Exists\("ED#HASKR"\)'
+RF = r'OR\(2\) Global\("ED#E1Reinf","GLOBAL",2\) Global\("ED#E1Reinf","GLOBAL",3\)'
 
 # --- the Peldvale script --------------------------------------------------------
 hb = blocks(hide)
@@ -448,8 +476,15 @@ for b in re_:
     need('GlobalGT("ED#E1Hask","GLOBAL",0)' in t, "the reinforcement block does not start on ED#E1Hask > 0")
     need('Allegiance("ED#HASKM",ENEMY)' in t, "the reinforcement block does not start when his men are hostile")
     need("ED#E1Step" not in b, "the reinforcement block requires ED#E1Step")
+    need('NumDeadLT("ED#HASKM",4)' in t, "the reinforcement block does not wait for NumDeadLT(ED#HASKM,4) (old save with the men dead)")
     pts = re.findall(r'CreateCreature\("ED#HASKR",(\[\d+\.\d+\])', b)
     need(len(pts) == 3 and len(set(pts)) == 3 and set(pts) <= ENTRY, "the reinforcements are at %s, want three different of %s" % (pts, sorted(ENTRY)))
+# ED#E1Reinf 3: only the Peldvale script (it runs in AR2400 alone) looks at the new group.
+r3 = [b for b in hb if 'SetGlobal("ED#E1Reinf","GLOBAL",3)' in b]
+need(len(r3) == 1, "the Peldvale script has %d blocks that set ED#E1Reinf 3, want 1" % len(r3))
+for b in r3:
+    t = re.sub(r"\s+", " ", trig(b))
+    need('Global("ED#E1Reinf","GLOBAL",1)' in t and re.search(NEW, t) is not None, "the ED#E1Reinf 3 block lacks Global(ED#E1Reinf,1) and OR(2) NumDeadGT(ED#HASKR,4) !Exists(ED#HASKR)")
 th = flat(hide)
 need(len(re.findall(r'Dead\("ED#HASK"\) Global\("ED#E1Hask","GLOBAL",0\) THEN RESPONSE #100 SetGlobal\("ED#E1Hask","GLOBAL",1\) SetGlobal\("ED#E1HaskMute","GLOBAL",1\)', th)) == 1
      or len(re.findall(r'SetGlobal\("ED#E1HaskMute","GLOBAL",1\)', raw(hide))) == 1, "the Dead(ED#HASK) fallback (ED#E1Hask 1, ED#E1HaskMute 1) changed")
@@ -461,15 +496,15 @@ cb = [b for b in blocks(elara) if "StartDialog" in b and "NumDeadGT(\"ED#HASKM\"
 need(len(cb) == 2, "ED#ELARA.BCS has %d close start blocks, want 2" % len(cb))
 for b in cb:
     t = re.sub(r"\s+", " ", trig(b))
-    need(re.search(NEW, t) is not None, "a close start block lacks OR(2) NumDeadGT(ED#HASKR,4) !Exists(ED#HASKR)")
-    need('GlobalGT("ED#E1Reinf","GLOBAL",0)' in t, "a close start block does not wait for ED#E1Reinf above 0")
+    need(re.search(RF, t) is not None, "a close start block lacks OR(2) Global(ED#E1Reinf,2) Global(ED#E1Reinf,3)")
+    need("ED#HASKR" not in t and 'GlobalGT("ED#E1Reinf"' not in t, "a close start block looks at ED#HASKR (true in every other area) or uses GlobalGT(ED#E1Reinf)")
     need('Global("ED#E1Close","GLOBAL",0)' in t, "a close start block lost ED#E1Close 0")
 t = flat(join)
 cs = [h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', t) if 'Global("ED#E1Close","GLOBAL",0)' in h]
 need(len(cs) == 3, "the join file has %d close states, want 3" % len(cs))
 for h in cs:
-    need(re.search(NEW, h) is not None, "a close state lacks OR(2) NumDeadGT(ED#HASKR,4) !Exists(ED#HASKR)")
-    need('GlobalGT("ED#E1Reinf","GLOBAL",0)' in h, "a close state does not wait for ED#E1Reinf above 0")
+    need(re.search(RF, h) is not None, "a close state lacks OR(2) Global(ED#E1Reinf,2) Global(ED#E1Reinf,3)")
+    need("ED#HASKR" not in h and 'GlobalGT("ED#E1Reinf"' not in h, "a close state looks at ED#HASKR (true in every other area) or uses GlobalGT(ED#E1Reinf)")
     need('NumDeadGT("ED#HASKM",3)' in h, "a close state lost NumDeadGT(ED#HASKM,3)")
 xp = re.findall(r'AddexperienceParty\((\d+)\)', t)
 # On EET the join file also holds the SoA and ToB talks (other amounts).
@@ -586,7 +621,7 @@ for b in fb:
 cl = [b for b in eb if "StartDialog" in b and 'NumDeadGT("ED#HASKM",3)' in b]
 need(len(cl) == 2, "ED#ELARA.BCS has %d close start blocks, want 2" % len(cl))
 for b in cl:
-    need('GlobalGT("ED#E1Reinf","GLOBAL",0)' in trig(b) and 'Global("ED#E1Reinf","GLOBAL",1)' not in trig(b), "a close start block does not use GlobalGT(ED#E1Reinf,0)")
+    need(re.search(r'OR\(2\) Global\("ED#E1Reinf","GLOBAL",2\) Global\("ED#E1Reinf","GLOBAL",3\)', re.sub(r"\s+", " ", trig(b))) is not None, "a close start block does not use OR(2) Global(ED#E1Reinf,2) Global(ED#E1Reinf,3)")
 
 # --- Elara's states in the join file -----------------------------------------------------
 t = flat(join)
@@ -613,7 +648,7 @@ need(len({j for a, j in rr}) == 1, "the recall replies open different journal en
 for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*Global\("ED#E1Say3","GLOBAL",1\)[^~]*)~ THEN BEGIN ', t):
     need('Global("ED#E1Athkatla","GLOBAL",3)' in h, "the note scene state lacks ED#E1Athkatla 3")
 cs = [h for h in re.findall(r'IF (?:WEIGHT #-?\d+ )?~([^~]*)~ THEN BEGIN ', t) if 'Global("ED#E1Close","GLOBAL",0)' in h]
-need(len(cs) == 3 and all('GlobalGT("ED#E1Reinf","GLOBAL",0)' in h and 'Global("ED#E1Reinf","GLOBAL",1)' not in h for h in cs), "the three close states do not use GlobalGT(ED#E1Reinf,0)")
+need(len(cs) == 3 and all(re.search(r'OR\(2\) Global\("ED#E1Reinf","GLOBAL",2\) Global\("ED#E1Reinf","GLOBAL",3\)', h) for h in cs), "the three close states do not use OR(2) Global(ED#E1Reinf,2) Global(ED#E1Reinf,3)")
 
 # --- The leads ------------------------------------------------------------------------------
 jhide = set()
@@ -652,13 +687,26 @@ for b in sp:
     pts = re.findall(r'CreateCreature\("[^"]+",(\[\d+\.\d+\])', b)
     need(len(set(pts)) == 6 and set(pts) <= POINTS, "the hideout points are %s, want six different of %s" % (pts, sorted(POINTS)))
 db = [b for b in hb if 'SetGlobal("ED#E1Athkatla","GLOBAL",3)' in b]
-need(len(db) == 1 and len(re.findall(r'SetGlobal\("ED#E1Athkatla"', raw(hide))) == 1, "the hideout script has %d blocks that set ED#E1Athkatla (want one, to 3)" % len(db))
+need(len(db) == 2 and len(re.findall(r'SetGlobal\("ED#E1Athkatla"', raw(hide))) == 2, "the hideout script has %d blocks that set ED#E1Athkatla (want two, to 3: Elara there, Elara dead or away)" % len(db))
+dsay = [b for b in db if 'SetGlobal("ED#E1Say3","GLOBAL",1)' in b]
+dnone = [b for b in db if b not in dsay]
+need(len(dsay) == 1 and len(dnone) == 1, "the hideout script has %d blocks that raise ED#E1Say3 and %d that do not, want 1 and 1" % (len(dsay), len(dnone)))
+jneutral = None
+for b in dsay:
+    need('InParty("ED#ELARA")' in trig(b) and '!Dead("ED#ELARA")' in trig(b), "the Elara-present win block lacks InParty and !Dead(ED#ELARA)")
+for b in dnone:
+    t = re.sub(r"\s+", " ", re.sub(r"//[^\n]*", "", trig(b)))
+    need(re.search(r'OR\(2\) !InParty\("ED#ELARA"\) Dead\("ED#ELARA"\)', t) is not None, "the Elara-away win block lacks OR(2) !InParty(ED#ELARA) Dead(ED#ELARA)")
+    m = re.search(r'AddJournalEntry\([#@]?(\d+),QUEST\)', b)
+    need(m is not None, "the Elara-away win block does not add the neutral journal entry")
+    jneutral = m.group(1) if m else None
+for b in db:
+    need("GivePartyGold(250)" in b, "a hideout win block does not give the gold")
 for b in db:
     t = trig(b)
     for a in GATES + ['Global("ED#E1Athkatla","GLOBAL",2)', 'Global("ED#E1Spawned6","GLOBAL",1)', 'GlobalTimerExpired("ED#E1Tm6","GLOBAL")',
                       'Dead("ED#E1MLD")', '!Exists("ED#E1MLD")', 'NumDeadGT("ED#E1MRC",4)', '!Exists("ED#E1MRC")', 'OR(2)']:
         need(a in t, "the hideout death block lacks %s" % a)
-    need('SetGlobal("ED#E1Say3","GLOBAL",1)' in b, "the hideout death block does not raise ED#E1Say3")
 
 # --- The widow ----------------------------------------------------------------------------------
 cb = [b for b in blocks(city) if 'CreateCreature("ED#E1WID"' in b]
@@ -683,7 +731,7 @@ for a, j in fin:
     need(ring is not None and g is not None, "a widow answer lacks ED#E1Ring or GivePartyGold")
     need('GiveItemCreate("ED#WARD"' in a, "a widow answer does not give ED#WARD")
     need('SetGlobal("ED#E1Say3","GLOBAL",0)' in a, "a widow answer does not clear ED#E1Say3")
-    for old in (jstart, jhide, jnote):
+    for old in (jstart, jhide, jnote, jneutral):
         if old: need("EraseJournalEntry(%s)" % old in a, "a widow answer does not erase journal entry %s" % old)
     if ring and g:
         gold.setdefault(ring.group(1), set()).add(int(g.group(1)))
@@ -698,7 +746,7 @@ need(len(wr) == 1, "the world script has %d widow-dead blocks, want 1" % len(wr)
 for b in wr:
     t = trig(b)
     need('Global("ED#E1Athkatla","GLOBAL",3)' in t and "InParty" not in b, "the widow-dead block lacks ED#E1Athkatla 3 or needs Elara")
-    for j in (jstart, jhide, jnote):
+    for j in (jstart, jhide, jnote, jneutral):
         if j: need("EraseJournalEntry(%s)" % j in b, "the widow-dead block does not erase journal entry %s" % j)
     need('SetGlobal("ED#E1Athkatla"' not in b, "the widow-dead block changes ED#E1Athkatla (the quest ends at 3)")
 
