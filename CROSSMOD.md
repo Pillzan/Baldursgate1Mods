@@ -79,7 +79,7 @@ Isolde's mod may set `ED#E2RomActive` to 2 (the ToB choice between Elara and Iso
 
 Isolde's mod also changes `ED#E225.BCS` (installed after Elara's component):
 
-- It adds one block on top of the script (`EXTEND_TOP`) that holds `ED#E2TobRom` while `IS#RivFreeze` is 1, rolling a ready talk back by one, like Elara's own block that drops a ready romance talk when `ED#E2RomActive` is above 1.
+- It adds two blocks on top of the script (`EXTEND_TOP`, `rivals_elara.baf`). The first sets `IS#RivFreeze` to 0 when Elara is in the party and Isolde is not (dismissed, dead, left; Isolde's own script does not run then). The second holds `ED#E2TobRom` while `IS#RivFreeze` is 1, rolling a ready talk back by one, like Elara's own block that drops a ready romance talk when `ED#E2RomActive` is above 1.
 - It rewrites the script in place (decompile and compile again) so that her three `ED#E2TobRom` raise blocks also require `IS#RivFreeze` 0. The install stops if it does not find exactly three.
 
 It also appends dialogue to `ED#E2B.DLG`, `ED#E25B.DLG` and `ED#E25J.DLG` and puts a block on top of `AR6200.BCS`. Elara's mod does not need to do anything for this. If you change those resources, or the three raise blocks, tell Isolde's author. See Isolde's `CROSSMOD.md` for the globals (`IS#Riv*`).
