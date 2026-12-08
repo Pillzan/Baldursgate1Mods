@@ -1,0 +1,87 @@
+// Life arc, Shadows of Amn (stages 3-5): three banters with the player in
+// ED#E2B and three with companions (bg2/dlg/arc.d). Range @6300-@6599.
+// Stage 3: @6300-@6349, stage 4: @6350-@6409, stage 5: @6410-@6469.
+// Canon used: Squire Melvin, Page Tomas and the old knight who found her sword
+// arm adequate (bg2_friendship.tra @1530-@1537, bg2_quest.tra @1301-@1310);
+// Keldorn's family and the Government District (bg2_banters.tra @2520-@2527);
+// the hearing (ED#E2Quest 2 won, 3 lost). Edric and Ser Harlan are new names.
+
+// --- Stage 3, player (ED#Arc 20): who she trusts in the hall, and who she misses ---
+@6300 = ~I have been keeping a list, <CHARNAME>, of the people in the hall I would trust with my back. It is shorter than I expected. Squire Melvin is on it, which surprises me, since I would not trust him with a pie. He took a blow meant for me in the yard last spring and made a joke of it all the way to the infirmary. Tomas is on it too, the page who hides in the armory when the knights are shouting. He has never once told the Prelate I was late to prayers. And Ser Harlan, who would be appalled to find himself there: the old knight who told me my sword arm was adequate and my opinions were not required. He says it again every morning. I have decided that means he is fond of me.~
+@6301 = ~(She counts on her fingers, and runs out.) That is three. I have knelt beside dozens of people at dawn, month after month, and I can name three. I thought a hall full of knights would be a family. I think I was too busy being a good squire to be anyone's friend. (A pause.) The Prelate is not on the list, of course. One does not put the Prelate on a list. One puts a hand on one's heart and says nothing.~
+@6302 = ~Do you keep a list like that, <CHARNAME>? The people you would turn your back to? I would like to hear it, if it is not a private one.~
+@6303 = ~Three is a good number. Most people never get past one.~
+@6304 = ~Melvin took a blow for you and you will not trust him with a pie? Give the pie a chance.~
+@6305 = ~Which of the three do you miss most?~
+@6306 = ~(She smiles, a little crookedly.) It is, isn't it? I had not thought of it as a good number. I thought of it as the number of people I had failed to know. Perhaps I will count it as three people I never had to guess about. That is a better way to count. Thank you.~
+@6307 = ~(She laughs, and covers her mouth.) Melvin and a pie. Torm have mercy on the pie. No, you are right. He is the kind who would eat the pie and then carry me out of a fire, and I would forgive him the pie. I shall write it on the list: "Trust: with fire. Not: with pie."~
+@6308 = ~Tomas, if I am honest. There was a warm roll on my boots every morning, and I never found out who put it there, until one day I came down early and saw a boy with a face like a stolen apple. (She is quiet.) He is twelve. I do not know whether anyone in the hall will leave him one.~
+@6309 = ~(Quietly, to no one in particular.) I do not know whether I am still on any of their lists. I would like to be. I have not yet found the courage to knock and find out.~
+
+// --- Stage 3, Keldorn (ED#Arc above 19): duty and home (Keldorn opens) ---
+@6330 = ~Squire. A question, and you may refuse it. When did you last sleep under a roof that was your own?~
+@6331 = ~(She considers it honestly.) Not since Elturel, ser. The temple, the hall, inns, tents, other people's barns. I have slept under a great many roofs, and I do not think any of them was mine. Is that a failing?~
+@6332 = ~It is a condition, and a common one in our calling. I will tell you what I learned late. At my table in the Government District there is a chair that is mine. For years it stood empty more nights than it was filled, and every night my family set the place anyway. I used to take that for a reproach. I have come to think it was a promise: that there was somewhere I was expected.~
+@6333 = ~A chair that waits.~
+@6334 = ~Duty will fill every hour you give it, squire, and thank you, and ask for more. It is an excellent master and a poor home. A knight must have somewhere to be missed. Otherwise she becomes the work, and when the work is finished there is nothing left to be.~
+@6335 = ~My father has not mentioned my room in any letter. I suspect it is a place to hang wet coats by now. (She laughs, and it does not quite work.) I had not thought it mattered, ser. I thought roofs were a thing one gave up, with the rest.~
+@6336 = ~One gives up a great deal. Do not give up the part that keeps you whole. Keep a chair somewhere, even if it is only a table at an inn that you always take. The habit of returning is half of what a home is. And when we are next in the Government District, you will take supper at mine. That is not an invitation. It is an order, and the only one I shall give you that you are permitted to enjoy.~
+@6337 = ~Then I shall obey it with great diligence, ser. I will even bring bread.~
+@6338 = ~Bought bread, squire.~
+@6339 = ~(A pause.) Bought. Of course.~
+
+// --- Stage 4, player (ED#Arc 30): doubt in the order after the hearing ---
+@6350 = ~I never told you about Edric, did I? He had the cot beside Melvin's, my second month in the hall. He laughed too loudly at supper and argued with the old knights about the Tenets, and one morning his cot was stripped. Nobody said why. Nobody said where he had gone. The bell rang, the tabards were folded, and by supper no one spoke his name.~
+@6351 = ~I did not ask. That is the part I keep turning over. Good squires do not ask. I polished my armor and said my prayers and told myself the order knew things I did not.~
+@6352 = ~(She is quiet for a few steps.) I have thought of him a great deal since the hall, <CHARNAME>. More than I have thought of the verdict itself.~
+@6353 = ~They kept me. The Prelate spoke, the charge fell, and I felt the whole weight of the hall lift off my back. But I keep seeing the faces that did not move. Some were glad for me. Some, I think, were only glad it was not them.~
+@6354 = ~And I am afraid of what being cleared has taught me. That a squire can be sent out and no one will ask why. That I will be careful now for the rest of my life, and call it loyalty.~
+@6355 = ~They sent me out, and I walked down that hall as Edric must have walked it, with my back straight and no one looking at me. I am less angry than I expected. I am ashamed. I wore the tabard for months and never once asked what became of the boy with the loud laugh.~
+@6356 = ~If I could go back, I would ask. I think I am more afraid of the answer than I ever was of the silence.~
+@6357 = ~Can an order be good and still need silence to hold itself together? Or is the silence the very thing that tells you it is not?~
+@6358 = ~An order is only as good as the people willing to ask. You are asking now.~
+@6359 = ~Maybe Edric simply left. Not everyone who vanishes was thrown out.~
+@6360 = ~What would you ask the Prelate, if you could?~
+@6361 = ~(She breathes out.) Late, yes. But it is a fair thing to say, and I will take it. I will ask. Not in anger, and not in the hall, perhaps. A letter, to a man who has been kind to me, with a question in it that he cannot pretend not to see.~
+@6362 = ~Perhaps he did. I would be glad to be wrong. I would be gladder still to have asked while it could have mattered. (A small, honest smile.) You are very good at leaving a door open, <CHARNAME>. It is worse than being argued with. I cannot even be cross.~
+@6363 = ~Only his name. Whether the Prelate remembers it, and what it cost him to forget. I do not think he is a cruel man. I think he is a man who found silence easier to carry than an answer, and I do not want to find that I have learned the same habit.~
+@6364 = ~(Lightly.) I am cleared, and I find I am not at peace. I did not think I would resent that. Better to resent it than to sleep well on it.~
+@6365 = ~(Quietly.) Whatever the hall says of me now, I will say Edric's name at the evening prayers, beside the seven. Someone ought to.~
+
+// --- Stage 4, Anomen (ED#Arc above 29): the order's approval and its price (Anomen opens) ---
+@6390 = ~Elara. A word, if you will permit one. I have watched you in the street and in company, and you have the look of a woman who weighs every sentence before it leaves her. I know the look. I wear it myself.~
+@6391 = ~I had not realized it was so plain, Anomen.~
+@6392 = ~To me it is plain. (A pause, and the pomp goes out of his voice.) I have not said a single thing in a hall, to a knight or to a Prelate, that I had not first weighed for what the room wished to hear. For years. I am so practiced that I no longer know what I would say in a room that wished for nothing.~
+@6393 = ~(Gently.) And what does the order give you for it?~
+@6394 = ~A place at its table, and a name to set beside my family's. It is a good price, and I keep telling myself so. But there is a man I might have been who laughed more, and I have not met him in years.~
+@6395 = ~They kept me, and I am grateful. And I find I have started doing it too: rehearsing the sentence before I say it. It is how one stays. I did not think I would catch myself at it so soon.~
+@6396 = ~I have lost it, and I am sorry to say it, Anomen, but I feel lighter. I say what I think before I have decided whether it is wise. It has cost me the hall. It has not cost me anything else that I miss.~
+@6397 = ~Then be careful of it, as I should have been. Approval is a fine thing to be given and a poor thing to live on. It grows on whatever you feed it.~
+@6398 = ~(He is silent a moment, and then, with a trace of the old bluster.) I envy you that, and I resent it, and I would thank you not to tell anyone I said so.~
+@6399 = ~Whatever you said here is safe with me, Anomen. Who would believe me?~
+@6400 = ~Quite. (He lifts his chin.) We have both said more than is wise. I propose that we deny it.~
+@6401 = ~Gladly.~
+
+// --- Stage 5, player (ED#Arc 40): what she wants, besides service ---
+@6410 = ~I have a confession, <CHARNAME>, and I would like you not to laugh. I have been drawing a yard in my head. Not a hall's yard with banners. A plain one, behind a wall, with a rack of wooden swords and a pump in the corner. And in it, girls. Eight or ten, the daughters of carters and washerwomen, with their sleeves pushed up and their chins out, and not one of them told she is in the way.~
+@6411 = ~Do you remember the broom handle? Nobody taught the girl who split it. I would be the one who did. I would show her where to put her feet before she had to learn it by falling over them. (She stops.) It is a lovely picture. I have furnished it down to the pump. And then I heard myself, and it is more service. Duty with a better roof. Is there nothing I want that is only mine?~
+@6412 = ~I have asked myself honestly, and I came up with very little. Two or three things, and all of them embarrassing. Shall I say them? Or would you tell me first what you think of the yard?~
+@6413 = ~The yard is worth wanting. Wanting to give is still wanting.~
+@6414 = ~Tell me the embarrassing things. I will not laugh.~
+@6415 = ~You would apologize to the girls every time you disarmed one.~
+@6416 = ~(She turns that over.) "Still wanting." Perhaps. I have always been suspicious of wanting anything I could not give away. But I think I would be glad of that yard on the days when no one needed me, too. That may be the difference. I will keep the yard, and stop apologizing for it.~
+@6417 = ~(She holds up a finger for each.) To sleep until the sun is properly up. A dog, a large and stupid one who does not know what a paladin is. A bed I do not have to unroll. And, (quietly) to be asked about the weather by someone who truly wants to talk about the weather. That is all. It sounds so small, said aloud. Why does it feel like a confession?~
+@6418 = ~(She laughs, helplessly.) I would. Every time. "Sorry, dear, that was your wrist." I would have to be very firm with myself. A sign by the pump, perhaps: "The teacher is sorry. Please keep your guard up."~
+@6419 = ~(Lightly.) And if the order ever does knight me, I shall ask for the yard instead of the hall. They will think I am joking.~
+@6420 = ~(Quietly.) A sword needs no sigil to be held properly. A fallen paladin can still correct a grip. (A half smile.) I find I like that more than I expected. No one can tell me I am not allowed.~
+
+// --- Stage 5, Mazzy (ED#Arc above 39): a paladin in all but name (Elara opens) ---
+@6450 = ~Mazzy, may I ask you something, and have you tell me to mind my own business if you like? You live as a paladin lives, and carry no paladin's name. The vow, the watch, the way you stand between us and a thing. What is that like?~
+@6451 = ~(Mazzy considers her, one hand on her sword.) Direct. I prefer it. It is like being asked at every gate to give your business, and finding that the answer is the same each time. I serve Arvoreen. Most gates open in the end. The rest I have gone around. I wanted the title once, Elara. Do not think I am above that. I wanted it as a child wants the highest shelf. Then I noticed that the work did not wait for the title. Someone was hungry on the road before I had finished complaining. So I did the work, and found that it never once asked to see my papers.~
+@6452 = ~I have the sigil, Mazzy, and some days I do not feel I have earned it. You earn it every day, and no one has ever pinned it on you.~
+@6453 = ~I had the name once. Now it is only the work, and it is strange to find out how far the two come apart. I am not sure which of them I am.~
+@6454 = ~(A short, dry laugh.) Then you have learned in a season what took me a long road. The name is a gift from others, and others change their minds. The oath is yours. No one can revoke what they did not hand you. (She tilts her head.) Also, you hover. It is tiring to look up at a paladin, with or without the word. Sit.~
+@6455 = ~(She sits, a little sheepishly, on a crate.) Better?~
+@6456 = ~Marginally. If you want advice, here it is: do not wait for anyone to tell you who you are. I waited, once. The answer was in my hand the whole time.~
+@6457 = ~I will remember it. (She smiles.) Thank you, Mazzy. And if Arvoreen ever hands you a banner, I shall carry it.~
+@6458 = ~(Mazzy almost smiles.) If he does, you will carry it behind me. Not in front. I will not be hidden from view by a tall person with a banner.~

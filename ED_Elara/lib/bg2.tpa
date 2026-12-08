@@ -34,6 +34,9 @@ COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/romance.d~
 // Banters: creates ED#E2B and appends CHAIN states to the companions' banter
 // files (BKELDOR, BJAHEIR, BMINSC, BIMOEN2, BAERIE, BANOMEN, BVICONI, BEDWIN).
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/banters.d~
+// Life-arc banters (stages 3-5): three with the player appended to ED#E2B, and
+// CHAINs with Keldorn (BKELDOR), Anomen (BANOMEN) and Mazzy (ED#E2B, BMAZZY).
+COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/arc.d~
 // Interjections (8 I_C_T): her lines become states of ED#E2J; each vanilla
 // target state gains one transition into them.
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg2/dlg/interjections.d~

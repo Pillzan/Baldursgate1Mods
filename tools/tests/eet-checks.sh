@@ -302,6 +302,21 @@ arc_floor "$O/ED#E225.baf" 50 || FAILED=1
 arc_no_set "$O/ED#E2.baf" 50 || FAILED=1
 for v in 20 30 40; do arc_no_set "$O/ED#E225.baf" $v || FAILED=1; done
 arc_min_gate "$O/ED#E2B.d" 20 || FAILED=1
+# SoA arc banters (arc.d): three with the player in ED#E2B, three chains gated on the stage
+for v in 20 30 40; do
+  arc_player_states "$O/ED#E2B.d" $v 1 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
+done
+for spec in BKELDOR:Keldorn1:19 BANOMEN:Anomen1:29 ED#E2B:Mazzy1:39; do
+  f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
+  /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
+    /^IF/ { x = y = z = 0 }
+    { if (index($0, a)) x = 1; if (index($0, b)) y = 1; if (index($0, c)) z = 1 }
+    /^END/ { if (x && y && z) found = 1 }
+    END { exit !found }' "$O/$f.d" || fail "$f: arc banter ED#ArcB$g is not gated on ED#Arc above $n"
+done
+for f in BKELDOR BANOMEN BMAZZY; do
+  hasnot "$O/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
+done
 arc_player_states "$O/ED#ELARB.d" 0 4 'IsValidForPartyDialogue("ED#ELARA")' 'See("ED#ELARA")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
 arc_floor "$O/BD0101.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1
 arc_floor "$O/BD7100.baf" 10 'BeenInParty("ED#ELARA")' || FAILED=1

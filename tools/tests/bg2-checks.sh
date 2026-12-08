@@ -36,7 +36,7 @@ done
 # Banters and interjections (Task 7): Elara's banter file, the companions'
 # banter files and the interjection targets as installed (out/), and the
 # vanilla targets straight from the game's BIFFs (van/), to compare state counts.
-BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN"
+BANTER_FILES="BKELDOR BJAHEIR BMINSC BIMOEN2 BAERIE BANOMEN BVICONI BEDWIN BMAZZY"
 IJ_FILES="BODHI GAELAN ARAN PPIRENI2 HENDAK MARIA HPRELATE PPSAEM2"
 mkdir "$WORK/van"
 for f in ED#E2B $BANTER_FILES $IJ_FILES; do
@@ -220,18 +220,20 @@ states() { /usr/bin/grep -c ' THEN BEGIN ' "$1"; }
 # Every patched vanilla DLG keeps its vanilla states and gains exactly ADDED.
 #   banters: one state per companion line of its CHAINs (conditional lines too);
 #   interjections: none (her lines go to ED#E2J); HPRELATE: the 15 states of quest.d.
-for pair in BKELDOR:14 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:4 BVICONI:5 BEDWIN:4 \
+for pair in BKELDOR:14 BJAHEIR:4 BMINSC:4 BIMOEN2:5 BAERIE:4 BANOMEN:4 BVICONI:5 BEDWIN:4 BMAZZY:4 \
             BODHI:0 GAELAN:0 ARAN:0 PPIRENI2:0 HENDAK:0 MARIA:0 PPSAEM2:0 HPRELATE:15; do
   f=${pair%%:*}; added=${pair#*:}
   van=$(states "$WORK/van/$f.d"); now=$(states "$WORK/out/$f.d")
   [ "$now" = $((van + added)) ] ||
     { echo "check: $f.DLG has $now states, want $van vanilla + $added added"; FAILED=1; }
 done
-# ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie).
+# ED#E2B: her 35 banter lines, 3 of them openers (Keldorn 2, Minsc, Aerie), plus
+# the SoA arc banters (arc.d): 44 states (a multi-line SAY decompiles to one state
+# per line) and 4 openers (the player banters of stage 3, 4 and 5, and Mazzy).
 B="$WORK/out/ED#E2B.d"
-[ "$(states "$B")" = 35 ] || { echo "check: ED#E2B has $(states "$B") states (want 35)"; FAILED=1; }
+[ "$(states "$B")" = 79 ] || { echo "check: ED#E2B has $(states "$B") states (want 79)"; FAILED=1; }
 OPEN=$(/usr/bin/grep -c '^IF ~[^~]' "$B")
-[ "$OPEN" = 3 ] || { echo "check: ED#E2B has $OPEN opening states (want 3)"; FAILED=1; }
+[ "$OPEN" = 7 ] || { echo "check: ED#E2B has $OPEN opening states (want 7)"; FAILED=1; }
 # One global per banter, set in the file of the line that opens it.
 for pair in BKELDOR:Keldorn1 ED#E2B:Keldorn2 BKELDOR:Keldorn3 BJAHEIR:Jaheira ED#E2B:Minsc \
             BIMOEN2:Imoen ED#E2B:Aerie BANOMEN:Anomen BVICONI:Viconia BEDWIN:Edwin; do
@@ -479,6 +481,24 @@ arc_no_set "$T/ED#E225.baf" 20 || FAILED=1
 arc_no_set "$T/ED#E225.baf" 30 || FAILED=1
 arc_no_set "$T/ED#E225.baf" 40 || FAILED=1
 arc_min_gate "$WORK/out/ED#E2B.d" 20 || FAILED=1
+# SoA arc banters (bg2/dlg/arc.d): the three player banters in ED#E2B at exact
+# ED#Arc values, each raising it by one; the three companion chains gate on the
+# stage (GlobalGT S-1) and on their own played-once global, and never set ED#Arc.
+for v in 20 30 40; do
+  arc_player_states "$WORK/out/ED#E2B.d" $v 1 'IsValidForPartyDialogue("ED#E2")' 'See("ED#E2")' 'CombatCounter(0)' '!See([ENEMY])' || FAILED=1
+done
+for spec in BKELDOR:Keldorn1:19 BANOMEN:Anomen1:29 ED#E2B:Mazzy1:39; do
+  f=${spec%%:*}; r=${spec#*:}; g=${r%%:*}; n=${r#*:}
+  has "$WORK/out/$f.d" "SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" "$f: arc banter ED#ArcB$g is not opened here"
+  /usr/bin/awk -v a="Global(\"ED#ArcB$g\",\"GLOBAL\",0)" -v b="GlobalGT(\"ED#Arc\",\"GLOBAL\",$n)" -v c="SetGlobal(\"ED#ArcB$g\",\"GLOBAL\",1)" '
+    /^IF/ { x = y = z = 0 }
+    { if (index($0, a)) x = 1; if (index($0, b)) y = 1; if (index($0, c)) z = 1 }
+    /^END/ { if (x && y && z) found = 1 }
+    END { exit !found }' "$WORK/out/$f.d" || { echo "check: $f: arc banter ED#ArcB$g is not gated on ED#Arc above $n"; FAILED=1; }
+done
+for f in BKELDOR BANOMEN BMAZZY; do
+  hasnot "$WORK/out/$f.d" 'SetGlobal("ED#Arc",' "$f: a companion arc banter sets ED#Arc"
+done
 arc_min_gate "$T/ED#E25B.d" 50 || FAILED=1
 
 # Epilogues: four TextScreen blocks, each continuing to the vanilla ones, and
