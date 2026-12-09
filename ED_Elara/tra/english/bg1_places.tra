@@ -1,0 +1,41 @@
+// Elara's four place dialogues (ED#ELARJ, bg1/dlg/places.d). Text only.
+// Range @9600-@9679: place n starts at @9600 + 20 * (n - 1): the opening line,
+// three replies (+1 to +3) and three answers (+4 to +6). +7 to +19 are free.
+// None of the replies is a flirt. Raised on the first visit of the area
+// (bg1/baf/ED#ELARA.baf), once.
+
+// --- Place 1: the Candlekeep catacombs (BG2619, Chapter 6) ---
+@9600 = ~(Elara keeps her hand off her sword, but her eyes follow every shape in the dark.) <CHARNAME>, after what we saw above, I do not trust a single face down here. Things that wear the faces of people you trusted may be waiting in the dark, and I took an oath to honour the dead, not to let something borrow them. Whatever steps out of the dark, and whoever it looks like, I will not hesitate. I wanted you to hear that before it is tested.~
+@9601 = ~If one of them wears Gorion's face, I may not be able to strike.~
+@9602 = ~I have steeled myself for worse. Do not worry about me.~
+@9603 = ~Does Torm even see us this far underground?~
+@9604 = ~Then I will strike, and I will not make you watch it twice. (A pause.) And afterward I will say his name, so that what remains is the man you knew and not the thing that wore him. That is a promise, not a comfort.~
+@9605 = ~I believe you. But steel and a closed heart are two different things, and I would not have you shut the second to keep the first. If you need a moment between one face and the next, take it. I will cover the gap.~
+@9606 = ~He does. A god of loyalty is not stopped by a few feet of stone. The oath has no roof, <CHARNAME>. It is only the lantern that is mine to carry here, and I mean to carry it.~
+
+// --- Place 2: the Undercity, near Sarevok (BG0123, Chapter 7) ---
+@9620 = ~(Elara stops at the foot of the stair and sets her shield on her arm.) We are close to him, I think. The air has the taste of a place where a decision has already been made. Nobody has asked me what I mean to do when it comes to the sword, and I will not ask what is yours alone. But I have decided, and I would rather say it here than in the dark: I stand in front of you.~
+@9621 = ~No. Beside me. We face him together.~
+@9622 = ~He is my brother. If it comes to blades, it should be mine to do.~
+@9623 = ~And if you fall, Elara?~
+@9624 = ~Beside, then. (A short nod.) I will take it for an order and keep it. A shield wall is two shoulders, not one. I only did not want to be asked to stand behind you, because I have never learned how.~
+@9625 = ~(Gently.) Then I will not take it from you. But I will stand where I can step in if your hand falters, and I will not apologise for it afterward. Some things are not meant to be done alone, even by the one they belong to.~
+@9626 = ~Then I fall in the right place, which is more than most are given. But I do not mean to, <CHARNAME>. I have a great deal left to do, and I do not intend to leave it to anyone else. Now. Let us finish what that man started.~
+
+// --- Place 3: Ulgoth's Beard (BG1000) ---
+@9640 = ~(Elara stops at the edge of the shingle and listens.) I have never lived beside the sea, <CHARNAME>. Elturel sits on a river, and a river is only a road that goes one way. This does not go anywhere. It comes back, and comes back, and does not tire. I think I understand why sailors have so many gods and so few vows. Does Torm reach this far from the road, do you think?~
+@9641 = ~Gods go where their people go. He is here if you are.~
+@9642 = ~I grew up in Candlekeep, above the sea. You get used to it.~
+@9643 = ~Ask the fishermen what they pray to.~
+@9644 = ~Then he walks the quay as well as the ridge, and I am glad. A god who guarded only the roads would be a poor patron for people who live where the roads end. I will say my evening prayer facing the water, and see whether it feels any different.~
+@9645 = ~(She looks at you with a little surprise.) Of course. A wall above the water. Did it never frighten you, as a child? I think it would have frightened me. A wall keeps things out. The sea only waits, and I suspect it is the harder thing to live beside.~
+@9646 = ~A good idea. Men who mend nets in the cold pray with their hands, I imagine, and a god of patience would suit them. Torm would not mind sharing the quay. I will ask, and I will try not to ask like a knight.~
+
+// --- Place 4: Balduran's Isle (BG2000) ---
+@9660 = ~(Elara speaks low, her eyes on the villagers.) If the stories are true, <CHARNAME>, there is a curse on this island that makes people into beasts. I have come ready to stand between the helpless and whatever hunts them. But these people look like anyone else. If they did not choose this, can I judge them by it? My duty is to protect others. My faith also says that pity is not weakness. I do not know which to hold in my hand if it comes to blades.~
+@9661 = ~Pity first. A curse is not a crime.~
+@9662 = ~Duty first. A beast does not care how it became one.~
+@9663 = ~We will see what they do before we decide anything.~
+@9664 = ~Pity first, then, for as long as it can be afforded. But I will not call a bitten child's mercy the same as a mauled traveller's, and when the two collide I will hold the blade with sorrow. If I must kill, I would rather grieve for it than pretend it was easy.~
+@9665 = ~(She sighs.) I will not argue. I have seen what is left of a caravan. But I will not strike first at someone still wearing a face. Duty is the shield, <CHARNAME>. Pity decides whom it covers.~
+@9666 = ~Wise. Torm's fury waits for proof, and so shall I. I mean to watch with open eyes and a closed hand, and to hold the closed hand until I have seen a reason to open it.~

@@ -42,6 +42,19 @@ Her nine talks C (counter ED#ElaraTalkC, bg1/dlg/talks_c.d):
   talkc_text        the text is in bg1_talks_c.tra at @9400 + 20*(n-1), inside
                     @9400-@9579, and overlaps no other tra file
 
+Her four place dialogues (globals ED#WD<Name>, bg1/dlg/places.d):
+
+  places_states     one start state per place (ED#WDCatacomb, Undercity, Ulgoth, Isle at
+                    1) with both BG1 gates, three replies each setting the global to 2
+                    and restarting ED#WDTimer, nothing reachable writes an old talk
+                    or flirt global; Catacomb needs CHAPTER 6, Undercity CHAPTER 7
+  places_blocks     one raise block (global 0 to 1, timer expired, the area, the chapter
+                    gate) and one start block (global 1, the area, StartDialogueNoSet)
+                    per place, each carrying every odd value of ED#ElaraTalk, ...B, ...C
+                    and ED#ElaraFlirtTalk negated, the BG1 gates and the safe-talk
+                    waits; areas BG2619, BG0123, BG1000, BG2000 (BG on EET)
+  places_text       the text is in bg1_places.tra at @9600 + 20*(n-1), inside @9600-@9679
+
 Her four flirt conversations (counter ED#ElaraFlirtTalk, bg1/dlg/flirt_group.d):
 
   flirt_gates       F1-F4 carry exactly the gates of the design, in the start
@@ -487,8 +500,8 @@ def pacing(label, pred):
             if '!Global("%s#Story%d","GLOBAL",1)' % (pre, k) not in b:
                 fail("pacing_waits: %s start block does not wait for %s#Story%d" % (label, pre, k))
 
-pacing("B talks", lambda b: "ED#ElaraTalkB" in b)
-pacing("flirt talks", lambda b: "ED#ElaraFlirtTalk" in b)
+pacing("B talks", lambda b: "ED#ElaraTalkB" in b and "ED#WD" not in b)
+pacing("flirt talks", lambda b: "ED#ElaraFlirtTalk" in b and "ED#WD" not in b)
 
 # =============================================================================
 # Talks C1-C6
@@ -607,7 +620,7 @@ else:
         fail("talkc_states: the C start block comes before the B start block")
     if fbegin and cbegins[0] > fbegin[0]:
         fail("talkc_states: the C start block comes after the flirt start block")
-pacing("C talks", lambda b: "ED#ElaraTalkC" in b and "ED#ElaraTalkB" not in b)
+pacing("C talks", lambda b: "ED#ElaraTalkC" in b and "ED#ElaraTalkB" not in b and "ED#WD" not in b)
 
 for v in (0, 2, 4, 6):
     for i in fraise.get(v, []):
@@ -650,6 +663,99 @@ else:
         others += [x for x in (int(y) for y in re.findall(r"^@(\d+)\s*=", t, re.M)) if x in cdef]
     if others:
         fail("talkc_text: numbers %s are also defined in another tra file" % sorted(set(others))[:5])
+
+# =============================================================================
+# Place dialogues
+# =============================================================================
+PLACES = (("Catacomb", "2619", 'Global("CHAPTER","GLOBAL",6)'), ("Undercity", "0123", 'Global("CHAPTER","GLOBAL",7)'),
+          ("Ulgoth", "1000", None), ("Isle", "2000", None))
+AREAPFX = re.search(r'AreaCheck\("(\w\w)\d{4}"\)', baf)
+for i, (name, area, chap) in enumerate(PLACES):
+    g = 'ED#WD' + name
+    lab = "places_states"
+    hits = [n for n, (trig, body) in states.items() if 'Global("%s","GLOBAL",1)' % g in trig]
+    if len(hits) != 1:
+        fail("%s: %d start states for %s in %s" % (lab, len(hits), g, join))
+    else:
+        trig, body = states[hits[0]]
+        for x in BG1 + ((chap,) if chap else ()):
+            if x not in trig:
+                fail("%s: the %s state has no %s" % (lab, name, x))
+        replies = re.findall(r"THEN REPLY [^\n]*?DO ~([^~]*)~", body)
+        if len(re.findall(r"THEN REPLY", body)) != 3 or len(replies) != 3:
+            fail("%s: the %s state does not have 3 replies with actions" % (lab, name))
+        for act in replies:
+            if 'SetGlobal("%s","GLOBAL",2)' % g not in act or 'RealSetGlobalTimer("ED#WDTimer"' not in act:
+                fail("%s: a %s reply does not set %s to 2 and restart ED#WDTimer" % (lab, name, g))
+        seen, todo = set(), [hits[0]]
+        while todo:
+            k = todo.pop()
+            if k in seen or k not in states:
+                continue
+            seen.add(k)
+            todo += [int(x) for x in re.findall(r"GOTO (\d+)", states[k][1])]
+        for k in seen:
+            if re.search(WRITE_ALL_OLD + "|" + r'(?:SetGlobal|IncrementGlobal)\("ED#ElaraTalkC"', states[k][1]):
+                fail("%s: %s (state %d) writes an old talk or flirt global" % (lab, name, k))
+    # blocks
+    raise_b = [b for _, b in blocks if 'SetGlobal("%s","GLOBAL",1)' % g in b]
+    start_b = [b for _, b in blocks if re.search(r"StartDialogu?e?NoSet", b) and 'Global("%s","GLOBAL",1)' % g in b]
+    if len(raise_b) != 1 or len(start_b) != 1:
+        fail("places_blocks: %s has %d raise and %d start blocks (want 1 and 1)" % (name, len(raise_b), len(start_b)))
+        continue
+    for kind, b in (("raise", raise_b[0]), ("start", start_b[0])):
+        for x in BG1 + ("InParty(Myself)", 'RealGlobalTimerExpired("ED#WDTimer","GLOBAL")', "IsValidForPartyDialogue(Myself)",
+                        "IsValidForPartyDialogue(Player1)", "CombatCounter(0)", "!See([ENEMY])", '!Global("ED#ElaraTalk9","GLOBAL",1)'):
+            if x not in b:
+                fail("places_blocks: the %s %s block has no %s" % (name, kind, x))
+        if not re.search(r'AreaCheck\("(?:AR|BG)%s"\)' % area, b):
+            fail("places_blocks: the %s %s block has no AreaCheck on %s" % (name, kind, area))
+        for ctr, vals in (("ED#ElaraTalk", range(1, 16, 2)), ("ED#ElaraTalkB", range(1, 16, 2)), ("ED#ElaraTalkC", range(1, 18, 2)),
+                          ("ED#ElaraFlirtTalk", range(1, 8, 2))):
+            for k in vals:
+                if '!Global("%s","GLOBAL",%d)' % (ctr, k) not in b:
+                    fail("places_blocks: the %s %s block does not need !Global(\"%s\",\"GLOBAL\",%d)" % (name, kind, ctr, k))
+        for pre in ("IS", "EM"):
+            for k in range(1, 9):
+                if '!Global("%s#Story%d","GLOBAL",1)' % (pre, k) not in b:
+                    fail("places_blocks: the %s %s block does not wait for %s#Story%d" % (name, kind, pre, k))
+    if chap and chap not in raise_b[0]:
+        fail("places_blocks: the %s raise block has no %s" % (name, chap))
+    if 'Global("%s","GLOBAL",0)' % g not in raise_b[0]:
+        fail("places_blocks: the %s raise block does not need %s 0" % (name, g))
+    for _, b in blocks:
+        if re.search(r"IncrementGlobal\(\"ED#Elara(?:Talk|TalkB|TalkC|FlirtTalk)\"", b) and "ED#WD" in b:
+            fail("places_blocks: a block both raises a talk and touches a place global")
+
+ptra = rd(os.path.join(repo, "ED_Elara", "tra", "english", "bg1_places.tra"))
+psrc = rd(os.path.join(repo, "ED_Elara", "bg1", "dlg", "places.d"))
+if ptra is None or psrc is None:
+    fail("places_text: bg1_places.tra or places.d is missing")
+else:
+    pdef = [int(x) for x in re.findall(r"^@(\d+)\s*=", ptra, re.M)]
+    if len(pdef) != len(set(pdef)) or any(not 9600 <= x <= 9679 for x in pdef):
+        fail("places_text: bg1_places.tra repeats a number or holds numbers outside @9600-@9679")
+    pused = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", psrc))})
+    for x in pused:
+        if x not in pdef:
+            fail("places_text: places.d uses @%d, which bg1_places.tra does not define" % x)
+    for x in pdef:
+        if x not in pused:
+            fail("places_text: @%d is defined but never used" % x)
+    for n, lab in enumerate(("catacomb", "undercity", "ulgoth", "isle")):
+        m = re.search(r"BEGIN wd_%s\n\s*SAY @(\d+)" % lab, psrc)
+        if not m or int(m.group(1)) != 9600 + 20 * n:
+            fail("places_text: wd_%s does not open with @%d" % (lab, 9600 + 20 * n))
+    if re.search(r"SAY\s+~", psrc) or re.search(r"REPLY\s+~", psrc):
+        fail("places_text: places.d has hardcoded text")
+    tdir = os.path.join(repo, "ED_Elara", "tra", "english")
+    clash = []
+    for f in sorted(os.listdir(tdir)):
+        if f != "bg1_places.tra" and f.endswith(".tra"):
+            t = rd(os.path.join(tdir, f)) or ""
+            clash += [int(y) for y in re.findall(r"^@(\d+)\s*=", t, re.M) if int(y) in pdef]
+    if clash:
+        fail("places_text: numbers %s are also defined in another tra file" % sorted(set(clash))[:5])
 
 if not failed:
     print("group-gate: all checks passed")

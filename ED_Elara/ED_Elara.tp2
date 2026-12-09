@@ -206,6 +206,7 @@ LANGUAGE ~English~ ~english~
   ~ED_Elara/tra/english/bg1_ravine.tra~
   ~ED_Elara/tra/english/bg1_group.tra~
   ~ED_Elara/tra/english/bg1_talks_c.tra~
+  ~ED_Elara/tra/english/bg1_places.tra~
 
 // -----------------------------------------------------------------------------
 BEGIN @1

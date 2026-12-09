@@ -1245,3 +1245,118 @@ THEN
   RESPONSE #100
     StartDialogueNoSet(Player1)
 END
+
+// Her four place dialogues (bg1/dlg/places.d). A raise block sets ED#WD<Name> to 1
+// on the first visit of the area, once the gap timer ED#WDTimer has expired and
+// it is safe to talk (ed_wd_safe in lib/config.tpa: no talk of any kind is
+// ready, so a place dialogue never takes a talk's turn, and the talks never wait
+// for it: they are raised from their own timers). The raise sets a 3 s timer, so
+// the start block fires a moment later. The start block needs the area too, so a
+// dialogue the party left unplayed waits until they come back. The first
+// transition of each dialogue sets ED#WD<Name> to 2 and restarts the gap.
+// Area codes: AR on BG:EE, BG on EET (%ed_ar%, lib/platform.tpa):
+//   2619 Candlekeep catacombs (the doppelgangers' level; Chapter 6)
+//   0123 the Undercity level next to Sarevok's lair 0125 (Chapter 7)
+//   1000 Ulgoth's Beard, 2000 Balduran's Isle
+// The gap starts on her first pass in the party (ED#WDTimerStarted).
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  Global("ED#WDTimerStarted","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#WDTimerStarted","GLOBAL",1)
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",%ed_wd_gap%)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%2619")
+  Global("CHAPTER","GLOBAL",6)
+  Global("ED#WDCatacomb","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#WDCatacomb","GLOBAL",1)
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",3)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%0123")
+  Global("CHAPTER","GLOBAL",7)
+  Global("ED#WDUndercity","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#WDUndercity","GLOBAL",1)
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",3)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%1000")
+  Global("ED#WDUlgoth","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#WDUlgoth","GLOBAL",1)
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",3)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%2000")
+  Global("ED#WDIsle","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("ED#WDIsle","GLOBAL",1)
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",3)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%2619")
+  Global("ED#WDCatacomb","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",%ed_wd_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%0123")
+  Global("ED#WDUndercity","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",%ed_wd_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%1000")
+  Global("ED#WDUlgoth","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",%ed_wd_gap2%)
+    StartDialogueNoSet(Player1)
+END
+
+IF
+  %ed_wd_safe%
+  RealGlobalTimerExpired("ED#WDTimer","GLOBAL")
+  AreaCheck("%ed_ar%2000")
+  Global("ED#WDIsle","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("ED#WDTimer","GLOBAL",%ed_wd_gap2%)
+    StartDialogueNoSet(Player1)
+END

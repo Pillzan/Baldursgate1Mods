@@ -34,6 +34,53 @@ OUTER_SET    ed_flirt_delay  = 3600
 // is short, so this is much shorter than ed_talk_delay. 600 = 10 minutes.
 OUTER_SET    ed_talk9_delay  = 600
 
+// Real-time seconds between her four place dialogues (bg1/dlg/places.d): the
+// first one waits this long after she joins, each one restarts the gap, and a
+// dialogue the player abandons without a reply comes back after the second value.
+// They have their own timer (ED#WDTimer) and never touch the talk timers.
+OUTER_SET    ed_wd_gap       = 120
+OUTER_SET    ed_wd_gap2      = 240
+
+// Shared by every block of the place dialogues (bg1/baf/ED#ELARA.baf): she is in
+// the party, the BG1 gates, she and the player can take part in a dialogue, no
+// combat, no enemy in sight, and nothing more important is waiting: no talk
+// ready (every odd value of ED#ElaraTalk, ED#ElaraTalkB, ED#ElaraTalkC and
+// ED#ElaraFlirtTalk), no talk 9 of hers, Isolde's or Evelyn's, no story scene of
+// Isolde or Evelyn. Same order as the talks: talk 9 > story > flirt > talk > place.
+OUTER_TEXT_SPRINT ed_wd_safe ~InParty(Myself)
+GlobalLT("CHAPTER","GLOBAL",8)
+Global("SOD_fromimport","GLOBAL",0)
+IsValidForPartyDialogue(Myself)
+IsValidForPartyDialogue(Player1)
+!StateCheck(Myself,STATE_SLEEPING)
+CombatCounter(0)
+!See([ENEMY])
+!Global("ED#ElaraTalk9","GLOBAL",1)
+OR(2)
+!Global("IS#Talk9","GLOBAL",1)
+!InParty("IS#ISOL")
+OR(2)
+!Global("EM#Talk9","GLOBAL",1)
+!InParty("EM#EVELY")~
+OUTER_FOR (ed_k = 1; ed_k <= 8; ++ed_k) BEGIN
+  OUTER_TEXT_SPRINT ed_wd_safe ~%ed_wd_safe%
+!Global("IS#Story%ed_k%","GLOBAL",1)
+!Global("EM#Story%ed_k%","GLOBAL",1)~
+END
+OUTER_FOR (ed_k = 1; ed_k <= 17; ed_k += 2) BEGIN
+  OUTER_TEXT_SPRINT ed_wd_safe ~%ed_wd_safe%
+!Global("ED#ElaraTalkC","GLOBAL",%ed_k%)~
+  ACTION_IF ed_k <= 15 BEGIN
+    OUTER_TEXT_SPRINT ed_wd_safe ~%ed_wd_safe%
+!Global("ED#ElaraTalk","GLOBAL",%ed_k%)
+!Global("ED#ElaraTalkB","GLOBAL",%ed_k%)~
+  END
+  ACTION_IF ed_k <= 7 BEGIN
+    OUTER_TEXT_SPRINT ed_wd_safe ~%ed_wd_safe%
+!Global("ED#ElaraFlirtTalk","GLOBAL",%ed_k%)~
+  END
+END
+
 // Where she waits when the player sends her to the Friendly Arm Inn after
 // dismissing her (always offered; the only option inside Candlekeep, which
 // closes behind the player). Same spot as where the player first meets her.
