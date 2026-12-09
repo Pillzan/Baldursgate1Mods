@@ -285,7 +285,7 @@ THEN
     IncrementGlobal("ED#ElaraTalkB","GLOBAL",1)
 END
 
-// Skipped when Isolde (B2) or Evelyn (B4) has not been met at the talk's turn.
+// Skipped when Isolde (B2) or Evelyn (B4) has never joined at the talk's turn.
 
 IF
   InParty(Myself)
@@ -933,12 +933,37 @@ THEN
 END
 
 // A new talk (ED#ElaraTalkB) is ready: start it once it is safe to talk. Talk 9
-// and the old talks go first (the old start block above).
+// and the old talks go first (the old start block above). It also waits while a
+// talk 9 of Isolde or Evelyn is ready, but only while that companion is in the
+// party (her talk 9 stays 1 if she leaves), and while any Isolde or Evelyn story
+// scene is ready (IS#Story1-8, EM#Story1-8; talk 9 > story > flirt > talk).
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   !Global("ED#ElaraTalk9","GLOBAL",1)
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !InParty("IS#ISOL")
+  OR(2)
+    !Global("EM#Talk9","GLOBAL",1)
+    !InParty("EM#EVELY")
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  !Global("IS#Story6","GLOBAL",1)
+  !Global("IS#Story7","GLOBAL",1)
+  !Global("IS#Story8","GLOBAL",1)
+  !Global("EM#Story1","GLOBAL",1)
+  !Global("EM#Story2","GLOBAL",1)
+  !Global("EM#Story3","GLOBAL",1)
+  !Global("EM#Story4","GLOBAL",1)
+  !Global("EM#Story5","GLOBAL",1)
+  !Global("EM#Story6","GLOBAL",1)
+  !Global("EM#Story7","GLOBAL",1)
+  !Global("EM#Story8","GLOBAL",1)
   OR(8)
     Global("ED#ElaraTalkB","GLOBAL",1)
     Global("ED#ElaraTalkB","GLOBAL",3)
@@ -958,12 +983,35 @@ THEN
 END
 
 // A flirt conversation (ED#ElaraFlirtTalk) is ready: start it once it is safe
-// to talk. Talk 9 and every ordinary talk go first (the start blocks above).
+// to talk. Talk 9 and every ordinary talk go first (the start blocks above); the
+// same waits as the B talks (other talk 9s while in the party, story scenes).
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)
   Global("SOD_fromimport","GLOBAL",0)
   !Global("ED#ElaraTalk9","GLOBAL",1)
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !InParty("IS#ISOL")
+  OR(2)
+    !Global("EM#Talk9","GLOBAL",1)
+    !InParty("EM#EVELY")
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  !Global("IS#Story6","GLOBAL",1)
+  !Global("IS#Story7","GLOBAL",1)
+  !Global("IS#Story8","GLOBAL",1)
+  !Global("EM#Story1","GLOBAL",1)
+  !Global("EM#Story2","GLOBAL",1)
+  !Global("EM#Story3","GLOBAL",1)
+  !Global("EM#Story4","GLOBAL",1)
+  !Global("EM#Story5","GLOBAL",1)
+  !Global("EM#Story6","GLOBAL",1)
+  !Global("EM#Story7","GLOBAL",1)
+  !Global("EM#Story8","GLOBAL",1)
   OR(4)
     Global("ED#ElaraFlirtTalk","GLOBAL",1)
     Global("ED#ElaraFlirtTalk","GLOBAL",3)

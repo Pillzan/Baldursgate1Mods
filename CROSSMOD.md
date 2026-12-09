@@ -41,6 +41,7 @@ All globals use the `GLOBAL` scope. Read them, do not write them.
 | `ED#ElaraKickedOut` | BG1, SoD | 1 while she is dismissed and waiting |
 | `ED#ElaraTalk` | BG1 | Friendship talk counter: even = waiting, odd = a talk is ready, 16 = all done |
 | `ED#ElaraTalk9` | BG1 | Talk 9 (Chapter 7, the Bhaal reveal): 0 not ready, 1 ready, 2 done |
+| `ED#ElaraTalkTimerStarted` | BG1 | 1 = she has joined the party at least once (BG1 Elara). Set to 1 on her first pass in the party, never reset. Stable: Isolde's and Evelyn's talks about her read it as "has joined". Read it, do not write it |
 | `ED#ElaraTalkB` | BG1 | Her eight talks of v0.14.0, beside `ED#ElaraTalk`: even = waiting, odd = a talk is ready, 16 = all eight done. Talk n is ready at 2n-1. The same talk timer as `ED#ElaraTalk` |
 | `ED#ElaraFlirt` | BG1 | Flirt replies the player picked in her talks: 0-4 |
 | `ED#ElaraFlirtTalk` | BG1 | Her four flirt conversations of v0.14.0: even = waiting, odd = one is ready (conversation n at 2n-1), 8 = all four done. It is not a count of flirt replies; `ED#ElaraFlirt` stays 0-4 and keeps its meaning |
