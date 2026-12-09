@@ -92,6 +92,8 @@ DELTAN2.DLG
 WINSKI.DLG
 ANGELO.DLG
 CYTHAN.DLG
+VAI.DLG
+MIRIAN.DLG
 
 # patched: PDIALOG.2DA
 # patched: INTERDIA.2DA
@@ -130,4 +132,6 @@ CYTHAN.DLG
 # patched: WINSKI.DLG
 # patched: ANGELO.DLG
 # patched: CYTHAN.DLG
+# patched: VAI.DLG
+# patched: MIRIAN.DLG
 # patched: AR0100.BCS

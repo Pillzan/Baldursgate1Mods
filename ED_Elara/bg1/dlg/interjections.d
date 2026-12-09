@@ -163,3 +163,35 @@ END
 I_C_T ~CYTHAN~ 1 ED#ElaraICythandria
   == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8)~ THEN @6106
 END
+
+// --- Side quests (BG1) -------------------------------------------------------
+// States read from the decompiled VAI.DLG and MIRIAN.DLG of EET (same names and
+// states on BG:EE). The other companions' quests are different ones.
+
+// Officer Vai offers 50 gold for every bandit scalp. States 2, 3 and 4 are the
+// three versions of the offer (after a polite or a rude first reply); one
+// global, so she speaks once. Each has one transition with only a journal
+// action, which does not depend on who speaks, so plain I_C_T is safe. The
+// resolution (state 6) is left alone: it ends in EscapeArea().
+I_C_T ~VAI~ 2 ED#ElaraVai
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @6110
+END
+
+I_C_T ~VAI~ 3 ED#ElaraVai
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @6110
+END
+
+I_C_T ~VAI~ 4 ED#ElaraVai
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @6110
+END
+
+// Mirianne receives her husband's letter (states 1 and 2: low and high
+// reaction versions). Their one transition gives the ring and takes the letter
+// and the XP; I_C_T2 keeps those with Mirianne. One global.
+I_C_T2 ~MIRIAN~ 1 ED#ElaraMirianne
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @6111
+END
+
+I_C_T2 ~MIRIAN~ 2 ED#ElaraMirianne
+  == ~ED#ELARJ~ IF ~IsValidForPartyDialogue("ED#ELARA") GlobalLT("CHAPTER","GLOBAL",8) Global("SOD_fromimport","GLOBAL",0)~ THEN @6111
+END

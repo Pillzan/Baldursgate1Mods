@@ -43,11 +43,11 @@ gate_ict_transitions() {
     }
     END { print scalar(keys %seen), " ", join(",", sort keys %bad), "\n" }' "$@" 2>&1)
   n=${r%% *}; bad=${r#* }
-  [ "$n" = 23 ] || fail "I_C_T: found $n of 23 BG1 interjection transitions"
+  [ "$n" = 25 ] || fail "I_C_T: found $n of 25 BG1 interjection transitions"
   [ -z "$bad" ] || fail "I_C_T transitions without GlobalLT(\"CHAPTER\",\"GLOBAL\",8): $bad"
 }
 
-# gate_reactions OUTDIR J_D: the seven side-moment reactions (v0.10.0). Each
+# gate_reactions OUTDIR J_D: the seven side-moment reactions (v0.10.0) and the two side-quest reactions (VAI, MIRIAN). Each
 # vanilla dialogue holds its played-once global, and the decompiled ED#ELARJ
 # holds her line (a phrase of the text) in the same install.
 gate_reactions() {
@@ -63,6 +63,8 @@ DELTAN2|ED#ElaraIEltan|held a captain's reins
 WINSKI|ED#ElaraIWinski|I had no teacher at all
 ANGELO|ED#ElaraIAngelo|captain's badge
 CYTHAN|ED#ElaraICythandria|to be counted by people who rode past
+VAI|ED#ElaraVai|do not count heads like coins
+MIRIAN|ED#ElaraMirianne|a message arrives whole
 EOT
 }
 
@@ -78,7 +80,7 @@ gate_all() {
   talk9_order "$1/ED#ELARA.baf"
   gate_blocks "$2" 'CreateCreature("ED#ELARA"' "Elara spawn block"
   gate_blocks "$3" 'CreateCreature("ED#HASK"' "Hask spawn block"
-  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d "$1"/BELT.d "$1"/KOVERA.d "$1"/RIELTA.d "$1"/SAREVO.d "$1"/SCAR.d "$1"/SLYTHE.d "$1"/TAMOKO.d "$1"/TETHTO.d "$1"/ULCAST.d "$1"/PRISM.d "$1"/ENDER.d "$1"/DELTAN2.d "$1"/WINSKI.d "$1"/ANGELO.d "$1"/CYTHAN.d $4
+  gate_ict_transitions "$1"/TARNES.d "$1"/BASSIL.d "$1"/BRAGE.d "$1"/MULAHE.d "$1"/TRANZI.d "$1"/DAVAEO.d "$1"/BELT.d "$1"/KOVERA.d "$1"/RIELTA.d "$1"/SAREVO.d "$1"/SCAR.d "$1"/SLYTHE.d "$1"/TAMOKO.d "$1"/TETHTO.d "$1"/ULCAST.d "$1"/PRISM.d "$1"/ENDER.d "$1"/DELTAN2.d "$1"/WINSKI.d "$1"/ANGELO.d "$1"/CYTHAN.d "$1"/VAI.d "$1"/MIRIAN.d $4
   gate_reactions "$1" "$5"
 }
 

@@ -75,3 +75,11 @@
 
 // CYTHAN 1 - Cythandria declares her devotion to Sarevok
 @6106 = ~She has stayed beside him since before he knew what he was, and she still begs to be chosen again. (Elara's mouth tightens, not unkindly.) I wanted so badly to be counted by people who rode past that I can almost follow her. Almost, <CHARNAME>.~
+
+// --- Side quests (BG1) ---
+
+// VAI 2, 3, 4 - Officer Vai offers 50 gold for every bandit scalp
+@6110 = ~(Elara's mouth tightens. She speaks low, so that only you hear.) Fifty gold a scalp. I would rather the bandits stood before a judge than a purse, <CHARNAME>. A scalp proves a death, not a crime. If we take this work, we take the ones who raid the roads, in the open, and we do not count heads like coins.~
+
+// MIRIAN 1, 2 - Mirianne reads her husband's letter, brought from Amn
+@6111 = ~(Elara reads over Mirianne's shoulder, and her voice softens.) A halfling carried that letter onto the ogres' road and never came off it, and still it reached her. He did not finish his journey, but his errand did. I say seven names every night, <CHARNAME>. It means something to me when a message arrives whole.~
