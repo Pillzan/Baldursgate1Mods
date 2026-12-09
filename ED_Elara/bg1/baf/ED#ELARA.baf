@@ -8,6 +8,8 @@
 //   ED#ElaraTalkTimer  real-time delay between talks (%ed_talk_delay% s)
 //   ED#ElaraTalkB      her eight newer talks (bg1/dlg/talks_group.d), same
 //                      timer, scheduled below the old raise blocks
+//   ED#ElaraTalkC      her nine talks C (bg1/dlg/talks_c.d), same timer, raised
+//                      only once the old and B talks open at the chapter have played
 //   ED#ElaraFlirtTalk  her four flirt conversations (bg1/dlg/flirt_group.d),
 //                      own timer ED#ElaraFTimer, raised when no talk is ready
 //
@@ -357,6 +359,137 @@ THEN
     IncrementGlobal("ED#ElaraTalkB","GLOBAL",2)
 END
 
+// Her nine talks C with the player (bg1/dlg/talks_c.d):
+//
+//   ED#ElaraTalkC  even = waiting, odd = talk ready, 18 = all nine done
+//
+// They share ED#ElaraTalkTimer with the old and B talks and never take a turn
+// from them. A C talk is raised only when both older counters are even and cannot
+// move on by themselves, so every old and B talk open at the current chapter has
+// played, that is when
+//   - ED#ElaraTalk and ED#ElaraTalkB are both 16 (all of them done);
+//   - CHAPTER is below 3 and both are 6 (the old talk 4 and B4 need CHAPTER 3);
+//   - CHAPTER is 3 or 4 and both are 12 (the old talk 7 and B7 need CHAPTER 5).
+// Talks C1-C2 can come in any chapter, C3-C4 need CHAPTER above 2, C5-C6 above 4,
+// C7-C8 above 5 (both older counters 16). C9 needs CHAPTER 7 and her talk 9 played
+// (ED#ElaraTalk9 2; bg1/dlg/talk9.d), again with both older counters at 16.
+// No C talk depends on another companion, so there is no skip block.
+// These blocks come after the B raise and skip blocks above, and the start block
+// comes after the B start block.
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  GlobalLT("CHAPTER","GLOBAL",3)
+  Global("ED#ElaraTalk","GLOBAL",6)
+  Global("ED#ElaraTalkB","GLOBAL",6)
+  OR(2)
+    Global("ED#ElaraTalkC","GLOBAL",0)
+    Global("ED#ElaraTalkC","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  GlobalLT("CHAPTER","GLOBAL",5)
+  Global("ED#ElaraTalk","GLOBAL",12)
+  Global("ED#ElaraTalkB","GLOBAL",12)
+  OR(4)
+    Global("ED#ElaraTalkC","GLOBAL",0)
+    Global("ED#ElaraTalkC","GLOBAL",2)
+    Global("ED#ElaraTalkC","GLOBAL",4)
+    Global("ED#ElaraTalkC","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  Global("ED#ElaraTalk","GLOBAL",16)
+  Global("ED#ElaraTalkB","GLOBAL",16)
+  OR(2)
+    Global("ED#ElaraTalkC","GLOBAL",0)
+    Global("ED#ElaraTalkC","GLOBAL",2)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",2)
+  Global("ED#ElaraTalk","GLOBAL",16)
+  Global("ED#ElaraTalkB","GLOBAL",16)
+  OR(2)
+    Global("ED#ElaraTalkC","GLOBAL",4)
+    Global("ED#ElaraTalkC","GLOBAL",6)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",4)
+  Global("ED#ElaraTalk","GLOBAL",16)
+  Global("ED#ElaraTalkB","GLOBAL",16)
+  OR(2)
+    Global("ED#ElaraTalkC","GLOBAL",8)
+    Global("ED#ElaraTalkC","GLOBAL",10)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  GlobalGT("CHAPTER","GLOBAL",5)
+  Global("ED#ElaraTalk","GLOBAL",16)
+  Global("ED#ElaraTalkB","GLOBAL",16)
+  OR(2)
+    Global("ED#ElaraTalkC","GLOBAL",12)
+    Global("ED#ElaraTalkC","GLOBAL",14)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")
+  Global("CHAPTER","GLOBAL",7)
+  Global("ED#ElaraTalk9","GLOBAL",2)
+  Global("ED#ElaraTalk","GLOBAL",16)
+  Global("ED#ElaraTalkB","GLOBAL",16)
+  Global("ED#ElaraTalkC","GLOBAL",16)
+THEN
+  RESPONSE #100
+    IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)
+END
+
 // Her four flirt conversations (bg1/dlg/flirt_group.d):
 //
 //   ED#ElaraFlirtTalk  even = waiting, odd = ready (F n is 2n-1), 8 = all done
@@ -369,8 +502,8 @@ END
 // not yet played with ED#ElaraFlirtEnd 0. The F1-F3 raise blocks also need
 // ED#ElaraTalk9 0 (not ready), or the settle block would drop a raised one. F4 needs talk 9 played (ED#ElaraTalk9
 // 2), the peak confirmed (ED#ElaraFlirtEnd 1) and CHAPTER 7. A flirt
-// conversation is raised only when no ordinary talk is ready: ED#ElaraTalk and
-// ED#ElaraTalkB are both even. They come after the B raise blocks above and
+// conversation is raised only when no ordinary talk is ready: ED#ElaraTalk,
+// ED#ElaraTalkB and ED#ElaraTalkC are all even. They come after the B raise blocks above and
 // the start block at the end of the script, so a ready talk always goes first.
 
 IF
@@ -440,6 +573,15 @@ IF
   !Global("ED#ElaraTalkB","GLOBAL",11)
   !Global("ED#ElaraTalkB","GLOBAL",13)
   !Global("ED#ElaraTalkB","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",1)
+  !Global("ED#ElaraTalkC","GLOBAL",3)
+  !Global("ED#ElaraTalkC","GLOBAL",5)
+  !Global("ED#ElaraTalkC","GLOBAL",7)
+  !Global("ED#ElaraTalkC","GLOBAL",9)
+  !Global("ED#ElaraTalkC","GLOBAL",11)
+  !Global("ED#ElaraTalkC","GLOBAL",13)
+  !Global("ED#ElaraTalkC","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)
@@ -472,6 +614,15 @@ IF
   !Global("ED#ElaraTalkB","GLOBAL",11)
   !Global("ED#ElaraTalkB","GLOBAL",13)
   !Global("ED#ElaraTalkB","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",1)
+  !Global("ED#ElaraTalkC","GLOBAL",3)
+  !Global("ED#ElaraTalkC","GLOBAL",5)
+  !Global("ED#ElaraTalkC","GLOBAL",7)
+  !Global("ED#ElaraTalkC","GLOBAL",9)
+  !Global("ED#ElaraTalkC","GLOBAL",11)
+  !Global("ED#ElaraTalkC","GLOBAL",13)
+  !Global("ED#ElaraTalkC","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)
@@ -504,6 +655,15 @@ IF
   !Global("ED#ElaraTalkB","GLOBAL",11)
   !Global("ED#ElaraTalkB","GLOBAL",13)
   !Global("ED#ElaraTalkB","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",1)
+  !Global("ED#ElaraTalkC","GLOBAL",3)
+  !Global("ED#ElaraTalkC","GLOBAL",5)
+  !Global("ED#ElaraTalkC","GLOBAL",7)
+  !Global("ED#ElaraTalkC","GLOBAL",9)
+  !Global("ED#ElaraTalkC","GLOBAL",11)
+  !Global("ED#ElaraTalkC","GLOBAL",13)
+  !Global("ED#ElaraTalkC","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)
@@ -535,6 +695,15 @@ IF
   !Global("ED#ElaraTalkB","GLOBAL",11)
   !Global("ED#ElaraTalkB","GLOBAL",13)
   !Global("ED#ElaraTalkB","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",1)
+  !Global("ED#ElaraTalkC","GLOBAL",3)
+  !Global("ED#ElaraTalkC","GLOBAL",5)
+  !Global("ED#ElaraTalkC","GLOBAL",7)
+  !Global("ED#ElaraTalkC","GLOBAL",9)
+  !Global("ED#ElaraTalkC","GLOBAL",11)
+  !Global("ED#ElaraTalkC","GLOBAL",13)
+  !Global("ED#ElaraTalkC","GLOBAL",15)
+  !Global("ED#ElaraTalkC","GLOBAL",17)
 THEN
   RESPONSE #100
     IncrementGlobal("ED#ElaraFlirtTalk","GLOBAL",1)
@@ -982,9 +1151,60 @@ THEN
     StartDialogueNoSet(Player1)
 END
 
+// A talk C (ED#ElaraTalkC) is ready: start it once it is safe to talk. Talk 9,
+// the old talks and the B talks go first (the start blocks above). It also waits while a
+// talk 9 of Isolde or Evelyn is ready, but only while that companion is in the
+// party (her talk 9 stays 1 if she leaves), and while any Isolde or Evelyn story
+// scene is ready (IS#Story1-8, EM#Story1-8; talk 9 > story > flirt > talk).
+IF
+  InParty(Myself)
+  GlobalLT("CHAPTER","GLOBAL",8)
+  Global("SOD_fromimport","GLOBAL",0)
+  !Global("ED#ElaraTalk9","GLOBAL",1)
+  OR(2)
+    !Global("IS#Talk9","GLOBAL",1)
+    !InParty("IS#ISOL")
+  OR(2)
+    !Global("EM#Talk9","GLOBAL",1)
+    !InParty("EM#EVELY")
+  !Global("IS#Story1","GLOBAL",1)
+  !Global("IS#Story2","GLOBAL",1)
+  !Global("IS#Story3","GLOBAL",1)
+  !Global("IS#Story4","GLOBAL",1)
+  !Global("IS#Story5","GLOBAL",1)
+  !Global("IS#Story6","GLOBAL",1)
+  !Global("IS#Story7","GLOBAL",1)
+  !Global("IS#Story8","GLOBAL",1)
+  !Global("EM#Story1","GLOBAL",1)
+  !Global("EM#Story2","GLOBAL",1)
+  !Global("EM#Story3","GLOBAL",1)
+  !Global("EM#Story4","GLOBAL",1)
+  !Global("EM#Story5","GLOBAL",1)
+  !Global("EM#Story6","GLOBAL",1)
+  !Global("EM#Story7","GLOBAL",1)
+  !Global("EM#Story8","GLOBAL",1)
+  OR(9)
+    Global("ED#ElaraTalkC","GLOBAL",1)
+    Global("ED#ElaraTalkC","GLOBAL",3)
+    Global("ED#ElaraTalkC","GLOBAL",5)
+    Global("ED#ElaraTalkC","GLOBAL",7)
+    Global("ED#ElaraTalkC","GLOBAL",9)
+    Global("ED#ElaraTalkC","GLOBAL",11)
+    Global("ED#ElaraTalkC","GLOBAL",13)
+    Global("ED#ElaraTalkC","GLOBAL",15)
+    Global("ED#ElaraTalkC","GLOBAL",17)
+  IsValidForPartyDialogue(Myself)
+  IsValidForPartyDialogue(Player1)
+  CombatCounter(0)
+  !See([ENEMY])
+THEN
+  RESPONSE #100
+    StartDialogueNoSet(Player1)
+END
+
 // A flirt conversation (ED#ElaraFlirtTalk) is ready: start it once it is safe
 // to talk. Talk 9 and every ordinary talk go first (the start blocks above); the
-// same waits as the B talks (other talk 9s while in the party, story scenes).
+// same waits as the B and C talks (other talk 9s while in the party, story scenes).
 IF
   InParty(Myself)
   GlobalLT("CHAPTER","GLOBAL",8)

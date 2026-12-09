@@ -25,6 +25,23 @@ and exits 1 on a failure.
   talkb_text        the talk text is in bg1_group.tra at @9000 + 20*(n-1), and
                     inside @9000-@9199
 
+Her nine talks C (counter ED#ElaraTalkC, bg1/dlg/talks_c.d):
+
+  talkc_states      one start state per C talk (ED#ElaraTalkC 1, 3 ... 17) with
+                    both BG1 gates and three replies, each adding 1 to ED#ElaraTalkC
+                    and restarting ED#ElaraTalkTimer; nothing reachable from them
+                    writes ED#ElaraTalk, ED#ElaraTalkB, ED#ElaraFlirt or ED#ElaraFlirtEnd
+  talkc_raise       every raise block carries both BG1 gates, the expired timer and
+                    both older counters at the same stuck value: 16, or 6 with
+                    CHAPTER below 3, or 12 with CHAPTER 3-4; C talks 3-4 need CHAPTER
+                    above 2, 5-6 above 4, 7-8 above 5 (old and B counters 16), C9 CHAPTER 7 with
+                    ED#ElaraTalk9 2; every start state has its chapter gate; every value of ED#ElaraTalkC has a block
+                    for each variant that can happen; all come after every B
+                    raise and skip block; one start block with the safe-talk waits
+  talkc_flirt       every F raise block needs every odd ED#ElaraTalkC negated
+  talkc_text        the text is in bg1_talks_c.tra at @9400 + 20*(n-1), inside
+                    @9400-@9579, and overlaps no other tra file
+
 Her four flirt conversations (counter ED#ElaraFlirtTalk, bg1/dlg/flirt_group.d):
 
   flirt_gates       F1-F4 carry exactly the gates of the design, in the start
@@ -472,6 +489,167 @@ def pacing(label, pred):
 
 pacing("B talks", lambda b: "ED#ElaraTalkB" in b)
 pacing("flirt talks", lambda b: "ED#ElaraFlirtTalk" in b)
+
+# =============================================================================
+# Talks C1-C6
+# =============================================================================
+CSTART_GATES = {3: ('GlobalGT("CHAPTER","GLOBAL",2)',), 4: ('GlobalGT("CHAPTER","GLOBAL",2)',),
+                5: ('GlobalGT("CHAPTER","GLOBAL",4)',), 6: ('GlobalGT("CHAPTER","GLOBAL",4)',),
+                7: ('GlobalGT("CHAPTER","GLOBAL",5)',), 8: ('GlobalGT("CHAPTER","GLOBAL",5)',),
+                9: ('Global("CHAPTER","GLOBAL",7)', 'Global("ED#ElaraTalk9","GLOBAL",2)')}
+CC = r'(?<![!\w])Global\("ED#ElaraTalkC","GLOBAL",(\d+)\)'
+WRITE_ALL_OLD = r'(?:SetGlobal|IncrementGlobal|SetGlobalTimer|RealSetGlobalTimer)\("ED#Elara(?:Talk|TalkB|Flirt|FlirtEnd)"'
+
+cstarts = {}
+for n, (trig, body) in states.items():
+    for v in re.findall(CC, trig):
+        if int(v) % 2:
+            cstarts.setdefault(int(v), []).append(n)
+for v in range(1, 18, 2):
+    t = (v + 1) // 2
+    if len(cstarts.get(v, [])) != 1:
+        fail("talkc_states: no talkc%d: %d states start on ED#ElaraTalkC %d in %s" % (t, len(cstarts.get(v, [])), v, join))
+        continue
+    n = cstarts[v][0]
+    trig, body = states[n]
+    for g in BG1:
+        if g not in trig:
+            fail("talkc_states: talkc%d has no %s in its trigger" % (t, g))
+    for g in CSTART_GATES.get(t, ()):
+        if g not in trig:
+            fail("talkc_states: talkc%d has no %s in its trigger" % (t, g))
+    replies = re.findall(r"THEN REPLY [^\n]*?DO ~([^~]*)~", body)
+    if len(re.findall(r"THEN REPLY", body)) != 3 or len(replies) != 3:
+        fail("talkc_states: talkc%d does not have 3 replies with actions" % t)
+    for act in replies:
+        if 'IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)' not in act or TIMER not in act:
+            fail("talkc_states: talkc%d has an opening reply that does not add 1 to ED#ElaraTalkC and restart ED#ElaraTalkTimer" % t)
+    seen, todo = set(), [n]
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in states:
+            continue
+        seen.add(k)
+        todo += [int(x) for x in re.findall(r"GOTO (\d+)", states[k][1])]
+    for k in seen:
+        if re.search(WRITE_ALL_OLD, states[k][1]):
+            fail("talkc_states: talkc%d (state %d) writes an old talk or flirt global" % (t, k))
+        if k != n and re.search(r"THEN REPLY", states[k][1]):
+            fail("talkc_states: talkc%d has a follow-up state with replies (state %d)" % (t, k))
+
+craises, cbegins = [], []
+for i, (_, b) in enumerate(blocks):
+    if 'IncrementGlobal("ED#ElaraTalkC","GLOBAL",1)' in b:
+        craises.append(i)
+    elif "StartDialog" in b and re.search(CC, b):
+        cbegins.append(i)
+if not craises:
+    fail("talkc_raise: no raise block for ED#ElaraTalkC in ED#ELARA.baf")
+LT3 = 'GlobalLT("CHAPTER","GLOBAL",3)'
+LT5 = 'GlobalLT("CHAPTER","GLOBAL",5)'
+GT2 = 'GlobalGT("CHAPTER","GLOBAL",2)'
+GT4 = 'GlobalGT("CHAPTER","GLOBAL",4)'
+ccovered = {}
+for i in craises:
+    b = blocks[i][1]
+    for g in BG1 + ("InParty(Myself)", 'RealGlobalTimerExpired("ED#ElaraTalkTimer","GLOBAL")'):
+        if g not in b:
+            fail("talkc_raise: a raise block has no %s:\n%s" % (g, b.strip()))
+    olds = re.findall(OLD, b)
+    bs = re.findall(CNT, b)
+    if len(olds) != 1 or len(bs) != 1 or olds[0] != bs[0] or int(olds[0]) not in (6, 12, 16):
+        fail("talkc_raise: a raise block does not need ED#ElaraTalk and ED#ElaraTalkB at the same stuck value (6, 12 or 16):\n%s" % b.strip())
+        continue
+    stuck = int(olds[0])
+    if stuck == 6 and LT3 not in b:
+        fail("talkc_raise: a raise block at 6/6 has no %s" % LT3)
+    if stuck == 12 and not (GT2 in b and LT5 in b):
+        fail("talkc_raise: a raise block at 12/12 has no CHAPTER 3-4 gate")
+    cv = sorted(int(v) for v in re.findall(CC, b))
+    if not cv or any(v % 2 or v > 16 for v in cv):
+        fail("talkc_raise: a raise block names odd or out-of-range values of ED#ElaraTalkC %s" % cv)
+        continue
+    for v in cv:
+        talk = v // 2 + 1
+        if talk >= 5 and stuck != 16:
+            fail("talkc_raise: C%d (ED#ElaraTalkC %d) is raised at %d/%d, before CHAPTER 5" % (talk, v, stuck, stuck))
+        if talk in (5, 6) and GT4 not in b:
+            fail("talkc_raise: C%d (ED#ElaraTalkC %d) is raised without %s" % (talk, v, GT4))
+        if talk in (7, 8) and 'GlobalGT("CHAPTER","GLOBAL",5)' not in b:
+            fail("talkc_raise: C%d (ED#ElaraTalkC %d) is raised without CHAPTER above 5" % (talk, v))
+        if talk == 9 and not ('Global("CHAPTER","GLOBAL",7)' in b and 'Global("ED#ElaraTalk9","GLOBAL",2)' in b):
+            fail("talkc_raise: C9 (ED#ElaraTalkC %d) is raised without CHAPTER 7 and ED#ElaraTalk9 2" % v)
+        if 3 <= talk <= 4 and stuck == 6:
+            fail("talkc_raise: C%d (ED#ElaraTalkC %d) is raised below CHAPTER 3" % (talk, v))
+        if 3 <= talk <= 4 and stuck == 16 and GT2 not in b:
+            fail("talkc_raise: C%d (ED#ElaraTalkC %d) is raised without %s" % (talk, v, GT2))
+        ccovered.setdefault(v, set()).add(stuck)
+    if raises and skips and i < max(raises + skips):
+        fail("talkc_raise: a C raise block comes before a B raise or skip block")
+    if old_raise and i < max(old_raise):
+        fail("talkc_raise: a C raise block comes before an old raise block")
+want = {0: {6, 12, 16}, 2: {6, 12, 16}, 4: {12, 16}, 6: {12, 16}, 8: {16}, 10: {16}, 12: {16}, 14: {16}, 16: {16}}
+for v, w in want.items():
+    if ccovered.get(v, set()) != w:
+        fail("talkc_raise: ED#ElaraTalkC %d has raise blocks at old/B value(s) %s, want %s" % (v, sorted(ccovered.get(v, set())), sorted(w)))
+
+if len(cbegins) != 1:
+    fail("talkc_states: %d start blocks for ED#ElaraTalkC (want 1)" % len(cbegins))
+else:
+    b = blocks[cbegins[0]][1]
+    vals = sorted(int(v) for v in re.findall(CC, b))
+    if vals != list(range(1, 18, 2)):
+        fail("talkc_states: the start block does not name ED#ElaraTalkC 1, 3 ... 17: %s" % vals)
+    for g in BG1 + SAFE + ("InParty(Myself)",):
+        if g not in b:
+            fail("talkc_states: the C start block has no %s" % g)
+    if begins and cbegins[0] < begins[0]:
+        fail("talkc_states: the C start block comes before the B start block")
+    if fbegin and cbegins[0] > fbegin[0]:
+        fail("talkc_states: the C start block comes after the flirt start block")
+pacing("C talks", lambda b: "ED#ElaraTalkC" in b and "ED#ElaraTalkB" not in b)
+
+for v in (0, 2, 4, 6):
+    for i in fraise.get(v, []):
+        for k in range(1, 18, 2):
+            if '!Global("ED#ElaraTalkC","GLOBAL",%d)' % k not in blocks[i][1]:
+                fail("talkc_flirt: the F%d raise block does not need !Global(\"ED#ElaraTalkC\",\"GLOBAL\",%d)" % (v // 2 + 1, k))
+
+ctra = rd(os.path.join(repo, "ED_Elara", "tra", "english", "bg1_talks_c.tra"))
+csrc = rd(os.path.join(repo, "ED_Elara", "bg1", "dlg", "talks_c.d"))
+if ctra is None or csrc is None:
+    fail("talkc_text: bg1_talks_c.tra or talks_c.d is missing")
+else:
+    cdef = [int(x) for x in re.findall(r"^@(\d+)\s*=", ctra, re.M)]
+    if len(cdef) != len(set(cdef)):
+        fail("talkc_text: bg1_talks_c.tra defines a number twice")
+    if any(not 9400 <= x <= 9579 for x in cdef):
+        fail("talkc_text: bg1_talks_c.tra holds numbers outside @9400-@9579")
+    cused = sorted({int(x) for x in re.findall(r"@(\d+)", re.sub(r"//[^\n]*", "", csrc))})
+    for x in cused:
+        if x not in cdef:
+            fail("talkc_text: talks_c.d uses @%d, which bg1_talks_c.tra does not define" % x)
+    for x in cdef:
+        if x not in cused:
+            fail("talkc_text: @%d is defined but never used" % x)
+    for n in range(1, 10):
+        base = 9400 + 20 * (n - 1)
+        m = re.search(r"BEGIN talkc%d\n\s*SAY @(\d+)" % n, csrc)
+        if not m or int(m.group(1)) != base:
+            fail("talkc_text: talkc%d does not open with @%d" % (n, base))
+        if not any(base <= x < base + 20 for x in cused):
+            fail("talkc_text: C%d uses no text inside @%d-@%d" % (n, base, base + 19))
+    if re.search(r"SAY\s+~", csrc) or re.search(r"REPLY\s+~", csrc):
+        fail("talkc_text: talks_c.d has hardcoded text")
+    others = []
+    tdir = os.path.join(repo, "ED_Elara", "tra", "english")
+    for f in sorted(os.listdir(tdir)):
+        if f in ("bg1_talks_c.tra",) or not f.endswith(".tra"):
+            continue
+        t = rd(os.path.join(tdir, f)) or ""
+        others += [x for x in (int(y) for y in re.findall(r"^@(\d+)\s*=", t, re.M)) if x in cdef]
+    if others:
+        fail("talkc_text: numbers %s are also defined in another tra file" % sorted(set(others))[:5])
 
 if not failed:
     print("group-gate: all checks passed")

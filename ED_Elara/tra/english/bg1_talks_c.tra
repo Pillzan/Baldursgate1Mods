@@ -1,0 +1,94 @@
+// Elara's nine talks C with the player (ED#ELARJ, bg1/dlg/talks_c.d). Text only.
+// Range @9400-@9579: talk n starts at @9400 + 20 * (n - 1): the opening line,
+// three replies (+1 to +3), three answers (+4 to +6) and the closing line (+7).
+// +8 to +19 of each talk are free. None of the replies is a flirt.
+
+// --- Talk C1: biscuit against stew ---
+@9400 = ~Be honest with me, <CHARNAME>, and spare my feelings no more than you must. Last night I realised I have eaten camp stew for eleven days running, and enjoyed it. At the temple, a travelling knight lived on hard biscuit, salt pork and a cheese that could have held a gate shut. I swore it was nourishing. I swore it was virtuous. Now someone else has seasoned a pot, and I am no longer sure what I swore. Is it disloyal to prefer the stew?~
+@9401 = ~Rations keep you alive. A good stew keeps you human.~
+@9402 = ~Disloyal to what? The biscuit?~
+@9403 = ~Then you can cook for us one night, to even things out.~
+@9404 = ~(She weighs it gravely.) Human. Yes. The knights who taught me would have called that soft. In the biscuit's defence, it has never once betrayed anyone. It keeps for a year, it needs no fire, and it fills the belly with a stubborn kind of honesty. But I will admit that a hot bowl at the end of a bad day is a mercy, and Torm is not a god who wastes mercy.~
+@9405 = ~To the biscuit. To the salt pork. To the whole austere tradition of the road. (Dryly.) I broke a tooth on that biscuit for the sake of my vocation, <CHARNAME>. I would hate to learn it was for nothing.~
+@9406 = ~(She winces.) I have been told, by experts, that I make a fire taste of smoke and a meal taste of regret. No. I shall do the thing I am good at: eat whatever is set in front of me, gladly, and say nothing about the salt. It is a great service to a cook. I perform it faithfully.~
+@9407 = ~Whoever stirs the pot, I will eat it and say thank you. But remind me to keep a little biscuit in my pack all the same. A soldier always plans for the day the cook leaves.~
+
+// --- Talk C2: soldiers' superstitions ---
+@9420 = ~May I confess something that does not suit a knight of Torm, <CHARNAME>? Soldiers are the most superstitious people alive. The men-at-arms I knew would not whistle on watch, would not count the company before a fight, and would sooner swallow their swords than say the word "last" out loud. I used to roll my eyes at all of it. Then yesterday I caught myself stepping over a threshold with my right foot first. I do not remember deciding to. Do you have a habit like that?~
+@9421 = ~Everyone carries something. What do you carry?~
+@9422 = ~Right foot first. I will be watching for it.~
+@9423 = ~I trust the sword, not charms.~
+@9424 = ~(She hesitates, then loosens her pouch and takes out a short iron nail, bent at the head, on a bit of thread.) The first nail my father ever let me drive. It bent. He said a bent nail is luckier than a straight one, because it had the sense to give way. I do not believe it does anything, mind. Torm asks for faith, not talismans. But I have not put it down yet.~
+@9425 = ~(She laughs.) Please do not. If you watch for it I will begin doing it on purpose, and then it will be a ritual, and I will have to join the soldiers properly. I would have to give up whistling altogether.~
+@9426 = ~So do I, nearly always. But a charm is not for trusting. It is for the hands, in the hour before a fight, when the hands want something to do. Mine hold a bent nail from my father's forge. I would not tell the old sergeants that. They would claim me for their own.~
+@9427 = ~Do not tell the others, please. A paladin with a pocketful of luck sounds like a paladin who has run short of faith, and I have not. I keep the nail the way you might keep a name.~
+
+// --- Talk C3: the dice at the Friendly Arm ---
+@9440 = ~I have been thinking about the common room at the Friendly Arm, <CHARNAME>. I walked through it once, the week before you found me, and a mercenary asked me to throw dice. I said I did not gamble. He said it was a copper a throw. I lost four in a row, and each time I paid I apologised. He told me I had the most honest face he had ever seen at a table, and he meant it as an insult. Do I truly have no gift for bluffing, do you think, or was it only the dice?~
+@9441 = ~An honest face is rare. Keep it.~
+@9442 = ~Try it on me. Lie, and I will tell you what I see.~
+@9443 = ~Paladins are not meant to lie. That is not a flaw.~
+@9444 = ~Rare, and expensive. (Dryly.) He called me honest and took four coppers, and I am still not sure which was the worse offence. But I noticed that the men who lie well at a table seemed to lie well everywhere else. I would rather lose the copper than learn the trade.~
+@9445 = ~(She shakes an invisible handful of dice in her fist.) Very well. I hold a pair of sixes and I will stake my sword on it. (A pause.) My ears have gone warm, have they not? My father used to say I went red like a bar in the fire. I will never bluff a living soul, <CHARNAME>, and I think you now know it.~
+@9446 = ~At a trial it is a virtue. At a table it is a flaw. But it troubles me, a little, because a fighter who cannot feint is a fighter who is read. I can feint with a sword and not feel a pang, and that is a kind of lie as well. Why the one and not the other, I do not yet know.~
+@9447 = ~I shall keep my coppers in my pouch and my face in good order. If you ever need someone to look innocent, I am well qualified. If you need someone to look guilty and get away with it, ask elsewhere.~
+
+// --- Talk C4: the miners of Nashkel ---
+@9460 = ~I keep thinking about the miners of Nashkel, <CHARNAME>. Men who went underground day after day, coughing iron dust, to dig ore that was killing them, for a mine nobody was looking at. I swore an oath to justice. But what does justice owe a man who toiled in a place like that? The guilty are one thing: they answer, or they die. And then the miners go back down, and eat what they ate before. Is that all justice is for? To catch the guilty, and then leave?~
+@9461 = ~Justice also means the guilty answering for it. The miners got that.~
+@9462 = ~Owing them what, exactly? Coin? A pension?~
+@9463 = ~You cannot mend everything, Elara. Only what is in front of you.~
+@9464 = ~A verdict, perhaps. But a verdict is not a loaf of bread, and it is not a lung. I do not say it was nothing. I say that if the story ends when the villain falls, then the people who suffered were only scenery in it, and I do not want that to be what I serve.~
+@9465 = ~Coin, I suppose. But more than coin. A hearing. Someone to ask what they lost before anyone writes a ledger of what the mine cost. A man should not have to be cheap before he is worth counting.~
+@9466 = ~That is true, and I try to believe it. But "what is in front of me" is the smallest thing a paladin may say, and the first thing she says when she is tired. I will keep it for the nights I am tired. On the others, I will ask what is behind me.~
+@9467 = ~Torm is the Loyal Fury, and I think the fury is for them too: the quiet kind, that keeps asking long after the sword is put away. I mean to keep asking. Thank you for hearing it out.~
+
+// --- Talk C5: law without an oath ---
+@9480 = ~I have been watching the Flaming Fist since we came to the city, <CHARNAME>. They keep order, and I will not pretend the streets are not safer for it. But they do it for pay. A captain has a contract, a ledger and a rank, and as far as I can tell not one of them has sworn anything to anyone but the duke's treasurer. And yet some of them are decent, and some of the knights I knew were not. I cannot make those two things sit together. What does law without an oath look like to you?~
+@9481 = ~Maybe an oath only keeps you honest when no one is looking. A contract works for some.~
+@9482 = ~A paid soldier can quit. An oath cannot be put down. That is the difference.~
+@9483 = ~They get the work done. Does the how matter so much?~
+@9484 = ~Perhaps. A contract makes a person show up, and an oath makes her stay when it costs. I have met Fist who stayed. I have met knights who left. I would be a poor paladin if I took the colour of a cloak for the colour of a heart.~
+@9485 = ~Quit, yes. And I envy it a little. A Fist captain may walk away the day his conscience can no longer afford the wage, and no god will call it a fall. I cannot. But I have also watched what a person does when she knows she is free to go, and some of them walk toward the trouble. That is not nothing.~
+@9486 = ~It matters to me. (A beat.) And I know that is a luxury, for someone who has never had to feed a company on a purse the city will not fill. But someone must be able to say "this is not done" and have it mean something, even without a payroll behind it.~
+@9487 = ~I do not think the Fist are my enemies, <CHARNAME>. I think they are the other half of a question I have been asking since Elturel: what makes a person keep faith, when nobody is making her?~
+
+// --- Talk C6: tell me when I am wrong ---
+@9500 = ~I need to ask something of you, <CHARNAME>, and it will not be easy for either of us. You lead this company. I follow, and give counsel when asked, and sometimes when not. But I notice that I am rarely told no. Not by you, and not by the others, because I am the one with the faith and the armour and the loud opinions. A paladin who is never told she is wrong has stopped being a paladin and become a statue. When I am wrong, will you say so? Plainly, and in front of the others if you must?~
+@9501 = ~I will. And you will do the same for me.~
+@9502 = ~You are hardly ever wrong.~
+@9503 = ~Why ask me now? Is something troubling you?~
+@9504 = ~(She nods slowly.) Then it is a pact, and a better one than most I have seen sworn in a hall. You tell me when I am wrong and I tell you when you are. I will not enjoy it. I will do it anyway.~
+@9505 = ~Hardly ever is not never. (Dryly.) I was certain of myself at the ravine, and I was wrong about it, and seven people paid. A friend's kind word does not change that sum. I would sooner have a friend's hard one.~
+@9506 = ~Nothing in particular, and everything in general. (She is quiet a moment.) I made a call on the road yesterday, and the others followed it without a word. I could not tell if it was because it was right, or because I said it as if it were. That is what frightens me. Certainty has a persuasive sound, and I make it rather well.~
+@9507 = ~A knight is not a person who is never wrong. She is a person who can bear to hear it. Thank you, <CHARNAME>. I do not know a trust worth more than being told the truth by someone who would rather not.~
+
+// --- Talk C7: looking back on the road ---
+@9520 = ~Do you remember the shrine at the Friendly Arm, <CHARNAME>, where we first spoke? I have been counting the places since. The mines at Nashkel. The bandit camp. The Cloakwood, and the iron that was never what the merchants said it was. The Iron Throne's coin in every harbour. And behind all of it, your road out of Candlekeep, which began with a death. I never meant to look back. But the city is loud tonight, and the road has been long, and I find I want to say it aloud once.~
+@9521 = ~It is a long way from the Friendly Arm. Are you glad you came?~
+@9522 = ~Which place do you remember most?~
+@9523 = ~Candlekeep is where it began for me. I would change it, if I could.~
+@9524 = ~Glad. I did not expect to say so with so little hesitation. I came for a ravine and a list of names, and I have gained a company, which is a larger thing than I knew to ask for. (Dryly.) I have also gained a good deal of mud. One cannot have everything.~
+@9525 = ~The mines at Nashkel, though perhaps not for the reason you would expect. It was the first time I stood below ground among the miners' lamps and understood that justice was something I would have to carry, and not only recite. Everything since has been practice. The ravine I carry behind me. The mines, I think, I carry in front.~
+@9526 = ~Then I will not tell you it was for the best. It was not. But the road that began there brought you to the Friendly Arm, on a day when I needed someone to ask something of me beyond a prayer. I will not call that fortune. I will call it a debt, and I mean to go on paying it.~
+@9527 = ~I will remember all of it: the mines and the camp and the trees, and the long grey stretches between. A road is mostly grey. It is only afterward that it looks like a story. Thank you for letting me be in it.~
+
+// --- Talk C8: who she has become ---
+@9540 = ~I took stock this morning, <CHARNAME>, the way a quartermaster counts the stores. Not on paper. I went through what I carried out of Elturel and what I carry now. I left with a sword, a vow, a plain certainty about right and wrong and a firm opinion of my own importance. I have lost one of those. I think I have gained several things I have no word for. Shall I give you the tally?~
+@9541 = ~Tell me. What did you lose?~
+@9542 = ~And what did you gain?~
+@9543 = ~You sound as if you are saying goodbye.~
+@9544 = ~Certainty, mostly. I used to think the law and the right were one road, and that a person had only to keep walking. I have learned that they part, and that one must choose at the fork with no one to hold the lantern. It is lonelier than I expected. It is also truer.~
+@9545 = ~The habit of laughing, which I once thought beneath a knight. Friends I would walk into a fire for, which is a larger thing than a vow, Torm forgive me for saying so. And the knowledge that I do not need to be remembered. I used to fear being the person nobody thanks. Now I find I would rather be the person who stayed.~
+@9546 = ~(She blinks, and then she laughs.) No. Forgive me, it was a poor tally for a quiet evening. I am not going anywhere. A person counts her stores when she means to keep them. I only wanted to say it aloud while I had the breath: I am glad of who I have become on this road, and I think you had a hand in all of it.~
+@9547 = ~It is a strange thing, to be changed by a road. I had expected to be the one who held the line. I did not expect the line to hold me. Thank you, <CHARNAME>.~
+
+// --- Talk C9: the Bhaal blood, lived with ---
+@9560 = ~I have been turning something over since I spoke to you about your father, <CHARNAME>, and I would like to finish the thought. Sarevok has your blood. He is your brother, whatever either of you would call it. I have watched you choose your road every day since the Friendly Arm, and I have watched him choose his, and I cannot tell the shape of the thing between you. It is not nothing. Do you feel it? Or is it only a name?~
+@9561 = ~I feel it. That is what frightens me.~
+@9562 = ~He is a stranger who happens to share a father. Nothing more.~
+@9563 = ~What do you think binds a person, Elara, blood or choice?~
+@9564 = ~Then it is good that you said it to someone. (She is quiet for a moment.) A fear spoken is half a blade dulled, my father would say of anything that scared him. I will not tell you it is groundless. Blood speaks. But it does not command, and I have yet to see you take an order from it. Each time you were angry, you chose the gentler hand. That was not the blood. That was you.~
+@9565 = ~A stranger who shares a father. (She weighs it.) I think you say it to be safe, and I will not argue with a wall you need. But a stranger does not hold half the coast's attention the way he holds yours. When the day comes to face him, I would not have you pretend. I would have you look at him, know what you share, and refuse it with your eyes open.~
+@9566 = ~Both, and neither. Torm teaches that we are made by what we choose, and I have believed it all my life, in a temple where choosing was easy. I have since found that blood is a weight and choice is the lifting of it. A brother cannot choose you, and you cannot unchoose him. But what you do with the weight is yours entirely. I have watched you carry it. I find the carrying means more than the weight.~
+@9567 = ~Whatever waits for you at the end of this, I have seen you choose, again and again, when no one was making you. I would stand by that choice at any gate. Thank you for letting me ask.~

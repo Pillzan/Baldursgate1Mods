@@ -28,6 +28,7 @@ COMPILE ~ED_Elara/bg1/baf/ED#ELARD.baf~
 COMPILE EVALUATE_BUFFER ~ED_Elara/bg1/dlg/ED#ELARA.d~
                         ~ED_Elara/bg1/dlg/talks.d~
                         ~ED_Elara/bg1/dlg/talks_group.d~
+                        ~ED_Elara/bg1/dlg/talks_c.d~
                         ~ED_Elara/bg1/dlg/talk9.d~
                         ~ED_Elara/bg1/dlg/flirt_group.d~
                         ~ED_Elara/bg1/dlg/banters.d~
