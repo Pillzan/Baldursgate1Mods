@@ -146,7 +146,7 @@ You need Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition, th
 
 The same download works for every supported game. Unzip it into the game you want her in. The installer shows only the components that fit that game.
 
-1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.14.0-windows.zip` or `ED_Elara-v0.14.0-macos.zip`. On Linux, take either one.
+1. Download the zip for your system from the [releases page](../../releases): `ED_Elara-v0.15.0-windows.zip` or `ED_Elara-v0.15.0-macos.zip`. On Linux, take either one.
 2. Unzip it into your game folder, the one that contains `chitin.key`.
 3. Run the installer:
    - On macOS, double-click `setup-ED_Elara.command`. If macOS blocks it, run this first in Terminal inside the game folder:
